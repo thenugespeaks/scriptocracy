@@ -28,6 +28,7 @@ var opportunity = Opportunities.find({});
     opportunity.forEach(function (opp) {
       console.log("Opp " + oppCount + " = " + opp.title + " | " + opp.deadline + " | " + opp.url);
       
+      //todo: wrap this in a method
       if (sendEmailOn){
 
         if (opp.deadline == moment().format('MM/DD/YYYY'))
@@ -47,10 +48,6 @@ var opportunity = Opportunities.find({});
       oppCount += 1;
     });
 
-
-	
-	
-	
 
     //Create a new schedule before the old one gets deleted
     MyCron.addScheduleJob(ts + ran, recur);
