@@ -1,0 +1,19 @@
+<template name="opportunityItem">
+	<div class="post">
+		<a href="#" class="upvote btn {{upvotedClass}}">⬆</a>
+		<div class="post-content">
+			<h3><a href="{{url}}">{{title}}</a>
+				<span>{{domain}}</span>
+			</h3>
+			<p>{{pluralize votes "Vote"}},
+				submitted by {{author}},
+				<a href="{{pathFor 'opportunityPage'}}">
+					{{pluralize commentsCount "comment"}} 
+				</a>
+				{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}">Edit</a>{{/if}}<br>
+				Deadline: {{deadline}}
+			</p>
+		</div>
+		<a href="{{pathFor 'opportunityPage'}}" class="discuss btn">Discuss</a>
+	</div>
+</template>

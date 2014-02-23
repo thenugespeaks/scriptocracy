@@ -1,0 +1,34 @@
+Template.opportunityEdit.events({
+	'submit form': function(e) {
+		e.preventDefault();
+
+		var currentOppId = this._id;
+		var oppProperties = {
+			url: $(e.target).find('[name=url]').val(),
+			title: $(e.target).find('[name=title]').val(),
+			deadline: $(e.target).find('[name=deadline]').val()
+			
+		}
+
+		console.log("deadline = " + $(e.target).find('[name=deadline]').val());
+
+		Opportunities.update(currentOppId, {$set: oppProperties}, function(error) {
+			if (error) {
+				//display the error to the user
+				throw Error(error.reason);
+			} else {
+				Router.go('opportunityPage', {_id: currentOppId});
+			}
+		});
+	},
+
+	'click .delete': function(e) {
+		e.preventDefault();
+
+		if (confirm("Delete this opportunity?")) {
+			var currentOppId = this._id;
+			Opportunities.remove(currentOppId);
+			Router.go('opportunitiesList');
+		}
+	}
+});

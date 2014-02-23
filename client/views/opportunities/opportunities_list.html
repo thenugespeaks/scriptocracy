@@ -1,0 +1,11 @@
+<template name="opportunitiesList">
+	<div class="posts">
+		{{#each opportunitiesWithRank}}
+			{{> opportunityItem}}
+		{{/each}}
+
+		{{#if nextPath}}
+			<a class="load-more" href="{{nextPath}}">Load More</a>
+		{{/if}}
+	</div>
+</template>

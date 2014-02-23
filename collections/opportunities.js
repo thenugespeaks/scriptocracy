@@ -1,0 +1,77 @@
+Opportunities = new Meteor.Collection('opportunities');
+
+Opportunities.allow({
+	update: ownsDocument,
+	remove: ownsDocument
+});
+
+Opportunities.deny({
+	update: function(userId, opportunities, fieldNames) {
+		//may only edit the following two fields:
+		return (_.without(fieldNames, 'url', 'title', 'deadline').length > 0);
+	}
+});
+
+Meteor.methods({
+	opportunity: function(oppAttributes) {
+		var user = Meteor.user(),
+		oppWithSameLink = Opportunities.findOne({url: oppAttributes.url});
+
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to post new opportunities");
+
+		//ensure the post has a title
+		if (!oppAttributes.title)
+			throw new Meteor.Error(422, "Please fill in a headline");
+
+		//check that there are no previous posts with the same link
+		if (oppAttributes.url && oppWithSameLink) {
+			throw new Meteor.Error(302, 
+				"This link has already been posted", 
+				oppWithSameLink._id);
+		}
+
+		//pick out the whitelisted keys
+		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline'), {
+			title: oppAttributes.title ,
+			userId: user._id,
+			author: user.username,
+			deadline: oppAttributes.deadline,
+			submitted: new Date().getTime(),
+			commentsCount: 0,
+			upvoters: [], 
+			votes: 0
+		});
+
+		//wait for 5 seconds
+		/*if (! this.isSimulation) {
+			var Future = Npm.require('fibers/future');
+			var future = new Future();
+			Meteor.setTimeout(function() {
+				future.return();
+			}, 5 * 1000);
+			future.wait();
+		}
+		*/
+
+		var oppId = Opportunities.insert(opportunity);
+		return oppId;
+	},
+	
+	upvoteOpp: function(oppId){
+		var user = Meteor.user();
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to upvote");
+		
+		Opportunities.update({
+	      _id: oppId, 
+	      upvoters: {$ne: user._id}
+	    }, {
+	      $addToSet: {upvoters: user._id},
+	      $inc: {votes: 1}
+	    });
+	}
+
+});
