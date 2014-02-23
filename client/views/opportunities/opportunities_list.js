@@ -10,6 +10,11 @@ Template.opportunitiesList.helpers({
 		this.opportunities.rewind();
 		return Router.current().limit() == this.opportunities.fetch().length;
 	},
+	opportunityWatchList: function(){
+			//alert("userid = " + Meteor.userId());
+			return Opportunities.find({watchers: Meteor.userId()});
+
+	}
 
 	/*opportunities: function() {
 		return Opportunities.find();

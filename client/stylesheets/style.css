@@ -41,6 +41,12 @@ body {
 	float: left;
 }
 
+.post .watch {
+	display: block;
+	margin: 7px 12px 0 0;
+	float: left;
+}
+
 .post .post-content { float: left }
 .post .post-content h3 { 
 	margin: 0;

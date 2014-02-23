@@ -7,10 +7,10 @@ Template.opportunityItem.helpers({
 		a.href = this.url;
 		return a.hostname;
 	},
-	upvotedClass: function() {
+	watchClass: function() {
 	var userId = Meteor.userId();
-	if (userId && !_.include(this.upvoters, userId)) {
-		return 'btn -primary upvotable';
+	if (userId && !_.include(this.watchers, userId)) {
+		return 'btn -primary watchable';
 	} else {
 		return 'disabled';
 	}
@@ -48,8 +48,8 @@ Template.opportunityItem.rendered = function(){
 };
 
 Template.opportunityItem.events({
-	'click .upvotable': function(e) {
+	'click .watchable': function(e) {
 		e.preventDefault();
-		Meteor.call('upvote', this._id);
+		Meteor.call('watchOpp', this._id);
 	}
 });

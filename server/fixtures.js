@@ -10,8 +10,10 @@ if (Opportunities.find().count() == 0)
 		url: 'http://meteor.com',
 		deadline: now - 10 * 3600 * 1000,
 		submitted: now - 10 * 3600 * 1000,
+		message: '',
 		commentsCount: 0,
-		upvoters: [], votes: 0
+		upvoters: [], votes: 0,
+		watchers: [], watches: 0
 	});
 
 

@@ -8,7 +8,7 @@ Opportunities.allow({
 Opportunities.deny({
 	update: function(userId, opportunities, fieldNames) {
 		//may only edit the following two fields:
-		return (_.without(fieldNames, 'url', 'title', 'deadline').length > 0);
+		return (_.without(fieldNames, 'url', 'title', 'deadline', 'message').length > 0);
 	}
 });
 
@@ -38,10 +38,13 @@ Meteor.methods({
 			userId: user._id,
 			author: user.username,
 			deadline: oppAttributes.deadline,
+			message: oppAttributes.message,
 			submitted: new Date().getTime(),
 			commentsCount: 0,
 			upvoters: [], 
-			votes: 0
+			votes: 0,
+			watchers: [],
+			watches: 0
 		});
 
 		//wait for 5 seconds
@@ -71,6 +74,22 @@ Meteor.methods({
 	    }, {
 	      $addToSet: {upvoters: user._id},
 	      $inc: {votes: 1}
+	    });
+	},
+
+	watchOpp: function(oppId){
+		var user = Meteor.user();
+		console.log("inside watchOpp: " + oppId);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to watch this opportunity");
+		
+		Opportunities.update({
+	      _id: oppId, 
+	      watchers: {$ne: user._id}
+	    }, {
+	      $addToSet: {watchers: user._id},
+	      $inc: {watches: 1}
 	    });
 	}
 

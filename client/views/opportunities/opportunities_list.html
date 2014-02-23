@@ -1,11 +1,22 @@
 <template name="opportunitiesList">
-	<div class="posts">
-		{{#each opportunitiesWithRank}}
-			{{> opportunityItem}}
-		{{/each}}
+	<div class="container">
+		<div class="row">
+			<div class="col-md-8">
+				{{#each opportunitiesWithRank}}
+					{{> opportunityItem}}
+				{{/each}}
 
-		{{#if nextPath}}
-			<a class="load-more" href="{{nextPath}}">Load More</a>
-		{{/if}}
+				{{#if nextPath}}
+					<a class="load-more" href="{{nextPath}}">Load More</a>
+				{{/if}}
+			</div>
+			<div class="col-md-4">Your Watchlist<br>
+				{{#each opportunityWatchList}}
+					{{> opportunityWatchList}}
+				{{/each}}
+
+			</div>
+
+		</div>
 	</div>
 </template>

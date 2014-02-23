@@ -20,7 +20,7 @@ var sendEmailOn = false;
 	console.log("getting ready to send email!");
 	process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:dnguyen@smtp.mailgun.org:587';
 
-	console.log('now = ' + moment().format('MM/DD/YYYY'));
+	console.log('now = ' + moment().format('MM/DD/YYYY h:mm:ss a'));
 
 var opportunity = Opportunities.find({});
 

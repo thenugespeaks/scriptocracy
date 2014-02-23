@@ -6,11 +6,12 @@ Template.opportunityEdit.events({
 		var oppProperties = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
-			deadline: $(e.target).find('[name=deadline]').val()
+			deadline: $(e.target).find('[name=deadline]').val(),
+			message: $(e.target).find('[name=message]').val()
 			
 		}
 
-		console.log("deadline = " + $(e.target).find('[name=deadline]').val());
+		//console.log("message = " + $(e.target).find('[name=message]').val());
 
 		Opportunities.update(currentOppId, {$set: oppProperties}, function(error) {
 			if (error) {
