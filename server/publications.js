@@ -26,3 +26,7 @@ Meteor.publish('opportunities', function(options) {
 Meteor.publish('singleOpportunity', function(id) {
 	return id && Opportunities.find(id);
 });
+
+Meteor.publish('myscripts', function(options) {
+	return MyScripts.find({});
+});

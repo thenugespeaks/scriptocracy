@@ -1,0 +1,84 @@
+MyScripts = new Meteor.Collection('myscripts');
+
+MyScripts.allow({
+	update: ownsDocument,
+	remove: ownsDocument
+});
+
+MyScripts.deny({
+	update: function(userId, myscripts, fieldNames) {
+		//may only edit the following two fields:
+		return (_.without(fieldNames, 'title', 'type', 'details').length > 0);
+	}
+});
+
+Meteor.methods({
+	myscript: function(myScriptAttributes) {
+		var user = Meteor.user(),
+		scriptWithSameTitle = MyScripts.findOne({title: myScriptAttributes.title});
+
+
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to post new script");
+
+		//ensure the post has a title
+		if (!myScriptAttributes.title)
+			throw new Meteor.Error(422, "Please fill in a title");
+
+		//check that there are no previous posts with the same link
+		if (myScriptAttributes.title && scriptWithSameTitle) {
+			throw new Meteor.Error(302, 
+				"This script has already been added", 
+				scriptWithSameTitle._id);
+		}
+
+		//pick out the whitelisted keys
+		var myscript = _.extend(_.pick(myScriptAttributes, 'title', 'details', 'type'), {
+			title: myScriptAttributes.title ,
+			userId: user._id,
+			author: user.username,
+			type: myScriptAttributes.type,
+			details: myScriptAttributes.details,
+			dateCreated: new Date().getTime(),
+			opportunities: []
+			
+		});
+
+		//wait for 5 seconds
+		/*if (! this.isSimulation) {
+			var Future = Npm.require('fibers/future');
+			var future = new Future();
+			Meteor.setTimeout(function() {
+				future.return();
+			}, 5 * 1000);
+			future.wait();
+		}
+		*/
+
+		var myScriptId = MyScripts.insert(myscript);
+		return myScriptId;
+	},
+	myscripts: function(){
+		var scriptCount = MyScripts.find({userId: Meteor.userId()}).count();
+		console.log("inside collection/myscripts");
+		console.log("---count = " + scriptCount);
+		return MyScripts.find({userId: Meteor.userId()});
+	},
+	assignOpportunity: function(myScriptId, oppId){
+		var user = Meteor.user();
+		console.log("inside assignOpportunity: " + oppId);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
+		
+		MyScripts.update({
+	      _id: myScriptId, 
+	      myscripts: {$ne: oppId}
+	    }, {
+	      $addToSet: {myscripts: oppId},
+	      $inc: {myscript: oppId}
+	    });
+	}
+
+});

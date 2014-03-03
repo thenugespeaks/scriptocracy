@@ -1,5 +1,25 @@
 console.log("inside fixture: creating records into collection");
 
+
+if (MyScripts.find().count() == 0)
+{
+	
+	var now = new Date().getTime();
+	var dnguyen = Meteor.users.findOne({username: 'thenugespeaks@gmail.com'});
+
+	MyScripts.insert({
+		title: 'Red Flamboyant',
+		userId: dnguyen._id,
+		type: 'full-length play',
+		dateCreated: now - 10 * 3600 * 1000,
+		details: '',
+		opportunities: [], opportunity: 0
+	});
+
+}
+
+
+
 if (Opportunities.find().count() == 0)
 {
 	var now = new Date().getTime();
@@ -8,8 +28,8 @@ if (Opportunities.find().count() == 0)
 	Opportunities.insert({
 		title: 'Oniell',
 		url: 'http://meteor.com',
-		deadline: now - 10 * 3600 * 1000,
-		submitted: now - 10 * 3600 * 1000,
+		deadline: new Date(),
+		submitted: new Date(),
 		message: '',
 		commentsCount: 0,
 		upvoters: [], votes: 0,

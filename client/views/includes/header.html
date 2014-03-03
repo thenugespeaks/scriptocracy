@@ -37,6 +37,11 @@
 							{{> notifications}}
 						</li>
 						{{/if}}
+
+						<li class="{{activeRouteClass 'myScripts'}}">
+							<a href="{{pathFor 'myScripts'}}">My Scripts</a>
+						</li>
+						
 					</ul>
 					<ul class="nav pull-right">
 						<li>{{loginButtons}}</li>

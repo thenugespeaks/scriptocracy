@@ -10,6 +10,7 @@ Template.opportunitySubmit.events({
 		}
 		//Console.log("opp submit id = " + id);
 
+		//function call to collections/opportunities.js
 		Meteor.call('opportunity', opportunity, 
 			function(error, id) {
 				if (error) {

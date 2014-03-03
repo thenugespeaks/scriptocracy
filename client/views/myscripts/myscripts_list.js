@@ -1,0 +1,52 @@
+
+Template.myscriptsList.helpers({
+	myScriptsList: function(){
+
+		console.log("inside myscripts_list.js");
+
+		return MyScripts.find({userId: Meteor.userId()});
+		
+	},
+	settings: function () {
+        //return { fields: ['title', 'type', 'details'] };
+        return { 
+        		fields: [
+						    { key: 'opportunities', label: 'Assigned Opps', fn: function (opportunities) { 
+						    		return new Handlebars.SafeString('<a href="'+opportunities._id+'">'+opportunities._id+'</a>'); }
+						    },
+						    { key: 'title', label: 'Ttile', fn: function (title, userId) { 
+						    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); } 
+						    },
+						    { key: 'type', label: 'Type' },
+						    { key: 'details', label: 'Details' }
+						] 
+			};
+    	
+    }
+	
+});
+
+Template.myscriptsList.events({
+  'click .reactive-table tr': function (event) {
+    // set the blog post we'll display details and news for
+    var myscript = this;
+    //Session.set('post', post);
+    alert('script title = ' + myscript.title);
+  }
+});
+
+
+//MyScripts = new Meteor.Collection('myscripts');
+
+/*
+Template.myscriptsList.myScriptsList = function() {
+	console.log("inside myscripts_list.js");
+
+
+	var scriptCount = MyScripts.find({userId: Meteor.userId()}).count();
+		
+		console.log("---count = " + scriptCount);
+		return MyScripts.find({userId: Meteor.userId()});
+
+}
+*/

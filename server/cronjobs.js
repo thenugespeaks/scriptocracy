@@ -26,7 +26,7 @@ var opportunity = Opportunities.find({});
 
     var oppCount = 0;
     opportunity.forEach(function (opp) {
-      console.log("Opp " + oppCount + " = " + opp.title + " | " + opp.deadline + " | " + opp.url);
+      console.log("Opp " + oppCount + " = " + opp.title + " | " + opp.deadline + " | " + opp.submitted + " | " + opp.url);
       
       //todo: wrap this in a method
       if (sendEmailOn){

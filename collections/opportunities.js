@@ -39,7 +39,7 @@ Meteor.methods({
 			author: user.username,
 			deadline: oppAttributes.deadline,
 			message: oppAttributes.message,
-			submitted: new Date().getTime(),
+			submitted: new Date(),
 			commentsCount: 0,
 			upvoters: [], 
 			votes: 0,
