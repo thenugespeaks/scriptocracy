@@ -11,12 +11,12 @@ Template.myScriptItem.helpers({
 	},
 	getOppID: function() {
 		
-		var opps = Opportunities.find({title: {}, _id: this.oppID});
+		var opps = Opportunities.find({_id: this.oppID}).count();
 		console.log("getOppID() = " + opps);
-		return Opportunities.find({title: {}, _id: this.oppID});
+		return Opportunities.find({_id: this.oppID}).fetch();
 	},
 	getOppTitle: function() {
-		var opps = Opportunities.find({title: {}, _id: this.oppID});
+		var opps = Opportunities.find({_id: this.oppID}).fetch();
 		return opps;
 	},
 	watchClass: function() {
