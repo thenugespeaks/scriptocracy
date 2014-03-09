@@ -1,5 +1,15 @@
 <template name="opportunityWatchList">
 	<div class="post">
-		<a href="{{url}}">{{title}}</a>	<span>{{deadline}}</span>
+		<a href="{{url}}">{{title}}</a>	<span>{{deadline}}</span><br>
+		<!--{{#if hasAssignedScripts}}-->
+			Assigned: {{#each getAssignedScripts}}
+				<span class="badge badge-success">{{title}}</span>
+			{{/each}}
+		<!--{{else}}-->
+			<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link" id="{{this._id}}" role="button">Assign Scripts...</a>
+		<!--{{/if}}-->
 	</div>
 </template>
+
+
+

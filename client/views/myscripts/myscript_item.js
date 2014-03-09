@@ -19,6 +19,26 @@ Template.myScriptItem.helpers({
 		var opps = Opportunities.find({_id: this.oppID}).fetch();
 		return opps;
 	},
+	timeAgo: function(datetime){
+		if (moment) {
+			return moment(datetime).startOf('day').fromNow();
+		}
+		else {
+			return datetime;
+		}
+	},
+	settings: function () {
+        //return { fields: ['title', 'type', 'details'] };
+        return { 
+        		fields: [
+						    { key: 'title', label: 'Ttile', fn: function (title, userId) { 
+						    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); } 
+						    },
+						    { key: 'deadline', label: 'Deadline' }
+						] 
+			};
+    	
+    },
 	watchClass: function() {
 	var userId = Meteor.userId();
 	if (userId && !_.include(this.watchers, userId)) {

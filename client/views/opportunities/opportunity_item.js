@@ -15,6 +15,14 @@ Template.opportunityItem.helpers({
 			return datetime;
 		}
 	},
+	timeAgo: function(datetime){
+		if (moment) {
+			return moment(datetime).startOf('day').fromNow();
+		}
+		else {
+			return datetime;
+		}
+	},
 	watchClass: function() {
 	var userId = Meteor.userId();
 	if (userId && !_.include(this.watchers, userId)) {

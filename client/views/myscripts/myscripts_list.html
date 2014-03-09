@@ -1,15 +1,6 @@
 <template name="myscriptsList">
-	<div class="container">
-		<div class="row">
-			<div class="col-md-8">
-				{{reactiveTable myScriptsList settings}}
-				<br>
-
+	<a href="{{pathFor 'myScriptSubmit'}}"><span class="glyphicon glyphicon-plus">Add Script</span></a>
 				{{#each myScriptsList}}
 					{{> myScriptItem}}
 				{{/each}}
-			</div>
-			
-		</div>
-	</div>
 </template>

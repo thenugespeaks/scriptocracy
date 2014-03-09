@@ -14,7 +14,11 @@ Template.opportunitiesList.helpers({
 			//alert("userid = " + Meteor.userId());
 			return Opportunities.find({watchers: Meteor.userId()});
 
+	},
+	getScriptList: function(){
+		return MyScripts.find({userId: Meteor.userId()});
 	}
+
 
 	/*opportunities: function() {
 		return Opportunities.find();
@@ -22,3 +26,11 @@ Template.opportunitiesList.helpers({
 	
 });
 
+Template.opportunitiesList.events({
+	'click .savebttn': function(e) {
+		e.preventDefault();
+		var selScriptId = $('#script-list-multi option:selected').val();
+		var oppID = $('input[id=hdnOppID]').attr('value');
+		Meteor.call('assignOpportunity', selScriptId, oppID);
+	}
+});

@@ -1,0 +1,36 @@
+<template name="myScriptSubmit">
+	<form class="main">
+		
+		<div class="control-group">
+			<label class="control-label" for="title">Title</label>
+				<div class="controls">
+					<input name="title" type="text" value="" placeholder="Title of your script" />
+				</div>
+		</div>
+		<div class="control-group">
+			<label class="control-label" for="script-type">Script Type</label>
+				<div class="controls">
+					<select name="script-type" id="script-type">
+						<option value="full-length play">full-length play</option>
+						<option value="one-act play">one-act play</option>
+						<option value="ten minute play">ten minute play</option>
+						<option value="feature-length screenplay">feature-length screenplay</option>
+						<option value="short screenplay">short screenplay</option>
+					</select>
+					
+				</div>
+		</div>
+		<div class="control-group">
+			<label class="control-label" for="message">Description</label>
+				<div class="controls">
+					<textarea name="message" type="text" value=""/>
+				</div>
+		</div>
+		<div class="control-group">
+				<div class="controls">
+					<input type="submit" value="Submit" class="btn btn-primary" />
+				</div>
+		</div>
+
+	</form>
+</template>

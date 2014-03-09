@@ -1,7 +1,7 @@
 <template name="opportunitiesList">
-	<div class="container">
+	
 		<div class="row">
-			<div class="col-md-8">
+			<div class="col-xs-12 col-md-8">
 				{{#each opportunitiesWithRank}}
 					{{> opportunityItem}}
 				{{/each}}
@@ -10,7 +10,7 @@
 					<a class="load-more" href="{{nextPath}}">Load More</a>
 				{{/if}}
 			</div>
-			<div class="col-md-4">Your Watchlist<br>
+			<div class="col-xs-6 col-md-4">Your Watchlist<br>
 				{{#each opportunityWatchList}}
 					{{> opportunityWatchList}}
 				{{/each}}
@@ -18,5 +18,56 @@
 			</div>
 
 		</div>
-	</div>
+
+		<div class="modal fade" id="modal-assign-script">        
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Assign to script(s)...
+                
+                   
+                </h4>
+                
+            </div>
+            <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+                <div class="modal-body">
+
+                    <p id="opportunity-assign-label" style="margin-left:30px;">Assigning to {{title}}</p>
+                    <div class="span4">
+                        
+<select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select2-offscreen" tabindex="-1">
+		{{#each getScriptList}}
+        	<option value="{{this._id}}">{{title}}</option>
+        {{/each}}
+        
+</select>
+<script>
+    $(document).ready(function () { $("#script-list-multi").select2(); });
+</script>
+
+                                <input type="hidden" value="7" name="testAjax" id="testAjax" />
+                                <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+                            </div>
+
+
+                            <input name="authenticity_token" type="hidden">
+
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                            <button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
+                        </div>
+                    </form>
+        </div>
+    </div>
+    </div>
+
+	
+</div>
+	
+
+
 </template>

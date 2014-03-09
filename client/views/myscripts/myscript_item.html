@@ -2,19 +2,41 @@
 	<div class="post">
 		
 		<div class="post-content">
-			<h3><a href="">{{title}}</a>
+			<h3><a href="">{{title}}</a><span>{{type}}</span>
 				
 			</h3>
-			<p>
-				{{#each opportunities}}
+			<div class="table-responsive">
+				
+				<table class="table">
+					<thead>
+						
+						<tr>
+							<th>Status</th>
+							<th>Title</th>
+							<th>Deadline</th>
+							<th>Days Out</th>
+							<th>Notes</th>
+						</tr>
+					</thead>	
+					<tbody>
+						{{#each opportunities}}
+							<tr><td>{{oppStatus}}</td>
 
-					{{#each getOppID}}
-						
-						{{title}}
-						
-					{{/each}}
-				{{/each}}	
-			</p>
+							{{#each getOppID}}
+							<td><a href="{{url}}">{{title}}</a></td>
+							<td>{{deadline}} <span>(due {{timeAgo deadline}})</span></td>
+							<td>3 days out</td>
+							<td>these are notes</td>
+							
+								
+							{{/each}}
+							</tr>
+							
+						{{/each}}
+					</tbody>
+				</table>
+					
+			</div>
 		</div>
 	</div>
 </template>

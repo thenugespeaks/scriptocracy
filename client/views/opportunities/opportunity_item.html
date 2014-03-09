@@ -13,6 +13,7 @@
 				</a>
 				{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}">Edit</a>{{/if}}<br>
 				<h4>Deadline: {{deadline}}</h4>
+				<span>Due {{timeAgo deadline}}</span>
 			</p>
 		</div>
 		<a href="{{pathFor 'opportunityPage'}}" class="discuss btn">Discuss</a>

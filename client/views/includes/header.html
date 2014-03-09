@@ -9,38 +9,60 @@
 				<a class="brand" href="{{pathFor 'home'}}">Scriptocracy</a>
 				<div class="nav-collapse collapse">
 					<ul class="nav">
-						<li class="{{activeRouteClass 'home' 'newPosts'}}">
-							<a href="{{pathFor 'newPosts'}}">New Post</a>
+						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Posts</a>
+							<ul class="dropdown-menu">
+								<li class="{{activeRouteClass 'home' 'newPosts'}}">
+									<a href="{{pathFor 'newPosts'}}">New Post</a>
+								</li>
+								<li class="{{activeRouteClass 'bestPosts'}}">
+									<a href="{{pathFor 'bestPosts'}}">Best Posts</a>
+								</li>
+								{{#if currentUser}}
+								<li class="{{activeRouteClass 'postSubmit'}}">
+									<a href="{{pathFor 'postSubmit'}}">Submit Post</a>
+								</li>
+								<li class="dropdown">
+									{{> notifications}}
+								</li>
+								{{/if}}
+							</ul>
 						</li>
-						<li class="{{activeRouteClass 'bestPosts'}}">
-							<a href="{{pathFor 'bestPosts'}}">Best Posts</a>
-						</li>
-						{{#if currentUser}}
-						<li class="{{activeRouteClass 'postSubmit'}}">
-							<a href="{{pathFor 'postSubmit'}}">Submit Post</a>
-						</li>
-						<li class="dropdown">
-							{{> notifications}}
-						</li>
-						{{/if}}
-						<li class="{{activeRouteClass 'opportunity' 'newOpportunities'}}">
-							<a href="{{pathFor 'newOpportunities'}}">New Opps</a>
-						</li>
-						<li class="{{activeRouteClass 'bestOpportunities'}}">
-							<a href="{{pathFor 'bestOpportunities'}}">Best Opps</a>
-						</li>
-						{{#if currentUser}}
-						<li class="{{activeRouteClass 'opportunitySubmit'}}">
-							<a href="{{pathFor 'opportunitySubmit'}}">Submit Opp</a>
-						</li>
-						<li class="dropdown">
-							{{> notifications}}
-						</li>
-						{{/if}}
 
-						<li class="{{activeRouteClass 'myScripts'}}">
-							<a href="{{pathFor 'myScripts'}}">My Scripts</a>
+
+						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Opportunities</a>
+							<ul class="dropdown-menu">
+
+								<li class="{{activeRouteClass 'opportunity' 'newOpportunities'}}">
+									<a href="{{pathFor 'newOpportunities'}}">New Opps</a>
+								</li>
+								<li class="{{activeRouteClass 'bestOpportunities'}}">
+									<a href="{{pathFor 'bestOpportunities'}}">Best Opps</a>
+								</li>
+								{{#if currentUser}}
+								<li class="{{activeRouteClass 'opportunitySubmit'}}">
+									<a href="{{pathFor 'opportunitySubmit'}}">Submit Opp</a>
+								</li>
+								
+								{{/if}}
+							</ul>
 						</li>
+
+						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">My Scripts</a>
+							<ul class="dropdown-menu">
+								<li class="{{activeRouteClass 'myScripts'}}">
+									<a href="{{pathFor 'myScripts'}}">My Scripts</a>
+								</li>
+								<li class="{{activeRouteClass 'myScriptSubmit'}}">
+									<a href="{{pathFor 'myScriptSubmit'}}">Add Script</a>
+								</li>
+							</ul>
+						</li>
+
+						{{#if currentUser}}						
+							<li class="dropdown">
+								{{> notifications}}
+							</li>
+						{{/if}}
 						
 					</ul>
 					<ul class="nav pull-right">

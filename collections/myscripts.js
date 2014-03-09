@@ -34,7 +34,7 @@ Meteor.methods({
 		}
 
 		//pick out the whitelisted keys
-		var myscript = _.extend(_.pick(myScriptAttributes, 'title', 'details', 'type'), {
+		var myscript = _.extend(_.pick(myScriptAttributes, 'title', 'message', 'type'), {
 			title: myScriptAttributes.title ,
 			userId: user._id,
 			author: user.username,
@@ -67,18 +67,18 @@ Meteor.methods({
 	},
 	assignOpportunity: function(myScriptId, oppId){
 		var user = Meteor.user();
-		console.log("inside assignOpportunity: " + oppId);
+		console.log("inside assignOpportunity: " + myScriptId + "-" + oppId);
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
 		
-		MyScripts.update({
-	      _id: myScriptId, 
-	      myscripts: {$ne: oppId}
-	    }, {
-	      $addToSet: {myscripts: oppId},
-	      $inc: {myscript: oppId}
-	    });
+
+	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
+	    MyScripts.update({_id: myScriptId},{
+	    	$addToSet: {opportunities: 
+	    					{ oppID: oppId, oppStatus: 'Watching'}
+	    				}
+	    			});
 	}
 
 });
