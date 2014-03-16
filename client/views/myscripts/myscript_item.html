@@ -3,7 +3,6 @@
 		
 		<div class="post-content">
 			<h3><a href="">{{title}}</a><span>{{type}}</span>
-				
 			</h3>
 			<div class="table-responsive">
 				
@@ -13,22 +12,33 @@
 						<tr>
 							<th>Status</th>
 							<th>Title</th>
-							<th>Deadline</th>
-							<th>Days Out</th>
+							<th>Deadline/Due...</th>
+						
+							<th>Category</th>
 							<th>Notes</th>
 						</tr>
 					</thead>	
 					<tbody>
 						{{#each opportunities}}
-							<tr><td>{{oppStatus}}</td>
+							<tr>
+								<td><span class="oppStatus">{{{styleStatus oppStatus ../this._id }}}</span>
+
+
+								</td>
 
 							{{#each getOppID}}
-							<td><a href="{{url}}">{{title}}</a></td>
-							<td>{{deadline}} <span>(due {{timeAgo deadline}})</span></td>
-							<td>3 days out</td>
-							<td>these are notes</td>
+
+								<td><a href="{{url}}">{{title}}</a><br>
+										<span class="days-out">submitted {{timeAgo dateStarted}}</span>
+								</td>
+								<td>{{timeAgo deadline}}<br>
+									<span class="days-out">{{deadline}} </span>
+
+								</td>
 							
-								
+								<td>{{category}}</td>
+								<td>these are notes</td>
+		
 							{{/each}}
 							</tr>
 							

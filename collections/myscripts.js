@@ -76,9 +76,40 @@ Meteor.methods({
 	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
 	    MyScripts.update({_id: myScriptId},{
 	    	$addToSet: {opportunities: 
-	    					{ oppID: oppId, oppStatus: 'Watching'}
+	    					{ oppID: oppId, 
+	    					  oppStatus: 'Watching', 
+	    					  dateStarted: new Date(), 
+	    					  notes: ''
+	    					}
 	    				}
 	    			});
+	},
+	changeStatus: function(scriptOppIDs, statusText){
+		var user = Meteor.user();
+
+		var params = scriptOppIDs.split('-');
+		var myScriptId = params[0];
+		var oppID = params[1];
+
+		console.log("inside changeStatus: myScriptId = " + myScriptId + " | oppID = " + oppID + " statusText = " + statusText);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
+		
+
+	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
+	    /*
+	    MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
+	    	$set: {opportunities: 
+	    					{  
+	    					  oppStatus: statusText
+	    					}
+	    				}
+	    			});
+*/
+		MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
+	    	$set: { 'opportunities.$.oppStatus': statusText.replace('\n', '') }
+	    			});  		
 	}
 
 });

@@ -9,15 +9,15 @@ Template.opportunityWatchList.helpers({
 	}
 */
 	getAssignedScripts: function() {
-		console.log("insided getAssignedScripts");
-		console.log("Meteor user id = " + Meteor.userId());
-		console.log("oppID = " + this._id);
-		console.log("getAssignedScripts: " + MyScripts.find({userId: Meteor.userId(), opportunities: {oppID: this._id}}).count());
-		return MyScripts.find({userId: Meteor.userId(), opportunities: {oppID: this._id}});
+		//console.log("insided getAssignedScripts");
+		//console.log("Meteor user id = " + Meteor.userId());
+		//console.log("oppID = " + this._id);
+		//console.log("getAssignedScripts: " + MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count());
+		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id});
 	},
 	hasAssignedScripts: function() {
-		var numScripts = MyScripts.find({userId: Meteor.userId(), opportunities: {oppID: this._id}}).count();
-		console.log("numScripts = " + numScripts + "for " + this._id);
+		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
+		//console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
 
 		if (numScripts > 0)
 		{
@@ -35,7 +35,9 @@ Template.opportunityWatchList.events({
 		console.log("assign-script-link click id" + this._id);
 		
 		$('input[id=hdnOppID]').val(this._id);
-		//alert("inside setOppId " + $('input[id=hdnOppID]').attr('value'));
+
+		//now close the dialog box
+		$('modal-dialog').dialog( "close" );
 	}
 });
 

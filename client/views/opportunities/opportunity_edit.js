@@ -7,7 +7,8 @@ Template.opportunityEdit.events({
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			deadline: $(e.target).find('[name=deadline]').val(),
-			message: $(e.target).find('[name=message]').val()
+			message: $(e.target).find('[name=message]').val(),
+			category: $(e.target).find('[name=opp-category]').val()
 			
 		}
 

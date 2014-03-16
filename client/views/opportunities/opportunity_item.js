@@ -7,22 +7,6 @@ Template.opportunityItem.helpers({
 		a.href = this.url;
 		return a.hostname;
 	},
-	formatDate: function(datetime){
-		if (moment) {
-			return moment(datetime).format('MM/DD/YYY');
-		}
-		else {
-			return datetime;
-		}
-	},
-	timeAgo: function(datetime){
-		if (moment) {
-			return moment(datetime).startOf('day').fromNow();
-		}
-		else {
-			return datetime;
-		}
-	},
 	watchClass: function() {
 	var userId = Meteor.userId();
 	if (userId && !_.include(this.watchers, userId)) {

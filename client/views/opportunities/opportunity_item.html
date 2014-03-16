@@ -1,20 +1,30 @@
 <template name="opportunityItem">
 	<div class="post">
-		<a href="#" class="watch btn {{watchClass}}">Watch</a>
+		<a href="#" class="watch btn {{watchClass}}">Watch <h5><span class="glyphicon glyphicon-eye-open"></span></h5></a> <br>
+		
+		<div class="pull-left">
+			<button class="btn btn-default" type="button">			      	
+			      <span class="badge">{{watches}}</span>
+			    </button><br>
+			    Posted<br>{{timeAgo submitted}} 
+		</div>
 		<div class="post-content">
 			<h3><a href="{{url}}">{{title}}</a>
 				<span>{{domain}}</span>
+				<span>
+					{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
+				</span>
 			</h3>
-			<p>{{pluralize watches "Watching"}} <br>
-				submitted by {{author}} <br>
-				posted on {{formatDate submitted}}
+			<h4>Deadline: {{deadline}}</h4>
+				<span>Due {{timeAgo deadline}}</span><br>
+				<span>Category: {{category}}</span><br>
 				<a href="{{pathFor 'opportunityPage'}}">
-					{{pluralize commentsCount "comment"}} 
-				</a>
-				{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}">Edit</a>{{/if}}<br>
-				<h4>Deadline: {{deadline}}</h4>
-				<span>Due {{timeAgo deadline}}</span>
-			</p>
+						{{pluralize commentsCount "comment"}} 
+					</a>
+			<br>
+				
+				posted {{timeAgo submitted}} <span id="submitted-by">by {{author}}</span><br>
+				
 		</div>
 		<a href="{{pathFor 'opportunityPage'}}" class="discuss btn">Discuss</a>
 	</div>

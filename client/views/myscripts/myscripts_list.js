@@ -7,6 +7,12 @@ Template.myscriptsList.helpers({
 		return MyScripts.find({userId: Meteor.userId()});
 		
 	},
+	/*
+	saveScriptID: function(myScriptID){
+
+		Session.set('myScriptID', myScriptID);
+		console.log('saveScriptID = ' + myScriptID);
+	},*/
 	settings: function () {
         //return { fields: ['title', 'type', 'details'] };
         return { 

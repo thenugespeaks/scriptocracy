@@ -12,8 +12,22 @@ body {
 	color: #666666;
 }
 
+.days-out {
+	font-size: 11px;
+}
 .navbar .navbar-inner {
 	border-radius: 0px 0px 3px 3px;
+}
+
+#script-status {
+
+	line-height: 20px; 
+	width: 100px; 
+	text-align: center;
+}
+
+#submitted-by {
+	font-size: 11px;
 }
 
 #spinner { height: 300px}

@@ -1,25 +1,29 @@
 <template name="opportunitiesList">
 	
 		<div class="row">
-			<div class="col-xs-12 col-md-8">
-				{{#each opportunitiesWithRank}}
-					{{> opportunityItem}}
-				{{/each}}
+            <div class="col-md-12 column">
+    			<div class="col-md-6 column">
+    				{{#each opportunitiesWithRank}}
+    					{{> opportunityItem}}
+    				{{/each}}
 
-				{{#if nextPath}}
-					<a class="load-more" href="{{nextPath}}">Load More</a>
-				{{/if}}
-			</div>
-			<div class="col-xs-6 col-md-4">Your Watchlist<br>
-				{{#each opportunityWatchList}}
-					{{> opportunityWatchList}}
-				{{/each}}
+    				{{#if nextPath}}
+    					<a class="load-more" href="{{nextPath}}">Load More</a>
+    				{{/if}}
+    			</div>
+    			<div class="col-md-6 column">Your Watchlist<br>
+    				{{#each opportunityWatchList}}
+    					{{> opportunityWatchList}}
+    				{{/each}}
 
-			</div>
-
+    			</div>
+            </div>
 		</div>
 
-		<div class="modal fade" id="modal-assign-script">        
+
+<!--- modal dialogue -->
+
+<div class="modal fade" id="modal-assign-script" style="display:none">        
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -37,8 +41,8 @@
                     <div class="span4">
                         
 <select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select2-offscreen" tabindex="-1">
-		{{#each getScriptList}}
-        	<option value="{{this._id}}">{{title}}</option>
+        {{#each getScriptList}}
+            <option value="{{this._id}}">{{title}}</option>
         {{/each}}
         
 </select>
@@ -65,8 +69,10 @@
     </div>
     </div>
 
-	
+    
 </div>
+
+		
 	
 
 

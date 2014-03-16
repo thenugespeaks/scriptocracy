@@ -6,7 +6,8 @@ Template.opportunitySubmit.events({
 			url: $(e.target).find('[name=url]').val(), 
 			title: $(e.target).find('[name=title]').val(),
 			message: $(e.target).find('[name=message]').val(),
-			deadline: $(e.target).find('[name=deadline]').val()
+			deadline: $(e.target).find('[name=deadline]').val(),
+			category: $(e.target).find('[name=opp-category]').val(),
 		}
 		//Console.log("opp submit id = " + id);
 

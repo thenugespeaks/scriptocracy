@@ -1,23 +1,40 @@
 <template name="opportunitySubmit">
 	<form class="main">
-		<div class="control-group">
-			<label class="control-label" for="url">URL</label>
-				<div class="controls">
-					<input name="url" type="text" value="" placeholder="Your URL" />
-				</div>
-		</div>
-		<div class="control-group">
-			<label class="control-label" for="deadline">Deadline</label>
-				<div class="controls">
-					<input name="deadline" type="text" value="" placeholder="Deadline" />
-				</div>
-		</div>
+		
+		
 		<div class="control-group">
 			<label class="control-label" for="title">Title</label>
 				<div class="controls">
 					<input name="title" type="text" value="" placeholder="Name your opportunity" />
 				</div>
 		</div>
+
+		<div class="control-group">
+			<label class="control-label" for="opp-category">Category</label>
+				<div class="controls">
+					<select name="opp-category" id="opp-category">
+						<option value="Playwriting">Playwriting </option>
+						<option value="Screenwriting">Screenwriting</option>					
+					</select>
+					
+				</div>
+		</div>
+
+		<div class="control-group">
+			<label class="control-label" for="deadline">Deadline</label>
+				<div class="controls">
+					<input name="deadline" type="text" value="" placeholder="Deadline" />
+				</div>
+		</div>
+
+		<div class="control-group">
+			<label class="control-label" for="url">URL</label>
+				<div class="controls">
+					<input name="url" type="text" value="" placeholder="Your URL" />
+				</div>
+		</div>
+
+
 		<div class="control-group">
 			<label class="control-label" for="message">Description</label>
 				<div class="controls">

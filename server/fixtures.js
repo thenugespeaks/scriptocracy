@@ -1,17 +1,17 @@
 console.log("inside fixture: creating records into collection");
 
-
+/*
 if (MyScripts.find().count() == 0)
 {
 	
-	var now = new Date().getTime();
+	var now = new Date();
 	var dnguyen = Meteor.users.findOne({username: 'thenugespeaks@gmail.com'});
 
 	MyScripts.insert({
 		title: 'Red Flamboyant',
 		userId: dnguyen._id,
 		type: 'full-length play',
-		dateCreated: now - 10 * 3600 * 1000,
+		dateCreated: now,
 		details: '',
 		opportunities: [], opportunity: 0
 	});
@@ -22,7 +22,7 @@ if (MyScripts.find().count() == 0)
 
 if (Opportunities.find().count() == 0)
 {
-	var now = new Date().getTime();
+	var now = new Date();
 
 
 	Opportunities.insert({
@@ -39,6 +39,7 @@ if (Opportunities.find().count() == 0)
 
 
 }
+*/
 
 if (Posts.find().count() == 0)
 {
