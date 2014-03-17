@@ -42,18 +42,18 @@ Template.myScriptItem.helpers({
 		
 		var btnOptionsHTML =  "<ul class='dropdown-menu'>" + 
 			"<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" + 
-				"<span class='label label-default'>Watching</span></a></li>" + 
+				"<span class='label'>Watching</span></a></li>" + 
 			"<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" + 
 				"<span class='label label-success'>Accepted</span></a></li>" + 
 			"<li><a href='#' id='"+statusID+"-Sent' class='statusID' name='statusID'>" + 
-				"<span class='label label-primary'>Sent</span></a></li>" + 
+				"<span class='label label-info'>Sent</span></a></li>" + 
 			"<li><a href='#' id='"+statusID+"-Rejected' class='statusID' name='statusID'>" + 
-				"<span class='label label-danger'>Rejected</span></a></li>" + 
+				"<span class='label label-important'>Rejected</span></a></li>" + 
 			"<li><a href='#' id='"+statusID+"-Ongoing' class='statusID' name='statusID'>" + 
 				"<span class='label label-warning'>Ongoing</a></span></li></ul></div>";
 
 		if (oppStatus == "Watching"){
-			statusText = "<span class='label label-default' id='script-status'>" + oppStatus + "</span>";
+			statusText = "<span class='label' id='script-status'>" + oppStatus + "</span>";
 			//statusText = "<button data-toggle='dropdown' class='btn btn-default dropdown-toggle'>" + oppStatus + " <span class='caret'></span></button>";
 			
 		}
@@ -61,10 +61,10 @@ Template.myScriptItem.helpers({
 			statusText = "<span class='label label-success' id='script-status'>" + oppStatus + "</span>";
 		}
 		if (oppStatus == "Sent"){
-			statusText = "<span class='label label-primary' id='script-status'>" + oppStatus + "</span>";
+			statusText = "<span class='label label-info' id='script-status'>" + oppStatus + "</span>";
 		}
 		if (oppStatus == "Rejected"){
-			statusText = "<span class='label label-danger' id='script-status'>" + oppStatus + "</span>";
+			statusText = "<span class='label label-important' id='script-status'>" + oppStatus + "</span>";
 		}
 		if (oppStatus == "Ongoing"){
 			statusText = "<span class='label label-warning' id='script-status'>" + oppStatus + "</span>";

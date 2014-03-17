@@ -1,8 +1,10 @@
 <template name="opportunitiesList">
+    <!--<link href="//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>-->
 	
 		<div class="row">
-            <div class="col-md-12 column">
-    			<div class="col-md-6 column">
+          
+    			<div class="span8">
     				{{#each opportunitiesWithRank}}
     					{{> opportunityItem}}
     				{{/each}}
@@ -11,13 +13,13 @@
     					<a class="load-more" href="{{nextPath}}">Load More</a>
     				{{/if}}
     			</div>
-    			<div class="col-md-6 column">Your Watchlist<br>
+    			<div class="span4">Your Watchlist<br>
     				{{#each opportunityWatchList}}
     					{{> opportunityWatchList}}
     				{{/each}}
 
     			</div>
-            </div>
+           
 		</div>
 
 
