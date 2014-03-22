@@ -13,6 +13,7 @@ Template.opportunityWatchList.helpers({
 		//console.log("Meteor user id = " + Meteor.userId());
 		//console.log("oppID = " + this._id);
 		//console.log("getAssignedScripts: " + MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count());
+		console.log("getAssignedScripts oppid = " + this._id);
 		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id});
 	},
 	hasAssignedScripts: function() {
@@ -36,8 +37,7 @@ Template.opportunityWatchList.events({
 		
 		$('input[id=hdnOppID]').val(this._id);
 
-		//now close the dialog box
-		$('modal-dialog').dialog( "close" );
+		
 	}
 });
 

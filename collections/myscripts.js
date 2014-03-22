@@ -83,6 +83,7 @@ Meteor.methods({
 	    					}
 	    				}
 	    			});
+	    
 	},
 	changeStatus: function(scriptOppIDs, statusText){
 		var user = Meteor.user();

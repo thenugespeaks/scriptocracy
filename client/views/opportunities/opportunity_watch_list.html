@@ -4,12 +4,13 @@
 			<div class="post">
 				<a href="{{url}}">{{title}}</a>	<span>{{deadline}}</span><br>
 				{{#if hasAssignedScripts}}
-					Assigned: {{#each getAssignedScripts}}
+					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">Assigned:</a> {{#each getAssignedScripts}}
 						<span class="badge badge-success">{{title}}</span>
 					{{/each}}
 				{{else}}
-					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link" id="{{this._id}}" role="button">Assign Scripts...</a>
+					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">Assign scripts...</a>
 				{{/if}}
+
 			</div>
 		</div>
 	</div>

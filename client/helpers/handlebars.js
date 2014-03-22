@@ -24,3 +24,15 @@ Handlebars.registerHelper('timeAgo', function(datetime) {
 			return datetime;
 		}
 });
+
+Handlebars.registerHelper('dateDiff', function(startDate, endDate) {
+	
+	  var ndays;
+	  var tv1 = startDate.valueOf();  // msec since 1970
+	  var tv2 = endDate.valueOf();
+
+	  ndays = (tv2 - tv1) / 1000 / 86400;
+	  ndays = Math.round(ndays - 0.5);
+	  return ndays;
+	
+});

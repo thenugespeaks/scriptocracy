@@ -28,11 +28,11 @@
 
 							{{#each getOppID}}
 
-								<td><a href="{{url}}">{{title}}</a><br>
+								<td><a href="{{url}}" target="_blank">{{title}}</a><br>
 										<span class="days-out">submitted {{timeAgo dateStarted}}</span>
 								</td>
 								<td>{{timeAgo deadline}}<br>
-									<span class="days-out">{{deadline}} </span>
+									<span class="deadline-small">{{formatDate deadline}} </span>						
 
 								</td>
 							

@@ -3,10 +3,17 @@ Template.opportunityEdit.events({
 		e.preventDefault();
 
 		var currentOppId = this._id;
+
+		//format deadline date
+		var deadline = $(e.target).find('[name=deadline]').val();
+		deadline = new Date(deadline);
+		//deadline = Date.parse(deadline);
+		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
+
 		var oppProperties = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
-			deadline: $(e.target).find('[name=deadline]').val(),
+			deadline: deadline,
 			message: $(e.target).find('[name=message]').val(),
 			category: $(e.target).find('[name=opp-category]').val()
 			

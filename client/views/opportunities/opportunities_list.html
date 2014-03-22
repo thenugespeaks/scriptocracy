@@ -4,7 +4,8 @@
 	
 		<div class="row">
           
-    			<div class="span8">
+    			<div class="span2"></div>
+                <div class="span6">
     				{{#each opportunitiesWithRank}}
     					{{> opportunityItem}}
     				{{/each}}
@@ -13,7 +14,8 @@
     					<a class="load-more" href="{{nextPath}}">Load More</a>
     				{{/if}}
     			</div>
-    			<div class="span4">Your Watchlist<br>
+    			<div class="span4"><h3>Your Watchlist</h3>
+                    <span>Top 25</span>
     				{{#each opportunityWatchList}}
     					{{> opportunityWatchList}}
     				{{/each}}
@@ -36,39 +38,35 @@
                 </h4>
                 
             </div>
-            <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
-                <div class="modal-body">
+                <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+                    <div class="modal-body">
 
-                    <p id="opportunity-assign-label" style="margin-left:30px;">Assigning to {{title}}</p>
-                    <div class="span4">
-                        
-<select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select2-offscreen" tabindex="-1">
-        {{#each getScriptList}}
-            <option value="{{this._id}}">{{title}}</option>
-        {{/each}}
-        
-</select>
-<script>
-    $(document).ready(function () { $("#script-list-multi").select2(); });
-</script>
+                    
+                        <div class="span4">
+                            
+                            <select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select2-offscreen" tabindex="-1">
+                                    {{#each getScriptList}}
+                                        <option value="{{this._id}}">{{title}}</option>
+                                    {{/each}}
+                                    
+                            </select>
+                            <script>
+                                $(document).ready(function () { $("#script-list-multi").select2(); });
+                            </script>
 
-                                <input type="hidden" value="7" name="testAjax" id="testAjax" />
-                                <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+                                    <input type="hidden" value="7" name="testAjax" id="testAjax" />
+                                    <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+                        </div>
+
+
+                        </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                                <button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
                             </div>
-
-
-                            <input name="authenticity_token" type="hidden">
-
-
-
-                        </div>
-                        <div class="modal-footer">
-                            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
-                            <button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
-                        </div>
-                    </form>
+                </form>
+            </div>
         </div>
-    </div>
     </div>
 
     
