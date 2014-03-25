@@ -118,6 +118,6 @@ if (Posts.find().count() == 0)
 
 }
 
-console.log("Opportunities num records = " + Opportunities.find().count());
-console.log("Post num records = " + Posts.find().count());
-console.log("Comments num records = " + Comments.find().count());
+//console.log("Opportunities num records = " + Opportunities.find().count());
+//console.log("Post num records = " + Posts.find().count());
+//console.log("Comments num records = " + Comments.find().count());

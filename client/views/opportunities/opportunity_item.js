@@ -9,10 +9,13 @@ Template.opportunityItem.helpers({
 	},
 	watchClass: function() {
 	var userId = Meteor.userId();
-	if (userId && !_.include(this.watchers, userId)) {
-		return 'btn -primary watchable';
-	} else {
+	var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
+	//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
+	//if (userId && !_.include(this.watchers.userId, userId)) {
+	if (alreadyWatching > 0) {
 		return 'disabled';
+	} else {
+		return 'btn -primary watchable';
 	}
 }
 	/*

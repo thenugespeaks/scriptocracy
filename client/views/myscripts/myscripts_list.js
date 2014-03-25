@@ -38,7 +38,16 @@ Template.myscriptsList.events({
     var myscript = this;
     //Session.set('post', post);
     alert('script title = ' + myscript.title);
-  }
+  },
+  'click .savebttn': function(e) {
+		e.preventDefault();
+		var hddnOppScriptID = $('input[id=hdnOppScriptID]').attr('value');
+		
+		Meteor.call('deleteWatcherFromOpportunity', hddnOppScriptID);
+		Meteor.call('deleteOpportunityFromScript', hddnOppScriptID);
+		//now close the dialog box
+		$('#modal-delete-opportunity').modal("hide");
+	}
 });
 
 

@@ -10,6 +10,7 @@
 					<thead>
 						
 						<tr>
+							<th></th>
 							<th>Status</th>
 							<th>Title</th>
 							<th>Deadline/Due...</th>
@@ -21,9 +22,15 @@
 					<tbody>
 						{{#each opportunities}}
 							<tr>
+								<td>
+									<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link btn" style="line-height: 8px;" id="{{this.oppID}}-{{../this._id}}" role="button">
+										<span class="glyphicon glyphicon-remove"></span>
+
+									</a>
+
+									
+								</td>
 								<td><span class="oppStatus">{{{styleStatus oppStatus ../this._id }}}</span>
-
-
 								</td>
 
 							{{#each getOppID}}

@@ -111,6 +111,23 @@ Meteor.methods({
 		MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
 	    	$set: { 'opportunities.$.oppStatus': statusText.replace('\n', '') }
 	    			});  		
+	},
+	deleteOpportunityFromScript: function(hddnOppScriptID){
+		var user = Meteor.user();
+		var params = hddnOppScriptID.split('-');
+		var oppID = params[0];
+		var myScriptId = params[1];
+	
+
+		console.log("inside deleteOpportunityFromScript: myScriptId = " + myScriptId + " | oppID = " + oppID);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
+		
+	//remove this opportunity from script list		
+	 MyScripts.update({_id: myScriptId}, {$pull: {opportunities: {oppID: oppID}}}, false, false);
+
+	 
 	}
 
 });

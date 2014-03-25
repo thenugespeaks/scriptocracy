@@ -1,17 +1,40 @@
 <template name="myscriptsList">
 	<a href="{{pathFor 'myScriptSubmit'}}">
 		<span class="glyphicon glyphicon-plus"> Add Script</span></a>
-
-		<span class="label label-default">Default</span>
-<span class="label label-primary">Primary</span>
-<span class="label label-success">Success</span>
-<span class="label label-info">Info</span>
-<span class="label label-warning">Warning</span>
-<span class="label label-danger">Danger</span>
 				
 		{{#each myScriptsList}}
 			
 			{{> myScriptItem}}
 		{{/each}}
+
+		<!--- modal dialogue -->
+
+<div class="modal fade" id="modal-delete-opportunity" style="display:none">        
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Delete...
+                               
+                </h4>               
+            </div>
+                <form class="form" style="margin-bottom: 0px;" action="" id="frmDeleteOpportunity" method="post" accept-charset="UTF-8">
+                    <div class="modal-body">
+                    	<span id="modal-message" style="align: left;"></span>
+                        <div class="span4">
+                            <input type="hidden" value="" class="hdnOppScriptID" name="hdnOppScriptID" id="hdnOppScriptID" />
+                        </div>
+                        </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                                <button class="btn btn-danger savebttn" type="button" id="savebttn" value="">Delete</button>
+                            </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
 		
 </template>

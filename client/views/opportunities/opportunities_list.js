@@ -12,7 +12,7 @@ Template.opportunitiesList.helpers({
 	},
 	opportunityWatchList: function(){
 			//alert("userid = " + Meteor.userId());
-			return Opportunities.find({watchers: Meteor.userId()});
+			return Opportunities.find({watchers: {userId: Meteor.userId()}});
 
 	},
 	getScriptList: function(){

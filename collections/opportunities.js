@@ -87,11 +87,27 @@ Meteor.methods({
 		
 		Opportunities.update({
 	      _id: oppId, 
-	      watchers: {$ne: user._id}
+	      watchers: {$ne: {userId: user._id}}
 	    }, {
-	      $addToSet: {watchers: user._id},
+	      $addToSet: {watchers: {userId: user._id}},
 	      $inc: {watches: 1}
 	    });
+	},
+	deleteWatcherFromOpportunity: function(hddnOppScriptID){
+		var user = Meteor.user();
+		var params = hddnOppScriptID.split('-');
+		var oppID = params[0];
+		var myScriptId = params[1];
+		//now we remove the watcher from the opportunity and decrement the watch count.
+	 
+	console.log("unassigning opportunity");
+	Opportunities.update({_id: oppID}, {$inc: {watches: -1}});
+	Opportunities.update({_id: oppID}, {$pull: {watchers: { userId: Meteor.userId()}}});
+
+	  //db.opportunities.update({_id: "BbNdFjjaGhLpn7yrQ"}, {$inc: {"watches": -1}}, {$pull: {watchers: { userId: "F2LaFXa8ZCkYCrADH"}}});
+	  //db.opportunities.update({_id: "BbNdFjjaGhLpn7yrQ"}, {$inc: {"watches": -1}});
+	 //Opportunities.update({_id: oppID}, {$inc: {watches: -1}}, false, false);
+	 console.log("decrementing watches");
 	}
 
 });

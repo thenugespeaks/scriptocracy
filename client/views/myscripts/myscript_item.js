@@ -104,6 +104,27 @@ Template.myScriptItem.events({
 		console.log("statusID click val " + e.currentTarget.text);
 		Meteor.call('changeStatus', e.currentTarget.id, e.currentTarget.text);
 		
+	},
+	'click .delete-opportunity-link': function(e) {
+		e.preventDefault();
+		console.log("delete-opportunity-link click id = " + e.currentTarget.id);
+		
+		$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
+
+		var params = e.currentTarget.id.split('-');
+		var oppID = params[0];
+		var myScriptId = params[1];		
+
+		console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
+
+		var opp = Opportunities.findOne({_id: oppID});
+		var myScript = MyScripts.findOne({_id: myScriptId});
+
+		console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
+
+		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
+
+		
 	}
 });
 
