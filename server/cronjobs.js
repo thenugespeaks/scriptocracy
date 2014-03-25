@@ -11,7 +11,7 @@ var recur = function() {
 
     //Getting a random number
     //var ran = Math.round(Math.random()*100)
-    var ran = 500; //5mins
+    var ran = 60; //1mins
     
     console.log('schedule tick. current time = ' + ts + 'I will get called again in ' + ran + ' second(s)');
 
