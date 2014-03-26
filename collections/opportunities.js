@@ -38,7 +38,7 @@ Meteor.methods({
 			userId: user._id,
 			author: user.username,
 			category: oppAttributes.category,
-			deadline: oppAttributes.deadline,
+			deadline: new Date(oppAttributes.deadline),
 			message: oppAttributes.message,
 			submitted: new Date(),
 			commentsCount: 0,

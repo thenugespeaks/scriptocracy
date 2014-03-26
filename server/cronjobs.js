@@ -18,7 +18,8 @@ var recur = function() {
   	process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:dnguyen@smtp.mailgun.org:587';
 
   	//console.log('now = ' + moment().format('MM/DD/YYYY h:mm:ss a'));
-    Meteor.call('dailyOpportunityReport');
+    //Meteor.call('dailyOpportunityReport');
+    Meteor.call('dailyUserReport');
 
     //Create a new schedule before the old one gets deleted
     MyCron.addScheduleJob(ts + ran, recur);
