@@ -1,5 +1,5 @@
 Template.opportunityPage.helpers({
 	comments: function() {
-		return Comments.find({oppId: this._id});
+		return Comments.find({postId: this._id});
 	}
 });

@@ -23,7 +23,7 @@ Meteor.methods({
 		});
 
 		//update the post with the number of comments
-		Posts.update(comment.postId, {$inc: {commentsCount: 1}});
+		Opportunities.update(comment.postId, {$inc: {commentsCount: 1}});
 
 		//create comment, save the id
 		comment._id = Comments.insert(comment);
