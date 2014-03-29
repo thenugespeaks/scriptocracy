@@ -6,6 +6,7 @@ Meteor.methods({
 		var post = Opportunities.findOne(commentAttributes.postId);
 		console.log("postid = " + commentAttributes.postId)
 		//ensure the user is logged in
+		//test comment nitrous
 		if (!user)
 			throw new Meteor.Error(401, "You need to login to make comments");
 
