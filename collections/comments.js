@@ -3,7 +3,7 @@ Comments = new Meteor.Collection('comments');
 Meteor.methods({
 	comment: function(commentAttributes) {
 		var user = Meteor.user();
-		var post = Posts.findOne(commentAttributes.postId);
+		var post = Opportunities.findOne(commentAttributes.postId);
 		console.log("postid = " + commentAttributes.postId)
 		//ensure the user is logged in
 		if (!user)
