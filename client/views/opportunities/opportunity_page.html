@@ -1,17 +1,49 @@
 <template name="opportunityPage">
-	{{> opportunityItem}}
+	
+	<div class="row">
+         
+         <div class="span1">
+         </div> 
+		<div class="span4">
+			{{> opportunityItem}}
 
-	<ul class="comments">
-		{{#each comments}}
-			{{> comment}}
-		{{/each}}
-	</ul>
+			<ul class="comments">
+				{{#each comments}}
+					{{> comment}}
+				{{/each}}
+			</ul>
 
-	{{#if currentUser}}
-		{{> commentSubmit}}
-	{{else}}
-		<p>Please log in to leave a comment.</p>
-	{{/if}}
+			{{#if currentUser}}
+				{{> commentSubmit}}
+			{{else}}
+				<p>Please log in to leave a comment.</p>
+			{{/if}}
+
+		</div>
+        <div class="span4">
+        	<div class="panel-body">
+			<div class="post">
+				
+				{{#if hasAssignedScripts}}
+				Assigned To:
+					{{#each getAssignedScripts}}
+						<span class="badge badge-success">{{title}}</span>
+					{{/each}}
+			
+				{{/if}}
+
+			</div>
+		</div>
+	
+
+			
+		</div>
+		<div class="span3">
+           
+		</div>
+           
+	</div>
+
 
 </template>
 
