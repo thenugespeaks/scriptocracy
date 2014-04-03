@@ -10,13 +10,11 @@
     					{{> opportunityItem}}
     				{{/each}}
 
-    				{{#if nextPath}}
-    					<a class="load-more" href="{{nextPath}}">Load More</a>
-    				{{/if}}
+    				
     			</div>
     			<div class="span4"><h3>Your Watchlist</h3>
                     <span>Top 25</span>
-    				{{#each opportunityWatchList}}
+    				{{#each oppListOppWatchList}}
     					{{> opportunityWatchList}}
     				{{/each}}
 
@@ -50,9 +48,11 @@
                                     {{/each}}
                                     
                             </select>
+                            <!--
                             <script>
                                 $(document).ready(function () { $("#script-list-multi").select2(); });
                             </script>
+                        -->
 
                                     <input type="hidden" value="7" name="testAjax" id="testAjax" />
                                     <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
@@ -70,7 +70,7 @@
     </div>
 
     
-</div>
+
 
 		
 	

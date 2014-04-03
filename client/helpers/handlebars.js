@@ -1,13 +1,14 @@
-Handlebars.registerHelper('pluralize', function(n, thing) {
+UI.registerHelper('pluralize', function(n, thing) {
   // fairly stupid pluralizer
   if (n === 1) {
     return '1 ' + thing;
   } else {
     return n + ' ' + thing + 's';
   }
+  return true;
 });
 
-Handlebars.registerHelper('formatDate', function(datetime) {
+UI.registerHelper('formatDate', function(datetime) {
   if (moment) {
 			return moment(datetime).format('MM/DD/YYYY');
 		}
@@ -16,7 +17,7 @@ Handlebars.registerHelper('formatDate', function(datetime) {
 		}
 });
 
-Handlebars.registerHelper('timeAgo', function(datetime) {
+UI.registerHelper('timeAgo', function(datetime) {
   if (moment) {
 			return moment(datetime).startOf('day').fromNow();
 		}
@@ -25,7 +26,7 @@ Handlebars.registerHelper('timeAgo', function(datetime) {
 		}
 });
 
-Handlebars.registerHelper('dateDiff', function(startDate, endDate) {
+UI.registerHelper('dateDiff', function(startDate, endDate) {
 	
 	  var ndays;
 	  var tv1 = startDate.valueOf();  // msec since 1970

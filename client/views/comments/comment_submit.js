@@ -18,5 +18,7 @@ Template.commentSubmit.events({
 					$body.val('');
 				}
 			});
+
+		return true;
 	}
 });

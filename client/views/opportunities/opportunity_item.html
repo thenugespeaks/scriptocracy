@@ -4,8 +4,8 @@
 		
 		
 		<div class="post-content">
-			<h3><a href="{{url}}" target="_blank">{{title}}</a>
-				<span>{{domain}}</span>
+			<h3><a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
+				<span><a href="{{url}}" target="_blank">{{domain}}</a></span>
 				<span>
 					{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
 				</span>

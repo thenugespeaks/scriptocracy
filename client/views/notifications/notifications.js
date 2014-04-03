@@ -24,5 +24,6 @@ Template.notifications.helpers({
 Template.notifications.events({
 	'click a': function() {
 		Notifications.update(this._id, {$set: {read: true}});
+		return true;
 	}
 })

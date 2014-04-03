@@ -23,19 +23,19 @@
 						{{#each opportunities}}
 							<tr>
 								<td>
-									<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link btn" style="line-height: 8px;" id="{{this.oppID}}-{{../this._id}}" role="button">
+									<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link" style="line-height: 8px;" id="{{oppID}}-{{../_id}}">
 										<span class="glyphicon glyphicon-remove"></span>
 
 									</a>
 
 									
 								</td>
-								<td><span class="oppStatus">{{{styleStatus oppStatus ../this._id }}}</span>
+								<td><span class="oppStatus">{{{styleStatus oppStatus ../_id }}}</span>
 								</td>
 
 							{{#each getOppID}}
 
-								<td><a href="{{url}}" target="_blank">{{title}}</a><br>
+								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>
 										<span class="days-out">submitted {{timeAgo dateStarted}}</span>
 								</td>
 								<td>{{timeAgo deadline}}<br>

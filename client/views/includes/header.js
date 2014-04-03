@@ -5,9 +5,20 @@ Template.header.helpers({
 
 		var active = _.any(args, function(name) {
 
-			return Router.current().route.name === name
+			//console.log("route name = " + Router.current().route.name);
+
+			if (Router.current() == null){
+				return false;
+			}
+			else{
+				return Router.current().route.name === name;
+			}
+		
 		});
 
+		//console.log("activeRouteClass active = " + active);
+
 		return active && 'active';
+
 	}
 });

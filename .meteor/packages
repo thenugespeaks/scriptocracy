@@ -5,9 +5,7 @@
 
 standard-app-packages
 insecure
-preserve-inputs
 bootstrap
-iron-router
 accounts-ui-bootstrap-dropdown
 accounts-password
 spin
@@ -16,3 +14,4 @@ moment
 cron-tick
 mailgun
 email
+iron-router

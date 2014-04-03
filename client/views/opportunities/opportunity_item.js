@@ -27,11 +27,15 @@ Template.opportunityItem.helpers({
 
 Template.opportunityItem.rendered = function(){
   // animate opportunity from previous position to new position
+  //debugger;
   var instance = this;
   var rank = instance.data._rank;
   var $this = $(this.firstNode);
   var oppHeight = 80;
   var newPosition = rank * oppHeight;
+
+  //debugger;
+
   // if element has a currentPosition (i.e. it's not the first ever render)
   if (typeof(instance.currentPosition) !== 'undefined') {
     var previousPosition = instance.currentPosition;
@@ -47,12 +51,14 @@ Template.opportunityItem.rendered = function(){
     instance.currentPosition = newPosition;
     // bring element back to its new original position
     $this.css("top",  "0px").removeClass("invisible");
-  }); 
+  });
+  return true; 
 };
 
 Template.opportunityItem.events({
 	'click .watchable': function(e) {
 		e.preventDefault();
 		Meteor.call('watchOpp', this._id);
+		return true;
 	}
 });

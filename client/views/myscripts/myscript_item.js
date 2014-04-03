@@ -12,7 +12,7 @@ Template.myScriptItem.helpers({
 	getOppID: function() {
 		
 		var opps = Opportunities.find({_id: this.oppID}).count();
-		console.log("getOppID() = " + opps);
+		//console.log("getOppID() = " + opps);
 		return Opportunities.find({_id: this.oppID}, {sort: [["deadline", "desc"]]});
 	},
 	getOppTitle: function() {
@@ -20,7 +20,7 @@ Template.myScriptItem.helpers({
 		return opps;
 	},
 	compare: function(v1, v2) {
-		console.log("inside compare() v1 = " + v1 + " v2 = " + v2);
+		//console.log("inside compare() v1 = " + v1 + " v2 = " + v2);
 
 		if (v1 == v2){
 			return true;	
@@ -33,7 +33,7 @@ Template.myScriptItem.helpers({
 		//var myScriptID = Session.get('myScriptID');
 		var myScriptID = myScriptID;
 
-		console.log("styleStatus() oppStatus = " + oppStatus + " oppID=" + this.oppID + " scriptID = " + myScriptID);
+		//console.log("styleStatus() oppStatus = " + oppStatus + " oppID=" + this.oppID + " scriptID = " + myScriptID);
 		var statusText = "";
 		var statusID = myScriptID + "-" + this.oppID;
 		var btnGroupHTML = "<div class='btn-group'>" + 
@@ -75,18 +75,6 @@ Template.myScriptItem.helpers({
 		return btnGroupHTML + statusText + btnOptionsHTML;
 
 	},
-	settings: function () {
-        //return { fields: ['title', 'type', 'details'] };
-        return { 
-        		fields: [
-						    { key: 'title', label: 'Ttile', fn: function (title, userId) { 
-						    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); } 
-						    },
-						    { key: 'deadline', label: 'Deadline' }
-						] 
-			};
-    	
-    },
 	watchClass: function() {
 	var userId = Meteor.userId();
 	if (userId && !_.include(this.watchers, userId)) {
@@ -101,13 +89,14 @@ Template.myScriptItem.helpers({
 Template.myScriptItem.events({
 	'click .statusID': function(e) {
 		e.preventDefault();
-		console.log("statusID click val " + e.currentTarget.text);
+		//console.log("statusID click val " + e.currentTarget.text);
 		Meteor.call('changeStatus', e.currentTarget.id, e.currentTarget.text);
+		return true;
 		
 	},
 	'click .delete-opportunity-link': function(e) {
 		e.preventDefault();
-		console.log("delete-opportunity-link click id = " + e.currentTarget.id);
+		//console.log("delete-opportunity-link click id = " + e.currentTarget.id);
 		
 		$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
 
@@ -115,15 +104,15 @@ Template.myScriptItem.events({
 		var oppID = params[0];
 		var myScriptId = params[1];		
 
-		console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
+		//console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
 
 		var opp = Opportunities.findOne({_id: oppID});
 		var myScript = MyScripts.findOne({_id: myScriptId});
 
-		console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
+		//console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
 
 		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
-
+		return true;
 		
 	}
 });

@@ -10,7 +10,7 @@ Template.opportunitiesList.helpers({
 		this.opportunities.rewind();
 		return Router.current().limit() == this.opportunities.fetch().length;
 	},
-	opportunityWatchList: function(){
+	oppListOppWatchList: function(){
 			//alert("userid = " + Meteor.userId());
 			return Opportunities.find({watchers: {userId: Meteor.userId()}});
 
@@ -34,5 +34,7 @@ Template.opportunitiesList.events({
 		Meteor.call('assignOpportunity', selScriptId, oppID);
 		//now close the dialog box
 		$('#modal-assign-script').modal("hide");
+
+		return true;
 	}
 });
