@@ -18,5 +18,10 @@ Template.opportunityPage.helpers({
 		} 
 		else return false;
 		
+	},
+	getSuggestedOpportunities: function(oppCategory) {
+		console.log("oppCategory = " + oppCategory);
+		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {$limit: 5});
+		
 	}
 });

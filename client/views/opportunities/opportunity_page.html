@@ -22,21 +22,40 @@
 		</div>
         <div class="span4">
         	<div class="panel-body">
-			<div class="post">
+				<div class="post">
+					
+					{{#if hasAssignedScripts}}
+						<h4>Assigned To:</h4>
+						{{#each getAssignedScripts}}
+							<span class="badge badge-success">{{title}}</span>
+						{{/each}}
 				
-				{{#if hasAssignedScripts}}
-				Assigned To:
-					{{#each getAssignedScripts}}
-						<span class="badge badge-success">{{title}}</span>
-					{{/each}}
-			
-				{{/if}}
+					{{/if}}
 
+				</div>
 			</div>
-		</div>
-	
+			<div class="panel-body">
+				<div class="post">
+					<h4>Suggested Opportunities</h4>
+						<table>
+						{{#each getSuggestedOpportunities category}}		
+							<tr>
+								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a></td>
+								<td>due {{timeAgo deadline}}</td>
+								<td><span class="badge badge-info">{{watches}}</span> watching</td>
+							</tr>					
+						{{/each}}
+						</table>
 
-			
+				</div>
+			</div>	
+
+			<div class="panel-body">
+				<div class="post">
+					<h4>Trending</h4>
+
+				</div>
+			</div>		
 		</div>
 		<div class="span3">
            
