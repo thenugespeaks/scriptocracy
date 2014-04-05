@@ -2,6 +2,9 @@ Template.opportunityPage.helpers({
 	comments: function() {
 		return Comments.find({postId: this._id});
 	},
+	getOppDescription: function() {
+		return Opportunities.find({_id: this._id}, {message: 1});
+	},
 	getAssignedScripts: function() {
 
 		console.log("getAssignedScripts oppid = " + this._id);
@@ -21,7 +24,7 @@ Template.opportunityPage.helpers({
 	},
 	getSuggestedOpportunities: function(oppCategory) {
 		console.log("oppCategory = " + oppCategory);
-		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {$limit: 5});
+		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {limit: 5});
 		
 	}
 });

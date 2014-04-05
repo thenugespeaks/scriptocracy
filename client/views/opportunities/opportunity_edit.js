@@ -19,6 +19,7 @@ Template.opportunityEdit.events({
 			
 		}
 
+
 		//console.log("message = " + $(e.target).find('[name=message]').val());
 
 		Opportunities.update(currentOppId, {$set: oppProperties}, function(error) {

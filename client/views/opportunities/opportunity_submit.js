@@ -2,14 +2,17 @@ Template.opportunitySubmit.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
+		//debugger;
+
 		var opportunity = {
 			url: $(e.target).find('[name=url]').val(), 
 			title: $(e.target).find('[name=title]').val(),
 			message: $(e.target).find('[name=message]').val(),
 			deadline: $(e.target).find('[name=deadline]').val(),
-			category: $(e.target).find('[name=opp-category]').val(),
+			category: $(e.target).find('[name=opp-category]').val()
 		}
-		//Console.log("opp submit id = " + id);
+		
+		//console.log("opp message = " + message);
 
 		//function call to collections/opportunities.js
 		Meteor.call('opportunity', opportunity, 

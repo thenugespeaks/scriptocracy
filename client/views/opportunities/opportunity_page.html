@@ -7,7 +7,14 @@
 		<div class="span4">
 			{{> opportunityItem}}
 
-			<ul class="comments">
+			<h4>Description</h4>
+           	{{message}}			
+
+		</div>
+		<div class="span3">
+     		 <h4>Comments</h4>
+
+           	<ul class="comments">
 				{{#each comments}}
 					{{> comment}}
 				{{/each}}
@@ -17,8 +24,7 @@
 				{{> commentSubmit}}
 			{{else}}
 				<p>Please log in to leave a comment.</p>
-			{{/if}}
-
+			{{/if}}        
 		</div>
         <div class="span4">
         	<div class="panel-body">
@@ -57,9 +63,7 @@
 				</div>
 			</div>		
 		</div>
-		<div class="span3">
-           
-		</div>
+		
            
 	</div>
 
