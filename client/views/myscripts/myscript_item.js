@@ -9,11 +9,32 @@ Template.myScriptItem.helpers({
 		a.href = this.url;
 		return a.hostname;
 	},
-	getOppID: function() {
+	setScriptID: function(scriptId) {
+		console.log("setScriptID = " + scriptId);
+		return scriptId;
+	},
+	getOppID: function(scriptId) {
+
+		//var opp = Opportunities.find({_id: this.oppID});
+		//var opp = Opportunities.find({_id: this.oppID}, {sort: [["deadline", "desc"]]});
+		//Session.set("scriptId", scriptId);
+		//console.log("what is scriptId = " + Session.get("scriptId"));
 		
-		var opps = Opportunities.find({_id: this.oppID}).count();
-		//console.log("getOppID() = " + opps);
+		/*
+		var oppItem = {
+
+			title: opp.title,
+			deadline: opp.deadline,
+			dateStarted: opp.dateStarted,
+			category: opp.category,
+			scriptId: scriptId
+		};
+		*/
+
+
 		return Opportunities.find({_id: this.oppID}, {sort: [["deadline", "desc"]]});
+			
+		//return oppItem;
 	},
 	getOppTitle: function() {
 		var opps = Opportunities.find({_id: this.oppID}).fetch();

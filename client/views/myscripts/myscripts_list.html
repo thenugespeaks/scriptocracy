@@ -1,11 +1,17 @@
 <template name="myscriptsList">
 
+
+
     <div class="row">
             <div class="span1"></div>     
             <div class="span7">
+
+                <a href="{{pathFor 'mySingleScript'}}">Red Flamboyant</a><br>
                 <a href="{{pathFor 'myScriptSubmit'}}">
                     <span class="glyphicon glyphicon-plus"> Add Script</span></a>
-                            
+                      
+
+
                     {{#each myScriptsList}}                       
                         {{> myScriptItem}}
                     {{/each}}
@@ -89,6 +95,10 @@
         </div>
     </div>
 </div>
+
+
+
+
 
 		
 </template>

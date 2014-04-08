@@ -1,6 +1,7 @@
 Template.opportunitiesList.helpers({
-	opportunitiesWithRank: function(){
+	opportunitiesWithRank: function(category){
 		this.opportunities.rewind();
+		console.log("category = " + category);
 		return this.opportunities.map(function(opportunities, index, cursor) {
 			opportunities._rank = index;
 			return opportunities;

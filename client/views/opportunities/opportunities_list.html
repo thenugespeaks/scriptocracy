@@ -6,11 +6,13 @@
           
     			<div class="span2"></div>
                 <div class="span6">
-    				{{#each opportunitiesWithRank}}
+    				{{#each opportunitiesWithRank category}}
     					{{> opportunityItem}}
     				{{/each}}
 
-    				
+    				{{#if nextPath}}
+                        <a class="load-more" href="{{nextPath}}">Load More</a>
+                    {{/if}}
     			</div>
     			<div class="span4"><h3>Your Watchlist</h3>
                     <span>Top 25</span>

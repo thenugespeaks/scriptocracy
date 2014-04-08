@@ -13,14 +13,13 @@
 							<th></th>
 							<th>Status</th>
 							<th>Title</th>
-							<th>Deadline/Due...</th>
-						
+							<th>Deadline/Due...</th>					
 							<th>Category</th>
 							<th>Notes</th>
 						</tr>
 					</thead>	
 					<tbody>
-						{{#each opportunities}}
+						{{#each opportunities}} <!--This comes from subdocument myscripts.opportunties-->
 							<tr>
 								<td>
 									<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link" style="line-height: 8px;" id="{{oppID}}-{{../_id}}">
@@ -33,20 +32,57 @@
 								<td><span class="oppStatus">{{{styleStatus oppStatus ../_id }}}</span>
 								</td>
 
-							{{#each getOppID}}
+							{{#each getOppID ../_id}}
 
 								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>
-										<span class="days-out">submitted {{timeAgo dateStarted}}</span>
+										<span class="days-out">submitted {{timeAgo ../dateStarted}}</span>
 								</td>
 								<td>{{timeAgo deadline}}<br>
-									<span class="deadline-small">{{formatDate deadline}} </span>						
+									<span class="deadline-small">{{formatDate deadline}} 
+
+									</span>						
 
 								</td>
 							
 								<td>{{category}}</td>
-								<td>these are notes</td>
-		
-							{{/each}}
+								<td>
+									<a href="#" id="oppNotes-{{../oppID}}-{{../../_id}}" data-type="textarea" data-pk="1">{{../notes}}</a>
+										<script>
+										$(function(){
+										    $('#oppNotes-{{../oppID}}-{{../../_id}}').editable({
+										        url: '/myscripts/saveNote/{{../oppID}}-{{../../_id}}',
+										        title: 'Enter comments',
+										        rows: 10
+										    });
+										});
+
+										/*
+										$(template.find('#oppNotes-{{../oppID}}-{{../../_id}}.editable:not(.editable-click)')).editable('destroy').editable({
+											  success: function(response, newValue) {
+
+											  	var $note = $(e.target).find('[id=oppNotes-{{../oppID}}-{{../../_id}}]');
+												var notesAttributes = {
+													note: $note.val(),
+													scriptId: ../_id,
+													oppId: _id
+												};
+
+											    Meteor.call('submissionNotes', notesAttributes,
+													function(error) {
+														if (error) {
+															throwError(error.reason);
+														} else {
+															$note.val('');
+														}
+													});
+											}});
+										*/
+										
+										</script>
+
+								</td>
+								{{/each}}
+						
 							</tr>
 							
 						{{/each}}
@@ -56,4 +92,6 @@
 			</div>
 		</div>
 	</div>
+
+	
 </template>
