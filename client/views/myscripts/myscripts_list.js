@@ -68,6 +68,24 @@ Template.myscriptsList.events({
 		//now close the dialog box
 		$('#modal-assign-script').modal("hide");
 		return true;
+	},
+	'click .oppNotes': function(e) {
+		//var noteIDs = e.currentTarget.id;
+		 $('input[name=hdnNoteIDs]').val(e.currentTarget.id);
+		//alert("noteIDs = " + noteIDs);
+
+	},
+	'click .editable-submit': function(e) {
+		//e.preventDefault();
+		var oppNote = $('.input-large').val();
+		var noteIDs = $('input[name=hdnNoteIDs]').attr('value');
+		//var noteIDs = e.currentTarget.id;
+	
+		var notesAttributes = noteIDs + "-" + oppNote;
+		//alert('editable-submit click' + oppNote + "-" + noteIDs);
+
+		Meteor.call('submissionNotes', notesAttributes);
+		return true;
 	}
 });
 

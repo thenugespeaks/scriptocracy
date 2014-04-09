@@ -128,6 +128,25 @@ Meteor.methods({
 	 MyScripts.update({_id: myScriptId}, {$pull: {opportunities: {oppID: oppID}}}, false, false);
 
 	 
+	},
+	submissionNotes: function(notesAttributes) {
+
+		console.log("inside submissionNotes");
+
+		var params = notesAttributes.split('-');
+
+		//[0] = oppNote text
+		var oppID = params[1];
+		var myScriptId = params[2];
+		var note = params[3];
+
+		console.log("oppID =" + oppID);
+		console.log("myScriptId =" + myScriptId);
+		console.log("note =" + note);
+
+		MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
+	    	$set: { 'opportunities.$.notes': note }
+	    			});
 	}
 
 });

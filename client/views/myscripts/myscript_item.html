@@ -2,7 +2,7 @@
 	<div class="post">
 		
 		<div class="post-content">
-			<h3><a href="">{{title}}</a><span>{{type}}</span>
+			<h3><a href="">{{title}}</a><span>{{type}}-{{_id}}</span>
 			</h3>
 			<div class="row-fluid">
 				
@@ -34,7 +34,7 @@
 
 							{{#each getOppID ../_id}}
 
-								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>
+								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}-{{_id}}</a><br>
 										<span class="days-out">submitted {{timeAgo ../dateStarted}}</span>
 								</td>
 								<td>{{timeAgo deadline}}<br>
@@ -46,15 +46,16 @@
 							
 								<td>{{category}}</td>
 								<td>
-									<a href="#" id="oppNotes-{{../oppID}}-{{../../_id}}" data-type="textarea" data-pk="1">{{../notes}}</a>
+									<a href="#" id="oppNotes-{{../oppID}}-{{../../_id}}" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1">{{../notes}}</a>
+									
 										<script>
-										$(function(){
+										
 										    $('#oppNotes-{{../oppID}}-{{../../_id}}').editable({
-										        url: '/myscripts/saveNote/{{../oppID}}-{{../../_id}}',
+										        url: '/post',
 										        title: 'Enter comments',
-										        rows: 10
+										        rows: 10       
 										    });
-										});
+
 
 										/*
 										$(template.find('#oppNotes-{{../oppID}}-{{../../_id}}.editable:not(.editable-click)')).editable('destroy').editable({

@@ -135,6 +135,6 @@ Template.myScriptItem.events({
 		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
 		return true;
 		
-	}
+	}   
 });
 
