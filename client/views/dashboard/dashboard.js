@@ -26,5 +26,12 @@ Template.dashboard.helpers({
 		console.log("oppCategory = " + oppCategory);
 		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {limit: 5});
 		
+	},
+	getUpcomingOpps: function() {
+		return Opportunities.find({watchers: {userId: Meteor.userId()}, deadline: {"$gt": new Date()}}, {sort: [["deadline", "asc"]]});
+	},
+	getTrendingOpps: function() {
+		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
+		return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	}
 });

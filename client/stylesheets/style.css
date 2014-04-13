@@ -10,7 +10,7 @@
 body {
 	background: #eee;
 	color: #666666;
-	padding: 10px;
+	
 }
 
 .days-out {
@@ -140,6 +140,16 @@ body {
 	background: rgba(0, 0, 0, 0.1);
 }
 
+.trendingOppTitle { 
+	margin: 0;
+	line-height: 1.4;
+	font-size: 18px;
+}
+.upcomingOppTitle { 
+	margin: 0;
+	line-height: 1.4;
+	font-size: 18px;
+}
 
 
 
