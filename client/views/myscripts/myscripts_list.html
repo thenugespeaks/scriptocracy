@@ -1,16 +1,15 @@
 <template name="myscriptsList">
 
+
     <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
 
-    <div class="row">
-            <div class="span1"></div>     
-            <div class="span7">
 
-                <a href="{{pathFor 'mySingleScript'}}">Red Flamboyant</a><br>
+    <div class="row-fluid">
+             
+            <div class="span8">
                 <a href="{{pathFor 'myScriptSubmit'}}">
                     <span class="glyphicon glyphicon-plus"> Add Script</span></a>
-                      
-
+                    
 
                     {{#each myScriptsList}}                       
                         {{> myScriptItem}}

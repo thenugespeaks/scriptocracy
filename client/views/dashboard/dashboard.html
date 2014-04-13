@@ -1,0 +1,75 @@
+<template name="dashboard">
+	
+	<div class="row-fluid">
+		<h1>Your Dashboard</h1>
+         
+		<div class="span4">
+			Most recent opportunities
+
+			Recent watched/assigned opps
+
+			Upcoming Opportunities due this week 
+			{{> opportunityItem}}
+
+			<h4>Description</h4>
+           	{{message}}			
+
+		</div>
+		<div class="span4">
+     		 <h4>Comments</h4>
+
+           	<ul class="comments">
+				{{#each comments}}
+					{{> comment}}
+				{{/each}}
+			</ul>
+
+			{{#if currentUser}}
+				{{> commentSubmit}}
+			{{else}}
+				<p>Please log in to leave a comment.</p>
+			{{/if}}        
+		</div>
+        <div class="span4">
+        	<div class="panel-body">
+				<div class="post">
+					
+					{{#if hasAssignedScripts}}
+						<h4>Assigned To:</h4>
+						{{#each getAssignedScripts}}
+							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success">{{title}}</span></a>
+						{{/each}}
+				
+					{{/if}}
+
+				</div>
+			</div>
+			<div class="panel-body">
+				<div class="post">
+					<h4>Suggested Opportunities</h4>
+						<table>
+						{{#each getSuggestedOpportunities category}}		
+							<tr>
+								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a></td>
+								<td>due {{timeAgo deadline}}</td>
+								<td><span class="badge badge-info">{{watches}}</span> watching</td>
+							</tr>					
+						{{/each}}
+						</table>
+
+				</div>
+			</div>	
+
+			<div class="panel-body">
+				<div class="post">
+					<h4>Trending</h4>
+
+				</div>
+			</div>		
+		</div>
+		
+           
+	</div>
+
+
+</template>

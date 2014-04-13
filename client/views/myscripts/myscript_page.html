@@ -1,0 +1,95 @@
+<template name="myscriptPage">
+	
+	  <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
+
+    <div class="row-fluid">       
+            <div class="span8">
+                <a href="{{pathFor 'myScriptSubmit'}}">
+                    <span class="glyphicon glyphicon-plus"> Add Script</span></a>
+                    
+
+                    {{#with myScript this._id}}                       
+                        {{> myScriptItem}}
+                    {{/with}}
+ 
+            </div>
+            <div class="span4"><h3>Your Watchlist</h3>
+                <span>Top 25</span>
+                {{#each myScriptsOppWatchList}}
+                    {{> opportunityWatchList}}
+                {{/each}}
+
+            </div>
+       
+    </div>
+
+
+   <!--- modal dialogue -->
+<div class="modal fade" id="modal-delete-opportunity" style="display:none">        
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Delete...
+                               
+                </h4>               
+            </div>
+                <form class="form" style="margin-bottom: 0px;" action="" id="frmDeleteOpportunity" method="post" accept-charset="UTF-8">
+                    <div class="modal-body">
+                        <span id="modal-message" style="align: left;"></span>
+                        <div class="span4">
+                            <input type="hidden" value="" class="hdnOppScriptID" name="hdnOppScriptID" id="hdnOppScriptID" />
+                        </div>
+                        
+                        <div class="modal-footer">
+                            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                            <button class="btn btn-danger savebttn" type="button" id="savebttn" value="">Delete</button>
+                        </div>
+                    </div>
+                </form>
+        </div>
+    </div>
+</div>	
+
+<div class="modal fade" id="modal-assign-script" style="display:none">        
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Assign to script(s)...
+                </h4>            
+            </div>
+                <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+                    <div class="modal-body">
+
+                    
+                        <div class="span4">
+                                
+                                <select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select2-offscreen" tabindex="-1">
+                                        {{#each getScriptList}}
+                                            <option value="{{this._id}}">{{title}}</option>
+                                        {{/each}}
+                                        
+                                </select>
+                                <!--
+                                <script>
+                                    $(document).ready(function () { $("#script-list-multi").select2(); });
+                                </script>
+                            -->
+
+                                        <input type="hidden" value="7" name="testAjax" id="testAjax" />
+                                        <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+                        </div>
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                            <button class="btn btn-primary savescriptbttn" type="button" id="savescriptbttn" value="">Save changes</button>
+                        </div>
+                </form>
+        </div>
+    </div>
+</div>
+
+</template>

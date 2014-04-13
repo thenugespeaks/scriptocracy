@@ -2,7 +2,7 @@
 	<div class="post">
 		
 		<div class="post-content">
-			<h3><a href="">{{title}}</a><span>{{type}}-{{_id}}</span>
+			<h3><a href="{{pathFor 'myscriptPage'}}">{{title}}</a><span>{{type}}</span>
 			</h3>
 			<div class="row-fluid">
 				
@@ -34,7 +34,7 @@
 
 							{{#each getOppID ../_id}}
 
-								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}-{{_id}}</a><br>
+								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>
 										<span class="days-out">submitted {{timeAgo ../dateStarted}}</span>
 								</td>
 								<td>{{timeAgo deadline}}<br>

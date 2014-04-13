@@ -89,19 +89,3 @@ Template.myscriptsList.events({
 	}
 });
 
-
-
-//MyScripts = new Meteor.Collection('myscripts');
-
-/*
-Template.myscriptsList.myScriptsList = function() {
-	console.log("inside myscripts_list.js");
-
-
-	var scriptCount = MyScripts.find({userId: Meteor.userId()}).count();
-		
-		console.log("---count = " + scriptCount);
-		return MyScripts.find({userId: Meteor.userId()});
-
-}
-*/
