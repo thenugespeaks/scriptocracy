@@ -15,7 +15,7 @@ MyScripts.deny({
 Meteor.methods({
 	myscript: function(myScriptAttributes) {
 		var user = Meteor.user(),
-		scriptWithSameTitle = MyScripts.findOne({title: myScriptAttributes.title});
+		scriptWithSameTitle = MyScripts.findOne({title: myScriptAttributes.title, userId: Meteor.userId()});
 
 
 		//ensure user is logged in
