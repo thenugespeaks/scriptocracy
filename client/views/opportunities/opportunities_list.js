@@ -18,12 +18,11 @@ Template.opportunitiesList.helpers({
 	},
 	getScriptList: function(){
 		return MyScripts.find({userId: Meteor.userId()});
+	},
+	getTrendingOpps: function() {
+		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
+		return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	}
-
-
-	/*opportunities: function() {
-		return Opportunities.find();
-	}*/
 	
 });
 

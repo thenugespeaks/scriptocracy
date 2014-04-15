@@ -4,8 +4,20 @@
 	
 		<div class="row-fluid">
           
-    			<div class="span2"></div>
-                <div class="span6">
+    			<div class="span3">
+                    <div class="well">
+                        <h4>Trending</h4>
+                        
+                        {{#each getTrendingOpps}}
+                            {{>trendingOppsList}}
+                        {{/each}} 
+                         
+                    </div>
+                </div>
+                <div class="span5">  
+                    <div class="well"> 
+                        Filter by: All | Location | Screenwriting | Playwriting
+                    </div>               
     				{{#each opportunitiesWithRank this.params}}
     					{{> opportunityItem}}
     				{{/each}}
@@ -71,11 +83,14 @@
         </div>
     </div>
 
-    
+</template>
 
 
-		
-	
-
-
+<template name="trendingOppsList">
+        <a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
+        <br>
+        <span class="badge badge-important">due {{timeAgo deadline}}</span><br>
+        <span class="badge badge-success">{{watches}}</span> watching
+        <span class="badge badge-warning">{{commentsCount}}</span> comments
+        <br><br>
 </template>
