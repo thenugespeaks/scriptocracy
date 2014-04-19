@@ -16,7 +16,9 @@
                 </div>
                 <div class="span5">  
                     <div class="well"> 
-                        Filter by: All | Location | Screenwriting | Playwriting
+                        Filter by: All | Location | 
+                        <a href="{{pathFor 'screenOpportunities'}}">Screenwriting</a> | 
+                        <a href="{{pathFor 'playOpportunities'}}">Playwriting</a> 
                     </div>               
     				{{#each opportunitiesWithRank this.params}}
     					{{> opportunityItem}}
@@ -86,11 +88,3 @@
 </template>
 
 
-<template name="trendingOppsList">
-        <a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-        <br>
-        <span class="badge badge-important">due {{timeAgo deadline}}</span><br>
-        <span class="badge badge-success">{{watches}}</span> watching
-        <span class="badge badge-warning">{{commentsCount}}</span> comments
-        <br><br>
-</template>

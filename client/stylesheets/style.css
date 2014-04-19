@@ -151,6 +151,20 @@ body {
 	font-size: 18px;
 }
 
+.oppcolumn1
+{
+    float: left;
+}
+.oppcolumn2
+{
+    position: absolute;
+    top: 40px;
+    left: 310px;
+    height: 150px;
+    width: 170px;
+    vertical-align: center;
+
+}
 
 
 

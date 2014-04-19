@@ -20,5 +20,14 @@ Template.header.helpers({
 
 		return active && 'active';
 
+	},
+	userIsAdmin: function() {
+		//debugger;
+		//var currentUser = Meteor.user()._id;
+		
+		//var adminUser = Meteor.users.find({'emails.address':'thenugespeaks@gmail.com'});
+
+		//console.log('adminUser.email =' + Meteor.user()._id);
+		//return Meteor.user()._id;
 	}
 });

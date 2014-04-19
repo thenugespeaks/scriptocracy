@@ -1,0 +1,40 @@
+Template.opportunitiesList.helpers({
+	opportunitiesWithRank: function(){
+		this.opportunities.rewind();
+		console.log("category = " + this.params._id);
+		return this.opportunities.map(function(opportunities, index, cursor) {
+			opportunities._rank = index;
+			return opportunities;
+		});
+	},
+	hasMoreOportunities: function() {
+		this.opportunities.rewind();
+		return Router.current().limit() == this.opportunities.fetch().length;
+	},
+	oppListOppWatchList: function(){
+			//alert("userid = " + Meteor.userId());
+			return Opportunities.find({watchers: {userId: Meteor.userId()}});
+
+	},
+	getScriptList: function(){
+		return MyScripts.find({userId: Meteor.userId()});
+	},
+	getTrendingOpps: function() {
+		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
+		return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+	}
+	
+});
+
+Template.opportunitiesList.events({
+	'click .savebttn': function(e) {
+		e.preventDefault();
+		var selScriptId = $('#script-list-multi option:selected').val();
+		var oppID = $('input[id=hdnOppID]').attr('value');
+		Meteor.call('assignOpportunity', selScriptId, oppID);
+		//now close the dialog box
+		$('#modal-assign-script').modal("hide");
+
+		return true;
+	}
+});

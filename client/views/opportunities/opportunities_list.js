@@ -16,6 +16,11 @@ Template.opportunitiesList.helpers({
 			return Opportunities.find({watchers: {userId: Meteor.userId()}});
 
 	},
+	oppSearch: function(filterParm){
+			//alert("userid = " + Meteor.userId());
+			return Opportunities.find({category: filterParm});
+
+	},
 	getScriptList: function(){
 		return MyScripts.find({userId: Meteor.userId()});
 	},
@@ -37,4 +42,5 @@ Template.opportunitiesList.events({
 
 		return true;
 	}
+
 });

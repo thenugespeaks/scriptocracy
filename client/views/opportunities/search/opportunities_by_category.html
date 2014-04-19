@@ -1,0 +1,88 @@
+<template name="opportunityByCategory">
+    <!--<link href="//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>-->
+	
+		<div class="row-fluid">
+          
+    			<div class="span3">
+                    <div class="well">
+                        <h4>Trending</h4>
+                        
+                        {{#each getTrendingOpps}}
+                            {{>trendingOppsList}}
+                        {{/each}} 
+                         
+                    </div>
+                </div>
+                <div class="span5">  
+                    <div class="well"> 
+                        Filter by: All | Location | <a href="{{pathFor 'opportunityByCategory'}}">Screenwriting</a> | Playwriting
+                    </div>               
+    				{{#each opportunitiesWithRank this.params}}
+    					{{> opportunityItem}}
+    				{{/each}}
+
+    				{{#if nextPath}}
+                        <a class="load-more" href="{{nextPath}}">Load More</a>
+                    {{/if}}
+    			</div>
+    			<div class="span4"><h3>Your Watchlist</h3>
+                    <span>Top 25</span>
+    				{{#each oppListOppWatchList}}
+    					{{> opportunityWatchList}}
+    				{{/each}}
+
+    			</div>
+           
+		</div>
+
+
+<!--- modal dialogue -->
+
+<div class="modal fade" id="modal-assign-script" style="display:none">        
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Assign to script(s)...
+                
+                   
+                </h4>
+                
+            </div>
+                <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+                    <div class="modal-body">
+
+                    
+                        <div class="span4">
+                            
+                            <select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select2-offscreen" tabindex="-1">
+                                    {{#each getScriptList}}
+                                        <option value="{{this._id}}">{{title}}</option>
+                                    {{/each}}
+                                    
+                            </select>
+                            <!--
+                            <script>
+                                $(document).ready(function () { $("#script-list-multi").select2(); });
+                            </script>
+                        -->
+
+                                    <input type="hidden" value="7" name="testAjax" id="testAjax" />
+                                    <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+                        </div>
+
+
+                        </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                                <button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
+                            </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</template>
+
+
