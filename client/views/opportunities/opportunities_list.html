@@ -3,10 +3,12 @@
     <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>-->
 	
 		<div class="row-fluid">
-          
+          {{isAdmin}}
     			<div class="span3">
                     <div class="well">
-                        <h4>Trending</h4>
+                        <h4><span>Trending </span>
+                             <span class="glyphicon glyphicon-signal"></span>   
+                        </h4>
                         
                         {{#each getTrendingOpps}}
                             {{>trendingOppsList}}
@@ -15,11 +17,9 @@
                     </div>
                 </div>
                 <div class="span5">  
-                    <div class="well"> 
-                        Filter by: All | Location | 
-                        <a href="{{pathFor 'screenOpportunities'}}">Screenwriting</a> | 
-                        <a href="{{pathFor 'playOpportunities'}}">Playwriting</a> 
-                    </div>               
+                    {{>filterBar}}  
+
+
     				{{#each opportunitiesWithRank this.params}}
     					{{> opportunityItem}}
     				{{/each}}
@@ -28,11 +28,17 @@
                         <a class="load-more" href="{{nextPath}}">Load More</a>
                     {{/if}}
     			</div>
-    			<div class="span4"><h3>Your Watchlist</h3>
-                    <span>Top 25</span>
-    				{{#each oppListOppWatchList}}
-    					{{> opportunityWatchList}}
-    				{{/each}}
+    			<div class="span4">
+                    <div class="well">
+
+                        <h4><span>Your Watchlist </span>
+                        <span class="glyphicon glyphicon-eye-open"></span></h4>
+                        <span>Top 25</span>
+        				{{#each oppListOppWatchList}}
+        					{{> opportunityWatchList}}
+        				{{/each}}
+
+                    </div>
 
     			</div>
            

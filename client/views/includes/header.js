@@ -21,13 +21,20 @@ Template.header.helpers({
 		return active && 'active';
 
 	},
-	userIsAdmin: function() {
-		//debugger;
-		//var currentUser = Meteor.user()._id;
-		
-		//var adminUser = Meteor.users.find({'emails.address':'thenugespeaks@gmail.com'});
+	isUserAdmin: function() {
 
-		//console.log('adminUser.email =' + Meteor.user()._id);
-		//return Meteor.user()._id;
+		if (Meteor.user())
+		{
+			
+			var userEmail = Meteor.user().emails[0].address;
+
+			console.log("isadmin: " + userEmail);
+
+			if (userEmail == 'thenugespeaks@gmail.com') {
+				return true;
+			} else return false;
+
+		}
+		
 	}
 });

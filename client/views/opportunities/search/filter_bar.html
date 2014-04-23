@@ -1,0 +1,28 @@
+<template name="filterBar">
+
+  <div class="well"> 
+      Filter by: All | 
+      <a href="#" id="select-location" name="select-location" data-type="select" data-pk="1" data-title="Select group" class="editable editable-click" style="display: inline; background-color: rgba(0, 0, 0, 0);">Location</a> |
+
+      <script>
+      $(function(){
+          $('#select-location').editable({
+              value: 2, 
+              url: '/search/New York',
+              showbuttons: false,  
+              source: [
+                    {value: 'New York', text: 'New York'},
+                    {value: 'California', text: 'California'},
+                    {value: 'United Kingdom', text: 'United Kingdom'}
+                 ]
+          });
+      });
+      </script>
+
+
+      <a href="{{pathFor 'screenOpportunities'}}">Screenwriting</a> | 
+      <a href="{{pathFor 'playOpportunities'}}">Playwriting</a> 
+  </div>
+
+
+</template>

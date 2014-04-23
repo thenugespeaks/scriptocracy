@@ -8,7 +8,7 @@ Opportunities.allow({
 Opportunities.deny({
 	update: function(userId, opportunities, fieldNames) {
 		//may only edit the following fields:
-		return (_.without(fieldNames, 'url', 'title', 'deadline', 'message', 'category').length > 0);
+		return (_.without(fieldNames, 'url', 'title', 'deadline', 'message', 'category', 'location').length > 0);
 	}
 });
 
@@ -34,11 +34,12 @@ Meteor.methods({
 		}
 
 		//pick out the whitelisted keys
-		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'category'), {
+		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'category', 'location'), {
 			title: oppAttributes.title ,
 			userId: user._id,
 			author: user.username,
 			category: oppAttributes.category,
+			location: oppAttributes.location,
 			deadline: new Date(oppAttributes.deadline),
 			message: oppAttributes.message,
 			submitted: new Date(),

@@ -15,7 +15,8 @@ Template.opportunityEdit.events({
 			title: $(e.target).find('[name=title]').val(),
 			deadline: deadline,
 			message: $(e.target).find('[name=message]').val(),
-			category: $(e.target).find('[name=opp-category]').val()
+			category: $(e.target).find('[name=opp-category]').val(),
+			location: $(e.target).find('[name=opp-location]').val()
 			
 		}
 

@@ -41,6 +41,18 @@ Template.opportunitiesList.events({
 		$('#modal-assign-script').modal("hide");
 
 		return true;
+	},
+	'click .editable-click': function(e) {
+		//e.preventDefault();
+		//var oppNote = $('.input-large').val();
+		//var noteIDs = $('input[name=hdnNoteIDs]').attr('value');
+		//var noteIDs = e.currentTarget.id;
+	
+		//var notesAttributes = noteIDs + "-" + oppNote;
+		//alert('.editable-click');
+
+		//Meteor.call('submissionNotes', notesAttributes);
+		return true;
 	}
 
 });

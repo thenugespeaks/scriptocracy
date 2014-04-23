@@ -101,8 +101,8 @@
 <template name="trendingOpps">
 		<a href="{{pathFor 'opportunityPage'}}" class="trendingOppTitle">{{title}}</a>
 		<br>
+		<span>Due {{timeAgo deadline}}</span><br>
 		<span class="badge badge-success">{{watches}}</span> watching
 		<span class="badge badge-warning">{{commentsCount}}</span> comments
-		<span class="badge badge-important">due {{timeAgo deadline}}</span>
 		<br><br>
 </template>
