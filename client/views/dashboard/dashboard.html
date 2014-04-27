@@ -1,8 +1,9 @@
 <template name="dashboard">
 
 	<div class="row-fluid">
-		<h1>Your Dashboard</h1>
-			
+		{{#each getRandomQuote}}
+				<h4>"{{quotes}}" <span class="quoteSource">{{quoteSource}}</span></h4>
+			{{/each}}
 
 			<div class="span4">
 				<div class="well">

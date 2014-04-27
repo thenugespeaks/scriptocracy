@@ -33,5 +33,14 @@ Template.dashboard.helpers({
 	getTrendingOpps: function() {
 		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
 		return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+	},
+	getRandomQuote: function() {
+
+		var randomIndex = Math.floor(Math.random() * (WritingQuotes.find().count() - 0) + 1);
+
+		console.log("randomIndex = " + randomIndex);
+		console.log("quote count = " + WritingQuotes.find({randomIndex: randomIndex}).count());
+
+		return WritingQuotes.find({randomIndex: randomIndex});
 	}
 });

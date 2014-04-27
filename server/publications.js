@@ -31,6 +31,10 @@ Meteor.publish('myscripts', function() {
 	return MyScripts.find({});
 });
 
+Meteor.publish('writingquotes', function() {
+	return WritingQuotes.find({});
+});
+
 Meteor.publish('users', function(options) {
 	return Meteor.users.find({}, options);
 });
