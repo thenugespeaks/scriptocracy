@@ -30,7 +30,7 @@ Template.header.helpers({
 
 			console.log("isadmin: " + userEmail);
 
-			if (userEmail == 'thenugespeaks@gmail.com') {
+			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'thenugespeaks@gmail.com') {
 				return true;
 			} else return false;
 

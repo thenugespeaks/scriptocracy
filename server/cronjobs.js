@@ -1,3 +1,24 @@
+var MyCron = new Cron(); //defaults to 1 minute
+
+MyCron.addJob(1440, function() {
+    console.log('********* WAKING UP AND CALLING REPORTS ****************');
+    
+    process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:dnguyen@smtp.mailgun.org:587';
+    
+    Meteor.call('dailyUserReport');
+
+  });
+
+/*
+var QuickCron = new Cron(100);
+
+QuickCron.addJob(100, function() {
+    console.log('********* CRON TEST ****************');
+
+  });
+*/
+
+/*
 var MyCron = new Cron(100);
 
 //Get the current unix time in seconds
@@ -12,6 +33,7 @@ var recur = function() {
     //Getting a random number
     //var ran = Math.round(Math.random()*100)
     //var ran = 60; //1mins
+    //var ran = 300;
     var ran = 86400; //24 hours
 
     
@@ -21,20 +43,17 @@ var recur = function() {
 
   	//console.log('now = ' + moment().format('MM/DD/YYYY h:mm:ss a'));
     //Meteor.call('dailyOpportunityReport');
+
+    //get today's date and compare to last ran
     Meteor.call('dailyUserReport');
 
     //Create a new schedule before the old one gets deleted
-    MyCron.addScheduleJob(ts + ran, recur);
+    //MyCron.addScheduleJob(ts + ran, recur);
+
   };
 
   //Call the recursive function for the first time
   recur();
 
-
-
-/*
-function dailyOpportunityReport() {
-      console.log("dailyOpportunityReport");
-   }
 */
 
