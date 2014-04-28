@@ -27,6 +27,21 @@ Template.opportunitiesList.helpers({
 	getTrendingOpps: function() {
 		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
 		return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+	},
+	getTypeAheadValues: function(){
+
+		var opportunities = Opportunities.find();
+		var taVals = '';
+
+		opportunities.forEach(function (opp) 
+  		{
+  			taVals = taVals + '"' + opp.title + '",';
+  		});
+
+  		taVals = taVals.replace(/,\s*$/, "");
+
+		console.log('taVals = ' + taVals);
+		return taVals;
 	}
 	
 });
