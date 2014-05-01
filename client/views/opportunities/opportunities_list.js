@@ -57,6 +57,11 @@ Template.opportunitiesList.events({
 
 		return true;
 	},
+	'click .search-bttn': function(e) {
+		e.preventDefault();
+		var searchText = $('#search-bar').val();
+		Router.go('searchBarOpportunities', {_id: searchText});;
+	},
 	'click .editable-click': function(e) {
 		//e.preventDefault();
 		//var oppNote = $('.input-large').val();
