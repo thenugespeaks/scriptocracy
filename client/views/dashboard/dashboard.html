@@ -2,13 +2,13 @@
 
 	<div class="row-fluid">
 		{{#each getRandomQuote}}
-				<span class="quoteText"><h4>"{{quotes}}"<span class="quoteSource">{{quoteSource}}</span></h4></span>
+				<span class="quoteText"><h4>"{{quotes}}"<span class="quoteSource"> {{quoteSource}}</span></h4></span>
 			{{/each}}
 
 			<div class="span4">
 				<div class="well">
-					<h4><span>Trending </span>
-                         <span class="glyphicon glyphicon-signal"></span>   
+					<h4><span class="glyphicon glyphicon-signal"></span> Trending
+                            
                     </h4>
 					
 					{{#each getTrendingOpps}}
@@ -31,7 +31,7 @@
 			</div>
 			<div class="span3">
 				<div class="well">
-					<h4>Coming Up For You...</h4>
+					<h4><span class="glyphicon glyphicon-road"></span> Coming Up For You</h4>
 				{{#each getUpcomingOpps}}
 					{{>upcomingOpps}}
 				{{/each}}

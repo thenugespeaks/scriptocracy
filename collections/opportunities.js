@@ -33,11 +33,25 @@ Meteor.methods({
 				oppWithSameLink._id);
 		}
 
+		var createdByAdmin = '0';
+
+		if (Meteor.user())
+		{
+			
+			var userEmail = Meteor.user().emails[0].address;
+
+			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'thenugespeaks@gmail.com') {
+				createdByAdmin = '1';
+			} else createdByAdmin = '0';
+
+		}
+
 		//pick out the whitelisted keys
 		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'category', 'location'), {
 			title: oppAttributes.title ,
 			userId: user._id,
-			author: user.username,
+			createdByAdmin : createdByAdmin,
+			author: user.emails[0].address,
 			category: oppAttributes.category,
 			location: oppAttributes.location,
 			deadline: new Date(oppAttributes.deadline),

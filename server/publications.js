@@ -3,6 +3,10 @@ Meteor.publish('posts', function(sort, limit) {
 	return Posts.find({}, {sort: sort, limit: limit});
 });
 */
+
+//for production - modulus
+process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu';
+
 Meteor.publish('posts', function(options) {
 	return Posts.find({}, options);
 });

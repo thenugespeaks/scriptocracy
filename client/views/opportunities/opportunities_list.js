@@ -26,11 +26,13 @@ Template.opportunitiesList.helpers({
 	},
 	getTrendingOpps: function() {
 		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
-		return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+		//return Opportunities.find({deadline: {"$gte": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	},
 	getTypeAheadValues: function(){
 
-		var opportunities = Opportunities.find();
+		//var opportunities = Opportunities.find();
+		var opportunities =  Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}]});
 		var taVals = '';
 
 		opportunities.forEach(function (opp) 
@@ -40,7 +42,7 @@ Template.opportunitiesList.helpers({
 
   		taVals = taVals.replace(/,\s*$/, "");
 
-		console.log('taVals = ' + taVals);
+		//console.log('taVals = ' + taVals);
 		return taVals;
 	}
 	

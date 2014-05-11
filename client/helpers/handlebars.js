@@ -37,3 +37,9 @@ UI.registerHelper('dateDiff', function(startDate, endDate) {
 	  return ndays;
 	
 });
+
+UI.registerHelper('getUserId', function() {
+
+	return Meteor.userId();
+
+});

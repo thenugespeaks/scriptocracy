@@ -10,7 +10,8 @@
 
 		</div>
 		<div class="span4">
-     		 <h4>Comments</h4>
+     		 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
+
 
            	<ul class="comments">
 				{{#each comments}}
@@ -25,22 +26,25 @@
 			{{/if}}        
 		</div>
         <div class="span4">
+
+        	{{#if hasAssignedScripts}}
         	<div class="panel-body">
-				<div class="post">
+				<div class="post">		
 					
-					{{#if hasAssignedScripts}}
 						<h4>Assigned To:</h4>
 						{{#each getAssignedScripts}}
 							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success">{{title}}</span></a>
 						{{/each}}
 				
-					{{/if}}
+					
 
 				</div>
+
 			</div>
+			{{/if}}
 			<div class="panel-body">
 				<div class="post">
-					<h4>Suggested Opportunities</h4>
+					<h4><span class="glyphicon glyphicon-random"></span> Suggested Opportunities</h4>			  
 						<table>
 						{{#each getSuggestedOpportunities category}}		
 							<tr>

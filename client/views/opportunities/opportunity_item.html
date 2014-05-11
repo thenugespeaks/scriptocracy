@@ -4,7 +4,13 @@
 		<div class="post-content">
 			<div class="oppcolumn1">
 				<h3><a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-					<span><a href="{{url}}" target="_blank">{{domain}}</a></span>
+					<span><a href="{{url}}" target="_blank">{{domain}}</a> 
+						<!-- debug values
+						<br>current User Id = {{getUserId}}
+						<br>Opp User Id = {{userId}} 
+						<br>isCreatedByAdmin = {{createdByAdmin}}
+						-->
+						</span>
 					<span>
 						{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
 					</span>

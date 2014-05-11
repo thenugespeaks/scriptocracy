@@ -7,7 +7,7 @@ Meteor.startup(function () {
 
 var MyCron = new Cron(); //defaults to 1 minute
 
-MyCron.addJob(60, function() {
+MyCron.addJob(1440, function() {
     console.log('********* WAKING UP AND CALLING REPORTS ****************');
     
     process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:dnguyen@smtp.mailgun.org:587';

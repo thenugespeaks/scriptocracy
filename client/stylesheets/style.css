@@ -169,12 +169,13 @@ body {
 .quoteSource
 {
 	color: gray;
-	font-style: italic;
+	/*font-style: italic;*/
 }
 
 .quoteText
 {
 	text-align: center;
+	font-size: 14px;
 }
 
 .simple-input {
