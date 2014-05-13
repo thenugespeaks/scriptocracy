@@ -3,7 +3,14 @@
 	<div class="post">		
 		<div class="post-content">
 			<div class="oppcolumn1">
-				<h3><a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
+				<h3>
+					{{#if ownOpp}}
+						<span class="glyphicon glyphicon-user"></span>
+					{{else}}
+						<span class="glyphicon glyphicon-globe"></span>
+					{{/if}}
+
+					<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
 					<span><a href="{{url}}" target="_blank">{{domain}}</a> 
 						<!-- debug values
 						<br>current User Id = {{getUserId}}

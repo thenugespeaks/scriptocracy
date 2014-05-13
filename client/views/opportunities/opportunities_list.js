@@ -32,7 +32,8 @@ Template.opportunitiesList.helpers({
 	getTypeAheadValues: function(){
 
 		//var opportunities = Opportunities.find();
-		var opportunities =  Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}]});
+		//var opportunities =  Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}]});
+		var opportunities =  Opportunities.find({ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]});
 		var taVals = '';
 
 		opportunities.forEach(function (opp) 

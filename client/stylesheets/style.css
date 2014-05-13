@@ -200,7 +200,90 @@ body {
     border-color: #EBD292;
 }
 
+.email-due-date {
 
+	background-color: #0066dd;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-size:14px;
+	line-height:18px;
+	padding-left:7px;
+	padding-right:7px;
+	padding-top:4px;
+	padding-bottom:4px;
+	margin-left:8px;
+	margin-right:3px;
+	font-weight:bold;
+	border-radius:3px;
+	background:#0066dd;
+	color:white;
+}
+
+.email-calendar-link {
+
+	background-color:#eaeaea;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-size:14px;
+	line-height:18px;
+	padding-left:7px;
+	padding-right:7px;
+	padding-top:4px;
+	padding-bottom:4px;
+	margin-left:3px;
+	margin-right:18px;
+	border:1px solid #d1d1d1;
+	font-weight:bold;
+	border-radius:3px;
+	background:#eaeaea;
+}
+
+.email-calendar-link a {
+
+	text-decoration:none;
+	color:#222222;
+
+}
+
+.email-masthead {
+
+	color:#428bca;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-weight:normal;
+	text-decoration:none;
+	font-size:28px;
+	line-height:15px;
+}
+
+.email-writing-quote {
+
+	color:#222222;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-size:16px;
+	line-height:18px;
+	text-align:left;
+	padding:8px 15px 8px 15px;
+	background-color:#EBE8E9;
+}
+
+.email-footer {
+
+	padding:0px 15px 15px 15px;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	text-align:left;
+	color:#999999;
+	font-size:12px;
+	line-height:16px;
+	text-decoration:none;
+	border-bottom:1px #e0e7f0 solid;
+}
+
+.email-opp-link {
+
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-weight:normal;
+	text-decoration:none;
+	font-size:18px;
+	line-height:15px;
+}
 
 
 

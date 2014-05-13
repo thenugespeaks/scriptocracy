@@ -40,7 +40,7 @@ Meteor.methods({
 			
 			var userEmail = Meteor.user().emails[0].address;
 
-			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'thenugespeaks@gmail.com') {
+			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
 				createdByAdmin = '1';
 			} else createdByAdmin = '0';
 
