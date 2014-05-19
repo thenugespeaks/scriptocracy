@@ -1,7 +1,107 @@
 <template name="filterBar">
 
   <div class="well"> 
-      Filter by: All | 
+      Filter by: 
+      <a href="{{pathFor 'newOpportunities'}}">All</a> | 
+      <a href="{{pathFor 'screenOpportunities'}}">Screenwriting</a> | 
+      <a href="{{pathFor 'playOpportunities'}}">Playwriting</a>  |
+
+<!--
+      <a href="#" id="location" style="display: inline;" data-type="select" data-pk="1" data-name="location" data-title="Select Location">Location</a>
+-->
+<script>
+/*
+$(function(){
+  $.fn.editable.defaults.mode = 'inline';
+    $('#location').editable({
+        value: 2,
+        showbuttons: false,
+    source: [
+      {id: 'New York', text: 'New York'},
+      {id: 'Alabama', text: 'Alabama'},
+      {id: 'Alaska', text: 'Alaska'},
+      {id: 'Arizona', text: 'Arizona'},
+      {id: 'Arkansas', text: 'Arkansas'},
+      {id: 'California', text: 'California'},
+      {id: 'Colorado', text: 'Colorado'},
+      {id: 'Connecticut', text: 'Connecticut'},
+      {id: 'Delaware', text: 'Delaware'},
+      {id: 'Washington, D.C', text: 'Washington, D.C'},
+      {id: 'Florida', text: 'Florida'},
+      {id: 'Georgia', text: 'Georgia'},
+      {id: 'Hawaii', text: 'Hawaii'},
+      {id: 'Idaho', text: 'Idaho'},
+      {id: 'Illinois', text: 'Illinois'},
+      {id: 'Indiana', text: 'Indiana'},
+      {id: 'Iowa', text: 'Iowa'},
+      {id: 'Kansas', text: 'Kansas'},
+      {id: 'Kentucky', text: 'Kentucky'},
+      {id: 'Louisiana', text: 'Louisiana'},
+      {id: 'Maine', text: 'Maine'},
+      {id: 'Maryland', text: 'Maryland'},
+      {id: 'Massachusetts', text: 'Massachusetts'},
+      {id: 'Michigan', text: 'Michigan'},
+      {id: 'Minnesota', text: 'Minnesota'},
+      {id: 'Mississippi', text: 'Mississippi'},
+      {id: 'Missouri', text: 'Missouri'},
+      {id: 'Montana', text: 'Montana'},
+      {id: 'Nebraska', text: 'Nebraska'},
+      {id: 'Nevada', text: 'Nevada'},
+      {id: 'New Hampshire', text: 'New Hampshire'},
+      {id: 'New Jersey', text: 'New Jersey'},
+      {id: 'New Mexico', text: 'New Mexico'},
+      {id: 'North Carolina', text: 'North Carolina'},
+      {id: 'North Dakota', text: 'North Dakota'},
+      {id: 'Ohio', text: 'Ohio'},
+      {id: 'Oklahoma', text: 'Oklahoma'},
+      {id: 'Oregon', text: 'Oregon'},
+      {id: 'Pennsylvania', text: 'Pennsylvania'},
+      {id: 'Rhode Island', text: 'Rhode Island'},
+      {id: 'South Carolina', text: 'South Carolina'},
+      {id: 'South Dakota', text: 'South Dakota'},
+      {id: 'Tennessee', text: 'Tennessee'},
+      {id: 'Texas', text: 'Texas'},
+      {id: 'Utah', text: 'Utah'},
+      {id: 'Vermont', text: 'Vermont'},
+      {id: 'Virginia', text: 'Virginia'},
+      {id: 'Washington', text: 'Washington'},
+      {id: 'West Virginia', text: 'West Virginia'},
+      {id: 'Wisconsin', text: 'Wisconsin'},
+      {id: 'Wyoming', text: 'Wyoming'},
+      {id: '', text: '-----------------'},
+      {id: 'United Kingdom', text: 'United Kingdom'},
+      {id: 'Australia', text: 'Australia'},
+      {id: 'Edinburgh, Scotland', text: 'Edinburgh, Scotland'},
+      {id: 'New Zealand', text: 'New Zealand'},
+      {id: 'Scotland', text: 'Scotland'}
+    ],
+    select: {
+      // hiding search box
+      minimumResultsForSearch: -1,
+    }
+    });
+});
+
+
+
+$(function(){
+  $.fn.editable.defaults.mode = 'inline';
+  $('.status').editable({
+    showbuttons: false,
+    source: [
+      {id: 'M', text: 'Male'},
+      {id: 'F', text: 'Female'}
+    ],
+    select2: {
+      // hiding search box
+      minimumResultsForSearch: -1,
+    }
+  });
+});
+*/
+
+</script>
+      <!--
       <a href="#" id="select-location" name="select-location" data-type="select" data-pk="1" data-title="Select group" class="editable editable-click" style="display: inline; background-color: rgba(0, 0, 0, 0);">Location</a> |
 
       <script>
@@ -18,11 +118,17 @@
           });
       });
       </script>
+-->
 
+      
+      <!--<span class="searchLocationDropdown">{{>locationDropdown}}</span>-->
 
-      <a href="{{pathFor 'screenOpportunities'}}">Screenwriting</a> | 
-      <a href="{{pathFor 'playOpportunities'}}">Playwriting</a> 
+      <div>
+          <a href="{{pathFor 'screenOpportunities'}}">Women</a> | 
+          <a href="{{pathFor 'screenOpportunities'}}">Writers of Color</a> | 
+      </div>
   </div>
+  
 
 
 </template>

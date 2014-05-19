@@ -20,7 +20,8 @@ Template.header.helpers({
 
 		return active && 'active';
 
-	},
+	}
+	/*,
 	isUserAdmin: function() {
 
 		if (Meteor.user())
@@ -30,11 +31,11 @@ Template.header.helpers({
 
 			console.log("isadmin: " + userEmail);
 
-			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'thenugespeaks@gmail.com') {
+			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
 				return true;
 			} else return false;
 
 		}
 		
-	}
+	}*/
 });

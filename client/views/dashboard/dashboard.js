@@ -43,5 +43,13 @@ Template.dashboard.helpers({
 		console.log("quote count = " + WritingQuotes.find({randomIndex: randomIndex}).count());
 
 		return WritingQuotes.find({randomIndex: randomIndex});
+	},
+	getAdminUsers: function() {
+		console.log("getAdminUsers");
+		return Meteor.users.find({},{$sort: ["createdAt", -1], limit: 25});
+		//return Meteor.users.find();
+	},
+	getAdminReportLog: function() {
+		return ReportsLog.find({}, {$sort: ["dateSent", -1], limit: 25});
 	}
 });

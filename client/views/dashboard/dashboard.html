@@ -1,9 +1,122 @@
 <template name="dashboard">
 
+{{#if isUserAdmin}}
+<div class="row-fluid">
+	{{#each getRandomQuote}}
+		<span class="quoteText"><h4>"{{quotes}}"<span class="quoteSource"> {{quoteSource}}</span></h4></span>
+	{{/each}}
+
+	<div class="span4">
+		<div class="well">
+			{{#if isUserAdmin}}
+				<h4>New Users Signed Up</h4>
+				{{#each getAdminUsers}}
+					<span>{{>adminUserSignUp}}</span> 
+				{{/each}}
+			{{/if}} 		 
+		</div>
+	</div>
+	<div class="span2">
+		<div class="well">
+				<h4>Daily Report Log</h4> 
+				{{#each getAdminReportLog}}
+					<span>{{>adminReportLog}}</span> 
+				{{/each}}
+	
+		</div>
+	</div>
+	
+	<div class="span3">
+		<div class="well">
+			<h4>Admin other</h4>
+		</div>
+	</div>
+
+</div>
+
+{{else}}
+<!-- ***************** NON-ADMIN USER DASHBOARD ****************  -->
 	<div class="row-fluid">
+		<div>
 		{{#each getRandomQuote}}
 				<span class="quoteText"><h4>"{{quotes}}"<span class="quoteSource"> {{quoteSource}}</span></h4></span>
 			{{/each}}
+		</div>
+
+			<div class="span12">
+				<div class="span3">
+					<div class="well">
+						<div>
+							<h5>Most Active Script</h5>
+							<h4>The Commencement of William Tan</h4> 
+						</div>
+						<div>
+							<div>
+								<span class="badge badge-warning">6</span> 
+								assigned opportunities
+							</div>
+							<div>
+								<span class="badge badge-success">5</span> 
+								submissions
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="span3">
+					<div class="well">
+						<div>
+							<h5>Least Active Script</h5>
+							<h4>Red Flamboyant</h4> 
+						</div>
+						<div>
+							<div>
+								<span class="badge badge-warning">6</span> 
+								assigned opportunities
+							</div>
+							<div>
+								<span class="badge badge-success">2</span> 
+								submissions
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="span3">
+					<div class="well">
+						<div>
+							<h5>Most Active Script</h5>
+							<h4>The Commencement of William Tan</h4> 
+						</div>
+						<div>
+							<div>
+								<span class="badge badge-success">6</span> 
+								assigned opportunities
+							</div>
+							<div>
+								<span class="badge badge-success">5</span> 
+								submissions
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="span2">
+					<div class="well">
+						<div>
+							<h5>Most Active Script</h5>
+							<h4>The Commencement of William Tan</h4> 
+						</div>
+						<div>
+							<div>
+								<span class="badge badge-success">6</span> 
+								assigned opportunities
+							</div>
+							<div>
+								<span class="badge badge-success">5</span> 
+								submissions
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
 			<div class="span4">
 				<div class="well">
@@ -17,18 +130,15 @@
 					 
 				</div>
 			</div>
-			<div class="span2">
+			<div class="span4">
 				<div class="well">
-					<span class="badge badge-success"><h2> 5 </h2></span> 
-					<h4>New Opportunities</h4> 
+					
+						<span class="badge badge-success"><h2> 5 </h2></span> 
+						<h4>New Opportunities</h4> 
+			
 				</div>
 			</div>
-			<div class="span2">
-				<div class="well">
-					<span class="badge badge-success"><h2> 5 </h2></span> 
-					<h4>New Opportunities</h4> 
-				</div>
-			</div>
+			
 			<div class="span3">
 				<div class="well">
 					<h4><span class="glyphicon glyphicon-road"></span> Coming Up For You</h4>
@@ -83,6 +193,7 @@
 			<div class="panel-body">
 				<div class="post">
 					<h4>Trending</h4>
+					
 
 				</div>
 			</div>		
@@ -90,6 +201,8 @@
 		
            
 	</div>
+
+{{/if}}
 
 
 </template>
@@ -108,4 +221,19 @@
 		<span class="badge badge-success">{{watches}}</span> watching
 		<span class="badge badge-warning">{{commentsCount}}</span> comments
 		<br><br>
+</template>
+
+<template name="adminUserSignUp">
+		<a href="{{pathFor 'opportunityPage'}}" class="upcomingOppTitle">
+			{{#with emails.[0]}}
+				{{address}}
+			{{/with}}
+		</a><br>
+		<span>({{formatDate createdAt}})</span><br><br>
+</template>
+
+<template name="adminReportLog">
+	<span>({{userId}}) {{userEmail}}</span><br>
+	<span>{{formatDate dateSent}}</span>
+	<span><a href="#">htmlBody Link</a></span><br><br>
 </template>

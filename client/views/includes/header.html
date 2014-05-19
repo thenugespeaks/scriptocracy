@@ -10,7 +10,7 @@
 					<span class="icon-bar"></span>
 					<span class="icon-bar"></span>
 				</a>
-				<a class="brand" href="{{pathFor 'home'}}">Scriptocracy</a>
+				<a class="brand" href="{{pathFor 'home'}}"><span class="masthead">Scriptocracy</span></a>
 				<div class="nav-collapse collapse">
 					<ul class="nav">
 						<li>
@@ -55,7 +55,13 @@
 								<li class="{{activeRouteClass 'opportunitySubmit'}}">
 									<a href="{{pathFor 'opportunitySubmit'}}">Submit Opp</a>
 								</li>
-								
+
+								{{#if isUserAdmin}}
+
+								<li class="{{activeRouteClass 'writingQuoteSubmit'}}">
+									<a href="{{pathFor 'writingQuoteSubmit'}}">Submit Quote</a>
+								</li>
+								{{/if}}
 							
 							</ul>
 						</li>
@@ -69,6 +75,9 @@
 									<a href="{{pathFor 'myScriptSubmit'}}">Add Script</a>
 								</li>
 							</ul>
+						</li>
+						<li>
+							<a href="{{pathFor 'help'}}">Help and Support</a>
 						</li>
 
 						{{#if currentUser}}						

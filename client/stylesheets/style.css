@@ -13,6 +13,16 @@ body {
 	
 }
 
+input {
+
+	font: 14px Arial, sans-serif;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+}
+
+.red {
+    color: red;
+}
+
 .days-out {
 	font-size: 11px;
 }
@@ -158,13 +168,44 @@ body {
 .oppcolumn2
 {
     position: absolute;
-    top: 40px;
-    left: 310px;
+    top: 80px;
+    left: 250px;
     height: 150px;
     width: 170px;
     vertical-align: center;
 
 }
+
+.masthead {
+
+	color:#428bca;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-weight:normal;
+	text-decoration:none;
+	font-size:28px;
+	line-height:15px;
+}
+
+.searchLocationDropdown {
+
+	color:#428bca;
+	font-family:'Helvetica Neue',Arial,sans-serif;
+	font-weight:normal;
+	text-decoration:none;
+	font-size:12px;
+	line-height:14px;
+	outline: 0;
+    overflow: hidden;
+    height: 18px;
+    border: #2c343c;
+    padding: 5px 3px 5px 10px;
+    -moz-border-radius: 6px;
+    -webkit-border-radius: 6px;
+    border-radius: 10px;
+}
+
+.searchLocationDropdown option {border: 1px solid #000; background: #010;}
+
 
 .quoteSource
 {

@@ -5,7 +5,7 @@
 			<div class="oppcolumn1">
 				<h3>
 					{{#if ownOpp}}
-						<span class="glyphicon glyphicon-user"></span>
+						<span style="color: #B41111; border: solid 1px; padding: 2px;">Private</span>
 					{{else}}
 						<span class="glyphicon glyphicon-globe"></span>
 					{{/if}}
@@ -25,6 +25,7 @@
 				<h4>{{location}}</h4>
 				<h5> Due {{timeAgo deadline}}</h5>
 				<h5>Deadline: {{formatDate deadline}}</h5>
+					<span>Additional Info: {{additionalInfo}}</span><br>
 				  	<span>Posted {{timeAgo submitted}}</span> 
 					<br>
 					<span>Category: {{category}}</span><br>

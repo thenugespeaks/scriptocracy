@@ -10,7 +10,8 @@ Template.opportunitySubmit.events({
 			message: $(e.target).find('[name=message]').val(),
 			deadline: $(e.target).find('[name=deadline]').val(),
 			category: $(e.target).find('[name=opp-category]').val(),
-			location: $(e.target).find('[name=opp-location]').val()
+			location: $(e.target).find('[name=opp-location]').val(),
+			additionalInfo: $(e.target).find('[name=additional-info]').val()
 		}
 		
 		//console.log("opp message = " + message);

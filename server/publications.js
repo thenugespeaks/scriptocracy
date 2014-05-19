@@ -42,3 +42,11 @@ Meteor.publish('writingquotes', function() {
 Meteor.publish('users', function(options) {
 	return Meteor.users.find({}, options);
 });
+
+Meteor.publish('reportslog', function(options) {
+	return ReportsLog.find({}, options);
+});
+
+
+
+
