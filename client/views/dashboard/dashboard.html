@@ -52,11 +52,11 @@
 						</div>
 						<div>
 							<div>
-								<span class="badge badge-warning">6</span> 
+								<span class="badge badge-default">6</span> 
 								assigned opportunities
 							</div>
 							<div>
-								<span class="badge badge-success">5</span> 
+								<span class="badge script-badge-small">5</span> 
 								submissions
 							</div>
 						</div>
@@ -101,17 +101,17 @@
 				<div class="span2">
 					<div class="well">
 						<div>
-							<h5>Most Active Script</h5>
-							<h4>The Commencement of William Tan</h4> 
+							<h5>Script</h5>
+					 
 						</div>
 						<div>
 							<div>
-								<span class="badge badge-success">6</span> 
-								assigned opportunities
+								<span class="badge badge-success">{{getScriptCount}}</span> 
+								Added
 							</div>
 							<div>
-								<span class="badge badge-success">5</span> 
-								submissions
+								<span class="badge badge-success">{{getNumberAssignedScripts}}</span> 
+								Assigned
 							</div>
 						</div>
 					</div>
@@ -120,12 +120,15 @@
 
 			<div class="span4">
 				<div class="well">
-					<h4><span class="glyphicon glyphicon-signal"></span> Trending
-                            
-                    </h4>
+					<span>
+						<h4><span class="glyphicon glyphicon-signal"></span>&nbsp;&nbsp;Trending</h4>
+						 	<span class="badge badge-success">Watching</span> 
+	        				<span class="badge badge-warning">Comments</span>
+        			</span>
+        			<br><br>
 					
 					{{#each getTrendingOpps}}
-						{{>trendingOpps}}
+						{{>trendingOppsList}}
 					{{/each}} 
 					 
 				</div>
@@ -209,20 +212,20 @@
 
 
 <template name="upcomingOpps">
-		<a href="{{pathFor 'opportunityPage'}}" class="upcomingOppTitle">{{title}}</a><br>	
+		<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>	
 		<span class="badge badge-important">due {{timeAgo deadline}}</span>
 		<span>({{formatDate deadline}})</span><br><br>
 </template>
-
+<!--
 <template name="trendingOpps">
-		<a href="{{pathFor 'opportunityPage'}}" class="trendingOppTitle">{{title}}</a>
+		<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
 		<br>
 		<span>Due {{timeAgo deadline}}</span><br>
 		<span class="badge badge-success">{{watches}}</span> watching
 		<span class="badge badge-warning">{{commentsCount}}</span> comments
 		<br><br>
 </template>
-
+-->
 <template name="adminUserSignUp">
 		<a href="{{pathFor 'opportunityPage'}}" class="upcomingOppTitle">
 			{{#with emails.[0]}}

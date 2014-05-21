@@ -23,8 +23,13 @@ Template.opportunityPage.helpers({
 		
 	},
 	getSuggestedOpportunities: function(oppCategory) {
-		console.log("oppCategory = " + oppCategory);
-		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {limit: 5});
-		
-	}
+
+		return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}}, {sort: ["deadline", "asc"], limit: 5});
+
+	},
+	getTrendingOpps: function() {
+		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
+		//return Opportunities.find({deadline: {"$gte": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+	},
 });

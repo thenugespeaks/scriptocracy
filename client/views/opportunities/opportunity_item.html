@@ -28,7 +28,7 @@
 					<span>Additional Info: {{additionalInfo}}</span><br>
 				  	<span>Posted {{timeAgo submitted}}</span> 
 					<br>
-					<span>Category: {{category}}</span><br>
+					<span>Category: {{category}}</span> <span>{{{makeTagLinks tags}}}</span><br>
 					<a href="{{pathFor 'opportunityPage'}}">
 							{{pluralize commentsCount "comment"}} 
 						</a>

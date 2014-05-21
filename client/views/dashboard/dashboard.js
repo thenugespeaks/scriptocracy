@@ -22,6 +22,12 @@ Template.dashboard.helpers({
 		else return false;
 		
 	},
+	getScriptCount: function() {
+		return MyScripts.find({ userId: Meteor.userId()}).count();
+	},
+	getNumberAssignedScripts: function() {
+		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
+	},
 	getSuggestedOpportunities: function(oppCategory) {
 		console.log("oppCategory = " + oppCategory);
 		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {limit: 5});

@@ -7,6 +7,30 @@ Template.opportunityItem.helpers({
 		a.href = this.url;
 		return a.hostname;
 	},
+	makeTagLinks: function(tags) {
+
+		var strLink = "";
+
+		if (tags != null) 
+		{
+			if (tags.length > 0)
+			{
+				var arrTags = tags.toString().split(",");
+
+				for (var i in arrTags) {
+
+				  strLink = strLink + "<a href='#' class='search-tags'>" + arrTags[i] + "</a>, ";
+				}
+				return "Tags: " + strLink.substring(0, strLink.length-2);
+			} else {
+
+				return strLink;
+			}
+		}
+		return strLink;
+	
+
+	},
 	watchClass: function() {
 	var userId = Meteor.userId();
 	var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();

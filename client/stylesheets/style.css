@@ -170,7 +170,7 @@ input {
     position: absolute;
     top: 80px;
     left: 250px;
-    height: 150px;
+    height: 50px;
     width: 170px;
     vertical-align: center;
 
@@ -325,6 +325,19 @@ input {
 	font-size:18px;
 	line-height:15px;
 }
+
+.script-badge-medium {
+
+	font-size:15px;
+	line-height:20px;
+	background-color: #C41F1F;
+}
+
+.script-badge-small {
+
+	background-color: #C41F1F;
+}
+
 
 
 
