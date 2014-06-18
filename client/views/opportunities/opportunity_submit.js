@@ -3,11 +3,13 @@ Template.opportunitySubmit.events({
 		e.preventDefault();
 
 		//debugger;
+		console.log("message = " + $('#message').html());
 
 		var opportunity = {
 			url: $(e.target).find('[name=url]').val(), 
 			title: $(e.target).find('[name=title]').val(),
 			message: $(e.target).find('[name=message]').val(),
+			//message: $('#message').html(),
 			deadline: $(e.target).find('[name=deadline]').val(),
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
@@ -33,5 +35,12 @@ Template.opportunitySubmit.events({
 			Router.go('opportunitiesList');
 		//post._id = Posts.insert(post);
 		//Router.go('postPage', post);
-	}
+	},
+	'click .message': function(e) {
+		//var noteIDs = e.currentTarget.id;
+		 $('input[name=hdnMessage]').val(e.currentTarget.id);
+		//alert("noteIDs = " + noteIDs);
+
+		}
 });
+

@@ -61,4 +61,19 @@ UI.registerHelper('isUserAdmin', function() {
 
 });
 
+UI.registerHelper('isLoggedIn', function() {
+
+	if (!(Meteor.loggingIn() || Meteor.user())) {
+          /*
+          Notify.setError(__('Please login.'));
+          this.render('login');
+          this.stop();
+          */
+          return false;
+        }
+        else return true;
+
+});
+
+
 

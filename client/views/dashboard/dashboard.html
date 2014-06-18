@@ -48,7 +48,7 @@
 					<div class="well">
 						<div>
 							<h5>Most Active Script</h5>
-							<h4>The Commencement of William Tan</h4> 
+							<h4>[Placeholder]</h4> 
 						</div>
 						<div>
 							<div>
@@ -66,7 +66,7 @@
 					<div class="well">
 						<div>
 							<h5>Least Active Script</h5>
-							<h4>Red Flamboyant</h4> 
+							<h4>[Placeholder]</h4> 
 						</div>
 						<div>
 							<div>
@@ -83,8 +83,8 @@
 				<div class="span3">
 					<div class="well">
 						<div>
-							<h5>Most Active Script</h5>
-							<h4>The Commencement of William Tan</h4> 
+							<h5>Opportunities you added</h5>
+							<h4>[Placeholder]</h4> 
 						</div>
 						<div>
 							<div>
@@ -135,9 +135,11 @@
 			</div>
 			<div class="span4">
 				<div class="well">
+					<h4><span class="glyphicon glyphicon-th"></span>&nbsp;&nbsp;New This Week</h4>
 					
-						<span class="badge badge-success"><h2> 5 </h2></span> 
-						<h4>New Opportunities</h4> 
+					{{#each getNewWeeklyOpps}}
+						{{>weeklyOpps}}
+					{{/each}}				
 			
 				</div>
 			</div>
@@ -155,9 +157,7 @@
 	<div class="row-fluid">		        
 		<div class="span4">		
 			<br>
-			Most recent opportunities
-
-			Recent watched/assigned opps
+			
 
 		</div>
 		<div class="span4">
@@ -177,29 +177,7 @@
 
 				</div>
 			</div>
-			<div class="panel-body">
-				<div class="post">
-					<h4>Suggested Opportunities</h4>
-						<table>
-						{{#each getSuggestedOpportunities category}}		
-							<tr>
-								<td><a href="{{pathFor 'opportunityPage'}}">{{title}}</a></td>
-								<td>due {{timeAgo deadline}}</td>
-								<td><span class="badge badge-info">{{watches}}</span> watching</td>
-							</tr>					
-						{{/each}}
-						</table>
-
-				</div>
-			</div>	
-
-			<div class="panel-body">
-				<div class="post">
-					<h4>Trending</h4>
 					
-
-				</div>
-			</div>		
 		</div>
 		
            
@@ -210,11 +188,21 @@
 
 </template>
 
+<template name="weeklyOpps">
+	
+	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>	
+	<span class="due-date">due {{timeAgo deadline}}</span><br>
+	<span class="dashboard-posted-date">posted {{timeAgo submitted}}</span>
+	<br><br>
+</template>
 
 <template name="upcomingOpps">
-		<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>	
-		<span class="badge badge-important">due {{timeAgo deadline}}</span>
-		<span>({{formatDate deadline}})</span><br><br>
+	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>	
+	{{#each getAssignedScripts}}
+		<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
+	{{/each}}
+	<span class="due-date">due {{timeAgo deadline}}</span>
+	<span>({{formatDate deadline}})</span><br><br>
 </template>
 <!--
 <template name="trendingOpps">

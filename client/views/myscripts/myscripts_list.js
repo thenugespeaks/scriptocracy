@@ -15,6 +15,9 @@ Template.myscriptsList.helpers({
 
 	},
 	getScriptList: function(){
+
+		console.log("getScriptList for user " + Meteor.userId());
+		console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
 		return MyScripts.find({userId: Meteor.userId()});
 	},
 	/*

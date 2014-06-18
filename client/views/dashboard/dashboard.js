@@ -41,6 +41,17 @@ Template.dashboard.helpers({
 		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	},
+	getNewWeeklyOpps: function() {
+		
+		var d = new Date();
+		d.setDate(d.getDate()-7);
+
+		console.log("getNewWeeklyOpps " + d);
+
+		//return Opportunities.find({submitted: {"$gt": d}});
+		return Opportunities.find({ $and: [{ submitted: {$gte: d}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] });
+
+	},
 	getRandomQuote: function() {
 
 		var randomIndex = Math.floor(Math.random() * (WritingQuotes.find().count() - 0) + 1);

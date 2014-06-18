@@ -13,7 +13,7 @@ Template.opportunitiesList.helpers({
 	},
 	oppListOppWatchList: function(){
 			//alert("userid = " + Meteor.userId());
-			return Opportunities.find({watchers: {userId: Meteor.userId()}});
+			return Opportunities.find({watchers: {userId: Meteor.userId()}},{sort: ["deadline", "desc"]});
 
 	},
 	oppSearch: function(filterParm){
@@ -22,6 +22,8 @@ Template.opportunitiesList.helpers({
 
 	},
 	getScriptList: function(){
+		console.log("getScriptList for user " + Meteor.userId());
+		console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
 		return MyScripts.find({userId: Meteor.userId()});
 	},
 	getTrendingOpps: function() {

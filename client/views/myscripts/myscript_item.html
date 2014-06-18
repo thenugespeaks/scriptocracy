@@ -50,7 +50,7 @@
 									<a href="#" id="oppNotes-{{../oppID}}-{{../../_id}}" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1">{{../notes}}</a>
 									
 										<script>
-										
+											$.fn.editable.defaults.mode = 'inline';
 										    $('#oppNotes-{{../oppID}}-{{../../_id}}').editable({
 										        url: '/post',
 										        title: 'Enter comments',

@@ -1,3 +1,26 @@
+Template.opportunityEdit.helpers({
+
+	preselectOppCategory: function(category){
+		//preselect dropdowns
+		Meteor.defer(function() {
+			$("#opp-category").val(category);
+			console.log("preselectOppCategory: " + $("#opp-category option").length);
+		});
+
+	},
+	preselectOppLocation: function(location){	
+
+	 	//preselect dropdowns
+		Meteor.defer(function() {
+			$("#opp-location").val(location);
+			console.log("preselectOppLocation: " + $("#opp-location option").length);
+
+			});		
+	}
+	
+});
+
+
 Template.opportunityEdit.events({
 	'submit form': function(e) {
 		e.preventDefault();
@@ -15,6 +38,7 @@ Template.opportunityEdit.events({
 			title: $(e.target).find('[name=title]').val(),
 			deadline: deadline,
 			message: $(e.target).find('[name=message]').val(),
+			//message: $('#message').html(),
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
 			additionalInfo: $(e.target).find('[name=additional-info]').val()
@@ -44,3 +68,4 @@ Template.opportunityEdit.events({
 		}
 	}
 });
+

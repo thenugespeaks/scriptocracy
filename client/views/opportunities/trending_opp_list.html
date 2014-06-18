@@ -1,6 +1,8 @@
 <template name="trendingOppsList">
-        <a style="font-size: 16px;" href="{{pathFor 'opportunityPage'}}">{{title}} </a> <span class="badge badge-success">{{watches}}</span> <span class="badge badge-warning">{{commentsCount}}</span>
+        <a href="{{pathFor 'opportunityPage'}}">{{title}} </a> 
+        <span class="badge badge-success">{{watches}}</span> 
+        <span class="badge badge-warning">{{commentsCount}}</span>
         <br>
-        <span><b>Due {{timeAgo deadline}}</b></span><br>
+        <span class="due-date">Due {{timeAgo deadline}}</span><br>
         <br>
 </template>
