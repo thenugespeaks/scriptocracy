@@ -16,6 +16,33 @@ Template.opportunityEdit.helpers({
 			console.log("preselectOppLocation: " + $("#opp-location option").length);
 
 			});		
+	},
+	preCheckTags: function(tags){	
+
+	 	console.log("preCheckTags: " + tags);
+
+	 	
+		Meteor.defer(function() {
+			
+			if (tags != null) 
+			{
+				if (tags.length > 0)
+				{
+					var arrTags = tags.toString().split(",");
+					
+					for (var i in arrTags) {
+						var tagId = Tags.findOne({tagName: arrTags[i]},{_id: 1});
+						console.log("setting tag id " + tagId['_id'] + "-"+arrTags[i]);
+						$('#' + tagId['_id']).prop('checked', true);		
+					}
+				} 
+			}
+
+		});		
+		
+	},
+	getTags: function(){
+		return Tags.find({},{sort: ["tagName", "asc"]});
 	}
 	
 });
@@ -33,6 +60,8 @@ Template.opportunityEdit.events({
 		//deadline = Date.parse(deadline);
 		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
 
+		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+
 		var oppProperties = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
@@ -41,7 +70,8 @@ Template.opportunityEdit.events({
 			//message: $('#message').html(),
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
-			additionalInfo: $(e.target).find('[name=additional-info]').val()
+			additionalInfo: $(e.target).find('[name=additional-info]').val(),
+			tags: checkedTags
 			
 		}
 
@@ -66,6 +96,18 @@ Template.opportunityEdit.events({
 			Opportunities.remove(currentOppId);
 			Router.go('opportunitiesList');
 		}
+	},
+	'click .label-tags': function(e) {
+
+		
+		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		console.log('checked tags: ' + checkedTags);
+
+
+		 $(e.target).find('[name=tags]').each(function () {
+       var sThisVal = (this.checked ? $(this).val() : "");
+       
+  		});
 	}
 });
 

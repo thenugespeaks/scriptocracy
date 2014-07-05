@@ -1,5 +1,78 @@
 console.log("inside fixture: creating records into collection");
 
+if (Tags.find().count() == 0)
+{
+
+	Tags.insert({
+		tagName: 'Women',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Writers of Color',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Native Voices',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'LGBT',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Asian American',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'African American',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'International',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Full Length',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'One Act',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Ten Minute Plays',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Fee',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'No Fee',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Prize',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Conferences',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Fellowship',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Reading Series',
+		isAdmin: 1
+	});
+	Tags.insert({
+		tagName: 'Writers Group',
+		isAdmin: 1
+	});
+}
+
 if (WritingQuotes.find().count() == 0)
 {
 

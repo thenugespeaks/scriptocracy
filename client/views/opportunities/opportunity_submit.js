@@ -1,9 +1,17 @@
+Template.opportunitySubmit.helpers({
+
+	getTags: function(){
+		return Tags.find({},{sort: ["tagName", "asc"]});
+	}
+});
+
 Template.opportunitySubmit.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
 		//debugger;
-		console.log("message = " + $('#message').html());
+		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		console.log("tags = " + checkedTags);
 
 		var opportunity = {
 			url: $(e.target).find('[name=url]').val(), 
@@ -13,7 +21,8 @@ Template.opportunitySubmit.events({
 			deadline: $(e.target).find('[name=deadline]').val(),
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
-			additionalInfo: $(e.target).find('[name=additional-info]').val()
+			additionalInfo: $(e.target).find('[name=additional-info]').val(),
+			tags: checkedTags
 		}
 		
 		//console.log("opp message = " + message);
@@ -41,6 +50,19 @@ Template.opportunitySubmit.events({
 		 $('input[name=hdnMessage]').val(e.currentTarget.id);
 		//alert("noteIDs = " + noteIDs);
 
-		}
+		},
+	'click .label-tags': function(e) {
+
+		
+		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		console.log('checked tags: ' + checkedTags);
+
+
+		 $(e.target).find('[name=tags]').each(function () {
+       var sThisVal = (this.checked ? $(this).val() : "");
+       
+  		});
+	}
 });
+
 

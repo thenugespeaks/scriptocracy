@@ -2,7 +2,7 @@
 	<div class="panel panel-default">
 		<div class="panel-body">
 			<div class="post">
-				<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>	<span>{{timeAgo deadline}}</span><br>
+				<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>	<span>due {{timeAgo deadline}}</span><br>
 				{{#if hasAssignedScripts}}
 					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
 						 <span class="glyphicon glyphicon-plus"></span> 

@@ -1,5 +1,11 @@
 <template name="opportunityEdit">
 	<form class="main">
+		<div class="row-fluid">
+		
+			<div class="span2">
+			</div>
+			<div class="span4">
+
 		<div class="control-group">
 			<label class="control-label" for="title">Title</label>
 			<div class="controls">
@@ -74,33 +80,6 @@
 				</div>
 		</div>
 
-<!--
-		<div class="control-group">
-			<label class="control-label" for="message">Description</label>
-
-				<input type="hidden" name="hdnMessage" id="hdnMessage"/>
-
-				<div id="message" class="controls" data-type="wysihtml5" data-pk="1">{{{message}}}</div>
-				<script>
-				$.fn.editable.defaults.mode = 'inline';
-				$(function(){
-				    $('#message').editable({
-				        url: '/post',
-				        title: 'Enter a description'
-				    });
-				});
-				</script>
-		</div>
-		-->
-
-		
-		<div class="control-group">
-			<label class="control-label" for="message">Description</label>
-				<div class="controls">
-					<textarea name="message" type="text" rows="10" value="{{message}}">{{message}}</textarea>
-				</div>
-		</div>
-				
 		<div class="control-group">
 			<div class="controls">
 				<input type="submit" value="Submit" class="btn btn-primary submit" />
@@ -112,6 +91,35 @@
 				<a class="btn btn-danger delete" href="#">Delete Opportunity</a>
 			</div>
 		</div>
+
+	</div>
+		
+
+
+		<div class="control-group">
+			<label class="control-label" for="tags">Tags</label>
+				
+				<div class="controls">
+					<fieldset>
+						{{#each getTags}}
+                            {{>tags}}
+                        {{/each}} 
+                        {{preCheckTags tags}}
+                	</fieldset>
+				</div>
+		</div>
+
+		<div class="span6">
+			<div class="control-group">
+				<label class="control-label" for="message">Description</label>
+					<div class="controls">
+						<textarea name="message" type="text" rows="10" value="{{message}}">{{message}}</textarea>
+					</div>
+			</div>
+					
+			
+		</div>
+	</div>
 
 	</form>
 </template>

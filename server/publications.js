@@ -5,7 +5,13 @@ Meteor.publish('posts', function(sort, limit) {
 */
 
 //for production - modulus
-process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu';
+if (process.env.ROOT_URL == 'http://localhost:3000/') {
+	//islocal
+	}
+	else {
+	//is production
+		process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu';
+	}
 
 Meteor.publish('posts', function(options) {
 	return Posts.find({}, options);
@@ -37,6 +43,10 @@ Meteor.publish('myscripts', function() {
 
 Meteor.publish('writingquotes', function() {
 	return WritingQuotes.find({});
+});
+
+Meteor.publish('tags', function() {
+	return Tags.find({});
 });
 
 Meteor.publish('users', function(options) {

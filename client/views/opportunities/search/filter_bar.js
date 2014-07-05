@@ -1,4 +1,12 @@
-Template.opportunitiesList.events({
+Template.filterBar.helpers({
+
+	getTags: function(){
+		return Tags.find({},{sort: ["tagName", "asc"]});
+	}
+
+});
+
+Template.filterBar.events({
 
 	'click .search-tags': function(e) {
 		e.preventDefault();

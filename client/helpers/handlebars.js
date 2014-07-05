@@ -44,6 +44,7 @@ UI.registerHelper('getUserId', function() {
 
 });
 
+
 UI.registerHelper('isUserAdmin', function() {
 
 	if (Meteor.user())

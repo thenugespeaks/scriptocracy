@@ -1,126 +1,115 @@
 <template name="opportunitySubmit">
 
-	<link href="stylesheets/select2.css" rel="stylesheet">
- 	<script src="includes/select2.js"></script>
-
+	<form class="main">
 	<div class="row-fluid">
-		<form class="main">
-			
-			
-			<div class="control-group">
-				<label class="control-label" for="title">Title</label>
-					<div class="controls">
-						<input name="title" type="text" value="" placeholder="Name your opportunity" />
-					</div>
+		
+			<div class="span2">
 			</div>
-
-			<div class="control-group">
-				<label class="control-label" for="title">Tags</label>
-					<div class="controls">
-						<a href="#" id="country" data-type="select2" data-pk="1" data-value="ru" data-url="" data-title="Select country"></a>
-						<script>
-						
-						$.fn.editable.defaults.mode = 'inline';
-
-						$(function(){
-						    //local source
-						    $('#country').editable({
-						    	createSearchChoice:function(term, data) { if ($(data).filter(function() { return this.text.localeCompare(term)===0; }).length===0) {return {id:term, text:term};} },
-						        source: [
-						              {id: 'gb', text: 'Great Britain'},
-						              {id: 'us', text: 'United States'},
-						              {id: 'ru', text: 'Russia'}
-						           ],
-						         tokenSeparators: [",", " "],
-						        select2: {
-						           multiple: true
-						        }
-						    });
-
-						});
-						</script>
-						
-					</div>
-			</div>
-
-			
-
-			<div class="control-group">
-				<label class="control-label" for="opp-category">Category</label>
-					<div class="controls">
-						<select name="opp-category" id="opp-category">
-							<option value="Playwriting">Playwriting </option>
-							<option value="Screenwriting">Screenwriting</option>					
-						</select>
-						
-					</div>
-			</div>
-
-			
-
-			<div class="control-group">
-				<label class="control-label" for="opp-location">Location</label>
-					<div class="controls">
-						{{>locationDropdown}}
-						
-					</div>
-			</div>
-
-			<div class="control-group">
-				<label class="control-label" for="deadline">Deadline</label>
-					<div class="controls">
-						<!--
-						<input name="deadline" type="text" value="" placeholder="Deadline" />
-					-->
-						
-						<div class="input-append date datepicker no-padding" data-date-format="mm/dd/yyyy">
-						    <input class="input" size="16" type="text" name="deadline"><span class="add-on" style="height: 30px;"><i class="icon-th"></i></span>
+			<div class="span4">
+				<div class="control-group">
+					<label class="control-label" for="title">Title</label>
+						<div class="controls">
+							<input name="title" type="text" value="" placeholder="Name your opportunity" />
 						</div>
-						<script>
-							   //datepicker
-								 $(document).ready(function() {
-								    // adding todays date as the value to the datepickers.
-								    var d = new Date();
-								    var curr_day = d.getDate();
-								    var curr_month = d.getMonth() + 1; //Months are zero based
-								    var curr_year = d.getFullYear();
-								    var ustoday = curr_month + "/" + curr_day + "/" + curr_year;
-								    $("div.datepicker input").attr('value', ustoday);
-								   // $("div.usdatepicker input").attr('value', ustoday);
+				</div>
 
-								    //calling the datepicker for bootstrap plugin
-								    // https://github.com/eternicode/bootstrap-datepicker
-								    // http://eternicode.github.io/bootstrap-datepicker/
-								    $('.datepicker').datepicker({
-								        autoclose: true,
-								        startDate: new Date()
-								    });
-								});
-						</script>
-					</div>
+				<div class="control-group">
+					<label class="control-label" for="opp-category">Category</label>
+						<div class="controls">
+							<select name="opp-category" id="opp-category">
+								<option value="Playwriting">Playwriting </option>
+								<option value="Screenwriting">Screenwriting</option>					
+							</select>
+							
+						</div>
+				</div>
+
+				
+
+				<div class="control-group">
+					<label class="control-label" for="opp-location">Location</label>
+						<div class="controls">
+							{{>locationDropdown}}
+							
+						</div>
+				</div>
+
+				<div class="control-group">
+					<label class="control-label" for="deadline">Deadline</label>
+						<div class="controls">
+							<!--
+							<input name="deadline" type="text" value="" placeholder="Deadline" />
+						-->
+							
+							<div class="input-append date datepicker no-padding" data-date-format="mm/dd/yyyy">
+							    <input class="input" size="16" type="text" name="deadline"><span class="add-on" style="height: 30px;"><i class="icon-th"></i></span>
+							</div>
+							<script>
+								   //datepicker
+									 $(document).ready(function() {
+									    // adding todays date as the value to the datepickers.
+									    var d = new Date();
+									    var curr_day = d.getDate();
+									    var curr_month = d.getMonth() + 1; //Months are zero based
+									    var curr_year = d.getFullYear();
+									    var ustoday = curr_month + "/" + curr_day + "/" + curr_year;
+									    $("div.datepicker input").attr('value', ustoday);
+									   // $("div.usdatepicker input").attr('value', ustoday);
+
+									    //calling the datepicker for bootstrap plugin
+									    // https://github.com/eternicode/bootstrap-datepicker
+									    // http://eternicode.github.io/bootstrap-datepicker/
+									    $('.datepicker').datepicker({
+									        autoclose: true,
+									        startDate: new Date()
+									    });
+									});
+							</script>
+						</div>
+				</div>
+
+				<div class="control-group">
+					<label class="control-label" for="url">URL</label>
+						<div class="controls">
+							<input name="url" type="text" value="" placeholder="Your URL" />
+						</div>
+				</div>
+
+				<div class="control-group">
+					<label class="control-label" for="title">Additional Info</label>
+						<div class="controls">
+							<input name="additional-info" type="text" value="" placeholder="Additional Information (fees, prize money, etc)" />
+						</div>
+				</div>
+
+				<div class="control-group">
+						<div class="controls">
+							<input type="submit" value="Submit" class="btn btn-primary" />
+						</div>
+				</div>
 			</div>
+			<div class="span6">
 
-			<div class="control-group">
-				<label class="control-label" for="url">URL</label>
-					<div class="controls">
-						<input name="url" type="text" value="" placeholder="Your URL" />
-					</div>
-			</div>
+				<div class="control-group">
+					<label class="control-label" for="tags">Tags</label>
+						
+						<div class="controls">
+							<fieldset>
+								{{#each getTags}}
+		                            {{>tags}}
+		                        {{/each}} 
+	                    	</fieldset>
+						</div>
+				</div>
 
-			<div class="control-group">
-				<label class="control-label" for="title">Additional Info</label>
-					<div class="controls">
-						<input name="additional-info" type="text" value="" placeholder="Additional Information (fees, prize money, etc)" />
-					</div>
-			</div>
-
-
-			<div class="control-group">
+				<div class="control-group">
 				<label class="control-label" for="message">Description</label>
 					
 					<div class="controls">
-						<textarea name="message" type="text" rows="10" value=""></textarea>
+						<textarea name="message" type="text" rows="10" width="300px" value=""></textarea>
 					</div>
+
+					
 					<!--
 					<input type="hidden" name="hdnMessage" id="hdnMessage"/>
 
@@ -137,17 +126,10 @@
 				-->
 			</div>
 
+
+			</div>	
+
 		
-
-			
-		
-
-			<div class="control-group">
-					<div class="controls">
-						<input type="submit" value="Submit" class="btn btn-primary" />
-					</div>
-			</div>
-
-		</form>
-	</div>
+		</div>
+	</form>
 </template>

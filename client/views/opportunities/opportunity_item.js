@@ -11,6 +11,7 @@ Template.opportunityItem.helpers({
 
 		var strLink = "";
 
+
 		if (tags != null) 
 		{
 			if (tags.length > 0)
@@ -19,8 +20,11 @@ Template.opportunityItem.helpers({
 
 				for (var i in arrTags) {
 
+					console.log("makeTagLinks: " + tags);
+
 				  strLink = strLink + "<a href='#' class='search-tags'>" + arrTags[i] + "</a>, ";
 				}
+				console.log("Tags: " + strLink.substring(0, strLink.length-2));
 				return "Tags: " + strLink.substring(0, strLink.length-2);
 			} else {
 
@@ -84,5 +88,14 @@ Template.opportunityItem.events({
 		e.preventDefault();
 		Meteor.call('watchOpp', this._id);
 		return true;
+	},
+	'click .search-tags': function(e) {
+		e.preventDefault();
+
+		var searchText = $(e.target).text();
+
+		console.log("search-tags click!" + searchText);
+
+		Router.go('searchBarOpportunities', {_id: "Tags: " + searchText});;
 	}
 });
