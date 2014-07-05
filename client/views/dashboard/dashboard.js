@@ -45,11 +45,22 @@ Template.dashboard.helpers({
 		
 		var d = new Date();
 		d.setDate(d.getDate()-7);
+		var d2 = new Date();
+        d2.setDate(d2.getDate()-2);
 
 		console.log("getNewWeeklyOpps " + d);
 
 		//return Opportunities.find({submitted: {"$gt": d}});
-		return Opportunities.find({ $and: [{ submitted: {$gte: d}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] });
+		return Opportunities.find({ $and: [{ submitted: {$gte: d}, deadline: {$gte: d2}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] });
+
+	},
+	getActiveOppsCount: function() {
+		
+		var d = new Date();
+		d.setDate(d.getDate()-2);
+
+		//return Opportunities.find({deadline: {$gte: d}}).count();
+		return Opportunities.find({ $and: [{ deadline: {$gte: d}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}]}).count();
 
 	},
 	getRandomQuote: function() {
