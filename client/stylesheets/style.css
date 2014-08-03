@@ -41,6 +41,10 @@ input[type=text], input[type=password], input[type=email] {
 	font-size: 11px;
 }
 
+.deadline-medium {
+	font-size: 16px;
+	font-weight: bold;
+}
 .deadline-small {
 	font-size: 11px;
 	color: red;
@@ -243,9 +247,19 @@ input[type=text], input[type=password], input[type=email] {
 	color: grey;
 }
 
+.dashboard-sent-scripts
+{
+	margin-left: 15px;
+}
+
+.dashboard-trending-title {
+	font-size: 16px;
+}
+
 .due-date
 {
-	color: #B41111; 
+	/*color: #B41111; */
+	color: #aaaaaa;
 }
 
 .simple-input {
@@ -359,12 +373,25 @@ input[type=text], input[type=password], input[type=email] {
 
 	font-size:15px;
 	line-height:20px;
+	font-weight: normal;
 	background-color: #C41F1F;
 }
 
 .script-badge-small {
 
 	background-color: #C41F1F;
+	font-weight: normal;
+}
+
+.search-tag-badge {
+
+	color: #ffffff;
+	background-color: #1481CA;
+	font-weight: normal;
+}
+
+.badge-watch-enabled {
+	color: grey;
 }
 
 /******* tag select styles *********/
@@ -409,6 +436,11 @@ label {
 .item {
     float: left;
    
+}
+
+a.disabled {
+   pointer-events: none;
+   cursor: default;
 }
 
 

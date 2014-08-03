@@ -47,17 +47,28 @@
 				<div class="span3">
 					<div class="well">
 						<div>
-							<h5>Most Active Script</h5>
-							<h4>[Placeholder]</h4> 
+							<h4>Script Activity</h4>		  
+							<h5>Sent submissions </h5>
 						</div>
 						<div>
 							<div>
-								<span class="badge badge-default">6</span> 
-								assigned opportunities
+								{{#each getScriptsOppsSent}}
+									{{#if getSentSubmissionsCount _id}}
+										<br>
+											<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-medium">{{title}}</span></a>
+										{{#each opportunities}}
+											 {{#with getSentStatuses oppStatus oppID}}<br>
+											 <span class="dashboard-sent-scripts"> 
+											 	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
+											</span>
+											{{/with}}
+										{{/each}}
+									{{/if}}
+								{{/each}}
 							</div>
 							<div>
-								<span class="badge script-badge-small">5</span> 
-								submissions
+								 
+								
 							</div>
 						</div>
 					</div>
@@ -123,11 +134,13 @@
 				<div class="well">
 					<span>
 						<h4><span class="glyphicon glyphicon-signal"></span>&nbsp;&nbsp;Trending</h4>
+						<!--
 						 	<span class="badge badge-success">Watching</span> 
 	        				<span class="badge badge-warning">Comments</span>
+						-->
+
         			</span>
-        			<br><br>
-					
+        							
 					{{#each getTrendingOpps}}
 						{{>trendingOppsList}}
 					{{/each}} 
@@ -192,7 +205,15 @@
 <template name="weeklyOpps">
 	
 	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>	
-	<span class="due-date">due {{timeAgo deadline}}</span><br>
+		<span class="badge badge-success">{{watches}} 
+	 	<span class="glyphicon glyphicon-eye-open">  </span>
+	</span>
+
+    <span class="badge badge-warning">{{commentsCount}} 
+    	<span class="glyphicon glyphicon-comment">  </span></span>
+    
+    <span class="due-date"> Due {{timeAgo deadline}}</span>
+    <br>
 	<span class="dashboard-posted-date">posted {{timeAgo submitted}}</span>
 	<br><br>
 </template>
@@ -202,8 +223,15 @@
 	{{#each getAssignedScripts}}
 		<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
 	{{/each}}
-	<span class="due-date">due {{timeAgo deadline}}</span>
-	<span>({{formatDate deadline}})</span><br><br>
+	<span class="badge badge-success">{{watches}} 
+	 	<span class="glyphicon glyphicon-eye-open">  </span>
+	</span>
+
+    <span class="badge badge-warning">{{commentsCount}} 
+    	<span class="glyphicon glyphicon-comment">  </span></span>
+    
+    <span class="due-date"> Due {{timeAgo deadline}}</span>
+	<br><br>
 </template>
 <!--
 <template name="trendingOpps">

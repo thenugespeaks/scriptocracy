@@ -36,21 +36,34 @@ Template.opportunityItem.helpers({
 
 	},
 	watchClass: function() {
-	var userId = Meteor.userId();
-	var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
-	//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
-	//if (userId && !_.include(this.watchers.userId, userId)) {
-	if (alreadyWatching > 0) {
-		return 'disabled';
-	} else {
-		return 'btn -primary watchable';
+		var userId = Meteor.userId();
+		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
+		//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
+		//if (userId && !_.include(this.watchers.userId, userId)) {
+		if (alreadyWatching > 0) {
+			//return 'disabled';
+			return 'badge badge-success disabled';
+		} else {
+			//return 'btn -primary watchable';
+			return 'badge-watch-enabled watchable';
+		}
+
+	},
+	watchClassLink: function() {
+		var userId = Meteor.userId();
+		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
+		//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
+		//if (userId && !_.include(this.watchers.userId, userId)) {
+		if (alreadyWatching > 0) {
+			//return 'disabled';
+			return 'disabled';
+		} else {
+			return 'btn -primary watchable';
+			//return '';
+		}
+
 	}
-}
-	/*
-	commentsCount: function() {
-		return Comments.find({postId: this._id}).count();
-	}
-	*/
+	
 });
 
 Template.opportunityItem.rendered = function(){

@@ -79,5 +79,28 @@ Template.dashboard.helpers({
 	},
 	getAdminReportLog: function() {
 		return ReportsLog.find({}, {$sort: ["dateSent", -1], limit: 25});
+	},
+	getScriptsOppsSent: function() {
+		//return MyScripts.find({userId: Meteor.userId()},{ 'opportunities.oppStatus' : 'Sent'});
+		return MyScripts.find({userId: Meteor.userId(), 'opportunities.oppStatus' : 'Sent'});
+
+	},
+	getSentSubmissionsCount: function(scriptID) {
+		console.log("getSentSubmissionsCount: scriptID = " + scriptID);
+		var scriptCount = MyScripts.find({userId: Meteor.userId(), _id: scriptID, 'opportunities.oppStatus' : 'Sent'}).count();
+		console.log("getSentSubmissionsCount: scriptCount = " + scriptCount);
+		return scriptCount;
+
+	},
+	getSentStatuses: function(oppStatus, oppID) {
+
+		console.log("getSentStatuses: " + oppStatus + '-' + oppID);
+		if (oppStatus == 'Sent') 
+		{
+			return Opportunities.findOne({_id: oppID});
+		}
+
+
+
 	}
 });

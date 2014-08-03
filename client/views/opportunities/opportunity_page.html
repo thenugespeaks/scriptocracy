@@ -1,8 +1,72 @@
 <template name="opportunityPage">
 	
 	<div class="row-fluid">
+		<div class="span3">
+
+        	{{#if hasAssignedScripts}}
+        	<div class="panel-body">
+				<div class="post">		
+					
+						<h4>Assigned to script(s):</h4>
+						{{#each getAssignedScripts}}
+							
+							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
+
+						{{/each}}
+				
+					
+
+				</div>
+
+			</div>
+			{{/if}}
+			<div class="panel-body">
+				<div class="post">
+					<h4><span class="glyphicon glyphicon-random"></span>&nbsp;&nbsp;Suggested Opportunities</h4>
+						    				  						
+						{{#each getSuggestedOpportunities category}}		
+							<div>
+								<div>						
+								<span><a style="font-size: 16px;" href="{{pathFor 'opportunityPage'}}">{{title}} </a></span>
+								<br>
+
+								 <span class="badge badge-success">{{watches}} 
+								 	<span class="glyphicon glyphicon-eye-open">  </span>
+								</span>
+
+						        <span class="badge badge-warning">{{commentsCount}} 
+						        	<span class="glyphicon glyphicon-comment">  </span></span>
+						        
+						        <span class="due-date"> Due {{timeAgo deadline}}</span>
+
+								</div>
+								
+								<br>
+							</div>					
+						{{/each}}
+
+				</div>
+			</div>	
+
+			<div class="panel-body">
+				<div class="post">
+					<span>
+						<h4><span class="glyphicon glyphicon-signal"></span>&nbsp;&nbsp;Trending</h4>
+						<!--
+						 	<span class="badge badge-success">Watching</span> 
+	        				<span class="badge badge-warning">Comments</span>
+	        			-->
+        			</span>
+
+					{{#each getTrendingOpps}}
+                            {{>trendingOppsList}}
+                        {{/each}} 
+
+				</div>
+			</div>		
+		</div>
           
-		<div class="span4">
+		<div class="span5">
 			{{> opportunityItem}}
 
 			<h4>Description</h4>
@@ -25,63 +89,7 @@
 				<p>Please log in to leave a comment.</p>
 			{{/if}}        
 		</div>
-        <div class="span4">
-
-        	{{#if hasAssignedScripts}}
-        	<div class="panel-body">
-				<div class="post">		
-					
-						<h4>Assigned to script(s):</h4>
-						{{#each getAssignedScripts}}
-							
-							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-medium">{{title}}</span></a>
-
-						{{/each}}
-				
-					
-
-				</div>
-
-			</div>
-			{{/if}}
-			<div class="panel-body">
-				<div class="post">
-					<h4><span class="glyphicon glyphicon-random"></span>&nbsp;&nbsp;Suggested Opportunities</h4>
-						<span class="badge badge-success">Watching</span> <br><br>
-	        				  						
-						{{#each getSuggestedOpportunities category}}		
-							<div>
-								<div>						
-								<span><a style="font-size: 16px;" href="{{pathFor 'opportunityPage'}}">{{title}} </a></span>
-								<span class="badge badge-success">{{watches}}</span>
-
-								</div>
-								<div>
-									<b>Due {{timeAgo deadline}}</b>
-								</div>
-								<br>
-							</div>					
-						{{/each}}
-
-				</div>
-			</div>	
-
-			<div class="panel-body">
-				<div class="post">
-					<span>
-						<h4><span class="glyphicon glyphicon-signal"></span>&nbsp;&nbsp;Trending</h4>
-						 	<span class="badge badge-success">Watching</span> 
-	        				<span class="badge badge-warning">Comments</span>
-        			</span>
-        			<br><br> 
-
-					{{#each getTrendingOpps}}
-                            {{>trendingOppsList}}
-                        {{/each}} 
-
-				</div>
-			</div>		
-		</div>
+        
 		
            
 	</div>

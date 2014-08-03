@@ -25,26 +25,36 @@
 					</span>
 				</h3>
 				<h4>{{location}}</h4>
-				<h5> Due {{timeAgo deadline}}</h5>
-				<h5>Deadline: {{formatDate deadline}}</h5>		  	
+				
+				<span class="deadline-medium">Deadline: {{formatDate deadline}}</span><span class="due-date"> Due {{timeAgo deadline}}</span><br>		  	
 					<span>Category: {{category}}</span><br> 
 					<span>{{{makeTagLinks tags}}}</span><br>
-					<span>Additional Info: {{additionalInfo}}</span><br>
-					<a href="{{pathFor 'opportunityPage'}}">
-							{{pluralize commentsCount "comment"}} 
-						</a>
-				<br>
+					<span>Additional Info: {{additionalInfo}}</span>
+
+					<div>
+					{{#if isLoggedIn}}
+						
+							<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watch {{watchClassLink}}">
+								<span class="{{watchClass}}">{{watches}} 
+								 	<span class="glyphicon glyphicon-eye-open">  </span>
+								</span>
+							</a>		
+					
+					{{/if}}
+					
+					<a href="{{pathFor 'opportunityPage'}}" class="watch">
+				    <span class="badge badge-warning">{{commentsCount}} 
+				    	 <span class="glyphicon glyphicon-comment">  </span></span>
+				    </a>
+				    	
+				</div>
 			</div>
 			<div class="oppcolumn2">
 				<div>		      	
-					<span class="badge badge-success">{{watches}}</span> watching
+					<!--<span class="badge badge-success">{{watches}}</span> watching-->
+					
 				</div>
-				{{#if isLoggedIn}}
-				<br>
-				<div>
-					<a href="#" class="watch btn {{watchClass}}">Watch</a>		
-				</div>
-				{{/if}}
+				
 					
 			</div>
 									  
