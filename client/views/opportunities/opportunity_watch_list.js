@@ -3,7 +3,7 @@ Template.opportunityWatchList.helpers({
 	getAssignedScripts: function() {
 
 		console.log("getAssignedScripts oppid = " + this._id);
-		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id});
+		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}, {sort: ["deadline", "asc"]});
 	},
 	hasAssignedScripts: function() {
 

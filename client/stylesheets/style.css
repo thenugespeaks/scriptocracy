@@ -394,6 +394,11 @@ input[type=text], input[type=password], input[type=email] {
 	color: grey;
 }
 
+.badge-watch-unwatch {
+	color: white;
+	background-color: grey
+}
+
 /******* tag select styles *********/
 .vis-hidden {
 	border: 0;
@@ -441,6 +446,12 @@ label {
 a.disabled {
    pointer-events: none;
    cursor: default;
+}
+
+.html-editor {
+
+	border-color: black;
+	border: 1px;
 }
 
 

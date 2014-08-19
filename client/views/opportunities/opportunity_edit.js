@@ -43,6 +43,19 @@ Template.opportunityEdit.helpers({
 	},
 	getTags: function(){
 		return Tags.find({},{sort: ["tagName", "asc"]});
+	},
+	loadTinyMCE: function(){
+		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
+		  .done(function( script, textStatus ) {
+		  	tinymce.init({
+				    selector: "textarea"
+				 });
+		  	console.log("getscript done");
+		    console.log( textStatus );
+		  })
+		  .fail(function( jqxhr, settings, exception ) {
+		    console.log("getscript failed");
+		});
 	}
 	
 });
@@ -96,6 +109,18 @@ Template.opportunityEdit.events({
 			Opportunities.remove(currentOppId);
 			Router.go('opportunitiesList');
 		}
+	},
+	'click .add-tag': function(e) {
+		e.preventDefault();
+		var tagName = $('input:text[name=add-tag]').val();
+		console.log('tagName to add = ' + tagName);
+
+		Tags.insert({
+		tagName: tagName,
+		isAdmin: 1
+	});
+			
+	
 	},
 	'click .label-tags': function(e) {
 

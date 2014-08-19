@@ -1,4 +1,7 @@
 <template name="opportunityEdit">
+
+
+
 	<form class="main">
 		<div class="row-fluid">
 		
@@ -99,6 +102,11 @@
 
 		<div class="control-group">
 			<label class="control-label" for="tags">Tags (select below)</label>
+			{{#if isUserAdmin}}
+			<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+				<a class="btn btn-default add-tag" href="#">Add</a>
+			</span>
+			{{/if}}
 				
 				<div class="controls">
 					<fieldset>
@@ -114,7 +122,8 @@
 			<div class="control-group">
 				<label class="control-label" for="message">Description</label>
 					<div class="controls">
-						<textarea name="message" type="text" rows="10" value="{{message}}">{{message}}</textarea>
+						{{loadTinyMCE}}
+						{{>tinyMCE}}
 					</div>
 			</div>
 					

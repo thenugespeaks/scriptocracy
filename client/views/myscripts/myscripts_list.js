@@ -11,7 +11,7 @@ Template.myscriptsList.helpers({
 			//console.log("userid = " + Meteor.userId());
 
 			console.log("oppwatchlist count = " + Opportunities.find({watchers: {userId: Meteor.userId()}}).count());
-			return Opportunities.find({watchers: {userId: Meteor.userId()}});
+			return Opportunities.find({watchers: {userId: Meteor.userId()}}, {sort: ["deadline", "asc"]});
 
 	},
 	getScriptList: function(){

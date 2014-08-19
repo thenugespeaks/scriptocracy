@@ -96,20 +96,36 @@ Meteor.methods({
 	    });
 	},
 
-	watchOpp: function(oppId){
+	watchOpp: function(oppId, mode){
 		var user = Meteor.user();
-		console.log("inside watchOpp: " + oppId);
+		console.log("inside watchOpp: " + oppId + " mode: " + mode);
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to watch this opportunity");
 		
-		Opportunities.update({
-	      _id: oppId, 
-	      watchers: {$ne: {userId: user._id}}
-	    }, {
-	      $addToSet: {watchers: {userId: user._id}},
-	      $inc: {watches: 1}
-	    });
+			if (mode.match('alreadyWatching'))
+			{
+				console.log("unwatching opportunity");
+				Opportunities.update({
+			      _id: oppId, 
+			      watchers: {userId: user._id}
+			    }, {
+			      $pull: {watchers: {userId: user._id}},
+			      $inc: {watches: -1}
+			    });
+
+			}
+			else {
+				Opportunities.update({
+			      _id: oppId, 
+			      watchers: {$ne: {userId: user._id}}
+			    }, {
+			      $addToSet: {watchers: {userId: user._id}},
+			      $inc: {watches: 1}
+			    });
+
+			}
+		
 	},
 	deleteWatcherFromOpportunity: function(hddnOppScriptID){
 		var user = Meteor.user();

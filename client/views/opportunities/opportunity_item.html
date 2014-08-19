@@ -24,7 +24,7 @@
 						{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
 					</span>
 				</h3>
-				<h4>{{location}}</h4>
+				<span class="deadline-medium">{{location}}</span><br>
 				
 				<span class="deadline-medium">Deadline: {{formatDate deadline}}</span><span class="due-date"> Due {{timeAgo deadline}}</span><br>		  	
 					<span>Category: {{category}}</span><br> 
@@ -34,25 +34,30 @@
 					<div>
 					{{#if isLoggedIn}}
 						
-							<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watch {{watchClassLink}}">
-								<span class="{{watchClass}}">{{watches}} 
-								 	<span class="glyphicon glyphicon-eye-open">  </span>
+							<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
+								<span class="{{watchClass}}"> {{watches}}
+								 	<span class="glyphicon glyphicon-eye-open"> </span>
+								 	
 								</span>
 							</a>		
 					
 					{{/if}}
 					
 					<a href="{{pathFor 'opportunityPage'}}" class="watch">
-				    <span class="badge badge-warning">{{commentsCount}} 
-				    	 <span class="glyphicon glyphicon-comment">  </span></span>
+				    <span class="badge badge-warning"> {{commentsCount}}
+				    	 <span class="glyphicon glyphicon-comment">  </span>
+
+				    	</span>
 				    </a>
+				    
 				    	
 				</div>
+
 			</div>
 			<div class="oppcolumn2">
 				<div>		      	
 					<!--<span class="badge badge-success">{{watches}}</span> watching-->
-					
+				
 				</div>
 				
 					

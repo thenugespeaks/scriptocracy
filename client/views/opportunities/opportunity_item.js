@@ -42,10 +42,10 @@ Template.opportunityItem.helpers({
 		//if (userId && !_.include(this.watchers.userId, userId)) {
 		if (alreadyWatching > 0) {
 			//return 'disabled';
-			return 'badge badge-success disabled';
+			return 'badge badge-success alreadyWatching';
 		} else {
 			//return 'btn -primary watchable';
-			return 'badge-watch-enabled watchable';
+			return 'badge badge-watch-unwatch';
 		}
 
 	},
@@ -56,10 +56,10 @@ Template.opportunityItem.helpers({
 		//if (userId && !_.include(this.watchers.userId, userId)) {
 		if (alreadyWatching > 0) {
 			//return 'disabled';
-			return 'disabled';
+			return 'watching';
 		} else {
-			return 'btn -primary watchable';
-			//return '';
+			//return 'btn -primary watchable';
+			return 'watching';
 		}
 
 	}
@@ -99,7 +99,9 @@ Template.opportunityItem.rendered = function(){
 Template.opportunityItem.events({
 	'click .watchable': function(e) {
 		e.preventDefault();
-		Meteor.call('watchOpp', this._id);
+		var mode = $(e.target).attr("class");
+		console.log("watchable click: " + mode);
+		Meteor.call('watchOpp', this._id, mode);
 		return true;
 	},
 	'click .search-tags': function(e) {
