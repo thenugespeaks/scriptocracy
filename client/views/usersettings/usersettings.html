@@ -1,0 +1,29 @@
+<template name="usersettings">
+
+
+  <div class="row-fluid">
+
+    <div class="span3">
+      {{>userSettingSideMenu}}
+    </div>
+
+    <div class="span6">
+      <div class="well">
+        <div class="posts">
+          <h2>Manage your user settings</h2>
+
+          {{#if isLoggedIn}}
+
+            <p>User settings admin</p>
+
+          {{else}}
+            <p>You need to log in to update your user settings</p>
+
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</template>

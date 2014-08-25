@@ -4,6 +4,7 @@ Template.opportunitySubmit.helpers({
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
 	loadTinyMCE: function(){
+		
 		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
 		  .done(function( script, textStatus ) {
 		  	tinymce.init({
@@ -15,6 +16,7 @@ Template.opportunitySubmit.helpers({
 		  .fail(function( jqxhr, settings, exception ) {
 		    console.log("getscript failed");
 		});
+
 	}
 });
 

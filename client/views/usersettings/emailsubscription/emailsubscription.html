@@ -1,0 +1,38 @@
+<template name="emailsubscription">
+
+
+  <div class="row-fluid">
+
+    <div class="span3">
+      {{>userSettingSideMenu}}
+    </div>
+
+    <div class="span6">
+      <div class="well">
+        <div class="posts">
+          <h2>Manage your email subscriptions</h2>
+
+          {{#if isLoggedIn}}
+
+            <br>
+            <h4>Send me deadline email reminders:</h4>
+            {{isChecked}}
+              <div class="onoffswitch">
+                  <input type="checkbox" name="onoffemail" class="onoffswitch-checkbox onoffemail" id="myonoffswitch">
+                <label class="onoffswitch-label" for="myonoffswitch">
+                    <span class="onoffswitch-inner"></span>
+                    <span class="onoffswitch-switch"></span>
+                </label>
+              </div>
+
+          {{else}}
+            <p>You need to log in to update your email settings</p>
+
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</template>

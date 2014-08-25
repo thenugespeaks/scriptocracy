@@ -1,7 +1,7 @@
 <template name="header">
 
 	<header class="navbar">
-		
+
 		<link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css" rel="stylesheet">
 
 			<div class="navbar-inner">
@@ -63,7 +63,7 @@
 									<a href="{{pathFor 'writingQuoteSubmit'}}">Submit Quote</a>
 								</li>
 								{{/if}}
-							
+
 							</ul>
 						</li>
 
@@ -84,12 +84,17 @@
 							<a href="{{pathFor 'help'}}">Help and Support</a>
 						</li>
 
-						{{#if currentUser}}						
+						{{#if currentUser}}
 							<li class="dropdown">
 								{{> notifications}}
 							</li>
+
+							<li>
+								<a href="{{pathFor 'usersettings'}}">User Settings</a>
+							</li>
+
 						{{/if}}
-						
+
 					</ul>
 					<ul class="nav pull-right">
 						<li>{{>loginButtons}}</li>
