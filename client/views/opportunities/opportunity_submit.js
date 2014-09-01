@@ -4,7 +4,7 @@ Template.opportunitySubmit.helpers({
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
 	loadTinyMCE: function(){
-		
+
 		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
 		  .done(function( script, textStatus ) {
 		  	tinymce.init({
@@ -29,7 +29,7 @@ Template.opportunitySubmit.events({
 		console.log("tags = " + checkedTags);
 
 		var opportunity = {
-			url: $(e.target).find('[name=url]').val(), 
+			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			message: $(e.target).find('[name=message]').val(),
 			//message: $('#message').html(),
@@ -39,11 +39,11 @@ Template.opportunitySubmit.events({
 			additionalInfo: $(e.target).find('[name=additional-info]').val(),
 			tags: checkedTags
 		}
-		
+
 		//console.log("opp message = " + message);
 
 		//function call to collections/opportunities.js
-		Meteor.call('opportunity', opportunity, 
+		Meteor.call('opportunity', opportunity,
 			function(error, id) {
 				if (error) {
 					//display error to user
@@ -66,18 +66,28 @@ Template.opportunitySubmit.events({
 		//alert("noteIDs = " + noteIDs);
 
 		},
+		'click .add-tag': function(e) {
+			e.preventDefault();
+			var tagName = $('input:text[name=add-tag]').val();
+			console.log('tagName to add = ' + tagName);
+
+			Tags.insert({
+			tagName: tagName,
+			isAdmin: 1
+		});
+
+
+		},
 	'click .label-tags': function(e) {
 
-		
+
 		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log('checked tags: ' + checkedTags);
 
 
 		 $(e.target).find('[name=tags]').each(function () {
        var sThisVal = (this.checked ? $(this).val() : "");
-       
+
   		});
 	}
 });
-
-

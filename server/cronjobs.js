@@ -1,6 +1,7 @@
 Meteor.startup(function () {
         // my code here
-        process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
+        //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
+        process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:Sl{/]1hyaOEr@smtp.mailgun.org:587';
         Meteor.call('weeklyUserReport');
         Meteor.call('dailyUserReport');
     });
@@ -8,22 +9,24 @@ Meteor.startup(function () {
 
 var MyWeeklyCron = new Cron(); //defaults to 1 minute
 
-MyWeeklyCron.addJob(10080, function() { 
+MyWeeklyCron.addJob(10080, function() {
     console.log('********* WAKING UP AND CALLING WEEKLY REPORTS ****************');
-    
-    process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
-    
+
+    //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
+    process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:Sl{/]1hyaOEr@smtp.mailgun.org:587';
+
     Meteor.call('weeklyUserReport');
 
   });
 
 var MyDailyCron = new Cron(); //defaults to 1 minute
 
-MyDailyCron.addJob(1440, function() { 
+MyDailyCron.addJob(1440, function() {
     console.log('********* WAKING UP AND CALLING DAILY REPORTS ****************');
-    
-    process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
-    
+
+    //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
+    process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:Sl{/]1hyaOEr@smtp.mailgun.org:587';
+
     Meteor.call('dailyUserReport');
 
   });
@@ -55,7 +58,7 @@ var recur = function() {
     //var ran = 300;
     var ran = 86400; //24 hours
 
-    
+
     console.log('schedule tick. current time = ' + ts + 'I will get called again in ' + ran + ' second(s)');
 
   	process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:dnguyen@smtp.mailgun.org:587';
@@ -75,4 +78,3 @@ var recur = function() {
   recur();
 
 */
-

@@ -4,7 +4,7 @@
 
 	<form class="main">
 	<div class="row-fluid">
-		
+
 			<div class="span2">
 			</div>
 			<div class="span4">
@@ -21,19 +21,19 @@
 							<select name="opp-category" id="opp-category">
 								<option value="Playwriting">Playwriting </option>
 								<option value="Screenwriting">Screenwriting</option>
-								<option value="Television">Television</option>					
+								<option value="Television">Television</option>
 							</select>
-							
+
 						</div>
 				</div>
 
-				
+
 
 				<div class="control-group">
 					<label class="control-label" for="opp-location">Location</label>
 						<div class="controls">
 							{{>locationDropdown}}
-							
+
 						</div>
 				</div>
 
@@ -43,7 +43,7 @@
 							<!--
 							<input name="deadline" type="text" value="" placeholder="Deadline" />
 						-->
-							
+
 							<div class="input-append date datepicker no-padding" data-date-format="mm/dd/yyyy">
 							    <input class="input" size="16" type="text" name="deadline"><span class="add-on" style="height: 30px;"><i class="icon-th"></i></span>
 							</div>
@@ -95,25 +95,29 @@
 
 				<div class="control-group">
 					<label class="control-label" for="tags">Tags (select below)</label>
-						
+						{{#if isUserAdmin}}
+						<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+							<a class="btn btn-default add-tag" href="#">Add</a>
+						</span>
+						{{/if}}
 						<div class="controls">
 							<fieldset>
 								{{#each getTags}}
 		                            {{>tags}}
-		                        {{/each}} 
+		                        {{/each}}
 	                    	</fieldset>
 						</div>
 				</div>
 
 				<div class="control-group">
 				<label class="control-label" for="message">Description</label>
-					
+
 					<div class="controls">
 						{{loadTinyMCE}}
-						{{>tinyMCE}}				
+						{{>tinyMCE}}
 					</div>
 
-					
+
 					<!--
 					<input type="hidden" name="hdnMessage" id="hdnMessage"/>
 
@@ -131,9 +135,9 @@
 			</div>
 
 
-			</div>	
+			</div>
 
-		
+
 		</div>
 	</form>
 </template>
