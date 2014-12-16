@@ -12,7 +12,7 @@ Template.opportunityItem.helpers({
 		var strLink = "";
 
 
-		if (tags != null) 
+		if (tags != null)
 		{
 			if (tags.length > 0)
 			{
@@ -32,7 +32,7 @@ Template.opportunityItem.helpers({
 			}
 		}
 		return strLink;
-	
+
 
 	},
 	watchClass: function() {
@@ -63,7 +63,7 @@ Template.opportunityItem.helpers({
 		}
 
 	}
-	
+
 });
 
 Template.opportunityItem.rendered = function(){
@@ -93,7 +93,7 @@ Template.opportunityItem.rendered = function(){
     // bring element back to its new original position
     $this.css("top",  "0px").removeClass("invisible");
   });
-  return true; 
+  return true;
 };
 
 Template.opportunityItem.events({
@@ -102,6 +102,13 @@ Template.opportunityItem.events({
 		var mode = $(e.target).attr("class");
 		console.log("watchable click: " + mode);
 		Meteor.call('watchOpp', this._id, mode);
+		return true;
+	},
+	'click .blacklist': function(e) {
+		e.preventDefault();
+		var mode = $(e.target).attr("class");
+		console.log("blacklist click: " + mode);
+		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);
 		return true;
 	},
 	'click .search-tags': function(e) {

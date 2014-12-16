@@ -28,12 +28,16 @@ Template.opportunitySubmit.events({
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log("tags = " + checkedTags);
 
+		//format deadline date
+		var deadline = $(e.target).find('[name=deadline]').val();
+		deadline = new Date(deadline);
+
 		var opportunity = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			message: $(e.target).find('[name=message]').val(),
 			//message: $('#message').html(),
-			deadline: $(e.target).find('[name=deadline]').val(),
+			deadline: deadline,
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
 			additionalInfo: $(e.target).find('[name=additional-info]').val(),

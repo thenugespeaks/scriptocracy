@@ -1,6 +1,6 @@
 <template name="opportunityItem">
-	
-	<div class="post">		
+
+	<div class="post">
 		<div class="post-content">
 			<div class="oppcolumn1">
 				<h3>
@@ -10,13 +10,23 @@
 						<span class="glyphicon glyphicon-globe"></span>
 					{{/if}}
 
-					<span>Posted {{timeAgo submitted}}</span> 
+					<span>Posted {{timeAgo submitted}}</span>
+					{{#if isLoggedIn}}
+
+							<div style="position: absolute; right: 0; top: 0; padding: 4px;">
+								<a href="#" data-toggle="tooltip" title="click to remove this opportunity" class="blacklist">
+										<span class="glyphicon glyphicon-remove"> </span>
+								</a>
+							</div>
+
+					{{/if}}
+
 					<br>
 					<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-					<span><a href="{{url}}" target="_blank">{{domain}}</a> 
+					<span><a href="{{url}}" target="_blank">{{domain}}</a>
 						<!-- debug values
 						<br>current User Id = {{getUserId}}
-						<br>Opp User Id = {{userId}} 
+						<br>Opp User Id = {{userId}}
 						<br>isCreatedByAdmin = {{createdByAdmin}}
 						-->
 						</span>
@@ -25,49 +35,49 @@
 					</span>
 				</h3>
 				<span class="deadline-medium">{{location}}</span><br>
-				
-				<span class="deadline-medium">Deadline: {{formatDate deadline}}</span><span class="due-date"> Due {{timeAgo deadline}}</span><br>		  	
-					<span>Category: {{category}}</span><br> 
+
+				<span class="deadline-medium">Deadline: {{formatDate deadline}}</span><span class="due-date"> Due {{timeAgo deadline}}</span><br>
+					<span>Category: {{category}}</span><br>
 					<span>{{{makeTagLinks tags}}}</span><br>
 					<span>Additional Info: {{additionalInfo}}</span>
 
 					<div>
 					{{#if isLoggedIn}}
-						
+
 							<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
 								<span class="{{watchClass}}"> {{watches}}
 								 	<span class="glyphicon glyphicon-eye-open"> </span>
-								 	
+
 								</span>
-							</a>		
-					
+							</a>
+
 					{{/if}}
-					
+
 					<a href="{{pathFor 'opportunityPage'}}" class="watch">
 				    <span class="badge badge-warning"> {{commentsCount}}
 				    	 <span class="glyphicon glyphicon-comment">  </span>
 
 				    	</span>
 				    </a>
-				    
-				    	
+
+
 				</div>
 
 			</div>
 			<div class="oppcolumn2">
-				<div>		      	
+				<div>
 					<!--<span class="badge badge-success">{{watches}}</span> watching-->
-				
+
 				</div>
-				
-					
+
+
 			</div>
-									  
+
 		</div>
 
-		
+
 
 		<!--<a href="{{pathFor 'opportunityPage'}}" class="discuss btn">Discuss</a>-->
 	</div>
-	
+
 </template>

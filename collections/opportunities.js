@@ -12,6 +12,7 @@ Opportunities.deny({
 	}
 });
 
+
 Meteor.methods({
 	opportunity: function(oppAttributes) {
 		//debugger;
@@ -26,18 +27,12 @@ Meteor.methods({
 		if (!oppAttributes.title)
 			throw new Meteor.Error(422, "Please fill in a headline");
 
-		//check that there are no previous posts with the same link
-		if (oppAttributes.url && oppWithSameLink) {
-			throw new Meteor.Error(302, 
-				"This link has already been posted", 
-				oppWithSameLink._id);
-		}
 
 		var createdByAdmin = '0';
 
 		if (Meteor.user())
 		{
-			
+
 			var userEmail = Meteor.user().emails[0].address;
 
 			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
@@ -60,7 +55,7 @@ Meteor.methods({
 			submitted: new Date(),
 			commentsCount: 0,
 			tags: oppAttributes.tags,
-			upvoters: [], 
+			upvoters: [],
 			votes: 0,
 			watchers: [],
 			watches: 0
@@ -80,15 +75,15 @@ Meteor.methods({
 		var oppId = Opportunities.insert(opportunity);
 		return oppId;
 	},
-	
+
 	upvoteOpp: function(oppId){
 		var user = Meteor.user();
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to upvote");
-		
+
 		Opportunities.update({
-	      _id: oppId, 
+	      _id: oppId,
 	      upvoters: {$ne: user._id}
 	    }, {
 	      $addToSet: {upvoters: user._id},
@@ -102,12 +97,12 @@ Meteor.methods({
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to watch this opportunity");
-		
+
 			if (mode.match('alreadyWatching'))
 			{
 				console.log("unwatching opportunity");
 				Opportunities.update({
-			      _id: oppId, 
+			      _id: oppId,
 			      watchers: {userId: user._id}
 			    }, {
 			      $pull: {watchers: {userId: user._id}},
@@ -117,7 +112,7 @@ Meteor.methods({
 			}
 			else {
 				Opportunities.update({
-			      _id: oppId, 
+			      _id: oppId,
 			      watchers: {$ne: {userId: user._id}}
 			    }, {
 			      $addToSet: {watchers: {userId: user._id}},
@@ -125,7 +120,7 @@ Meteor.methods({
 			    });
 
 			}
-		
+
 	},
 	deleteWatcherFromOpportunity: function(hddnOppScriptID){
 		var user = Meteor.user();
@@ -133,7 +128,7 @@ Meteor.methods({
 		var oppID = params[0];
 		var myScriptId = params[1];
 		//now we remove the watcher from the opportunity and decrement the watch count.
-	 
+
 	console.log("unassigning opportunity");
 	Opportunities.update({_id: oppID}, {$inc: {watches: -1}});
 	Opportunities.update({_id: oppID}, {$pull: {watchers: { userId: Meteor.userId()}}});

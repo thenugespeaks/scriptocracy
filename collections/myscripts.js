@@ -28,8 +28,8 @@ Meteor.methods({
 
 		//check that there are no previous posts with the same link
 		if (myScriptAttributes.title && scriptWithSameTitle) {
-			throw new Meteor.Error(302, 
-				"This script has already been added", 
+			throw new Meteor.Error(302,
+				"This script has already been added",
 				scriptWithSameTitle._id);
 		}
 
@@ -42,7 +42,7 @@ Meteor.methods({
 			details: myScriptAttributes.details,
 			dateCreated: new Date().getTime(),
 			opportunities: []
-			
+
 		});
 
 		//wait for 5 seconds
@@ -71,19 +71,19 @@ Meteor.methods({
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
-		
+
 
 	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
 	    MyScripts.update({_id: myScriptId},{
-	    	$addToSet: {opportunities: 
-	    					{ oppID: oppId, 
-	    					  oppStatus: 'Watching', 
-	    					  dateStarted: new Date(), 
+	    	$addToSet: {opportunities:
+	    					{ oppID: oppId,
+	    					  oppStatus: 'Watching',
+	    					  dateStarted: new Date(),
 	    					  notes: ''
 	    					}
 	    				}
 	    			});
-	    
+
 	},
 	changeStatus: function(scriptOppIDs, statusText){
 		var user = Meteor.user();
@@ -96,13 +96,13 @@ Meteor.methods({
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
-		
+
 
 	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
 	    /*
 	    MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
-	    	$set: {opportunities: 
-	    					{  
+	    	$set: {opportunities:
+	    					{
 	    					  oppStatus: statusText
 	    					}
 	    				}
@@ -110,24 +110,24 @@ Meteor.methods({
 */
 		MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
 	    	$set: { 'opportunities.$.oppStatus': statusText.replace('\n', '') }
-	    			});  		
+	    			});
 	},
 	deleteOpportunityFromScript: function(hddnOppScriptID){
 		var user = Meteor.user();
 		var params = hddnOppScriptID.split('-');
 		var oppID = params[0];
 		var myScriptId = params[1];
-	
+
 
 		console.log("inside deleteOpportunityFromScript: myScriptId = " + myScriptId + " | oppID = " + oppID);
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
-		
-	//remove this opportunity from script list		
+
+	//remove this opportunity from script list
 	 MyScripts.update({_id: myScriptId}, {$pull: {opportunities: {oppID: oppID}}}, false, false);
 
-	 
+
 	},
 	submissionNotes: function(notesAttributes) {
 

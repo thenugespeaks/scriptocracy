@@ -18,9 +18,9 @@ Template.dashboard.helpers({
 		if (numScripts > 0)
 		{
 			return true;
-		} 
+		}
 		else return false;
-		
+
 	},
 	getScriptCount: function() {
 		return MyScripts.find({ userId: Meteor.userId()}).count();
@@ -31,7 +31,7 @@ Template.dashboard.helpers({
 	getSuggestedOpportunities: function(oppCategory) {
 		console.log("oppCategory = " + oppCategory);
 		return Opportunities.find({category: oppCategory, _id: {$ne: this._id}}, {limit: 5});
-		
+
 	},
 	getUpcomingOpps: function() {
 		return Opportunities.find({watchers: {userId: Meteor.userId()}, deadline: {"$gt": new Date()}}, {sort: [["deadline", "asc"]]});
@@ -42,7 +42,7 @@ Template.dashboard.helpers({
 		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	},
 	getNewWeeklyOpps: function() {
-		
+
 		var d = new Date();
 		d.setDate(d.getDate()-7);
 		var d2 = new Date();
@@ -55,7 +55,7 @@ Template.dashboard.helpers({
 
 	},
 	getActiveOppsCount: function() {
-		
+
 		var d = new Date();
 		d.setDate(d.getDate()-2);
 
@@ -69,6 +69,8 @@ Template.dashboard.helpers({
 
 		console.log("randomIndex = " + randomIndex);
 		console.log("quote count = " + WritingQuotes.find({randomIndex: randomIndex}).count());
+
+		//throw new Meteor.Error(401, "What's up?");
 
 		return WritingQuotes.find({randomIndex: randomIndex});
 	},
@@ -95,7 +97,7 @@ Template.dashboard.helpers({
 	getSentStatuses: function(oppStatus, oppID) {
 
 		console.log("getSentStatuses: " + oppStatus + '-' + oppID);
-		if (oppStatus == 'Sent') 
+		if (oppStatus == 'Sent')
 		{
 			return Opportunities.findOne({_id: oppID});
 		}

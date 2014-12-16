@@ -4,6 +4,52 @@ Template.opportunitiesList.helpers({
 		console.log("category = " + category);
 		return this.opportunities.map(function(opportunities, index, cursor) {
 			opportunities._rank = index;
+
+			//iterate through and remove opps based on blacklist
+			var myArr = new Array();
+			var strBlackList = "";
+
+    //var item;
+    var items = Meteor.users.find({_id : Meteor.userId() },{'oppBlacklist': true,'_id':0});
+
+
+console.log("items count = " + items.count());
+
+
+		items.forEach(function(item) {
+
+			item = items.next();
+
+			strBlackList = item.oppBlacklist;
+
+			console.log("strBlackList = " + strBlackList);
+
+			//print(strBlackList.toString());
+			strBlackList = strBlackList.toString();
+
+			myArr = strBlackList.split(",");
+
+
+		});
+
+
+/*
+		while(items.hasNext()) {
+
+		   item = items.next();
+
+		    strBlackList = item.oppBlacklist;
+		    //print(strBlackList.toString());
+		    strBlackList = strBlackList.toString();
+
+		    myArr = strBlackList.split(",");
+
+		}
+		*/
+
+  return opportunities.find({ $and: [{_id: {$nin: myArr}}, { deadline: {$gte: d}},{ $or: [{userId: Meteor.userId() }, {createdByAdmin: '1'}]}]}, {sort: ["deadline", "desc"]});
+
+
 			return opportunities;
 		});
 	},
@@ -13,7 +59,8 @@ Template.opportunitiesList.helpers({
 	},
 	oppListOppWatchList: function(){
 			//alert("userid = " + Meteor.userId());
-			return Opportunities.find({watchers: {userId: Meteor.userId()}},{sort: ["deadline", "desc"]});
+			//return Opportunities.find({watchers: {userId: Meteor.userId()}},{sort: ["deadline", "desc"]});
+			return Opportunities.find({'watchers.userId' : Meteor.userId()},{title: 1, deadline: 1}, {sort: {deadline: 1}});
 
 	},
 	oppSearch: function(filterParm){
@@ -38,7 +85,7 @@ Template.opportunitiesList.helpers({
 		var opportunities =  Opportunities.find({ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]});
 		var taVals = '';
 
-		opportunities.forEach(function (opp) 
+		opportunities.forEach(function (opp)
   		{
   			taVals = taVals + '"' + opp.title + '",';
   		});
@@ -109,7 +156,7 @@ Template.opportunitiesList.helpers({
 		//console.log('taVals = ' + taVals);
 		return taVals;
 	}
-	
+
 });
 
 Template.opportunitiesList.events({
@@ -133,7 +180,7 @@ Template.opportunitiesList.events({
 		//var oppNote = $('.input-large').val();
 		//var noteIDs = $('input[name=hdnNoteIDs]').attr('value');
 		//var noteIDs = e.currentTarget.id;
-	
+
 		//var notesAttributes = noteIDs + "-" + oppNote;
 		//alert('.editable-click');
 
