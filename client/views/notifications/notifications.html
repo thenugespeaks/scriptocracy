@@ -11,20 +11,12 @@
 		<ul class="notification dropdown-menu">
 			{{#if notificationCount}}
 				{{#each notifications}}
-					{{> notification}}
+					<li>
+						{{{notificationOpportunityPath}}}
+					</li>
 				{{/each}}
 			{{else}}
 				<li><span>No Notifications</span></li>
 			{{/if}}
 		</ul>
 	</template>
-
-		<template name="notification">
-			<li>
-				<a href="{{notificationPostPath}}">
-					<strong>{{commenterName}}</strong> commented on your post
-				</a>
-			</li>
-		</template>
-
-			

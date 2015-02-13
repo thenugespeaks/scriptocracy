@@ -31,6 +31,24 @@ Meteor.methods({
 		//now create a notification informing the user there's a new comment
 		createCommentNotification(comment);
 
+		var user = Meteor.user();
+		var htmlBody = '<h2>New comment for opportunity: ' + post.title + '</h2><h3>' + user.emails[0].address;
+		htmlBody = htmlBody + 'wrote:</h3><i>&quot;' + comment.body + '&quot;</i><hr>';
+		htmlBody = htmlBody + '<small>' + moment(new Date()).format('MM-DD-YYYY, h:mm:ss a') + '</small>';
+
+
+		//email comment to user
+		Email.send({
+			to: post.author,
+			from: 'postmaster@scriptocracy.net',
+			subject: 'You have a new comment on your post: ' + post.title,
+			text: '',
+			html: htmlBody
+		});
+
+		console.log("comment email sent! " + htmlBody);
+
+
 		return comment._id;
 	}
 
