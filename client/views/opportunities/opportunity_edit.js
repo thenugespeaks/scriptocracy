@@ -8,48 +8,49 @@ Template.opportunityEdit.helpers({
 		});
 
 	},
-	preselectOppLocation: function(location){	
+	preselectOppLocation: function(location){
 
 	 	//preselect dropdowns
 		Meteor.defer(function() {
 			$("#opp-location").val(location);
 			console.log("preselectOppLocation: " + $("#opp-location option").length);
 
-			});		
+			});
 	},
-	preCheckTags: function(tags){	
+	preCheckTags: function(tags){
 
 	 	console.log("preCheckTags: " + tags);
 
-	 	
+
 		Meteor.defer(function() {
-			
-			if (tags != null) 
+
+			if (tags != null)
 			{
 				if (tags.length > 0)
 				{
 					var arrTags = tags.toString().split(",");
-					
+
 					for (var i in arrTags) {
 						var tagId = Tags.findOne({tagName: arrTags[i]},{_id: 1});
 						console.log("setting tag id " + tagId['_id'] + "-"+arrTags[i]);
-						$('#' + tagId['_id']).prop('checked', true);		
+						$('#' + tagId['_id']).prop('checked', true);
 					}
-				} 
+				}
 			}
 
-		});		
-		
+		});
+
 	},
 	getTags: function(){
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
 	loadTinyMCE: function(){
-		
+
 		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
 		  .done(function( script, textStatus ) {
 		  	tinymce.init({
-				    selector: "textarea"
+				    selector: "textarea",
+						plugins: "link"
 				 });
 		  	console.log("getscript done");
 		    console.log( textStatus );
@@ -59,7 +60,7 @@ Template.opportunityEdit.helpers({
 		});
 
 	}
-	
+
 });
 
 
@@ -87,7 +88,7 @@ Template.opportunityEdit.events({
 			location: $(e.target).find('[name=opp-location]').val(),
 			additionalInfo: $(e.target).find('[name=additional-info]').val(),
 			tags: checkedTags
-			
+
 		}
 
 
@@ -109,7 +110,7 @@ Template.opportunityEdit.events({
 		if (confirm("Delete this opportunity?")) {
 			var currentOppId = this._id;
 			Opportunities.remove(currentOppId);
-			Router.go('opportunitiesList');
+			Router.go('oppsIndex');
 		}
 	},
 	'click .add-tag': function(e) {
@@ -121,20 +122,58 @@ Template.opportunityEdit.events({
 		tagName: tagName,
 		isAdmin: 1
 	});
-			
-	
+
+	},
+	'change #url': function(e) {
+		e.preventDefault();
+		var url = $('input:text[name=url]').val();
+		console.log('url=' + url);
+		Meteor.call('scrapeWebsite', url, function(error, results){
+
+			if (error) {
+				console.log("error: " + error);
+
+			} else if (results.statusCode == 200){
+				//console.log(results.content);
+
+				tinyMCE.activeEditor.settings.document_base_url = url;
+				tinyMCE.activeEditor.baseURI = url;
+
+				//var cleanHTML = CleanHTML(url, results.content);
+				var cleanHTML = results.content;
+				tinyMCE.activeEditor.setContent(cleanHTML);
+
+				//don't set title on edit
+				/*
+				var xmlString = cleanHTML;
+				parser = new DOMParser();
+				doc = parser.parseFromString(xmlString, "text/html");
+				var title = doc.getElementsByTagName('title');
+
+				if (title.length > 0) {
+
+					$('input[name=title]').val(title[0].innerText.trim());
+
+				}
+				*/
+
+			}
+
+			//var content = JSON.parse(results.data);
+
+		});
+
 	},
 	'click .label-tags': function(e) {
 
-		
+
 		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log('checked tags: ' + checkedTags);
 
 
 		 $(e.target).find('[name=tags]').each(function () {
        var sThisVal = (this.checked ? $(this).val() : "");
-       
+
   		});
 	}
 });
-

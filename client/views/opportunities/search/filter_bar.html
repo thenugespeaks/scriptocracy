@@ -1,16 +1,16 @@
 <template name="filterBar">
 
-  <div class="well"> 
-      Filter by: 
-      <a href="{{pathFor 'newOpportunities'}}">All</a> | 
-      <a href="{{pathFor 'screenOpportunities'}}">Screenwriting</a> | 
-      <a href="{{pathFor 'tvOpportunities'}}">Television</a> | 
-      <a href="{{pathFor 'playOpportunities'}}">Playwriting</a> 
+  <div class="well">
+      Filter by:
+      <a href="{{pathFor 'oppsIndex'}}">All</a> |
+      <a href="#" class="search-category">Screenwriting</a> |
+      <a href="#" class="search-category">Television</a> |
+      <a href="#" class="search-category">Playwriting</a>
 
-      <div>Tags: 
+      <div>Tags:
           {{#each getTags}}
-               <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a> |
-          {{/each}} 
+               <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a>
+          {{/each}}
       </div>
 
 <!--
@@ -114,9 +114,9 @@ $(function(){
       <script>
       $(function(){
           $('#select-location').editable({
-              value: 2, 
+              value: 2,
               url: '/search/New York',
-              showbuttons: false,  
+              showbuttons: false,
               source: [
                     {value: 'New York', text: 'New York'},
                     {value: 'California', text: 'California'},
@@ -127,12 +127,12 @@ $(function(){
       </script>
 -->
 
-      
+
       <!--<span class="searchLocationDropdown">{{>locationDropdown}}</span>-->
 
-      
+
   </div>
-  
+
 
 
 </template>

@@ -1,3 +1,13 @@
+Meteor.startup(function () {
+
+	console.log('startup');
+	if (!(Meteor.loggingIn() || Meteor.user())) {
+
+		Router.go('usersLogin');
+	}
+
+});
+
 Template.dashboard.helpers({
 	comments: function() {
 		return Comments.find({postId: this._id});

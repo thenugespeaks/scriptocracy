@@ -1,9 +1,26 @@
 <template name="comment">
-	<li>
-		<h4>
-			&ldquo;{{body}}&rdquo;<br>
-			<span class="date">commented {{timeAgo submittedText}} ({{formatDate submittedText}})</span>
-		</h4>
-		
-	</li>
+
+		<table style="padding: 5px;">
+				<tr><td style="padding: 5px;">
+					<img id="profile-picture" class="circular-commentor" src="{{getProfilePicture this.userId}}"/>
+				</td>
+				<td>
+					<b>{{getCommenter this.userId}}</b><br>
+					&ldquo;{{body}}&rdquo;<br>
+					<span class="comment-date">{{timeAgo submittedText}}</span>
+				</td></tr>
+		</table>
+		<!--
+		<div>
+			<div style="float: left;">
+				<img id="profile-picture" class="circular-commentor" src="{{getProfilePicture}}"/>
+			</div>
+			<div style="float: left;">
+				{{getCommenter}}<br>
+				&ldquo;{{body}}&rdquo;<br>
+				<span class="comment-date">{{timeAgo submittedText}}</span>
+			</div>
+		</div>
+	-->
+
 </template>

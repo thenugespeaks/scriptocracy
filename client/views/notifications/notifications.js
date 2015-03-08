@@ -11,7 +11,11 @@ Template.notifications.helpers({
 	},
 	notificationOpportunityPath: function() {
 		console.log('notification _id = ' + this.postId);
-		return '<a href=/opportunities/'+ this.postId + '><strong>commenterName</strong> commented on your post</a>';
+
+		//var commenterId = Comments.find({postId: this.postId}).userId;
+		//console.log('notifications:commenterId = ' + commenterId);
+		var pic = Meteor.users.findOne({_id: this.commenterId}).profile.image;
+		return '<a href=/opportunities/'+ this.postId + '><img id="profile-picture" class="circular-commentor" src="'+pic+'"/>'+this.commenterName +' commented on your post</a>';
 		//return Router.routers.opportunityPage.path({_id: this.postId});
 	}
 })

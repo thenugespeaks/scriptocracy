@@ -1,4 +1,49 @@
 Template.opportunitiesList.helpers({
+	/* get subscribtion from server with parameter criteria, and sort/limit */
+	subscriptions: function() {
+		var sort = MeteorisGridView.getSorting();
+		sort.limit = this.limit();
+
+		this.subscription = this.subs.subscribe('opportunities', this.getCriteria(), sort);
+	},
+	/* @override getCriteria */
+	getCriteria: function() {
+			var search = this.params.query.q ? this.params.query.q : "";
+			return {
+				$or: [
+			{title: {$regex: search, $options: 'i'}},
+		{content: {$regex: search, $options: 'i'}},
+		]
+	};
+	},
+	index: function() {
+		var sort = MeteorisGridView.getSorting();
+		sort.limit = this.limit();
+		var models = Posts.find(this.getCriteria(), sort);
+
+		return this.render('postsIndex', {
+			data: {
+				ready: this.subscription.ready,
+				isEmpty: models.count() === 0 ? true : false,
+				models: models,
+				hasMore: this.limit() == models.fetch().length ? this.route.path({limit: this.limit() + this.increment}) : null,
+			}
+		});
+	},
+	view: function() {
+		return this.render('postsView', {
+			data: {
+				model: this._loadModel(this.getId()),
+			}
+		});
+	},
+	/* private get user input docs */
+	_getDoc: function(t) {
+		return {
+			title: t.find('#title').value,
+			content: t.find('#content').value,
+		};
+	},
 	opportunitiesWithRank: function(category){
 		this.opportunities.rewind();
 		console.log("category = " + category);
@@ -9,48 +54,56 @@ Template.opportunitiesList.helpers({
 			var myArr = new Array();
 			var strBlackList = "";
 
+
+			// Wait for user to resume.
+			//debugger
+
     //var item;
+
     var items = Meteor.users.find({_id : Meteor.userId() },{'oppBlacklist': true,'_id':0});
+		console.log("items count = " + items.count());
+
+		if (items.fields != undefined){
+
+			items.forEach(function(item) {
+
+				item = items.next();
+
+				strBlackList = item.oppBlacklist;
+
+				console.log("strBlackList = " + strBlackList);
+
+				//print(strBlackList.toString());
+				strBlackList = strBlackList.toString();
+
+				myArr = strBlackList.split(",");
 
 
-console.log("items count = " + items.count());
+			});
+			while(items.hasNext()) {
 
+				item = items.next();
 
-		items.forEach(function(item) {
+				strBlackList = item.oppBlacklist;
+				//print(strBlackList.toString());
+				strBlackList = strBlackList.toString();
 
-			item = items.next();
+				myArr = strBlackList.split(",");
 
-			strBlackList = item.oppBlacklist;
+			}
 
-			console.log("strBlackList = " + strBlackList);
-
-			//print(strBlackList.toString());
-			strBlackList = strBlackList.toString();
-
-			myArr = strBlackList.split(",");
-
-
-		});
-
-
-/*
-		while(items.hasNext()) {
-
-		   item = items.next();
-
-		    strBlackList = item.oppBlacklist;
-		    //print(strBlackList.toString());
-		    strBlackList = strBlackList.toString();
-
-		    myArr = strBlackList.split(",");
+			return opportunities.find({ $and: [{_id: {$nin: myArr}}, { deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId() }, {createdByAdmin: '1'}]}]}, {sort: ["deadline", "desc"]});
 
 		}
-		*/
-
-  return opportunities.find({ $and: [{_id: {$nin: myArr}}, { deadline: {$gte: d}},{ $or: [{userId: Meteor.userId() }, {createdByAdmin: '1'}]}]}, {sort: ["deadline", "desc"]});
-
-
+		else {
+			//return opportunities.find({ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId() }, {createdByAdmin: '1'}]}, {sort: ["deadline", "desc"]});
 			return opportunities;
+		}
+
+
+
+
+			//return opportunities;
 		});
 	},
 	hasMoreOportunities: function() {
@@ -77,6 +130,11 @@ console.log("items count = " + items.count());
 		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
 		//return Opportunities.find({deadline: {"$gte": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+	},
+	/* event searching data by user input with parameter */
+	search: function(t) {
+		console.log('search value = ' +  t.find('#search').value);
+		Router.go('searchBarOpportunities', {limit: this.limit()}, {query: "q=" + t.find('#search').value});
 	},
 	getTypeAheadValues: function(){
 
@@ -186,6 +244,15 @@ Template.opportunitiesList.events({
 
 		//Meteor.call('submissionNotes', notesAttributes);
 		return true;
-	}
+	},
+	'keyup #search': function(e, t) {
+		e.preventDefault();
+		debugger
+		console.log('search value = ' +  t.find('#search').value);
+		Router.go('searchBarOpportunities', {limit: this.limit()}, {query: "q=" + t.find('#search').value});
+
+		//Router.current().search(t);
+
+	},
 
 });

@@ -1,34 +1,34 @@
 <template name="myScriptItem">
 	<div class="post">
-		
+
 		<div class="post-content">
 			<h3><a href="{{pathFor 'myscriptPage'}}">{{title}}</a><span>{{type}}</span>
 			</h3>
 			<div class="row-fluid">
-				
+
 				<table class="table">
 					<thead>
-						
+
 						<tr>
 							<th></th>
 							<th>Status</th>
 							<th>Title</th>
-							<th>Deadline/Due...</th>					
+							<th>Deadline/Due...</th>
 							<th>Category</th>
 							<th>Notes</th>
 						</tr>
-					</thead>	
+					</thead>
 					<tbody>
 						{{#each opportunities}} <!--This comes from subdocument myscripts.opportunties-->
 							<tr>
 								<td>
 									<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link" style="line-height: 8px;" id="{{oppID}}-{{../_id}}">
-										
+
 										<button class="close">&times;</button>
 
 									</a>
 
-									
+
 								</td>
 								<td><span class="oppStatus">{{{styleStatus oppStatus ../_id }}}</span>
 								</td>
@@ -39,22 +39,22 @@
 										<span class="days-out">submitted {{timeAgo ../dateStarted}}</span>
 								</td>
 								<td>{{timeAgo deadline}}<br>
-									<span class="deadline-small">{{formatDate deadline}} 
+									<span class="deadline-small">{{formatDate deadline}}
 
-									</span>						
+									</span>
 
 								</td>
-							
+
 								<td>{{category}}</td>
 								<td>
 									<a href="#" id="oppNotes-{{../oppID}}-{{../../_id}}" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1">{{../notes}}</a>
-									
+
 										<script>
 											$.fn.editable.defaults.mode = 'inline';
 										    $('#oppNotes-{{../oppID}}-{{../../_id}}').editable({
 										        url: '/post',
 										        title: 'Enter comments',
-										        rows: 10       
+										        rows: 10
 										    });
 
 
@@ -79,21 +79,21 @@
 													});
 											}});
 										*/
-										
+
 										</script>
 
 								</td>
 								{{/each}}
-						
+
 							</tr>
-							
+
 						{{/each}}
 					</tbody>
 				</table>
-					
+
 			</div>
 		</div>
 	</div>
 
-	
+
 </template>

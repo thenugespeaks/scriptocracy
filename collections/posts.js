@@ -1,78 +1,98 @@
-Posts = new Meteor.Collection('posts');
+/**
+* This Code was created on April 2014
+* If you find any bug, unreadable code, messy code, potential bug code, etc
+* Please contact me at:
+* Ega Radiegtya / radiegtya@yahoo.co.id / 085641278479
+*/
 
-Posts.allow({
-	update: ownsDocument,
-	remove: ownsDocument
-});
+Posts = new Mongo.Collection("posts");
 
-Posts.deny({
-	update: function(userId, post, fieldNames) {
-		//may only edit the following two fields:
-		return (_.without(fieldNames, 'url', 'title').length > 0);
-	}
-});
-
-Meteor.methods({
-	post: function(postAttributes) {
-		var user = Meteor.user(),
-		postWithSameLink = Posts.findOne({url: postAttributes.url});
-
-		//ensure user is logged in
-		if (!user)
-			throw new Meteor.Error(401, "You need to login to post new stories");
-
-		//ensure the post has a title
-		if (!postAttributes.title)
-			throw new Meteor.Error(422, "Please fill in a headline");
-
-		//check that there are no previous posts with the same link
-		if (postAttributes.url && postWithSameLink) {
-			throw new Meteor.Error(302, 
-				"This link has already been posted", 
-				postWithSameLink._id);
-		}
-
-		//pick out the whitelisted keys
-		var post = _.extend(_.pick(postAttributes, 'url', 'title', 'message'), {
-			title: postAttributes.title,
-			userId: user._id,
-			author: user.username,
-			submitted: new Date().getTime(),
-			commentsCount: 0,
-			upvoters: [], 
-			votes: 0
-		});
-
-		//wait for 5 seconds
-		if (! this.isSimulation) {
-			var Future = Npm.require('fibers/future');
-			var future = new Future();
-			Meteor.setTimeout(function() {
-				future.return();
-			}, 5 * 1000);
-			future.wait();
-		}
-
-		var postId = Posts.insert(post);
-		return postId;
+var schemas = new SimpleSchema({
+	title: {
+		type: String,
+		label: "Title",
 	},
-	
-	upvote: function(postId){
-		var user = Meteor.user();
-		//ensure user is logged in
-		if (!user)
-			throw new Meteor.Error(401, "You need to log in to upvote");
-		
-		Posts.update({
-	      _id: postId, 
-	      upvoters: {$ne: user._id}
-	    }, {
-	      $addToSet: {upvoters: user._id},
-	      $inc: {votes: 1}
-	    });
-	}
+	content: {
+		type: String,
+		label: "Content",
+	},
+	imageId: {
+		type: String,
+		label: "Image",
+		optional: true,
+	},
+	/* AUTOVALUE */
+	appId: {
+		type: String,
+		label: "App Id",
+		autoValue: function() {
+			if (this.isInsert)
+				return App.id;
+			},
+		},
+		createdAt: {
+			type: Date,
+			label: "Created Date",
+			autoValue: function() {
+				if (this.isInsert)
+					return new Date;
+				},
+				denyUpdate: true,
+				optional: true
+			},
+			updatedAt: {
+				type: Date,
+				label: "Updated Date",
+				autoValue: function() {
+					return new Date();
+				},
+				optional: true
+			},
+			createdUserId: {
+				type: String,
+				label: "Created by",
+				autoValue: function() {
+					if (this.isInsert)
+						return Meteor.user()._id;
+					},
+					denyUpdate: true,
+					optional: true
+				},
+				updatedUserId: {
+					type: String,
+					label: "Updated by",
+					autoValue: function() {
+						return Meteor.user()._id;
+					},
+					optional: true
+				},
+			});
 
-});
+			Posts.attachSchema(schemas);
 
+			Posts.allow({
+				insert: function(userId, doc) {
+					return userId ? true : false;
+				},
+				update: function(userId, doc) {
+					return doc && doc.createdUserId === userId;
+				},
+				remove: function(userId, doc) {
+					return doc && doc.createdUserId === userId;
+				},
+			});
 
+			//activate groundDB for posts collection to work offline
+			//GroundDB(Posts);
 
+			Posts.helpers({
+				image: function() {
+					return Images.findOne(this.imageId);
+				},
+				createdUser: function() {
+					return Meteor.users.findOne(this.createdUserId);
+				},
+				updatedUser: function() {
+					return Meteor.users.findOne(this.updatedUserId);
+				},
+			});

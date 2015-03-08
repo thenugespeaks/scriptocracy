@@ -13,20 +13,40 @@ Template.header.helpers({
 			else{
 				return Router.current().route.name === name;
 			}
-		
+
 		});
 
 		//console.log("activeRouteClass active = " + active);
 
 		return active && 'active';
 
+	},
+	getProfileName: function() {
+		return Meteor.user().profile.name;
+	},
+	getProfilePicture: function() {
+
+		var pic = Meteor.users.findOne({_id: Meteor.userId()}).profile.image;
+
+		if (pic) {
+
+			return pic;
+		} else return '/images/noimage.png';
+	},
+	hasScript: function() {
+		var scriptCount = MyScripts.find({userId: Meteor.userId()}).count();
+
+		if (scriptCount > 0) {
+			return true;
+		} else { return false;}
 	}
+
 	/*,
 	isUserAdmin: function() {
 
 		if (Meteor.user())
 		{
-			
+
 			var userEmail = Meteor.user().emails[0].address;
 
 			console.log("isadmin: " + userEmail);
@@ -36,6 +56,19 @@ Template.header.helpers({
 			} else return false;
 
 		}
-		
+
 	}*/
+});
+
+Template.header.events({
+
+	'click #btnLogout': function(e) {
+
+		e.preventDefault();
+
+		console.log('logging user out');
+		Meteor.logout();
+	}
+
+
 });

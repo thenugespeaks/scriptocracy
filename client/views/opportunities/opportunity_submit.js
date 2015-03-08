@@ -8,7 +8,10 @@ Template.opportunitySubmit.helpers({
 		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
 		  .done(function( script, textStatus ) {
 		  	tinymce.init({
-				    selector: "textarea"
+				    selector: "textarea",
+						plugins: "link",
+						relative_urls: false,
+						remove_script_host: false
 				 });
 		  	console.log("getscript done");
 		    console.log( textStatus );
@@ -67,7 +70,7 @@ Template.opportunitySubmit.events({
 	'click .message': function(e) {
 		//var noteIDs = e.currentTarget.id;
 		 $('input[name=hdnMessage]').val(e.currentTarget.id);
-		//alert("noteIDs = " + noteIDs);
+		alert("e.currentTarget.id = " + e.currentTarget.id);
 
 		},
 		'click .add-tag': function(e) {
@@ -93,5 +96,45 @@ Template.opportunitySubmit.events({
        var sThisVal = (this.checked ? $(this).val() : "");
 
   		});
+	},
+	'change #url': function(e) {
+		e.preventDefault();
+		var url = $('input:text[name=url]').val();
+		console.log('url=' + url);
+		Meteor.call('scrapeWebsite', url, function(error, results){
+
+			if (error) {
+				console.log("error: " + error);
+
+			} else if (results.statusCode == 200){
+				//console.log(results.content);
+
+				tinyMCE.activeEditor.settings.document_base_url = url;
+				tinyMCE.activeEditor.baseURI = url;
+
+				//var cleanHTML = CleanHTML(url, results.content);
+				var cleanHTML = results.content;
+				tinyMCE.activeEditor.setContent(cleanHTML);
+
+				//set title
+				var xmlString = cleanHTML;
+				parser = new DOMParser();
+				doc = parser.parseFromString(xmlString, "text/html");
+				var title = doc.getElementsByTagName('title');
+
+				if (title.length > 0) {
+
+					$('input[name=title]').val(title[0].innerText.trim());
+
+				}
+
+			}
+
+			//var content = JSON.parse(results.data);
+
+		});
+
 	}
+
+
 });

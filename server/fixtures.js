@@ -134,13 +134,14 @@ if (WritingQuotes.find().count() == 0)
 		randomIndex: 10
 	});
 
-	
+
 
 }
+
 /*
 if (MyScripts.find().count() == 0)
 {
-	
+
 	var now = new Date();
 	var dnguyen = Meteor.users.findOne({username: 'thenugespeaks@gmail.com'});
 
@@ -154,7 +155,7 @@ if (MyScripts.find().count() == 0)
 	});
 
 }
-
+*/
 
 
 if (Opportunities.find().count() == 0)
@@ -176,7 +177,7 @@ if (Opportunities.find().count() == 0)
 
 
 }
-*/
+
 
 /*
 if (Posts.find().count() == 0)
@@ -210,14 +211,14 @@ if (Posts.find().count() == 0)
 		userId: tom._id,
 		author: tom.profile.name,
 		submitted: now - 5 * 3600 * 1000,
-		body: 'Interesting project Sacha, can i get involved?' 
+		body: 'Interesting project Sacha, can i get involved?'
 	});
 	Comments.insert({
 		postId: telescopeId,
 		userId: sacha._id,
 		author: sacha.profile.name,
 		submitted: now - 3 * 3600 * 1000,
-		body: 'You sure can Tom!' 
+		body: 'You sure can Tom!'
 	});
 
 	Posts.insert({

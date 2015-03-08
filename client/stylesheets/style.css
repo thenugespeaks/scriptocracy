@@ -10,7 +10,11 @@
 body {
 	background: #eee;
 	color: #666666;
+}
 
+select {
+  font-size: 30px;
+	height: 29px;
 }
 
 input {
@@ -29,12 +33,46 @@ input {
 }
 
 input[type=text], input[type=password], input[type=email] {
-    height: 30px !important;
+    height: 34px !important;
 }
 
+.circular {
+	width: 150px;
+	height: 150px;
+	border-radius: 150px;
+	-webkit-border-radius: 150px;
+	-moz-border-radius: 150px;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 10px;
+	background: url(/images/noimage.png) no-repeat;
+}
+
+.circular-commentor {
+	width: 50px;
+	height: 50px;
+	border-radius: 150px;
+	-webkit-border-radius: 150px;
+	-moz-border-radius: 150px;
+	background: url(/images/noimage.png) no-repeat;
+}
+
+.circular-header {
+	width: 25px;
+	height: 25px;
+	border-radius: 150px;
+	-webkit-border-radius: 150px;
+	-moz-border-radius: 150px;
+	background: url(/images/noimage.png) no-repeat;
+}
 
 .red {
     color: red;
+}
+
+.status-dropdown {
+    color: white;
 }
 
 .days-out {
@@ -54,11 +92,13 @@ input[type=text], input[type=password], input[type=email] {
 	border-radius: 0px 0px 3px 3px;
 }
 
+
 #script-status {
 
 	line-height: 20px;
 	width: 100px;
 	text-align: center;
+	font-size: small;
 }
 
 #submitted-by {
@@ -67,6 +107,11 @@ input[type=text], input[type=password], input[type=email] {
 
 #spinner { height: 300px}
 
+#login-buttons {
+	line-height: 58px;
+	margin-left: 35px;
+	vertical-align: middle;
+}
 
 .post {
 	*zoom: 1;
@@ -149,12 +194,18 @@ input[type=text], input[type=password], input[type=email] {
 .comments li p:last-child {
 	margin-bottom: 0
 }
+
+.comment-date {
+	font-size: 10px;
+	font-weight: normal;
+}
+
 .dropdown-menu span {
 	display: block;
 	padding: 3px 20px;
 	clear: both;
 	line-height: 20px;
-	color: #bbb;
+	color: white;
 	white-space: nowrap;
 }
 .load-more {
@@ -227,18 +278,27 @@ input[type=text], input[type=password], input[type=email] {
 
 .searchLocationDropdown option {border: 1px solid #000; background: #010;}
 
+.quoteBody {
+
+	background-color: rgb(215, 215, 215);
+
+}
 
 .quoteSource
 {
-	color: gray;
+	font-weight: bold;
+	font-size: 14px;
+	color: rgb(90, 83, 83);
 	/*font-style: italic;*/
 }
 
 .quoteText
 {
-	text-align: center;
+	text-align: left;
 	font-size: 14px;
 }
+
+
 
 .dashboard-posted-date
 {
@@ -368,6 +428,14 @@ input[type=text], input[type=password], input[type=email] {
 	line-height:15px;
 }
 
+.user-badge-medium {
+
+	font-size:15px;
+	line-height:20px;
+	font-weight: normal;
+	background-color: #428bca;
+}
+
 .script-badge-medium {
 
 	font-size:15px;
@@ -411,11 +479,12 @@ input[type=text], input[type=password], input[type=email] {
 }
 
 .label-tags {
-  margin: 10px;
+  margin: 2px;
   padding: 5px;
   border: 1px solid gray;
   text-align: center;
   float: left;
+	font-size: 10px;
 }
 
 input:focus + label {
@@ -498,4 +567,15 @@ a.disabled {
 }
 .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {
     right: 0px;
+}
+
+.custom-file-upload {
+	border: 1px solid #ccc;
+	display: inline-block;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+input[type="file"] {
+	display: none;
 }

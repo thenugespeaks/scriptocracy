@@ -53,10 +53,19 @@ Meteor.publish('users', function(options) {
 	return Meteor.users.find({}, options);
 });
 
+Meteor.publish("userData", function () {
+	if (this.userId) {
+		return Meteor.users.find({_id: this.userId},
+		{fields: {_id: 1, 'profile.name': 1, 'profile.image': 1}});
+	} else {
+		this.ready();
+	}
+});
+
 Meteor.publish('reportslog', function(options) {
 	return ReportsLog.find({}, options);
 });
 
-
-
-
+Meteor.publish('Images', function(options) {
+	return Images.find({}, options);
+});

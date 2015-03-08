@@ -1,124 +1,126 @@
 <template name="opportunityEdit">
 
-
-
-	<form class="main">
+	<form>
 		<div class="row-fluid">
-		
-			<div class="span2">
+<!-- ................ TAGS ............ -->
+			<div class="col-md-3">
+				<div class="well">
+				<div class="control-group">
+					<label class="control-label" for="tags">Tags (select below)</label>
+					{{#if isUserAdmin}}
+					<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+						<a class="btn btn-default add-tag" href="#">Add</a>
+					</span>
+					{{/if}}
+
+					<div class="controls">
+						<fieldset>
+							{{#each getTags}}
+							{{>tags}}
+							{{/each}}
+							{{preCheckTags tags}}
+						</fieldset>
+					</div>
+				</div>
 			</div>
-			<div class="span4">
+			</div>
+<!-- ................ TAGS END ............ -->
+
+			<div class="col-md-4">
+
+				<div class="control-group">
+					<label class="control-label" for="url">URL</label>
+					<div class="controls">
+						<input name="url" id="url" type="text" value="{{url}}" class="form-control input-sm" placeholder="Your URL" />
+					</div>
+				</div>
 
 		<div class="control-group">
 			<label class="control-label" for="title">Title</label>
 			<div class="controls">
-				<input name="title" type="text" value="{{title}}" placeholder="Name your opportunity" />
+				<input name="title" type="text" value="{{title}}" class="form-control input-sm" placeholder="Name your opportunity" />
+			</div>
+		</div>
+		<br>
+
+		<br>
+		<div class="control-group">
+			<label class="control-label" for="url">Deadline</label>
+			<div class="controls">
+
+				<div class="input-append date datepicker no-padding" data-date-format="mm/dd/yyyy">
+					<input class="input" size="16" type="text" name="deadline" value="{{formatDate deadline}}">
+					<span class="add-on" style="height: 30px;"><i class="icon-th"></i></span>
+				</div>
+				<script>
+				//datepicker
+				$(document).ready(function() {
+					// adding todays date as the value to the datepickers.
+					var d = new Date();
+					var curr_day = d.getDate();
+					var curr_month = d.getMonth() + 1; //Months are zero based
+					var curr_year = d.getFullYear();
+					var ustoday = curr_month + "/" + curr_day + "/" + curr_year;
+					//$("div.datepicker input").attr('value', ustoday);
+					// $("div.usdatepicker input").attr('value', ustoday);
+
+					//calling the datepicker for bootstrap plugin
+					// https://github.com/eternicode/bootstrap-datepicker
+					// http://eternicode.github.io/bootstrap-datepicker/
+					$('.datepicker').datepicker({
+						autoclose: true,
+						startDate: new Date()
+					});
+				});
+				</script>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="control-label" for="opp-category">Category</label>
 				<div class="controls">
-					<select name="opp-category" id="opp-category">
+					<select name="opp-category" id="opp-category" class="label label-primary">
 						<option value="Playwriting">Playwriting </option>
 						<option value="Screenwriting">Screenwriting</option>
-						<option value="Television">Television</option>		
-					</select>	
-					{{preselectOppCategory category}}			
+						<option value="Television">Television</option>
+					</select>
+					{{preselectOppCategory category}}
 				</div>
 		</div>
+		<br>
 
-		
-			
+
 		<div class="control-group">
 				<label class="control-label" for="opp-location">Location</label>
 					<div class="controls">
 						{{>locationDropdown}}
-						{{preselectOppLocation location}}				
+						{{preselectOppLocation location}}
 					</div>
 			</div>
-
-		<div class="control-group">
-			<label class="control-label" for="url">Deadline</label>
-			<div class="controls">
-
-				<div class="input-append date datepicker no-padding" data-date-format="mm/dd/yyyy">
-						    <input class="input" size="16" type="text" name="deadline" value="{{formatDate deadline}}">
-						    <span class="add-on" style="height: 30px;"><i class="icon-th"></i></span>
-						</div>
-						<script>
-							   //datepicker
-								 $(document).ready(function() {
-								    // adding todays date as the value to the datepickers.
-								    var d = new Date();
-								    var curr_day = d.getDate();
-								    var curr_month = d.getMonth() + 1; //Months are zero based
-								    var curr_year = d.getFullYear();
-								    var ustoday = curr_month + "/" + curr_day + "/" + curr_year;
-								    //$("div.datepicker input").attr('value', ustoday);
-								   // $("div.usdatepicker input").attr('value', ustoday);
-
-								    //calling the datepicker for bootstrap plugin
-								    // https://github.com/eternicode/bootstrap-datepicker
-								    // http://eternicode.github.io/bootstrap-datepicker/
-								    $('.datepicker').datepicker({
-								        autoclose: true,
-								        startDate: new Date()
-								    });
-								});
-						</script>
-			</div>
-		</div>
-
-		<div class="control-group">
-			<label class="control-label" for="url">URL</label>
-			<div class="controls">
-				<input name="url" type="text" value="{{url}}" placeholder="Your URL" />
-			</div>
-		</div>
-
+			<br>
 		<div class="control-group">
 			<label class="control-label" for="title">Additional Info</label>
 				<div class="controls">
-					<input name="additional-info" type="text" value="{{additionalInfo}}" placeholder="Additional Information (fees, prize money, etc)" />
+					<input name="additional-info" type="text" value="{{additionalInfo}}" class="form-control input-sm" placeholder="Additional Information (fees, prize money, etc)" />
 				</div>
 		</div>
-
+		<br>
 		<div class="control-group">
 			<div class="controls">
-				<input type="submit" value="Submit" class="btn btn-primary submit" />
+				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md" />
 			</div>
 		</div>
 		<hr/>
 		<div class="control-group">
 			<div class="controls">
-				<a class="btn btn-danger delete" href="#">Delete Opportunity</a>
+				<button class="btn btn-danger btn-block btn-md delete" href="#">Delete Opportunity</button>
 			</div>
 		</div>
 
 	</div>
-		
 
 
-		<div class="control-group">
-			<label class="control-label" for="tags">Tags (select below)</label>
-			{{#if isUserAdmin}}
-			<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
-				<a class="btn btn-default add-tag" href="#">Add</a>
-			</span>
-			{{/if}}
-				
-				<div class="controls">
-					<fieldset>
-						{{#each getTags}}
-                            {{>tags}}
-                        {{/each}} 
-                        {{preCheckTags tags}}
-                	</fieldset>
-				</div>
-		</div>
-
-		<div class="span6">
+		<div class="col-md-5">
 			<div class="control-group">
 				<label class="control-label" for="message">Description</label>
 					<div class="controls">
@@ -126,8 +128,8 @@
 						{{>tinyMCE}}
 					</div>
 			</div>
-					
-			
+
+
 		</div>
 	</div>
 

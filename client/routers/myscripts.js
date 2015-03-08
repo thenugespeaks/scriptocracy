@@ -1,0 +1,52 @@
+Router.route('myscripts/index/:limit?/', {
+  name: 'myscriptsIndex',
+  controller: MyScriptsController,
+  action: 'index',
+});
+
+Router.route('myScripts', {
+    path: '/myscripts/',
+    waitOn: function() {
+      //return Meteor.subscribe('myscripts');
+      return [
+        Meteor.subscribe('myscripts'),
+        Meteor.subscribe('opportunities')
+      ];
+    },
+    controller: MyScriptsListController
+  });
+
+
+  Router.route('myscriptPage', {
+    path: '/myscripts/:_id',
+    waitOn: function() {
+      return [
+        Meteor.subscribe('opportunities', this.params._id),
+        Meteor.subscribe('comments', this.params._id),
+        Meteor.subscribe('myscripts')
+      ];
+    },
+    data: function() {
+      return MyScripts.findOne(this.params._id);
+    }
+  });
+
+  Router.route('saveNote', {
+    path: '/myscripts/saveNote/:_id',
+    waitOn: function() {
+      //return Meteor.subscribe('myscripts');
+      return [
+        Meteor.subscribe('myscripts', this.params._id),
+        Meteor.subscribe('opportunities')
+      ];
+    },
+    controller: MyScriptsListController
+  });
+
+  Router.route('myScriptSubmit', {
+    path: '/myscript/submit',
+    disableProgress: true,
+    data: function() {
+      return Meteor.subscribe('myscripts');
+    }
+  });

@@ -19,7 +19,7 @@ Template.myScriptItem.helpers({
 		//var opp = Opportunities.find({_id: this.oppID}, {sort: [["deadline", "desc"]]});
 		//Session.set("scriptId", scriptId);
 		//console.log("what is scriptId = " + Session.get("scriptId"));
-		
+
 		/*
 		var oppItem = {
 
@@ -33,7 +33,7 @@ Template.myScriptItem.helpers({
 
 
 		return Opportunities.find({_id: this.oppID}, {sort: [["deadline", "desc"]]});
-			
+
 		//return oppItem;
 	},
 	getOppTitle: function() {
@@ -44,8 +44,8 @@ Template.myScriptItem.helpers({
 		//console.log("inside compare() v1 = " + v1 + " v2 = " + v2);
 
 		if (v1 == v2){
-			return true;	
-		} 
+			return true;
+		}
 		else return false;
 
 	},
@@ -57,26 +57,26 @@ Template.myScriptItem.helpers({
 		//console.log("styleStatus() oppStatus = " + oppStatus + " oppID=" + this.oppID + " scriptID = " + myScriptID);
 		var statusText = "";
 		var statusID = myScriptID + "-" + this.oppID;
-		var btnGroupHTML = "<div class='btn-group'>" + 
-			"<button data-toggle='dropdown' class='btn btn-default dropdown-toggle' style='line-height: 8px;'>" + 
+		var btnGroupHTML = "<div class='btn-group'>" +
+			"<button data-toggle='dropdown' class='btn btn-default dropdown-toggle' style='line-height: 8px;'>" +
 			"<span class='caret'></span></button>";
-		
-		var btnOptionsHTML =  "<ul class='dropdown-menu'>" + 
-			"<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" + 
-				"<span class='label'>Watching</span></a></li>" + 
-			"<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" + 
-				"<span class='label label-success'>Accepted</span></a></li>" + 
-			"<li><a href='#' id='"+statusID+"-Sent' class='statusID' name='statusID'>" + 
-				"<span class='label label-info'>Sent</span></a></li>" + 
-			"<li><a href='#' id='"+statusID+"-Rejected' class='statusID' name='statusID'>" + 
-				"<span class='label label-important'>Rejected</span></a></li>" + 
-			"<li><a href='#' id='"+statusID+"-Ongoing' class='statusID' name='statusID'>" + 
+
+		var btnOptionsHTML =  "<ul class='dropdown-menu'>" +
+			"<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" +
+				"<span class='label label-default'>Watching</span></a></li>" +
+			"<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" +
+				"<span class='label label-success'>Accepted</span></a></li>" +
+			"<li><a href='#' id='"+statusID+"-Sent' class='statusID' name='statusID'>" +
+				"<span class='label label-info'>Sent</span></a></li>" +
+			"<li><a href='#' id='"+statusID+"-Rejected' class='statusID' name='statusID'>" +
+				"<span class='label label-danger'>Rejected</span></a></li>" +
+			"<li><a href='#' id='"+statusID+"-Ongoing' class='statusID' name='statusID'>" +
 				"<span class='label label-warning'>Ongoing</a></span></li></ul></div>";
 
 		if (oppStatus == "Watching"){
-			statusText = "<span class='label' id='script-status'>" + oppStatus + "</span>";
+			statusText = "<span class='label label-default' id='script-status'>" + oppStatus + "</span>";
 			//statusText = "<button data-toggle='dropdown' class='btn btn-default dropdown-toggle'>" + oppStatus + " <span class='caret'></span></button>";
-			
+
 		}
 		if (oppStatus == "Accepted"){
 			statusText = "<span class='label label-success' id='script-status'>" + oppStatus + "</span>";
@@ -85,12 +85,12 @@ Template.myScriptItem.helpers({
 			statusText = "<span class='label label-info' id='script-status'>" + oppStatus + "</span>";
 		}
 		if (oppStatus == "Rejected"){
-			statusText = "<span class='label label-important' id='script-status'>" + oppStatus + "</span>";
+			statusText = "<span class='label label-danger' id='script-status'>" + oppStatus + "</span>";
 		}
 		if (oppStatus == "Ongoing"){
 			statusText = "<span class='label label-warning' id='script-status'>" + oppStatus + "</span>";
 		}
-		
+
 		//console.log("styleStatus() " + statusText);
 
 		return btnGroupHTML + statusText + btnOptionsHTML;
@@ -113,17 +113,17 @@ Template.myScriptItem.events({
 		//console.log("statusID click val " + e.currentTarget.text);
 		Meteor.call('changeStatus', e.currentTarget.id, e.currentTarget.text);
 		return true;
-		
+
 	},
 	'click .delete-opportunity-link': function(e) {
 		e.preventDefault();
 		//console.log("delete-opportunity-link click id = " + e.currentTarget.id);
-		
+
 		$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
 
 		var params = e.currentTarget.id.split('-');
 		var oppID = params[0];
-		var myScriptId = params[1];		
+		var myScriptId = params[1];
 
 		//console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
 
@@ -134,7 +134,6 @@ Template.myScriptItem.events({
 
 		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
 		return true;
-		
-	}   
-});
 
+	}
+});

@@ -1,12 +1,8 @@
 {
   "packages": {
-    "iron-router": {},
-    "accounts-ui-bootstrap-dropdown": {},
-    "cron-tick": {},
-    "spin": {},
-    "mailgun": {},
-    "moment": {},
-    "reactive-table": {},
-    "x-editable-bootstrap": {}
+    "bootstrap-3": {},
+    "accounts-ui-bootstrap-3": {},
+    "filepicker-plus": {},
+    "subs-manager": {}
   }
 }

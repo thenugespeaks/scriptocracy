@@ -1,56 +1,32 @@
 <template name="header">
-
+	<div style="background-color: #428bca; height: 3px;"></div>
 	<header class="navbar">
 
-		<link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css" rel="stylesheet">
+		<nav class="navbar navbar-default">
+			<div class="container-fluid">
+				<!-- Brand and toggle get grouped for better mobile display -->
+				<div class="navbar-header">
+					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+						<span class="sr-only">Toggle navigation</span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+					<a class="navbar-brand" href="{{pathFor 'dashboard'}}"><img src="/images/logo.png" class="circular-header"/></a>
+				</div>
 
-			<div class="navbar-inner">
-				<a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-				</a>
-				<a class="brand" href="{{pathFor 'home'}}"><span class="masthead">Scriptocracy</span></a>
-				<div class="nav-collapse collapse">
-					<ul class="nav">
-						<li>
+				<!-- Collect the nav links, forms, and other content for toggling -->
+				<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+					<ul class="nav navbar-nav">
+						<li class="active">
 							<a href="{{pathFor 'dashboard'}}">Dashboard</a>
 						</li>
-
-						<!--
-						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Posts</a>
-							<ul class="dropdown-menu">
-								<li class="{{activeRouteClass 'home' 'newPosts'}}">
-									<a href="{{pathFor 'newPosts'}}">New Post</a>
-								</li>
-								<li class="{{activeRouteClass 'bestPosts'}}">
-									<a href="{{pathFor 'bestPosts'}}">Best Posts</a>
-								</li>
-								{{#if currentUser}}
-								<li class="{{activeRouteClass 'postSubmit'}}">
-									<a href="{{pathFor 'postSubmit'}}">Submit Post</a>
-								</li>
-								<li class="dropdown">
-
-									{{> notifications}}
-								</li>
-								{{/if}}
-							</ul>
-						</li>
-					-->
-
-
-						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Opportunities</a>
-							<ul class="dropdown-menu">
-
+						<li class="dropdown">
+							<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Opportunities <span class="caret"></span></a>
+							<ul class="dropdown-menu" role="menu">
 								<li class="{{activeRouteClass 'opportunity' 'newOpportunities'}}">
-									<a href="{{pathFor 'newOpportunities'}}">List</a>
+									<a href="{{pathFor 'oppsIndex'}}">List</a>
 								</li>
-								<!--
-								<li class="{{activeRouteClass 'bestOpportunities'}}">
-									<a href="{{pathFor 'bestOpportunities'}}">Best Opps</a>
-								</li>
-								-->
 								{{#if isLoggedIn}}
 								<li class="{{activeRouteClass 'opportunitySubmit'}}">
 									<a href="{{pathFor 'opportunitySubmit'}}">Submit Opp</a>
@@ -58,52 +34,82 @@
 								{{/if}}
 
 								{{#if isUserAdmin}}
-
+								<li class="divider"></li>
 								<li class="{{activeRouteClass 'writingQuoteSubmit'}}">
 									<a href="{{pathFor 'writingQuoteSubmit'}}">Submit Quote</a>
 								</li>
 								{{/if}}
 
+
 							</ul>
 						</li>
 
 						{{#if isLoggedIn}}
-						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">My Scripts</a>
-							<ul class="dropdown-menu">
-								<li class="{{activeRouteClass 'myScripts'}}">
-									<a href="{{pathFor 'myScripts'}}">My Scripts</a>
-								</li>
-								<li class="{{activeRouteClass 'myScriptSubmit'}}">
-									<a href="{{pathFor 'myScriptSubmit'}}">Add Script</a>
-								</li>
-							</ul>
-						</li>
+							{{#if hasScript}}
+							<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" role="button" href="#">My Scripts <span class="caret"></span></a>
+								<ul class="dropdown-menu">
+									<li class="{{activeRouteClass 'myScripts'}}">
+										<a href="{{pathFor 'myScripts'}}">My Scripts</a>
+									</li>
+									<li class="{{activeRouteClass 'myScriptSubmit'}}">
+										<a href="{{pathFor 'myScriptSubmit'}}">Add Script</a>
+									</li>
+								</ul>
+							</li>
+							{{else}}
+							<li class="{{activeRouteClass 'myScripts'}}">
+								<a href="{{pathFor 'myScriptSubmit'}}">+ Add Scripts</a>
+							</li>
+							{{/if}}
 						{{/if}}
 
 						<li>
-							<a href="{{pathFor 'help'}}">Help and Support</a>
+							<a href="{{pathFor 'help'}}">Help</a>
 						</li>
 
 						{{#if currentUser}}
-							<li class="dropdown">
-								{{> notifications}}
-							</li>
-
-							<li>
-								<a href="{{pathFor 'usersettings'}}">User Settings</a>
-							</li>
-							<li>
-								<a href="{{pathFor 'register'}}">Register</a>
-							</li>
+						<li class="dropdown">
+							{{> notifications}}
+						</li>
 
 						{{/if}}
 
 					</ul>
-					<ul class="nav pull-right">
-						<li>{{>loginButtons}}</li>
+
+					<ul class="nav navbar-nav navbar-right">
+
+						{{#if isLoggedIn}}
+						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">
+							<span class="badge badge-primary user-badge-medium"><img id="profile-picture" class="circular-header" src="{{getProfilePicture}}"/> {{getProfileName}} </span>
+							<span class="caret"></span></a>
+							<ul class="dropdown-menu">
+
+								<li class="{{activeRouteClass 'myScripts'}}">
+									<a href="{{pathFor 'usersettings'}}">Account Settings</a>
+								</li>
+								<li id="btnLogout">
+									<a href="#">Logout</a>
+								</li>
+							</ul>
+						</li>
+
+						{{else}}
+						<li>
+							<a href="{{pathFor 'usersLogin'}}">Log In/Register</a>
+						</li>
+						{{/if}}
+
+
+						<!--<li style="vertical-align: middle; line-height: 52px;">{{>loginButtons}}</li>-->
+
 					</ul>
-				</div>
-			</div>
+				</div><!-- /.navbar-collapse -->
+			</div><!-- /.container-fluid -->
+		</nav>
+
+
+
+
 		</header>
 
 </template>

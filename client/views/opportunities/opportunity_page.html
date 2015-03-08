@@ -1,20 +1,20 @@
 <template name="opportunityPage">
-	
+
 	<div class="row-fluid">
-		<div class="span3">
+		<div class="col-md-3">
 
         	{{#if hasAssignedScripts}}
         	<div class="panel-body">
-				<div class="post">		
-					
+				<div class="post">
+
 						<h4>Assigned to script(s):</h4>
 						{{#each getAssignedScripts}}
-							
+
 							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
 
 						{{/each}}
-				
-					
+
+
 
 				</div>
 
@@ -23,77 +23,76 @@
 			<div class="panel-body">
 				<div class="post">
 					<h4><span class="glyphicon glyphicon-random"></span>&nbsp;&nbsp;Suggested Opportunities</h4>
-						    				  						
-						{{#each getSuggestedOpportunities category}}		
+
+						{{#each getSuggestedOpportunities category}}
 							<div>
-								<div>						
+								<div>
 								<span><a style="font-size: 16px;" href="{{pathFor 'opportunityPage'}}">{{title}} </a></span>
 								<br>
 
-								 <span class="badge badge-success">{{watches}} 
+								 <span class="badge badge-success">{{watches}}
 								 	<span class="glyphicon glyphicon-eye-open">  </span>
 								</span>
 
-						        <span class="badge badge-warning">{{commentsCount}} 
+						        <span class="badge badge-warning">{{commentsCount}}
 						        	<span class="glyphicon glyphicon-comment">  </span></span>
-						        
+
 						        <span class="due-date"> Due {{timeAgo deadline}}</span>
 
 								</div>
-								
+
 								<br>
-							</div>					
+							</div>
 						{{/each}}
 
 				</div>
-			</div>	
+			</div>
 
 			<div class="panel-body">
 				<div class="post">
 					<span>
 						<h4><span class="glyphicon glyphicon-signal"></span>&nbsp;&nbsp;Trending</h4>
 						<!--
-						 	<span class="badge badge-success">Watching</span> 
+						 	<span class="badge badge-success">Watching</span>
 	        				<span class="badge badge-warning">Comments</span>
 	        			-->
         			</span>
 
 					{{#each getTrendingOpps}}
                             {{>trendingOppsList}}
-                        {{/each}} 
+                        {{/each}}
 
 				</div>
-			</div>		
+			</div>
 		</div>
-          
-		<div class="span5">
+
+		<div class="col-md-5">
 			{{> opportunityItem}}
 
 			<h4>Description</h4>
-           	{{{message}}}			
+           	{{{message}}}
 
 		</div>
-		<div class="span4">
+		<div class="col-md-4">
      		 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
 
 
-           	<ul class="comments">
+
 				{{#each comments}}
 					{{> comment}}
 				{{/each}}
-			</ul>
+
 
 			{{#if currentUser}}
 				{{> commentSubmit}}
 			{{else}}
 				<p>Please log in to leave a comment.</p>
-			{{/if}}        
+			{{/if}}
 		</div>
-        
-		
-           
+
+
+
 	</div>
 
 
 </template>
-
