@@ -16,12 +16,12 @@ Router.route('myScripts', {
     controller: MyScriptsListController
   });
 
-
   Router.route('myscriptPage', {
     path: '/myscripts/:_id',
     waitOn: function() {
+
       return [
-        Meteor.subscribe('opportunities', this.params._id),
+        Meteor.subscribe('opportunities'),
         Meteor.subscribe('comments', this.params._id),
         Meteor.subscribe('myscripts')
       ];

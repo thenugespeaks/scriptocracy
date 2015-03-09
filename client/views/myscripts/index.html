@@ -1,7 +1,6 @@
 <template name="myscriptsIndex">
     <div class="container">
 
-      {{> reactiveTable collection=models}}
         <div class="clearfix"></div>
 
         <div class="toolbar">
@@ -29,7 +28,7 @@
                     <tr>
                         <th style="width: 30px;"><input type="checkbox" id="checkAll"/></th>
                         <th id="btnSortTitle" class="{{meteorisGridViewSortClass 'title'}}">Title</th>
-                        <th id="btnSortStatus" class="{{meteorisGridViewSortClass 'oppStatus'}}">Status</th>                
+                        <th id="btnSortStatus" class="{{meteorisGridViewSortClass 'oppStatus'}}">Status</th>
                         <th id="btnSortOppTitle" class="{{meteorisGridViewSortClass 'models.title'}}">Opportunity</th>
                         <th id="btnSortDeadline" class="{{meteorisGridViewSortClass 'models.deadline'}}">Deadline</th>
                         <th>Category</th>
