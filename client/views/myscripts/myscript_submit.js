@@ -1,16 +1,26 @@
+Template.myScriptSubmit.helpers({
+
+	getScriptList: function(){
+    //console.log("getScriptList for user " + Meteor.userId());
+    //console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
+    return MyScripts.find({userId: Meteor.userId()});
+  }
+
+});
+
 Template.myScriptSubmit.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
 		var myscript = {
-			type: $(e.target).find('[name=script-type]').val(), 
+			type: $(e.target).find('[name=script-type]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			message: $(e.target).find('[name=message]').val()
 		}
 		//Console.log("opp submit id = " + id);
 
 		//function call to collections/opportunities.js
-		Meteor.call('myscript', myscript, 
+		Meteor.call('myscript', myscript,
 			function(error, id) {
 				if (error) {
 					//display error to user

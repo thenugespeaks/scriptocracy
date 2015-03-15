@@ -13,6 +13,15 @@ Router.route('myScripts', {
         Meteor.subscribe('opportunities')
       ];
     },
+    /*
+    after: function(){
+      $(document).ready(function(){
+        debugger
+				var divStr = $('.div.input-group').html();
+		    $('.div.input-group').html('<button style="position: absolute; left: -600px; \
+		    top: 10px;">Add Script</button>' + divStr);
+			});
+    },*/
     controller: MyScriptsListController
   });
 

@@ -1,6 +1,12 @@
 <template name="myScriptSubmit">
 	<div class="row-fluid">
 		<div class="col-md-3">
+			<h3>Your Script(s)</h3>
+			{{#each getScriptList}}
+			<div>
+				<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
+			</div>
+			{{/each}}
 		</div>
 
 		<div class="col-md-6">

@@ -1,0 +1,38 @@
+<template name="AdminDashboard">
+
+  <div class="row-fluid">
+  	{{#each getRandomQuote}}
+  		<span class="quoteBody">
+  			<span class="quoteText"><h4>"{{quotes}}"<span class="quoteSource"> {{quoteSource}}</span></h4></span>
+  		</span>
+  	{{/each}}
+
+  	<div class="col-md-4">
+  		<div class="well">
+  			{{#if isUserAdmin}}
+  				<h4>New Users Signed Up</h4>
+  				{{#each getAdminUsers}}
+  					<span>{{>adminUserSignUp}}</span>
+  				{{/each}}
+  			{{/if}}
+  		</div>
+  	</div>
+  	<div class="col-md-2">
+  		<div class="well">
+  				<h4>Daily Report Log</h4>
+  				{{#each getAdminReportLog}}
+  					<span>{{>adminReportLog}}</span>
+  				{{/each}}
+
+  		</div>
+  	</div>
+
+  	<div class="col-md-3">
+  		<div class="well">
+  			<h4>Admin other</h4>
+  		</div>
+  	</div>
+
+  </div>
+
+</template>

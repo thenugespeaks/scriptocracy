@@ -53,7 +53,10 @@ Router.route('opportunityEdit', {
 Router.route('opportunitySubmit', {
   path: '/opportunity/submit',
   waitOn: function() {
-    return Meteor.subscribe('tags');
+    return [
+      Meteor.subscribe('tags'),
+      Meteor.subscribe('myscripts')
+    ];
   },
   disableProgress: true
 });

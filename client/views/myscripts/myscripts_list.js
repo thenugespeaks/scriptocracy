@@ -1,11 +1,115 @@
 
+Template.myscriptsList.rendered = function() {
+
+	var divStr = '<a style="position: absolute; left: -100px; \
+	top: 10px;" href="/myscript/submit"><span class="glyphicon glyphicon-plus"></span> Add Script</a>' + this.find('.input-group').innerHTML;
+
+	this.find('.input-group').innerHTML = divStr;
+
+}
+
 Template.myscriptsList.helpers({
+
+	myCollection: function () {
+
+			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
+
+
+			MyScriptOpps = new Mongo.Collection(null);
+
+			MyScripts.find(
+		  {
+				userId: Meteor.userId()
+		  },
+			{
+				'opportunities': 1
+			}
+		).forEach(function(obj){
+
+				console.log(obj.opportunities.length);
+
+				for (i=0; i< obj.opportunities.length; i++){
+
+					//returns one array element
+					var myOpps = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
+
+
+					MyScriptOpps.insert(
+						{
+							'title': obj.title,
+							'type': obj.type,
+							'userId': obj.userId,
+							'oppStatus': obj.opportunities[i].oppStatus,
+							'oppID': obj.opportunities[i].oppID,
+							'oppNote': obj.opportunities[i].notes,
+							'oppTitle': myOpps[0].title,
+							'oppDeadline': myOpps[0].deadline,
+							'oppCategory': myOpps[0].category,
+							'oppDateStarted': myOpps[0].dateStarted,
+							'scriptID': obj._id
+
+						}
+					)
+
+				}
+
+
+		});
+
+
+		return MyScriptOpps.find();
+
+    },
+		settings: function () {
+
+
+	        //return { fields: ['title', 'type', 'details'] };
+
+	        return {
+						showFilter: true,
+	        		fields: [
+
+								  { key: '_id', label: 'X', sortable: false, fn: function(oppID, obj) {
+
+										return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link"\
+										 style="line-height: 8px;" \
+											id="'+obj.oppID+'-'+obj.scriptID+'"><button class="close">&times;</button></a>');
+										}
+									},
+									{
+										key: 'title', label: 'Script', fn: function(val, obj) {
+											return new Handlebars.SafeString('<a href="myscripts/'+ obj.scriptID+'">'+obj.title+'</a><br><span class="script-category-small">'+obj.type+'</span>');
+										}
+									},
+							    { key: 'oppStatus', label: 'Status', cellClass: 'col-md-4', fn: function(val, obj) {
+
+										//var strStatus = Meteor.call('StyleStatus' obj);
+										var strStatus = StyleStatus(obj);
+										return new Handlebars.SafeString(strStatus);
+									}},
+							   /* { key: 'title', label: 'Title', fn: function (title, userId) {
+							    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); }
+							    },*/
+									{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
+										return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.dateStarted).startOf('day').fromNow() +'</span>');
+
+											//return oppTitle
+									} },
+							    { key: 'oppDeadline', label: 'Deadline', fn: function(oppDeadline) {
+											return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="deadline-small">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
+
+									} },
+							    { key: 'oppNote', label: 'Notes' }
+							]
+				};
+
+	    },
 	myScriptsList: function(){
 
 		//console.log("inside myscripts_list.js = " + MyScripts.find({userId: Meteor.userId()}).count());
 
 		return MyScripts.find({userId: Meteor.userId()});
-		
+
 	},
 	myScriptsOppWatchList: function(){
 			//console.log("userid = " + Meteor.userId());
@@ -26,23 +130,8 @@ Template.myscriptsList.helpers({
 		Session.set('myScriptID', myScriptID);
 		console.log('saveScriptID = ' + myScriptID);
 	},*/
-	settings: function () {
-        //return { fields: ['title', 'type', 'details'] };
-        return { 
-        		fields: [
-						    { key: 'opportunities', label: 'Assigned Opps', fn: function (opportunities) { 
-						    		return new Handlebars.SafeString('<a href="'+opportunities._id+'">'+opportunities._id+'</a>'); }
-						    },
-						    { key: 'title', label: 'Ttile', fn: function (title, userId) { 
-						    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); } 
-						    },
-						    { key: 'type', label: 'Type' },
-						    { key: 'details', label: 'Details' }
-						] 
-			};
-    	
-    }
-	
+
+
 });
 
 Template.myscriptsList.events({
@@ -53,14 +142,14 @@ Template.myscriptsList.events({
     //alert('script title = ' + myscript.title);
     return true;
   },
-  'click .savebttn': function(e) {
+	'click .savebttn': function(e) {
 		e.preventDefault();
-		var hddnOppScriptID = $('input[id=hdnOppScriptID]').attr('value');
-		
-		Meteor.call('deleteWatcherFromOpportunity', hddnOppScriptID);
-		Meteor.call('deleteOpportunityFromScript', hddnOppScriptID);
+		var selScriptId = $('#script-list-multi option:selected').val();
+		var oppID = $('input[id=hdnOppID]').attr('value');
+		Meteor.call('assignOpportunity', selScriptId, oppID);
 		//now close the dialog box
-		$('#modal-delete-opportunity').modal("hide");
+		$('#modal-assign-script').modal("hide");
+
 		return true;
 	},
 	'click .savescriptbttn': function(e) {
@@ -83,12 +172,39 @@ Template.myscriptsList.events({
 		var oppNote = $('.input-large').val();
 		var noteIDs = $('input[name=hdnNoteIDs]').attr('value');
 		//var noteIDs = e.currentTarget.id;
-	
+
 		var notesAttributes = noteIDs + "-" + oppNote;
 		//alert('editable-submit click' + oppNote + "-" + noteIDs);
 
 		Meteor.call('submissionNotes', notesAttributes);
 		return true;
+	},
+	'click .statusID': function(e) {
+		e.preventDefault();
+		//console.log("statusID click val " + e.currentTarget.text);
+		Meteor.call('changeStatus', e.currentTarget.id, e.currentTarget.text);
+		return true;
+
+	},
+	'click .delete-opportunity-link': function(e) {
+		e.preventDefault();
+		//console.log("delete-opportunity-link click id = " + e.currentTarget.id);
+
+		$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
+
+		var params = e.currentTarget.id.split('-');
+		var oppID = params[0];
+		var myScriptId = params[1];
+
+		//console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
+
+		var opp = Opportunities.findOne({_id: oppID});
+		var myScript = MyScripts.findOne({_id: myScriptId});
+
+		//console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
+
+		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
+		return true;
+
 	}
 });
-
