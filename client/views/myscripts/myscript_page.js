@@ -1,11 +1,9 @@
 
 Template.myscriptPage.rendered = function() {
 
-	var divStr = '<span class="post-content" style="position: absolute; left: -600px; \
-	top: -15px;"><h3><a href="">'+this.data.title+'</a>\
-	<span>'+this.data.type+'</span></h3></span>\
-	<a style="position: absolute; left: -100px; \
-	top: 10px;" href="/myscript/submit"><span class="glyphicon glyphicon-plus"></span> Add Script</a>' + this.find('.input-group').innerHTML;
+	var divStr = '<span class="post-content" style="position: absolute; left: -525px; \
+	top: -15px; max-width: 350px;"><h3><a href="">'+this.data.title+'</a>\
+	<span class="script-category-small">'+this.data.type+'</span></h3></span>' + this.find('.input-group').innerHTML;
 
 	this.find('.input-group').innerHTML = divStr;
 
@@ -150,6 +148,7 @@ Template.myscriptPage.events({
     return true;
   },
 	'click .savebttn': function(e) {
+
 		e.preventDefault();
 		var selScriptId = $('#script-list-multi option:selected').val();
 		var oppID = $('input[id=hdnOppID]').attr('value');
@@ -213,5 +212,17 @@ Template.myscriptPage.events({
 		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
 		return true;
 
+	},
+	'click .deletebttn': function(e) {
+
+		e.preventDefault();
+
+		var hddnOppScript = $('input[id=hdnOppScriptID]').val();
+
+		Meteor.call('deleteOpportunityFromScript', hddnOppScript);
+		//now close the dialog box
+		$('#modal-delete-opportunity').modal("hide");
+
+		return true;
 	}
 });

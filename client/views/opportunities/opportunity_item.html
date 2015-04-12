@@ -2,44 +2,97 @@
 
 	<div class="post">
 		<div class="post-content">
-			<div class="oppcolumn1">
+			<div>
+		  <div class="header">
 				<h3>
+
 					{{#if ownOpp}}
-						<span style="color: #B41111; border: solid 1px; padding: 2px;">Private</span>
+						<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
 					{{else}}
 						<span class="glyphicon glyphicon-globe"></span>
 					{{/if}}
 
-					<span>Posted {{timeAgo submitted}}</span>
-					{{#if isLoggedIn}}
 
-							<div style="position: absolute; right: 0; top: 0; padding: 4px;">
-								<a href="#" data-toggle="tooltip" title="click to remove this opportunity" class="blacklist">
-										<span class="glyphicon glyphicon-remove"> </span>
-								</a>
-							</div>
-
-					{{/if}}
-
-					<br>
 					<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
 					<span><a href="{{url}}" target="_blank">{{domain}}</a>
-						<!-- debug values
-						<br>current User Id = {{getUserId}}
-						<br>Opp User Id = {{userId}}
-						<br>isCreatedByAdmin = {{createdByAdmin}}
-						-->
 						</span>
 					<span>
 						{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
 					</span>
 				</h3>
+			</div>
+		  <div class="left_column">
 				<span class="deadline-medium">{{location}}</span><br>
+				<span><b>Category:</b> {{category}}</span><br>
+				{{#if additionalInfo}}
+				<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
+				{{/if}}
+				{{#if tags}}
+				<div class="tag-box">{{{makeTagLinks tags}}}</div>
+				{{/if}}
+			</div>
+		   <div class="right_column">
+				<div class="badge badge-success opp-deadline-badge">
+					<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
+					<div class="opp-deadline-number">{{getDay deadline}}</div>
+					<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
+				</div>
+				</div>
+		  <div class="footer">
+				{{#if isLoggedIn}}
 
-				<span class="deadline-medium">Deadline: {{formatDate deadline}}</span><span class="due-date"> Due {{timeAgo deadline}}</span><br>
+						<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
+							<span class="{{watchClass}}"> {{watches}}
+								<span class="glyphicon glyphicon-eye-open"> </span>
+
+							</span>
+						</a>
+
+				{{/if}}
+
+				<a href="{{pathFor 'opportunityPage'}}" class="watch">
+					<span class="badge badge-warning"> {{commentsCount}}
+						<span class="glyphicon glyphicon-comment">  </span>
+
+						</span>
+					</a>
+
+
+
+			</div>
+			{{#if isLoggedIn}}
+
+					<div style="position: absolute; right: 0; top: 0; padding: 4px;">
+						<a href="#" data-toggle="tooltip" title="click to remove this opportunity" class="blacklist">
+								<span class="glyphicon glyphicon-remove"> </span>
+						</a>
+					</div>
+
+			{{/if}}
+
+		</div>
+
+<!--
+			<div class="oppcolumn1">
+				<span class="deadline-medium">Deadline: {{formatDate deadline}} </span>
+					<span class="due-date">  (due {{timeAgo deadline}})</span><br>
+					<h3>
+						<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
+						<span><a href="{{url}}" target="_blank">{{domain}}</a>
+
+							</span>
+						<span>
+							{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
+						</span>
+					</h3>
+
+
+					<span class="deadline-medium">{{location}}</span><br>
 					<span>Category: {{category}}</span><br>
+					{{#if tags}}
 					<span>{{{makeTagLinks tags}}}</span><br>
-					<span>Additional Info: {{additionalInfo}}</span>
+					{{/if}}
+
 
 					<div>
 					{{#if isLoggedIn}}
@@ -62,16 +115,30 @@
 
 
 				</div>
+				<h3>
+					{{#if ownOpp}}
+						<span style="color: #B41111; border: solid 1px; padding: 2px;">Private</span>
+					{{else}}
+						<span class="glyphicon glyphicon-globe"></span>
+					{{/if}}
+
+					{{#if isLoggedIn}}
+
+							<div style="position: absolute; right: 0; top: 0; padding: 4px;">
+								<a href="#" data-toggle="tooltip" title="click to remove this opportunity" class="blacklist">
+										<span class="glyphicon glyphicon-remove"> </span>
+								</a>
+							</div>
+
+					{{/if}}
+
+					<br>
+
+				</h3>
 
 			</div>
-			<div class="oppcolumn2">
-				<div>
-					<!--<span class="badge badge-success">{{watches}}</span> watching-->
+		-->
 
-				</div>
-
-
-			</div>
 
 		</div>
 

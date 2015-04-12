@@ -93,6 +93,11 @@ Template.UserDashboard.helpers({
 		return MyScripts.find({userId: Meteor.userId()});
 
 	},
+	getOppsCountByScriptID: function(scriptID) {
+		debugger;
+		var scriptCount = MyScripts.find({_id: scriptID, 'opportunities.oppID' : {$exists: true}}).count();
+		var scriptCount;
+	},
 	getScriptsOppsSent: function() {
 		//return MyScripts.find({userId: Meteor.userId()},{ 'opportunities.oppStatus' : 'Sent'});
 		return MyScripts.find({userId: Meteor.userId(), 'opportunities.oppStatus' : 'Sent'});

@@ -23,6 +23,11 @@ Template.opportunityPage.helpers({
 		else return false;
 
 	},
+	getScriptList: function(){
+    console.log("getScriptList for user " + Meteor.userId());
+    console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
+    return MyScripts.find({userId: Meteor.userId()});
+  },
 	getSuggestedOpportunities: function(oppCategory) {
 
 		console.log("suggestedopps category = " + oppCategory);
@@ -50,3 +55,28 @@ Template.opportunityPage.helpers({
 		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	},
 });
+
+Template.opportunityPage.events = {
+
+	'click .savebttn': function(e) {
+		e.preventDefault();
+		var selScriptId = $('#script-list-multi option:selected').val();
+		var oppID = $('input[id=hdnOppID]').attr('value');
+		
+		Meteor.call('assignOpportunity', selScriptId, oppID);
+		//now close the dialog box
+		$('#modal-assign-script').modal("hide");
+
+		return true;
+	},
+	'click .assign-script-link': function(e) {
+		e.preventDefault();
+		console.log("assign-script-link click id" + this._id);
+
+		$('input[id=hdnOppID]').val(this._id);
+		return true;
+
+	}
+
+
+};

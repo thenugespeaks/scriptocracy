@@ -70,7 +70,7 @@
             {{#each getScripts}}
               <div>
                 <a href="{{pathFor 'myscriptPage'}}">
-                  {{ title}}
+                  <span class="badge badge-warning">{{getOppsCountByScriptID this._id}}</span> {{ title}}
                 </a>
               </div>
             {{/each}}

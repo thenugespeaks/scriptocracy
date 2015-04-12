@@ -17,6 +17,33 @@ UI.registerHelper('formatDate', function(datetime) {
 		}
 });
 
+UI.registerHelper('getMonth', function(datetime) {
+  if (moment) {
+			return moment(datetime).format('MMMM');
+		}
+		else {
+			return datetime;
+		}
+});
+
+UI.registerHelper('getDay', function(datetime) {
+  if (moment) {
+			return moment(datetime).format('DD');
+		}
+		else {
+			return datetime;
+		}
+});
+
+UI.registerHelper('getYear', function(datetime) {
+  if (moment) {
+			return moment(datetime).format('YYYY');
+		}
+		else {
+			return datetime;
+		}
+});
+
 UI.registerHelper('timeAgo', function(datetime) {
   if (moment) {
 			return moment(datetime).startOf('day').fromNow();

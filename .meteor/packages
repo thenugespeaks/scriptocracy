@@ -7,7 +7,6 @@ standard-app-packages
 insecure
 accounts-password
 sacha:spin@2.0.4
-reactive-table
 mrt:moment@2.8.1
 cron-tick
 cunneen:mailgun@0.9.1
@@ -24,7 +23,6 @@ aldeed:simple-schema
 aldeed:collection2
 dburles:collection-helpers
 reywood:publish-composite
-mrt:cheerio
 http
 meteorhacks:npm
 
@@ -32,3 +30,4 @@ meteorhacks:npm
 npm-container
 mswartz:embedly
 aslagle:reactive-table
+service-configuration

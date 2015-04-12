@@ -492,13 +492,29 @@ input[type=text], input[type=password], input[type=email] {
 	font-weight: normal;
 }
 
+.search-tags {
+
+	font-weight: normal;
+	font-size: 12px;
+
+}
+
+.tag-box {
+	border: 1px;
+	margin-top: 7px;
+}
+
 .badge-watch-enabled {
 	color: grey;
 }
 
 .badge-watch-unwatch {
 	color: white;
-	background-color: grey
+	background-color: grey;
+}
+
+.alreadyWatching {
+	background-color: #428bca;
 }
 
 
@@ -614,4 +630,53 @@ a.disabled {
 
 input[type="file"] {
 	display: none;
+}
+
+.left_column {
+  float: left;
+  width: 75%;
+	min-height: 50px;
+
+}
+.right_column {
+  float: right;
+  width: 22%;
+	min-height: 20px;
+
+}
+.footer {
+  float: left;
+  width: 100%;
+	vertical-align: middle;
+
+}
+.header {
+  float: left;
+  width: 100%;
+
+}
+
+.opp-deadline-number {
+
+	font-size: 40px;
+	text-align: center;
+}
+
+.opp-deadline-badge {
+
+	font-weight: normal;
+	background-color: #C41F1F;
+	padding: 10px;
+	text-align: center;
+	margin-top: 10px;
+	width: 90px;
+
+}
+
+.opp-deadline-badge-label {
+
+	vertical-align: middle;
+	padding: 1px;
+	text-align: center;
+
 }

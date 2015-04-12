@@ -10,7 +10,19 @@ if (process.env.ROOT_URL == 'http://localhost:3000/') {
 	}
 	else {
 	//is production
-		process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu';
+		if (process.NODE_ENV = 'stage') {
+
+			console.log("This is the STAGING environment");
+
+			process.env.MONGO_URL = 'mongodb://root:yqaq2Oxito@novus.modulusmongo.net:27017/jodyq6An?autoReconnect=true&connectTimeoutMS=60000';
+
+		}
+		else {
+			console.log("This is the PRODUCTION environment");
+			process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu';
+
+		}
+
 	}
 
 Meteor.publish('posts', function(options) {
@@ -53,10 +65,11 @@ Meteor.publish('users', function(options) {
 	return Meteor.users.find({}, options);
 });
 
+
 Meteor.publish("userData", function () {
 	if (this.userId) {
 		return Meteor.users.find({_id: this.userId},
-		{fields: {_id: 1, 'profile.name': 1, 'profile.image': 1}});
+		{fields: {_id: 1, 'profile.name': 1, 'profile.image': 1, 'oppBlacklist':1}});
 	} else {
 		this.ready();
 	}

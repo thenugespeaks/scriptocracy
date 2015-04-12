@@ -8,6 +8,9 @@
 				<div class="post">
 
 						<h4>Assigned to script(s):</h4>
+						<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
+							 <span class="glyphicon glyphicon-plus"></span>
+						</a>
 						{{#each getAssignedScripts}}
 
 							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
@@ -94,5 +97,43 @@
 
 	</div>
 
+	<!-- Add To Script Modal-->
+	<div class="modal fade" id="modal-assign-script" style="display:none">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+					<h4 class="modal-title" id="myModalLabel">Assign to script(s)...
+
+
+					</h4>
+
+				</div>
+				<form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+					<div class="modal-body">
+
+
+						<div class="span4">
+
+							<select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate" tabindex="-1">
+								{{#each getScriptList}}
+								<option value="{{this._id}}">{{title}}</option>
+								{{/each}}
+
+							</select>
+
+				<input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+				</div>
+
+
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+				<button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
+			</div>
+		</form>
+	</div>
+</div>
+</div>
 
 </template>

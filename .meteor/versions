@@ -59,7 +59,6 @@ iron:router@1.0.7
 iron:url@1.0.7
 jquery@1.11.3
 json@1.0.2
-just-i18n@0.0.0
 launch-screen@1.0.1
 livedata@1.0.12
 localstorage@1.0.2
@@ -74,7 +73,6 @@ minimongo@1.0.6
 mobile-status-bar@1.0.2
 mongo@1.0.11
 mongo-livedata@1.0.7
-mrt:cheerio@0.3.2
 mrt:moment@2.8.1
 mswartz:embedly@1.0.0
 npm-bcrypt@0.7.7
@@ -84,7 +82,6 @@ ordered-dict@1.0.2
 raix:eventemitter@0.1.1
 random@1.0.2
 reactive-dict@1.0.5
-reactive-table@0.0.0
 reactive-var@1.0.4
 reload@1.1.2
 retry@1.0.2

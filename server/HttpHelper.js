@@ -1,4 +1,4 @@
-var cheerio = Meteor.npmRequire('cheerio');
+//var cheerio = Meteor.npmRequire('cheerio');
 
 Meteor.methods({
 
@@ -6,7 +6,9 @@ Meteor.methods({
 
     return Meteor.http.call('GET', url);
 
-  },
+  }
+
+  /*,
   'getCheerio': function(content){
 
     var $ = cheerio.load(content);
@@ -14,5 +16,6 @@ Meteor.methods({
     return resp;
 
   }
+  */
 
 });

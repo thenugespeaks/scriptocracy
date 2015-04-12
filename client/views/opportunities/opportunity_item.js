@@ -20,12 +20,12 @@ Template.opportunityItem.helpers({
 
 				for (var i in arrTags) {
 
-					console.log("makeTagLinks: " + tags);
+					//console.log("makeTagLinks: " + tags);
 
 				  strLink = strLink + "<a href='#' class='search-tags'>" + arrTags[i] + "</a>, ";
 				}
-				console.log("Tags: " + strLink.substring(0, strLink.length-2));
-				return "Tags: " + strLink.substring(0, strLink.length-2);
+				//console.log("Tags: " + strLink.substring(0, strLink.length-2));
+				return strLink.substring(0, strLink.length-2);
 			} else {
 
 				return strLink;
@@ -37,12 +37,13 @@ Template.opportunityItem.helpers({
 	},
 	watchClass: function() {
 		var userId = Meteor.userId();
+
 		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
 		//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
 		//if (userId && !_.include(this.watchers.userId, userId)) {
 		if (alreadyWatching > 0) {
 			//return 'disabled';
-			return 'badge badge-success alreadyWatching';
+			return 'badge badge-primary alreadyWatching';
 		} else {
 			//return 'btn -primary watchable';
 			return 'badge badge-watch-unwatch';
@@ -51,6 +52,7 @@ Template.opportunityItem.helpers({
 	},
 	watchClassLink: function() {
 		var userId = Meteor.userId();
+
 		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
 		//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
 		//if (userId && !_.include(this.watchers.userId, userId)) {
@@ -106,6 +108,7 @@ Template.opportunityItem.events({
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
+		debugger;
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);

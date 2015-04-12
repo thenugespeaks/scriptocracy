@@ -57,6 +57,7 @@ Template.oppsIndex.events = {
       e.preventDefault();
       var selScriptId = $('#script-list-multi option:selected').val();
       var oppID = $('input[id=hdnOppID]').attr('value');
+      
       Meteor.call('assignOpportunity', selScriptId, oppID);
       //now close the dialog box
       $('#modal-assign-script').modal("hide");

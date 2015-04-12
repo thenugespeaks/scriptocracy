@@ -1,3 +1,4 @@
+/*
 Template.postEdit.events({
 	'submit form': function(e) {
 		e.preventDefault();
@@ -29,3 +30,4 @@ Template.postEdit.events({
 		}
 	}
 });
+*/

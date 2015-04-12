@@ -118,7 +118,7 @@ Meteor.methods({
 		var oppID = params[0];
 		var myScriptId = params[1];
 
-
+		
 		console.log("inside deleteOpportunityFromScript: myScriptId = " + myScriptId + " | oppID = " + oppID);
 		//ensure user is logged in
 		if (!user)

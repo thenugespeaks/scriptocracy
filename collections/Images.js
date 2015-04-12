@@ -1,5 +1,5 @@
 var imageStore = new FS.Store.GridFS("images", {
-  mongoUrl: 'mongodb://localhost:3001/meteor/',
+  //mongoUrl: 'mongodb://localhost:3001/meteor/',
   mongoOptions: {},  // optional, see note below
   maxTries: 1, // optional, default 5
   chunkSize: 1024*1024  // optional, default GridFS chunk size in bytes (can be overridden per file).

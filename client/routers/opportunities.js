@@ -1,9 +1,19 @@
 /* OPPORTUNITIES */
+/*
+Router.route('oppsIndex', {
+  path: 'opportunities/index/:limit?/',
+  controller: Opportunities2Controller,
+  action: 'index',
+});
+*/
+
 Router.route('opportunities/index/:limit?/', {
   name: 'oppsIndex',
   controller: Opportunities2Controller,
   action: 'index',
 });
+
+/*
 Router.route('opportunities2/insert/', {
   name: 'oppsInsert',
   controller: Opportunities2Controller,
@@ -14,6 +24,7 @@ Router.route('opportunities2/update/:_id?', {
   controller: Opportunities2Controller,
   action: 'update',
 });
+*/
 Router.route('opportunities/view/:_id?', {
   name: 'oppsView',
   controller: Opportunities2Controller,
@@ -41,7 +52,8 @@ Router.route('opportunityEdit', {
   waitOn: function() {
     return [
     Meteor.subscribe('singleOpportunity', this.params._id),
-    Meteor.subscribe('tags')
+    Meteor.subscribe('tags'),
+    Meteor.subscribe('myscripts')
     ];
   },
   data: function() {

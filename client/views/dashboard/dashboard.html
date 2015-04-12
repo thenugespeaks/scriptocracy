@@ -1,0 +1,72 @@
+<template name="dashboard">
+
+{{#if isUserAdmin}}
+
+
+	{{>AdminDashboard}}
+
+{{else}}
+<!-- ***************** NON-ADMIN USER DASHBOARD ****************  -->
+
+{{>UserDashboard}}
+
+{{/if}}
+
+
+</template>
+
+<template name="weeklyOpps">
+
+	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>
+		<span class="badge badge-success">{{watches}}
+	 	<span class="glyphicon glyphicon-eye-open">  </span>
+	</span>
+
+    <span class="badge badge-warning">{{commentsCount}}
+    	<span class="glyphicon glyphicon-comment">  </span></span>
+
+    <span class="due-date"> Due {{timeAgo deadline}}</span>
+    <br>
+	<span class="dashboard-posted-date">posted {{timeAgo submitted}}</span>
+	<br><br>
+</template>
+
+<template name="upcomingOpps">
+	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a><br>
+	{{#each getAssignedScripts}}
+		<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
+	{{/each}}
+	<span class="badge badge-success">{{watches}}
+	 	<span class="glyphicon glyphicon-eye-open">  </span>
+	</span>
+
+    <span class="badge badge-warning">{{commentsCount}}
+    	<span class="glyphicon glyphicon-comment">  </span></span>
+
+    <span class="due-date"> Due {{timeAgo deadline}}</span>
+	<br><br>
+</template>
+<!--
+<template name="trendingOpps">
+		<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
+		<br>
+		<span>Due {{timeAgo deadline}}</span><br>
+		<span class="badge badge-success">{{watches}}</span> watching
+		<span class="badge badge-warning">{{commentsCount}}</span> comments
+		<br><br>
+</template>
+-->
+<template name="adminUserSignUp">
+		<a href="{{pathFor 'opportunityPage'}}" class="upcomingOppTitle">
+			{{#with emails.[0]}}
+				{{address}}
+			{{/with}}
+		</a><br>
+		<span>({{formatDate createdAt}})</span><br><br>
+</template>
+
+<template name="adminReportLog">
+	<span>({{userId}}) {{userEmail}}</span><br>
+	<span>{{formatDate dateSent}}</span>
+	<span><a href="#">htmlBody Link</a></span><br><br>
+</template>
