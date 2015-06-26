@@ -27,29 +27,31 @@ Template.myscriptsList.helpers({
 		).forEach(function(obj){
 
 				console.log(obj.opportunities.length);
-
+				
 				for (i=0; i< obj.opportunities.length; i++){
 
 					//returns one array element
 					var myOpps = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
 
+					if (myOpps.length > 0) {
+						MyScriptOpps.insert(
+							{
+								'title': obj.title,
+								'type': obj.type,
+								'userId': obj.userId,
+								'oppStatus': obj.opportunities[i].oppStatus,
+								'oppID': obj.opportunities[i].oppID,
+								'oppNote': obj.opportunities[i].notes,
+								'oppTitle': myOpps[0].title,
+								'oppDeadline': myOpps[0].deadline,
+								'oppCategory': myOpps[0].category,
+								'oppDateStarted': myOpps[0].dateStarted,
+								'scriptID': obj._id
 
-					MyScriptOpps.insert(
-						{
-							'title': obj.title,
-							'type': obj.type,
-							'userId': obj.userId,
-							'oppStatus': obj.opportunities[i].oppStatus,
-							'oppID': obj.opportunities[i].oppID,
-							'oppNote': obj.opportunities[i].notes,
-							'oppTitle': myOpps[0].title,
-							'oppDeadline': myOpps[0].deadline,
-							'oppCategory': myOpps[0].category,
-							'oppDateStarted': myOpps[0].dateStarted,
-							'scriptID': obj._id
+							}
+						)
 
-						}
-					)
+					}
 
 				}
 

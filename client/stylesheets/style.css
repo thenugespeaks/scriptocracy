@@ -316,14 +316,34 @@ input[type=text], input[type=password], input[type=email] {
 .dashboard-number {
 
 	font-size: 72px;
+	font-color: #428bca;
+	color: #428bca;
+
+}
+
+.dashboard-sub-item {
+	text-align: left;
+	backgroud-color: white;
+}
+
+.dashboard-label-h4 {
+
+	font-size: 32px;
+	font-color: #428bca;
+	color: #428bca;
+	text-align: left;
 
 }
 
 .dashboard-badge {
 
 	font-weight: normal;
-	background-color: #C41F1F;
+	background-color: white;
 	padding: 10px;
+	border: 1px;
+	border-color: white;
+	border-style: solid;
+	margin: 10px;
 
 }
 
@@ -331,7 +351,9 @@ input[type=text], input[type=password], input[type=email] {
 
   display: table-cell;
 	vertical-align: middle;
+	text-align: center;
 	padding: 10px;
+	color: #428bca;
 
 }
 

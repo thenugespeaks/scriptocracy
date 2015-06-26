@@ -1,6 +1,6 @@
 <template name="header">
 	<div style="background-color: #428bca; height: 3px;"></div>
-	<header class="navbar">
+	<header class="navbar" style="margin-bottom: 10px;">
 
 		<nav class="navbar navbar-default">
 			<div class="container-fluid">
@@ -18,7 +18,7 @@
 				<!-- Collect the nav links, forms, and other content for toggling -->
 				<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 					<ul class="nav navbar-nav">
-						<li class="active">
+						<li class="{{activeRouteClass 'dashboard'}}">
 							<a href="{{pathFor 'dashboard'}}">Dashboard</a>
 						</li>
 						<li class="dropdown">

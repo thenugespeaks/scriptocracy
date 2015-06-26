@@ -40,6 +40,29 @@ Router.route('myScripts', {
     }
   });
 
+  Router.route('myScriptSubmit', {
+    path: '/myscript/submit',
+    disableProgress: true,
+    data: function() {
+      return Meteor.subscribe('myscripts');
+    }
+  });
+
+  Router.route('myscriptsList', {
+    path: '/myscripts/',
+    waitOn: function() {
+
+      return [
+        Meteor.subscribe('opportunities'),
+        Meteor.subscribe('comments', this.params._id),
+        Meteor.subscribe('myscripts')
+      ];
+    },
+    data: function() {
+      return MyScripts.find({userId: Meteor.userId()});
+    }
+  });
+
   Router.route('saveNote', {
     path: '/myscripts/saveNote/:_id',
     waitOn: function() {
@@ -50,12 +73,4 @@ Router.route('myScripts', {
       ];
     },
     controller: MyScriptsListController
-  });
-
-  Router.route('myScriptSubmit', {
-    path: '/myscript/submit',
-    disableProgress: true,
-    data: function() {
-      return Meteor.subscribe('myscripts');
-    }
   });

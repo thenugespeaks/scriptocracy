@@ -57,16 +57,33 @@
 						</span>
 					</a>
 
+					{{#if alreadyWatching}}
+						{{#if hasScripts}}
+						<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
+							<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
+						</a>
+						{{#if hasAssignedScripts}}
+							<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+							Assigned To:
+						{{/if}}
+						{{#each getAssignedScripts}}
+							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+						{{/each}}
+
+						{{/if}}
+					{{/if}}
+
 
 
 			</div>
 			{{#if isLoggedIn}}
-
+				{{#if notOppsPage}}
 					<div style="position: absolute; right: 0; top: 0; padding: 4px;">
-						<a href="#" data-toggle="tooltip" title="click to remove this opportunity" class="blacklist">
+						<a href="#" data-toggle="tooltip" title="click to hide this opportunity" class="blacklist">
 								<span class="glyphicon glyphicon-remove"> </span>
 						</a>
 					</div>
+				{{/if}}
 
 			{{/if}}
 

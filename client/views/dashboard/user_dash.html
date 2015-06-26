@@ -1,11 +1,10 @@
 <template name="UserDashboard">
 
-
 <div class="row-fluid">
 
     <div class="col-md-12">
       <div class="col-md-3">
-        <div class="well" style="background-color: rgb(215, 215, 215);">
+        <div class="well" style="background-color: rgb(215, 215, 215); padding: 10px; margin-top: 30px;">
           <div class="quoteBody">
             {{#each getRandomQuote}}
             <span class="quoteBody">
@@ -32,102 +31,58 @@
         </div>
       </div>
 
-      <div class="col-md-3">
+      <div class="row-fluid">
         <div class="well">
-          <div>
+          <div class="badge badge-success dashboard-badge">
+              <div class="badge dashboard-badge" id="area-example" style="width: 500px; height: 200px;">
+                  {{getAreaChart}}
+              </div>
+              <div class="dashboard-badge" style="float: right;"><div class="dashboard-number">{{getScriptCount}}</div><div class="dashboard-badge-label">Active Scripts</div>
+              </div>
 
             <a href="{{pathFor 'oppsIndex'}}">
-              <div class="badge badge-success dashboard-badge"><div class="dashboard-number">{{getCurrentOppsCount}}</div><div class="dashboard-badge-label"> Current Opportunities</div></div></a>
-          </div>
-          <div>
-            <div class="clearfix"><br></div>
-            <div>
-              <span class="badge badge-warning">{{getCurrentOppsByCategoryCount "Playwriting"}}</span>
-              playwriting
-            </div>
-            <div>
-              <span class="badge badge-success">{{getCurrentOppsByCategoryCount "Screenwriting"}}</span>
-              screenwriting
-            </div>
-            <div>
-              <span class="badge badge-success">{{getCurrentOppsByCategoryCount "Television"}}</span>
-              television
-            </div>
-          </div>
-        </div>
-      </div>
+              <div class="badge dashboard-badge" style="float: right;"><div class="dashboard-number">
+              </div><div class="dashboard-number">{{getDeadlinesThisMonth}}</div><div class="dashboard-badge-label">Deadlines this month</div></div>
+            </a>
+            <hr>
 
-      <div class="col-md-3">
-        <div class="well">
-          <div>
-
-            <a href="{{pathFor 'myScripts'}}">
-              <div class="badge badge-success dashboard-badge"><div class="dashboard-number">{{getScriptCount}}</div><div class="dashboard-badge-label">Active Scripts</div></div></a>
-          </div>
-          <div>
-            <div class="clearfix"><br></div>
-
-            {{#each getScripts}}
-              <div>
-                <a href="{{pathFor 'myscriptPage'}}">
-                  <span class="badge badge-warning">{{getOppsCountByScriptID this._id}}</span> {{ title}}
-                </a>
-              </div>
-            {{/each}}
-
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <div class="well">
-          <div>
-            <h4>Script Activity</h4>
-            <h5>Sent submissions </h5>
-          </div>
-          <div>
-            <div>
-              {{#each getScriptsOppsSent}}
-                {{#if getSentSubmissionsCount _id}}
-                  <br>
-                    <a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-medium">{{title}}</span></a>
-                  {{#each opportunities}}
-                     {{#with getSentStatuses oppStatus oppID}}<br>
-                     <span class="dashboard-sent-scripts">
-                       <a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-                    </span>
-                    {{/with}}
-                  {{/each}}
-                {{/if}}
+            <div style="float: left;">
+              <h4 class="dashboard-label-h4">Script Activity</h4>
+              {{#each getScripts}}
+                <div class="dashboard-sub-item">
+                  <a href="{{pathFor 'myscriptPage'}}">
+                    <span class="badge badge-warning">{{getOppsCountByScriptID this._id}}</span> {{ title}}
+                  </a>
+                </div>
               {{/each}}
             </div>
-            <div>
-
-
+            <div style="float: right;">
+              <h4 class="dashboard-label-h4">Most Watched Opps</h4>
+              {{#each getScripts}}
+                <div class="dashboard-sub-item">
+                  <a href="{{pathFor 'myscriptPage'}}">
+                    <span class="badge badge-warning">{{getOppsCountByScriptID this._id}}</span> {{ title}}
+                  </a>
+                </div>
+              {{/each}}
             </div>
+
+
+            <!--
+            <div class="badge dashboard-badge" id="container" style="float: right;">
+              {{> highchartsHelper chartId="test" style="min-width: 200px; max-width: 200px; height: 200px; margin: 0 auto" chartObject=topGenresChart}}
+            </div>
+          -->
+
           </div>
-        </div>
+          <!--new row -->
+
+        </div><!--end of row -->
+
       </div>
 
-      <div class="col-md-3">
-        <div class="well">
-          <div>
-            <h5>Opportunities you added</h5>
-            <h4>{{getActiveOppsCount}}
-              <a href="{{pathFor 'newOpportunities'}}">Current Opportunities</a></h4>
-          </div>
-          <div>
-            <div>
-              <span class="badge badge-success">6</span>
-              assigned opportunities
-            </div>
-            <div>
-              <span class="badge badge-success">5</span>
-              submissions
-            </div>
-          </div>
-        </div>
-      </div>
+
+      <!--
       <div class="col-md-2">
         <div class="well">
           <div>
@@ -146,29 +101,19 @@
           </div>
         </div>
       </div>
+    -->
     </div>
+
 
     <div class="col-md-4">
 
     </div>
     <div class="col-md-4">
-      <div class="well">
-        <h4><span class="glyphicon glyphicon-th"></span>&nbsp;&nbsp;New This Week</h4>
 
-        {{#each getNewWeeklyOpps}}
-          {{>weeklyOpps}}
-        {{/each}}
-
-      </div>
     </div>
 
     <div class="col-md-3">
-      <div class="well">
-        <h4><span class="glyphicon glyphicon-road"></span> Coming Up For You</h4>
-      {{#each getUpcomingOpps}}
-        {{>upcomingOpps}}
-      {{/each}}
-      </div>
+
     </div>
 </div>
 

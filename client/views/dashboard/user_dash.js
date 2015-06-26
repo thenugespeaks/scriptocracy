@@ -34,7 +34,8 @@ Template.UserDashboard.helpers({
 
 	},
 	getCurrentOppsCount: function() {
-		return Opportunities.find({ deadline: {"$gt": new Date()}}, {sort: [["deadline", "asc"]]}).count();
+
+
 	},
 	getCurrentOppsByCategoryCount: function(category) {
 		return Opportunities.find({ category: category, deadline: {"$gt": new Date()}}, {sort: [["deadline", "asc"]]}).count();
@@ -63,7 +64,7 @@ Template.UserDashboard.helpers({
 	getActiveOppsCount: function() {
 
 		var d = new Date();
-		d.setDate(d.getDate()-2);
+		d.setDate(d.getDate()-1);
 
 		//return Opportunities.find({deadline: {$gte: d}}).count();
 		return Opportunities.find({ $and: [{ deadline: {$gte: d}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}]}).count();
@@ -94,9 +95,74 @@ Template.UserDashboard.helpers({
 
 	},
 	getOppsCountByScriptID: function(scriptID) {
-		debugger;
-		var scriptCount = MyScripts.find({_id: scriptID, 'opportunities.oppID' : {$exists: true}}).count();
+
 		var scriptCount;
+
+		MyScripts.find(
+		{
+			_id: scriptID
+		},
+		{
+			'opportunities': 1
+		}
+	).forEach(function(obj){
+		scriptCount = obj.opportunities.length
+
+	});
+
+		return scriptCount;
+	},
+	getDeadlinesThisMonth: function () {
+
+		var d = new Date();
+		var d2 = new Date();
+        d2.setDate(d2.getDate()+30);
+
+			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
+
+			MyScriptOpps = new Mongo.Collection(null);
+
+			MyScripts.find(
+		  {
+				userId: Meteor.userId()
+		  },
+			{
+				'opportunities': 1
+			}
+		).forEach(function(obj){
+
+				for (i=0; i< obj.opportunities.length; i++){
+
+					//returns one array element
+					var myOpps = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
+
+					if (myOpps.length > 0) {
+						MyScriptOpps.insert(
+							{
+								'title': obj.title,
+								'type': obj.type,
+								'userId': obj.userId,
+								'oppStatus': obj.opportunities[i].oppStatus,
+								'oppID': obj.opportunities[i].oppID,
+								'oppNote': obj.opportunities[i].notes,
+								'oppTitle': myOpps[0].title,
+								'oppDeadline': myOpps[0].deadline,
+								'oppCategory': myOpps[0].category,
+								'oppDateStarted': myOpps[0].dateStarted,
+								'scriptID': obj._id
+
+							}
+						)
+
+					}
+
+				}
+
+
+		});
+
+		//return MyScriptOpps.find({oppDeadline: {$and:[{$gte: d}, {$lte: d2}]}}).count();
+		return MyScriptOpps.find({ $and: [{ oppDeadline: {$gte: d}, oppDeadline: {$lte: d2}}] }).count();
 	},
 	getScriptsOppsSent: function() {
 		//return MyScripts.find({userId: Meteor.userId()},{ 'opportunities.oppStatus' : 'Sent'});
@@ -117,8 +183,114 @@ Template.UserDashboard.helpers({
 		{
 			return Opportunities.findOne({_id: oppID});
 		}
+	},
+	getAreaChart: function() {
 
+		$.getScript("http://cdnjs.cloudflare.com/ajax/libs/raphael/2.1.0/raphael-min.js", function() {
+			//callbcak function
+			$.getScript("http://code.jquery.com/jquery-1.8.2.min.js", function() {
+				//callbcak function
+			});
+			$.getScript("http://cdn.oesmith.co.uk/morris-0.4.1.min.js", function() {
+				//callbcak function
+				Morris.Area({
+				  element: 'area-example',
+				  data: [
+				    { y: '2015-01-01', a: 100, b: 90 },
+				    { y: '2015-02-01', a: 75,  b: 65 },
+				    { y: '2015-03-01', a: 50,  b: 40 },
+				    { y: '2015-04-01', a: 75,  b: 65 },
+				    { y: '2015-05-01', a: 50,  b: 40 },
+				    { y: '2015-06-01', a: 75,  b: 65 },
+				    { y: '2015-07-01', a: 100, b: 90 },
+						{ y: '2015-08-01', a: 100, b: 90 },
+						{ y: '2015-09-01', a: 100, b: 90 },
+						{ y: '2015-10-01', a: 100, b: 90 },
+						{ y: '2015-11-01', a: 100, b: 90 },
+						{ y: '2015-12-01', a: 100, b: 90 }
+				  ],
+				  xkey: 'y',
+				  ykeys: ['a', 'b'],
+					xLabels: 'month',
+					xLabelFormat: function(d) { return d.getMonth()+1},
+				  labels: ['Playwriting', 'Screenwriting']
+				});
+			});
+
+		});
 
 
 	}
 });
+
+
+// myTemplate.js
+Template.UserDashboard.topGenresChart = function() {
+    return {
+			chart: {
+            type: 'area'
+        },
+        title: {
+            text: 'US and USSR nuclear stockpiles'
+        },
+        subtitle: {
+            text: 'Source: <a href="http://thebulletin.metapress.com/content/c4120650912x74k7/fulltext.pdf">' +
+                'thebulletin.metapress.com</a>'
+        },
+        xAxis: {
+            allowDecimals: false,
+            labels: {
+                formatter: function () {
+                    return this.value; // clean, unformatted number for year
+                }
+            }
+        },
+				yAxis: {
+            title: {
+                text: 'Nuclear weapon states'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value / 1000 + 'k';
+                }
+            }
+        },
+        tooltip: {
+            pointFormat: '{series.name} produced <b>{point.y:,.0f}</b><br/>warheads in {point.x}'
+        },
+        plotOptions: {
+            area: {
+                pointStart: 1940,
+                marker: {
+                    enabled: false,
+                    symbol: 'circle',
+                    radius: 2,
+                    states: {
+                        hover: {
+                            enabled: true
+                        }
+                    }
+                }
+            }
+        },
+				series: [{
+            name: 'Playwrighting',
+            data: [null, null, null, null, null, 6, 11, 32, 110, 235, 369, 640,
+                1005, 1436, 2063, 3057, 4618, 6444, 9822, 15468, 20434, 24126,
+                27387, 29459, 31056, 31982, 32040, 31233, 29224, 27342, 26662,
+                26956, 27912, 28999, 28965, 27826, 25579, 25722, 24826, 24605,
+                24304, 23464, 23708, 24099, 24357, 24237, 24401, 24344, 23586,
+                22380, 21004, 17287, 14747, 13076, 12555, 12144, 11009, 10950,
+                10871, 10824, 10577, 10527, 10475, 10421, 10358, 10295, 10104]
+        }, {
+            name: 'Screenwriting',
+            data: [null, null, null, null, null, null, null, null, null, null,
+                5, 25, 50, 120, 150, 200, 426, 660, 869, 1060, 1605, 2471, 3322,
+                4238, 5221, 6129, 7089, 8339, 9399, 10538, 11643, 13092, 14478,
+                15915, 17385, 19055, 21205, 23044, 25393, 27935, 30062, 32049,
+                33952, 35804, 37431, 39197, 45000, 43000, 41000, 39000, 37000,
+                35000, 33000, 31000, 29000, 27000, 25000, 24000, 23000, 22000,
+                21000, 20000, 19000, 18000, 18000, 17000, 16000]
+        }]
+    };
+};

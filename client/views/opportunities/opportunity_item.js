@@ -7,6 +7,14 @@ Template.opportunityItem.helpers({
 		a.href = this.url;
 		return a.hostname;
 	},
+	notOppsPage: function() {
+			var routeName = Router.current().route.getName();
+			if (routeName == 'opportunityPage') {
+				return false;
+			} else {
+				return true;
+			}
+	},
 	makeTagLinks: function(tags) {
 
 		var strLink = "";
@@ -33,6 +41,42 @@ Template.opportunityItem.helpers({
 		}
 		return strLink;
 
+
+	},
+	alreadyWatching: function(){
+
+		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: Meteor.userId()}}).count();
+		if (alreadyWatching > 0) {
+			return true;
+		} else {
+			return false;
+		}
+
+	},
+	hasScripts: function() {
+
+		var hasScripts = MyScripts.find({userId: Meteor.userId()}).count();
+		if (hasScripts > 0) {
+			return true;
+		} else {
+			return false;
+		}
+
+	},
+	getAssignedScripts: function() {
+
+		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}, {sort: ["deadline", "asc"]});
+	},
+	hasAssignedScripts: function() {
+
+		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
+		console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
+
+		if (numScripts > 0)
+		{
+			return true;
+		}
+		else return false;
 
 	},
 	watchClass: function() {
@@ -123,5 +167,13 @@ Template.opportunityItem.events({
 
 		//Router.go('searchBarOpportunities', {_id: "Tags: " + searchText});
 		Router.current().searchTags(searchText);
+	},
+	'click .assign-script-link': function(e) {
+		e.preventDefault();
+		console.log("assign-script-link click id" + this._id);
+
+		$('input[id=hdnOppID]').val(this._id);
+		return true;
+
 	}
 });

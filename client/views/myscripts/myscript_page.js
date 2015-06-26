@@ -34,7 +34,7 @@ Template.myscriptPage.helpers({
 					//returns one array element
 					var myOpps = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
 
-
+					if (myOpps.length > 0) {
 					MyScriptOpps.insert(
 						{
 							'title': obj.title,
@@ -51,6 +51,7 @@ Template.myscriptPage.helpers({
 
 						}
 					)
+				}
 
 				}
 
