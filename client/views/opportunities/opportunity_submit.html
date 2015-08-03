@@ -46,36 +46,7 @@
 				<div class="control-group">
 					<label class="control-label" for="deadline">Deadline</label>
 					<div class="controls">
-						<!--
-						<input name="deadline" type="text" value="" placeholder="Deadline" />
-					-->
-					<div class="input-append date datepicker no-padding" data-date-format="mm/dd/yyyy">
-						<input class="form-control" size="16" type="text" name="deadline">
-							<span class="add-on" style="height: 30px;"></span>
-					</div>
-
-
-					<script>
-					//datepicker
-					$(document).ready(function() {
-						// adding todays date as the value to the datepickers.
-						var d = new Date();
-						var curr_day = d.getDate();
-						var curr_month = d.getMonth() + 1; //Months are zero based
-						var curr_year = d.getFullYear();
-						var ustoday = curr_month + "/" + curr_day + "/" + curr_year;
-						$("div.datepicker input").attr('value', ustoday);
-						// $("div.usdatepicker input").attr('value', ustoday);
-
-						//calling the datepicker for bootstrap plugin
-						// https://github.com/eternicode/bootstrap-datepicker
-						// http://eternicode.github.io/bootstrap-datepicker/
-						$('.datepicker').datepicker({
-							autoclose: true,
-							startDate: new Date()
-						});
-					});
-					</script>
+					{{>datePicker}}
 				</div>
 			</div>
 			<br>

@@ -22,7 +22,11 @@ Template.header.helpers({
 
 	},
 	getProfileName: function() {
-		return Meteor.user().profile.name;
+		
+		if (Meteor.user().profile.name){
+			return Meteor.user().profile.name;
+		} else { return '';}
+
 	},
 	getProfilePicture: function() {
 

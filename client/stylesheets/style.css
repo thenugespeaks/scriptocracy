@@ -324,6 +324,7 @@ input[type=text], input[type=password], input[type=email] {
 .dashboard-sub-item {
 	text-align: left;
 	backgroud-color: white;
+	margin: 8px;
 }
 
 .dashboard-label-h4 {
@@ -662,6 +663,10 @@ input[type="file"] {
 }
 .right_column {
   float: right;
+	min-height: 20px;
+
+}
+.deadline_column {
   width: 22%;
 	min-height: 20px;
 
@@ -675,7 +680,6 @@ input[type="file"] {
 .header {
   float: left;
   width: 100%;
-
 }
 
 .opp-deadline-number {

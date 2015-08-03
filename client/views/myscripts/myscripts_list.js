@@ -27,7 +27,7 @@ Template.myscriptsList.helpers({
 		).forEach(function(obj){
 
 				console.log(obj.opportunities.length);
-				
+
 				for (i=0; i< obj.opportunities.length; i++){
 
 					//returns one array element
@@ -45,7 +45,7 @@ Template.myscriptsList.helpers({
 								'oppTitle': myOpps[0].title,
 								'oppDeadline': myOpps[0].deadline,
 								'oppCategory': myOpps[0].category,
-								'oppDateStarted': myOpps[0].dateStarted,
+								'oppDateStarted': obj.opportunities[i].dateStarted,
 								'scriptID': obj._id
 
 							}
@@ -83,7 +83,7 @@ Template.myscriptsList.helpers({
 											return new Handlebars.SafeString('<a href="myscripts/'+ obj.scriptID+'">'+obj.title+'</a><br><span class="script-category-small">'+obj.type+'</span>');
 										}
 									},
-							    { key: 'oppStatus', label: 'Status', cellClass: 'col-md-4', fn: function(val, obj) {
+							    { key: 'oppStatus', label: 'Status', cellClass: 'col-md-2', fn: function(val, obj) {
 
 										//var strStatus = Meteor.call('StyleStatus' obj);
 										var strStatus = StyleStatus(obj);
@@ -93,7 +93,7 @@ Template.myscriptsList.helpers({
 							    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); }
 							    },*/
 									{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
-										return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.dateStarted).startOf('day').fromNow() +'</span>');
+										return new Handlebars.SafeString('<a href="opportunities/opportunity_page/'+ obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 											//return oppTitle
 									} },
@@ -101,7 +101,16 @@ Template.myscriptsList.helpers({
 											return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="deadline-small">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
 
 									} },
-							    { key: 'oppNote', label: 'Notes' }
+							    { key: 'oppNote', label: 'Notes', fn: function(oppID, obj) {
+										if (obj.oppNote.length > 0){
+											return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+										} else {
+											return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+
+										}
+
+
+									} }
 							]
 				};
 
@@ -164,21 +173,31 @@ Template.myscriptsList.events({
 		return true;
 	},
 	'click .oppNotes': function(e) {
-		//var noteIDs = e.currentTarget.id;
-		 $('input[name=hdnNoteIDs]').val(e.currentTarget.id);
-		//alert("noteIDs = " + noteIDs);
+		var noteIDs = e.currentTarget.id;
+		var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
+		$('input[name=hdnOppNoteIDs]').val(noteIDs);
 
+		//alert('noteIDs = ' + noteIDs);
+		//alert('oppNote = ' + oppNoteMsg);
+
+		$('#modal-oppNote-msg').val(oppNoteMsg);
+
+		$('#modal-opp-note').modal("show");
+
+		return true;
 	},
-	'click .editable-submit': function(e) {
+	'click .oppNote-submit': function(e) {
 		//e.preventDefault();
-		var oppNote = $('.input-large').val();
-		var noteIDs = $('input[name=hdnNoteIDs]').attr('value');
-		//var noteIDs = e.currentTarget.id;
+
+		var oppNote = $('#modal-oppNote-msg').val();
+		var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
+		//alert('noteIDs = ' + noteIDs);
+		//alert('oppNote = ' + oppNote);
 
 		var notesAttributes = noteIDs + "-" + oppNote;
-		//alert('editable-submit click' + oppNote + "-" + noteIDs);
 
 		Meteor.call('submissionNotes', notesAttributes);
+		$('#modal-opp-note').modal("hide");
 		return true;
 	},
 	'click .statusID': function(e) {
@@ -209,4 +228,5 @@ Template.myscriptsList.events({
 		return true;
 
 	}
+
 });

@@ -119,19 +119,15 @@ Template.myscriptPage.helpers({
 										return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="deadline-small">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
 
 								} },
-						    { key: 'oppNote', label: 'Notes', fn: function(val, obj){
+								{ key: 'oppNote', label: 'Notes', fn: function(oppID, obj) {
+									if (obj.oppNote.length > 0){
+										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+									} else {
+										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
 
-									var oppNote = '<a href="#" id="oppNotes-'+obj.oppID+'-'+obj.scriptID+'" data-type="textarea" \
-								  class="oppNotes" name="oppNotes" data-pk="1">'+obj.oppNote+'</a>\
-								    <script>\
-								      $.fn.editable.defaults.mode = "inline";\
-								        $("#oppNotes-'+obj.oppID+'-'+obj.scriptID+'").editable({\
-								            url: "/post",\
-								            title: "Enter comments",\
-								            rows: 10\
-								        });\
-								    </script>';
-									return new Handlebars.SafeString(oppNote);
+									}
+
+
 								} }
 						]
 			};
@@ -169,21 +165,31 @@ Template.myscriptPage.events({
 		return true;
 	},
 	'click .oppNotes': function(e) {
-		//var noteIDs = e.currentTarget.id;
-		 $('input[name=hdnNoteIDs]').val(e.currentTarget.id);
-		//alert("noteIDs = " + noteIDs);
+		var noteIDs = e.currentTarget.id;
+		var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
+		$('input[name=hdnOppNoteIDs]').val(noteIDs);
 
+		//alert('noteIDs = ' + noteIDs);
+		//alert('oppNote = ' + oppNoteMsg);
+
+		$('#modal-oppNote-msg').val(oppNoteMsg);
+
+		$('#modal-opp-note').modal("show");
+
+		return true;
 	},
-	'click .editable-submit': function(e) {
+	'click .oppNote-submit': function(e) {
 		//e.preventDefault();
-		var oppNote = $('.input-large').val();
-		var noteIDs = $('input[name=hdnNoteIDs]').attr('value');
-		//var noteIDs = e.currentTarget.id;
+
+		var oppNote = $('#modal-oppNote-msg').val();
+		var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
+		//alert('noteIDs = ' + noteIDs);
+		//alert('oppNote = ' + oppNote);
 
 		var notesAttributes = noteIDs + "-" + oppNote;
-		//alert('editable-submit click' + oppNote + "-" + noteIDs);
 
 		Meteor.call('submissionNotes', notesAttributes);
+		$('#modal-opp-note').modal("hide");
 		return true;
 	},
 	'click .statusID': function(e) {

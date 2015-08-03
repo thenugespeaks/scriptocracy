@@ -1,0 +1,40 @@
+.wrapper {
+	width: 100%;
+	min-width: 500px;
+}
+
+
+/* Header
+-----------------------------------------------------------------------------*/
+
+
+/* Middle
+-----------------------------------------------------------------------------*/
+.middle {
+	width: 100%;
+	position: relative;
+}
+.middle:after {
+	display: table;
+	clear: both;
+	content: '';
+}
+.container {
+	width: 100%;
+	float: left;
+	overflow: hidden;
+}
+.content {
+	padding: 0 0 0 85px;
+  margin-top: 10px;
+}
+
+
+/* Left Sidebar
+-----------------------------------------------------------------------------*/
+.left-sidebar {
+	float: left;
+	width: 50px;
+	margin-left: -100%;
+	position: relative;
+}

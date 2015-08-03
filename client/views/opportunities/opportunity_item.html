@@ -3,79 +3,93 @@
 	<div class="post">
 		<div class="post-content">
 			<div>
-		  <div class="header">
-				<h3>
+				<div class="header">
 
-					{{#if ownOpp}}
-						<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
-					{{else}}
-						<span class="glyphicon glyphicon-globe"></span>
-					{{/if}}
+						<h4>
+
+							{{#if ownOpp}}
+								<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
+							{{else}}
+								<span class="glyphicon glyphicon-globe"></span>
+							{{/if}}
 
 
-					<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-					<span><a href="{{url}}" target="_blank">{{domain}}</a>
-						</span>
-					<span>
-						{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
-					</span>
-				</h3>
-			</div>
-		  <div class="left_column">
-				<span class="deadline-medium">{{location}}</span><br>
-				<span><b>Category:</b> {{category}}</span><br>
-				{{#if additionalInfo}}
-				<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
-				{{/if}}
-				{{#if tags}}
-				<div class="tag-box">{{{makeTagLinks tags}}}</div>
-				{{/if}}
-			</div>
-		   <div class="right_column">
-				<div class="badge badge-success opp-deadline-badge">
-					<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
-					<div class="opp-deadline-number">{{getDay deadline}}</div>
-					<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
-				</div>
-				</div>
-		  <div class="footer">
-				{{#if isLoggedIn}}
+							<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
 
-						<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
-							<span class="{{watchClass}}"> {{watches}}
-								<span class="glyphicon glyphicon-eye-open"> </span>
-
+							<span>
+								{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
 							</span>
-						</a>
+						</h4>
 
-				{{/if}}
+				</div><!-- .header-->
 
-				<a href="{{pathFor 'opportunityPage'}}" class="watch">
-					<span class="badge badge-warning"> {{commentsCount}}
-						<span class="glyphicon glyphicon-comment">  </span>
 
-						</span>
-					</a>
 
-					{{#if alreadyWatching}}
-						{{#if hasScripts}}
-						<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
-							<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
-						</a>
-						{{#if hasAssignedScripts}}
-							<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
-							Assigned To:
+					<div class="container">
+						<main class="content">
+							<span class="deadline-medium">{{location}}</span><br>
+							<span><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
+							<span><b>Category:</b> {{category}}</span><br>
+							{{#if additionalInfo}}
+							<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
+							{{/if}}
+							{{#if tags}}
+							<div class="tag-box">{{{makeTagLinks tags}}}</div>
+							{{/if}}
+						</main><!-- .content -->
+					</div><!-- .container-->
+
+					<aside class="left-sidebar">
+
+						<div class="badge badge-success opp-deadline-badge">
+							<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
+							<div class="opp-deadline-number">{{getDay deadline}}</div>
+							<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
+						</div>
+
+					</aside><!-- .left-sidebar -->
+
+
+
+				<footer class="footer">
+
+						{{#if isLoggedIn}}
+
+								<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
+									<span class="{{watchClass}}"> {{watches}}
+										<span class="glyphicon glyphicon-eye-open"> </span>
+
+									</span>
+								</a>
+
 						{{/if}}
-						{{#each getAssignedScripts}}
-							<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
-						{{/each}}
 
-						{{/if}}
-					{{/if}}
+						<a href="{{pathFor 'opportunityPage'}}" class="watch">
+							<span class="badge badge-warning"> {{commentsCount}}
+								<span class="glyphicon glyphicon-comment">  </span>
+
+								</span>
+							</a>
+
+							{{#if alreadyWatching}}
+								{{#if hasScripts}}
+								<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
+									<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
+								</a>
+								{{#if hasAssignedScripts}}
+									<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+									Assigned To:
+								{{/if}}
+								{{#each getAssignedScripts}}
+									<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+								{{/each}}
+
+								{{/if}}
+							{{/if}}
+
+				</footer><!-- .footer -->
 
 
-
-			</div>
 			{{#if isLoggedIn}}
 				{{#if notOppsPage}}
 					<div style="position: absolute; right: 0; top: 0; padding: 4px;">
@@ -88,74 +102,6 @@
 			{{/if}}
 
 		</div>
-
-<!--
-			<div class="oppcolumn1">
-				<span class="deadline-medium">Deadline: {{formatDate deadline}} </span>
-					<span class="due-date">  (due {{timeAgo deadline}})</span><br>
-					<h3>
-						<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-						<span><a href="{{url}}" target="_blank">{{domain}}</a>
-
-							</span>
-						<span>
-							{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
-						</span>
-					</h3>
-
-
-					<span class="deadline-medium">{{location}}</span><br>
-					<span>Category: {{category}}</span><br>
-					{{#if tags}}
-					<span>{{{makeTagLinks tags}}}</span><br>
-					{{/if}}
-
-
-					<div>
-					{{#if isLoggedIn}}
-
-							<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
-								<span class="{{watchClass}}"> {{watches}}
-								 	<span class="glyphicon glyphicon-eye-open"> </span>
-
-								</span>
-							</a>
-
-					{{/if}}
-
-					<a href="{{pathFor 'opportunityPage'}}" class="watch">
-				    <span class="badge badge-warning"> {{commentsCount}}
-				    	 <span class="glyphicon glyphicon-comment">  </span>
-
-				    	</span>
-				    </a>
-
-
-				</div>
-				<h3>
-					{{#if ownOpp}}
-						<span style="color: #B41111; border: solid 1px; padding: 2px;">Private</span>
-					{{else}}
-						<span class="glyphicon glyphicon-globe"></span>
-					{{/if}}
-
-					{{#if isLoggedIn}}
-
-							<div style="position: absolute; right: 0; top: 0; padding: 4px;">
-								<a href="#" data-toggle="tooltip" title="click to remove this opportunity" class="blacklist">
-										<span class="glyphicon glyphicon-remove"> </span>
-								</a>
-							</div>
-
-					{{/if}}
-
-					<br>
-
-				</h3>
-
-			</div>
-		-->
-
 
 		</div>
 

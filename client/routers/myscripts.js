@@ -49,7 +49,7 @@ Router.route('myScripts', {
   });
 
   Router.route('myscriptsList', {
-    path: '/myscripts/',
+    path: '/myscriptsList/',
     waitOn: function() {
 
       return [

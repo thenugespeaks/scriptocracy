@@ -1,0 +1,29 @@
+<template name="datePicker">
+      <div class="row">
+          <div class='col-sm-6'>
+              <div class="form-group">
+                  <div class='input-group date' id='datetimepicker'>
+                      <input type="text" class="form-control" value ="{{getDate}}" id="datepicker" size="16"  name="deadline"/>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <script>
+        $('#datepicker').datepicker();
+      </script>
+</template>
+
+<template name="datePickerEditing">
+      <div class="row">
+          <div class='col-sm-6'>
+              <div class="form-group">
+                  <div class='input-group date' id='datetimepicker'>
+                    <input type='text' class="form-control" id="datepicker" size="16" name="deadline" value="{{formatDate deadline}}" />
+                  </div>
+              </div>
+          </div>
+      </div>
+      <script>
+        $('#datepicker').datepicker();
+      </script>
+</template>

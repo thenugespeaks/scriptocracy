@@ -184,13 +184,14 @@ Template.UserDashboard.helpers({
 			return Opportunities.findOne({_id: oppID});
 		}
 	},
+	/*
 	getAreaChart: function() {
 
 		$.getScript("http://cdnjs.cloudflare.com/ajax/libs/raphael/2.1.0/raphael-min.js", function() {
 			//callbcak function
-			$.getScript("http://code.jquery.com/jquery-1.8.2.min.js", function() {
-				//callbcak function
-			});
+			// $.getScript("http://code.jquery.com/jquery-1.8.2.min.js", function() {
+			// 	//callbcak function
+			// });
 			$.getScript("http://cdn.oesmith.co.uk/morris-0.4.1.min.js", function() {
 				//callbcak function
 				Morris.Area({
@@ -220,7 +221,7 @@ Template.UserDashboard.helpers({
 		});
 
 
-	}
+	}*/
 });
 
 

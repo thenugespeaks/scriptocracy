@@ -33,6 +33,34 @@
     </div>
 
 
+		<!--- modal view/edit notes -->
+		<div class="modal fade" id="modal-opp-note" style="display:none">
+		<div class="modal-dialog">
+				<div class="modal-content">
+						<div class="modal-header">
+								<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+								<h4 class="modal-title" id="myModalLabel">Notes...
+
+								</h4>
+						</div>
+								<form class="form" style="margin-bottom: 0px;" action="" id="frmSaveOppNote" method="post" accept-charset="UTF-8">
+										<div class="modal-body">
+												<textarea rows="10" cols="50" id="modal-oppNote-msg" style="align: left;"></textarea>
+												<div class="span4">
+														<input type="hidden" value="" class="hdnOppNoteMsg" name="hdnOppNoteMsg" id="hdnOppNoteMsg" />
+														<input type="hidden" value="" class="hdnOppNoteIDs" name="hdnOppNoteIDs" id="hdnOppNoteIDs" />
+												</div>
+
+												<div class="modal-footer">
+														<button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+														<button class="btn btn-danger oppNote-submit" type="button" id="oppNote-submit" value="">Save</button>
+												</div>
+										</div>
+								</form>
+				</div>
+		</div>
+		</div>
+		
    <!--- modal dialogue -->
 <div class="modal fade" id="modal-delete-opportunity" style="display:none">
     <div class="modal-dialog">
