@@ -44,7 +44,7 @@ if (process.env.NODE_ENV != 'stage') {
 		console.log('cannot find mayi user id.  Fetching admin user instead');
 		mayiUserId = Meteor.users.find({'profile.name': 'Admin'}).fetch();
 	}*/
-	console.log('mayiUserId = ' + mayiUserId[0]._id);
+	//console.log('mayiUserId = ' + mayiUserId[0]._id);
 
 
 		if (Actors.find().count() == 0)
