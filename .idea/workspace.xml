@@ -2,51 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="5bf9263d-7b38-47b4-b8b6-ffefb9001d65" name="Default" comment="">
-      <change type="DELETED" beforePath="$PROJECT_DIR$/client/views/opportunities/opportunity_page.html" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/client/views/opportunities/opportunity_page.js" afterPath="" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.meteor/packages" afterPath="$PROJECT_DIR$/.meteor/packages" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.meteor/versions" afterPath="$PROJECT_DIR$/.meteor/versions" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/helpers/handlebars.js" afterPath="$PROJECT_DIR$/client/helpers/handlebars.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/helpers/utils.js" afterPath="$PROJECT_DIR$/client/helpers/utils.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/routers/dashboard.js" afterPath="$PROJECT_DIR$/client/routers/dashboard.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/routers/myscripts.js" afterPath="$PROJECT_DIR$/client/routers/myscripts.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/stylesheets/style.css" afterPath="$PROJECT_DIR$/client/stylesheets/style.css" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/comments/comment.html" afterPath="$PROJECT_DIR$/client/views/comments/comment.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/comments/comment.js" afterPath="$PROJECT_DIR$/client/views/comments/comment.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/comments/comment_submit.js" afterPath="$PROJECT_DIR$/client/views/comments/comment_submit.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/dashboard/admin_dash.html" afterPath="$PROJECT_DIR$/client/views/dashboard/admin_dash.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/dashboard/dashboard.js" afterPath="$PROJECT_DIR$/client/views/dashboard/dashboard.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/dashboard/user_dash.html" afterPath="$PROJECT_DIR$/client/views/dashboard/user_dash.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/dashboard/user_dash.js" afterPath="$PROJECT_DIR$/client/views/dashboard/user_dash.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/includes/header.html" afterPath="$PROJECT_DIR$/client/views/includes/header.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/includes/header.js" afterPath="$PROJECT_DIR$/client/views/includes/header.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/myscripts/myscript_page.html" afterPath="$PROJECT_DIR$/client/views/myscripts/myscript_page.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/myscripts/myscript_page.js" afterPath="$PROJECT_DIR$/client/views/myscripts/myscript_page.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/myscripts/myscript_submit.js" afterPath="$PROJECT_DIR$/client/views/myscripts/myscript_submit.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/myscripts/myscripts_list.html" afterPath="$PROJECT_DIR$/client/views/myscripts/myscripts_list.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/myscripts/myscripts_list.js" afterPath="$PROJECT_DIR$/client/views/myscripts/myscripts_list.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/notifications/notifications.js" afterPath="$PROJECT_DIR$/client/views/notifications/notifications.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/index.html" afterPath="$PROJECT_DIR$/client/views/opportunities/index.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/index.js" afterPath="$PROJECT_DIR$/client/views/opportunities/index.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/opportunity_item.html" afterPath="$PROJECT_DIR$/client/views/opportunities/opportunity_item.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/opportunity_item.js" afterPath="$PROJECT_DIR$/client/views/opportunities/opportunity_item.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/opportunity_watch_list.html" afterPath="$PROJECT_DIR$/client/views/opportunities/opportunity_watch_list.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/opportunity_watch_list.js" afterPath="$PROJECT_DIR$/client/views/opportunities/opportunity_watch_list.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/opportunities/trending_opp_list.html" afterPath="$PROJECT_DIR$/client/views/opportunities/trending_opp_list.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/users/login.html" afterPath="$PROJECT_DIR$/client/views/users/login.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/users/login.js" afterPath="$PROJECT_DIR$/client/views/users/login.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/users/register.html" afterPath="$PROJECT_DIR$/client/views/users/register.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/usersettings/usersettings.html" afterPath="$PROJECT_DIR$/client/views/usersettings/usersettings.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/collections/comments.js" afterPath="$PROJECT_DIR$/collections/comments.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/collections/myscripts.js" afterPath="$PROJECT_DIR$/collections/myscripts.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/collections/notifications.js" afterPath="$PROJECT_DIR$/collections/notifications.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/collections/reportslog.js" afterPath="$PROJECT_DIR$/collections/reportslog.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/lib/controllers/Opportunities2Controller.js" afterPath="$PROJECT_DIR$/lib/controllers/Opportunities2Controller.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/lib/reports.js" afterPath="$PROJECT_DIR$/lib/reports.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/lib/router.js" afterPath="$PROJECT_DIR$/lib/router.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/server/cronjobs.js" afterPath="$PROJECT_DIR$/server/cronjobs.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/server/fixtures.js" afterPath="$PROJECT_DIR$/server/fixtures.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/server/publications.js" afterPath="$PROJECT_DIR$/server/publications.js" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/stylesheets/datepicker.css" afterPath="$PROJECT_DIR$/client/stylesheets/datepicker.css" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/includes/datePicker.html" afterPath="$PROJECT_DIR$/client/views/includes/datePicker.html" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/client/views/includes/datePicker.js" afterPath="$PROJECT_DIR$/client/views/includes/datePicker.js" />
     </list>
     <ignored path="scriptocracy.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -80,13 +39,9 @@
       <file leaf-file-name="actors_submit.html" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/client/views/actors/actors_submit.html">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="-5.625">
+            <state vertical-scroll-proportion="0.0">
               <caret line="9" column="50" selection-start-line="9" selection-start-column="50" selection-end-line="9" selection-end-column="50" />
-              <folding>
-                <element signature="n#style#0;n#button#0;n#div#0;n#div#0;n#div#0;n#div#0;n#form#0;n#template#0;n#!!top" expanded="true" />
-                <element signature="n#div#1;n#div#0;n#div#0;n#div#0;n#form#0;n#template#0;n#!!top" expanded="false" />
-                <element signature="n#div#2;n#div#2;n#div#0;n#form#0;n#template#0;n#!!top" expanded="false" />
-              </folding>
+              <folding />
             </state>
           </provider>
         </entry>
@@ -104,28 +59,68 @@
       <file leaf-file-name="fixtures.js" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/server/fixtures.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="-6.6666665">
-              <caret line="46" column="4" selection-start-line="46" selection-start-column="4" selection-end-line="46" selection-end-column="4" />
+            <state vertical-scroll-proportion="0.0">
+              <caret line="52" column="12" selection-start-line="52" selection-start-column="12" selection-end-line="52" selection-end-column="12" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="npm-debug.log" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/npm-debug.log">
+      <file leaf-file-name="datePicker.js" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/client/views/includes/datePicker.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="-1.5056689">
+            <state vertical-scroll-proportion="-10.62963">
+              <caret line="492" column="34" selection-start-line="492" selection-start-column="34" selection-end-line="492" selection-end-column="34" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="opportunity_submit.js" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunity_submit.js">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="0.0">
+              <caret line="57" column="0" selection-start-line="57" selection-start-column="0" selection-end-line="57" selection-end-column="0" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="opportunity_submit.html" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunity_submit.html">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="-5.9583335">
+              <caret line="48" column="29" selection-start-line="48" selection-start-column="29" selection-end-line="48" selection-end-column="29" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="datePicker.html" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/client/views/includes/datePicker.html">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="-6.25">
+              <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="reports.js" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/lib/reports.js">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="-9.727891">
               <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="opportunities.js" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/client/routers/opportunities.js">
+      <file leaf-file-name="datepicker.css" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/client/stylesheets/datepicker.css">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="76" column="0" selection-start-line="76" selection-start-column="0" selection-end-line="76" selection-end-column="0" />
+            <state vertical-scroll-proportion="-8.125">
+              <caret line="13" column="29" selection-start-line="13" selection-start-column="29" selection-end-line="13" selection-end-column="29" />
               <folding />
             </state>
           </provider>
@@ -154,7 +149,10 @@
         <option value="api.filepicker.io/v1/filepicker.js" />
         <option value="localhost:3000/packages/ddp/livedata_connection.js" />
         <option value="$PROJECT_DIR$/collections/actors.js" />
+        <option value="$PROJECT_DIR$/client/stylesheets/datepicker.css" />
         <option value="$PROJECT_DIR$/server/fixtures.js" />
+        <option value="$PROJECT_DIR$/client/views/includes/datePicker.js" />
+        <option value="$PROJECT_DIR$/client/views/includes/datePicker.html" />
       </list>
     </option>
   </component>
@@ -197,7 +195,6 @@
     </navigator>
     <panes>
       <pane id="Scope" />
-      <pane id="Scratches" />
       <pane id="ProjectPane">
         <subPane>
           <PATH>
@@ -298,12 +295,35 @@
               <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
             </PATH_ELEMENT>
             <PATH_ELEMENT>
+              <option name="myItemId" value="views" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="includes" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+          </PATH>
+          <PATH>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="scriptocracy" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="scriptocracy" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="client" />
+              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
               <option name="myItemId" value="routers" />
               <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
             </PATH_ELEMENT>
           </PATH>
         </subPane>
       </pane>
+      <pane id="Scratches" />
     </panes>
   </component>
   <component name="PropertiesComponent">
@@ -335,7 +355,7 @@
     <property name="settings.editor.splitter.proportion" value="0.2" />
     <property name="js.meteor.project" value="true" />
     <property name="js.meteor.library.was.enabled" value="true" />
-    <property name="SearchEverywhereHistoryKey" value="fixt&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/server/fixtures.js&#10;opp&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/opportunities/opportunity_submit.js&#10;fix&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/server/fixtures.js&#10;datepicker&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/includes/datePicker.js&#10;opportunitiesList&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/opportunities/opportunities_list.js&#10;getActorNameHeader&#9;null&#9;null&#10;getactorheader&#9;null&#9;null&#10;login&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/users/login.js" />
+    <property name="SearchEverywhereHistoryKey" value="repor&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/lib/reports.js&#10;opportunity_s&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/opportunities/opportunity_submit.html&#10;opportunit&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/opportunities/opportunity_submit.js&#10;datepicker&#9;null&#9;null&#10;fixt&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/server/fixtures.js&#10;opp&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/opportunities/opportunity_submit.js&#10;fix&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/server/fixtures.js&#10;opportunitiesList&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/opportunities/opportunities_list.js&#10;getActorNameHeader&#9;null&#9;null&#10;getactorheader&#9;null&#9;null&#10;login&#9;FILE&#9;file:///Users/thenugespeaks/meteor-web-development/scriptocracy/client/views/users/login.js" />
     <property name="js-jscs-nodeInterpreter" value="/usr/local/bin/node" />
     <property name="restartRequiresConfirmation" value="false" />
   </component>
@@ -440,6 +460,13 @@
       <option name="number" value="Default" />
       <updated>1443301559278</updated>
     </task>
+    <task id="LOCAL-00001" summary="Fixed datepicker issue">
+      <created>1455073161664</created>
+      <option name="number" value="00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1455073161664</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TodoView">
@@ -453,12 +480,13 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="23" width="1260" height="768" extended-state="0" />
-    <editor active="true" />
+    <editor active="false" />
     <layout>
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.23492064" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32904148" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
+      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32904148" sideWeight="0.5031746" order="7" side_tool="true" content_ui="tabs" />
-      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.32904148" sideWeight="0.4968254" order="7" side_tool="false" content_ui="tabs" />
+      <window_info id="Version Control" active="true" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.32904148" sideWeight="0.4968254" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.31616595" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32904148" sideWeight="0.4968254" order="7" side_tool="false" content_ui="tabs" />
@@ -484,6 +512,10 @@
   </component>
   <component name="VcsContentAnnotationSettings">
     <option name="myLimit" value="2678400000" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Fixed datepicker issue" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed datepicker issue" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -523,34 +555,34 @@
     </watches-manager>
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/client/views/actors/index.html">
+    <entry file="file://$PROJECT_DIR$/client/views/actors/actors_submit.js">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
-          <caret line="153" column="34" selection-start-line="153" selection-start-column="34" selection-end-line="153" selection-end-column="34" />
+          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/users/login.js">
+    <entry file="file://$PROJECT_DIR$/client/views/actors/actors_submit.html">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
-          <caret line="4" column="4" selection-start-line="4" selection-start-column="4" selection-end-line="4" selection-end-column="4" />
+          <caret line="9" column="50" selection-start-line="9" selection-start-column="50" selection-end-line="9" selection-end-column="50" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/actors/index.js">
+    <entry file="file://$PROJECT_DIR$/collections/actors.js">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
-          <caret line="23" column="47" selection-start-line="23" selection-start-column="47" selection-end-line="23" selection-end-column="47" />
+          <caret line="13" column="0" selection-start-line="13" selection-start-column="0" selection-end-line="13" selection-end-column="0" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunities_list.js">
+    <entry file="file://$PROJECT_DIR$/server/fixtures.js">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
-          <caret line="9" column="25" selection-start-line="9" selection-start-column="17" selection-end-line="9" selection-end-column="25" />
+          <caret line="45" column="7" selection-start-line="45" selection-start-column="7" selection-end-line="45" selection-end-column="7" />
           <folding />
         </state>
       </provider>
@@ -558,10 +590,44 @@
     <entry file="file://$PROJECT_DIR$/client/routers/opportunities.js">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
+          <caret line="76" column="0" selection-start-line="76" selection-start-column="0" selection-end-line="76" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/actors/index.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="153" column="34" selection-start-line="153" selection-start-column="34" selection-end-line="153" selection-end-column="34" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/users/login.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="4" column="4" selection-start-line="4" selection-start-column="4" selection-end-line="4" selection-end-column="4" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/actors/index.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="23" column="47" selection-start-line="23" selection-start-column="47" selection-end-line="23" selection-end-column="47" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunities_list.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="9" column="25" selection-start-line="9" selection-start-column="17" selection-end-line="9" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/routers/opportunities.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
           <caret line="24" column="19" selection-start-line="24" selection-start-column="19" selection-end-line="24" selection-end-column="19" />
-          <folding>
-            <element signature="n#!!doc" expanded="false" />
-          </folding>
+          <folding />
         </state>
       </provider>
     </entry>
@@ -609,7 +675,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="8" column="12" selection-start-line="8" selection-start-column="12" selection-end-line="8" selection-end-column="12" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -617,7 +682,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -625,7 +689,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="8" column="12" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -633,7 +696,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="86" column="22" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -641,7 +703,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.48913044">
           <caret line="110" column="1" selection-start-line="110" selection-start-column="1" selection-end-line="110" selection-end-column="1" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -661,7 +722,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="153" column="34" selection-start-line="153" selection-start-column="34" selection-end-line="153" selection-end-column="34" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -669,7 +729,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="23" column="47" selection-start-line="23" selection-start-column="47" selection-end-line="23" selection-end-column="47" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -677,7 +736,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="9" column="25" selection-start-line="9" selection-start-column="17" selection-end-line="9" selection-end-column="25" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -689,35 +747,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunity_submit.html">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/includes/datePicker.html">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/includes/datePicker.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="41" column="4" selection-start-line="41" selection-start-column="4" selection-end-line="41" selection-end-column="4" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/client/views/users/login.js">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="4" column="4" selection-start-line="4" selection-start-column="4" selection-end-line="4" selection-end-column="4" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -729,14 +762,6 @@
     <entry file="http://localhost:3000/packages/meteor.js?43b7958c1598803e94014f27f5f622b0bddc0aaf">
       <provider selected="true" editor-type-id="httpFileEditor">
         <state />
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunity_submit.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="57" column="0" selection-start-line="57" selection-start-column="0" selection-end-line="57" selection-end-column="0" />
-          <folding />
-        </state>
       </provider>
     </entry>
     <entry file="http://localhost:3000/packages/meteorhacks:kadira-debug/lib/client/providers/blaze.js">
@@ -764,13 +789,9 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/client/views/actors/actors_submit.html">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="-5.625">
+        <state vertical-scroll-proportion="0.0">
           <caret line="9" column="50" selection-start-line="9" selection-start-column="50" selection-end-line="9" selection-end-column="50" />
-          <folding>
-            <element signature="n#style#0;n#button#0;n#div#0;n#div#0;n#div#0;n#div#0;n#form#0;n#template#0;n#!!top" expanded="true" />
-            <element signature="n#div#1;n#div#0;n#div#0;n#div#0;n#form#0;n#template#0;n#!!top" expanded="false" />
-            <element signature="n#div#2;n#div#2;n#div#0;n#form#0;n#template#0;n#!!top" expanded="false" />
-          </folding>
+          <folding />
         </state>
       </provider>
     </entry>
@@ -790,17 +811,64 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/server/fixtures.js">
+    <entry file="file://$PROJECT_DIR$/npm-debug.log">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="-6.6666665">
-          <caret line="46" column="4" selection-start-line="46" selection-start-column="4" selection-end-line="46" selection-end-column="4" />
+        <state vertical-scroll-proportion="0.6712018">
+          <caret line="64" column="42" selection-start-line="64" selection-start-column="42" selection-end-line="64" selection-end-column="42" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/stylesheets/datepicker.css">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="-8.125">
+          <caret line="13" column="29" selection-start-line="13" selection-start-column="29" selection-end-line="13" selection-end-column="29" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/npm-debug.log">
+    <entry file="file://$PROJECT_DIR$/server/fixtures.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="-1.5056689">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="52" column="12" selection-start-line="52" selection-start-column="12" selection-end-line="52" selection-end-column="12" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunity_submit.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="57" column="0" selection-start-line="57" selection-start-column="0" selection-end-line="57" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/opportunities/opportunity_submit.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="-5.9583335">
+          <caret line="48" column="29" selection-start-line="48" selection-start-column="29" selection-end-line="48" selection-end-column="29" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/includes/datePicker.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="-10.62963">
+          <caret line="492" column="34" selection-start-line="492" selection-start-column="34" selection-end-line="492" selection-end-column="34" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/client/views/includes/datePicker.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="-6.25">
+          <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/lib/reports.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="-9.727891">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
           <folding />
         </state>
