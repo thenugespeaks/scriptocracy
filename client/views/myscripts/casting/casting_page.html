@@ -1,0 +1,157 @@
+<template name="myscriptCastingPage">
+
+	  <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
+
+    <div class="row-fluid">
+            <div class="col-md-9">
+                <!-- <a href="{{pathFor 'myScriptSubmit'}}">
+                    <span class="glyphicon glyphicon-plus"> Add Script</span></a>
+										<div class="post">
+											<div class="post-content">
+												<h3><a href="{{pathFor 'myscriptPage'}}">{{title}}</a><span>{{type}}</span>
+												</h3>
+											</div>
+										</div> -->
+
+										<!--
+                    {{#with myScript this._id}}
+                        {{> myScriptItem}}
+                    {{/with}}
+									-->
+									<input type="hidden" value="{{pathFor 'myscriptCastingByRolesPage'}}" class="hdnCastingRolePath" name="hdnCastingRolePath" id="hdnCastingRolePath" />
+
+										{{> reactiveTable collection=myCollection settings=settings}}
+
+            </div>
+            <div class="col-md-3"><h3>Your Watchlist</h3>
+                <span>Top 25</span>
+                {{#each myScriptsActorWatchList}}
+                    {{> actorWatchList}}
+                {{/each}}
+
+            </div>
+
+    </div>
+
+
+		<!--- modal view/edit notes -->
+		<div class="modal fade" id="modal-opp-note" style="display:none">
+		<div class="modal-dialog">
+				<div class="modal-content">
+						<div class="modal-header">
+								<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+								<h4 class="modal-title" id="myModalLabel">Notes...
+
+								</h4>
+						</div>
+								<form class="form" style="margin-bottom: 0px;" action="" id="frmSaveOppNote" method="post" accept-charset="UTF-8">
+										<div class="modal-body">
+												<textarea rows="10" cols="50" id="modal-oppNote-msg" style="align: left;"></textarea>
+												<div class="span4">
+														<input type="hidden" value="" class="hdnOppNoteMsg" name="hdnOppNoteMsg" id="hdnOppNoteMsg" />
+														<input type="hidden" value="" class="hdnOppNoteIDs" name="hdnOppNoteIDs" id="hdnOppNoteIDs" />
+												</div>
+
+												<div class="modal-footer">
+														<button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+														<button class="btn btn-danger oppNote-submit" type="button" id="oppNote-submit" value="">Save</button>
+												</div>
+										</div>
+								</form>
+				</div>
+		</div>
+		</div>
+
+   <!--- modal dialogue -->
+<div class="modal fade" id="modal-delete-opportunity" style="display:none">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">Delete...
+
+                </h4>
+            </div>
+                <form class="form" style="margin-bottom: 0px;" action="" id="frmDeleteOpportunity" method="post" accept-charset="UTF-8">
+                    <div class="modal-body">
+                        <span id="modal-message" style="align: left;"></span>
+                        <div class="span4">
+                            <input type="hidden" value="" class="hdnOppScriptID" name="hdnOppScriptID" id="hdnOppScriptID" />
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+                            <button class="btn btn-danger deletebttn" type="button" id="deletebttn" value="">Delete</button>
+                        </div>
+                    </div>
+                </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-assign-script" style="display:none">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+				<h4 class="modal-title" id="myModalLabel">Assign to script(s)...
+
+
+				</h4>
+
+			</div>
+			<form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+				<div class="modal-body">
+
+
+					<div class="span4">
+
+						<select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate" tabindex="-1">
+							{{#each getScriptList}}
+							<option value="{{this._id}}">{{title}}</option>
+							{{/each}}
+
+						</select>
+						<!--
+						<script>
+						$(document).ready(function () { $("#script-list-multi").select2(); });
+					</script>
+				-->
+
+				<!--<input type="hidden" value="7" name="testAjax" id="testAjax" />
+			-->
+			<input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+			</div>
+
+
+		</div>
+		<div class="modal-footer">
+			<button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+			<button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
+		</div>
+	</form>
+</div>
+</div>
+</div>
+
+
+<!--modal for actor detail page -->
+<div class="modal fade" id="modal-actor-detail" style="display:none">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+				<h4 class="modal-title" id="myModalLabel">{{{getActorNameHeader}}}</h4>
+			</div>
+			<div class="modal-body">
+						{{>actorsPageModal}}
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-primary btn-lg closeActorDetailbttn" type="button" id="closeActorDetailbttn" data-dismiss="modal">Close</button>
+			</div>
+
+</div>
+</div>
+</div>
+
+</template>

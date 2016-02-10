@@ -33,6 +33,13 @@ Template.oppsIndex.events = {
         if (confirm("Are you sure want to remove this data?"))
             Router.current().remove(this._id);
     },
+    'click .opp-detail-link': function(e) {
+  		e.preventDefault();
+  		Session.set('oppDetailId', this._id);
+  		//$('input[id=hdnActorID]').val(this._id);
+  		return true;
+
+  	},
     /* sorting by parameter */
     'click #btnSortTitle': function(e) {
         MeteorisGridView.sort('title');
@@ -57,7 +64,7 @@ Template.oppsIndex.events = {
       e.preventDefault();
       var selScriptId = $('#script-list-multi option:selected').val();
       var oppID = $('input[id=hdnOppID]').attr('value');
-      
+
       Meteor.call('assignOpportunity', selScriptId, oppID);
       //now close the dialog box
       $('#modal-assign-script').modal("hide");

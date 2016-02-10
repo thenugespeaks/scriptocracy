@@ -93,7 +93,8 @@ Template.myscriptsList.helpers({
 							    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); }
 							    },*/
 									{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
-										return new Handlebars.SafeString('<a href="opportunities/opportunity_page/'+ obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
+										return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
+										//return new Handlebars.SafeString('<a href="opportunities/opportunity_page/'+ obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 											//return oppTitle
 									} },
@@ -153,6 +154,16 @@ Template.myscriptsList.events({
     //alert('script title = ' + myscript.title);
     return true;
   },
+	'click .opp-detail-link2': function(e) {
+		e.preventDefault();
+		Session.set('oppDetailId', e.currentTarget.id);
+		return true;
+	},
+	'click .opp-detail-link': function(e) {
+		e.preventDefault();
+		Session.set('oppDetailId', this._id);
+		return true;
+	},
 	'click .savebttn': function(e) {
 		e.preventDefault();
 		var selScriptId = $('#script-list-multi option:selected').val();

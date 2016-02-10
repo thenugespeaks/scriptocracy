@@ -6,16 +6,13 @@
 				<div class="header">
 
 						<h4>
-
 							{{#if ownOpp}}
 								<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
 							{{else}}
 								<span class="glyphicon glyphicon-globe"></span>
 							{{/if}}
-
-
-							<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>
-
+						<!--	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>-->
+							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
 							<span>
 								{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
 							</span>

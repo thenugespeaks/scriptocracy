@@ -35,6 +35,7 @@ Template.myscriptPage.helpers({
 					var myOpps = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
 
 					if (myOpps.length > 0) {
+
 					MyScriptOpps.insert(
 						{
 							'title': obj.title,
@@ -46,7 +47,7 @@ Template.myscriptPage.helpers({
 							'oppTitle': myOpps[0].title,
 							'oppDeadline': myOpps[0].deadline,
 							'oppCategory': myOpps[0].category,
-							'oppDateStarted': myOpps[0].dateStarted,
+							'oppDateStarted': obj.opportunities[i].dateStarted,
 							'scriptID': obj._id
 
 						}
@@ -111,7 +112,8 @@ Template.myscriptPage.helpers({
 						    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); }
 						    },*/
 								{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
-									return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.dateStarted).startOf('day').fromNow() +'</span>');
+									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
+									//return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 										//return oppTitle
 								} },
@@ -144,6 +146,16 @@ Template.myscriptPage.events({
     //alert('script title = ' + myscript.title);
     return true;
   },
+	'click .opp-detail-link2': function(e) {
+		e.preventDefault();
+		Session.set('oppDetailId', e.currentTarget.id);
+		return true;
+	},
+	'click .opp-detail-link': function(e) {
+		e.preventDefault();
+		Session.set('oppDetailId', this._id);
+		return true;
+	},
 	'click .savebttn': function(e) {
 
 		e.preventDefault();

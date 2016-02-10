@@ -61,6 +61,48 @@ Template.UserDashboard.helpers({
 		return Opportunities.find({ $and: [{ submitted: {$gte: d}, deadline: {$gte: d2}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] });
 
 	},
+	getSentScriptsCount: function(){
+		return Session.get("dash-sent-scripts-count");
+	},
+	getSentScripts: function() {
+		//var myScr = MyScripts.find({_id: Meteor.userId()}).fetch();
+
+
+		MySentScript = new Mongo.Collection(null);
+
+		MyScripts.find(
+		{
+			userId: Meteor.userId(),
+			'opportunities.oppStatus': 'Sent'
+		},
+		{
+			'opportunities': 1
+		}
+	).forEach(function(obj){
+
+			for (i=0; i< obj.opportunities.length; i++){
+
+			var currOpp = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
+			if (obj.opportunities[i].oppStatus == 'Sent'){
+				MySentScript.insert(
+					{
+						'title': obj.title,
+						'type': obj.type,
+						'userId': obj.userId,
+						'scriptID': obj._id,
+						'oppTitle': currOpp[0].title
+					}
+				)
+			}
+
+			}
+	});
+
+	Session.set("dash-sent-scripts-count", MySentScript.find().count());
+
+		return MySentScript.find();
+
+	},
 	getActiveOppsCount: function() {
 
 		var d = new Date();
@@ -91,7 +133,7 @@ Template.UserDashboard.helpers({
 	},
 	getScripts: function() {
 		//return MyScripts.find({userId: Meteor.userId()},{ 'opportunities.oppStatus' : 'Sent'});
-		return MyScripts.find({userId: Meteor.userId()});
+		return MyScripts.find({userId: Meteor.userId()}, {$sort: ["title", 1], limit: 25});
 
 	},
 	getOppsCountByScriptID: function(scriptID) {
@@ -183,7 +225,7 @@ Template.UserDashboard.helpers({
 		{
 			return Opportunities.findOne({_id: oppID});
 		}
-	},
+	}
 	/*
 	getAreaChart: function() {
 

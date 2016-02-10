@@ -1,0 +1,93 @@
+<template name="actorItem2">
+
+	<div class="post">
+		<div class="post-content">
+			<div>
+				<div class="header">
+						<h4>
+							{{#if ownActor}}
+								<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
+							{{else}}
+								<span class="glyphicon glyphicon-globe"></span>
+							{{/if}}
+
+							<a href="{{pathFor 'actorsPage'}}">{{FirstName}} {{LastName}}</a>
+							<span class="deadline-medium">{{location}}</span>
+
+						</h4>
+				</div><!-- .header-->
+
+					<div class="container">
+
+							<div><img id="profile-picture" class="cover" src="{{getProfilePicture}}"/> </div>
+
+							{{#if tags}}
+							<div class="tag-box">{{{makeTagLinks tags}}}</div>
+							{{/if}}
+
+					</div><!-- .container-->
+
+				<footer class="footer">
+
+						{{#if isLoggedIn}}
+
+								<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
+									<span class="{{watchClass}}"> {{watches}}
+										<span class="glyphicon glyphicon-eye-open"> </span>
+
+									</span>
+								</a>
+
+						{{/if}}
+
+						<a href="{{pathFor 'opportunityPage'}}" class="watch">
+							<span class="badge badge-warning"> {{commentsCount}}
+								<span class="glyphicon glyphicon-comment">  </span>
+
+								</span>
+							</a>
+
+							{{#if alreadyWatching}}
+								{{#if hasScripts}}
+								<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
+									<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
+								</a>
+								{{#if hasAssignedScripts}}
+									<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+									Assigned To:
+								{{/if}}
+								{{#each getAssignedScripts}}
+									<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+								{{/each}}
+
+								{{/if}}
+							{{/if}}
+
+							<span>
+								{{#if ownActor}}<a href="{{pathFor 'actorsEdit'}}"> | Edit</a>{{/if}}
+							</span>
+
+				</footer><!-- .footer -->
+
+
+			{{#if isLoggedIn}}
+				{{#if notOppsPage}}
+					<div style="position: absolute; right: 0; top: 0; padding: 4px;">
+						<a href="#" data-toggle="tooltip" title="click to hide this opportunity" class="blacklist">
+								<span class="glyphicon glyphicon-remove"> </span>
+						</a>
+					</div>
+				{{/if}}
+
+			{{/if}}
+
+		</div>
+
+		</div>
+
+
+
+		<!--<a href="{{pathFor 'opportunityPage'}}" class="discuss btn">Discuss</a>-->
+	</div>
+
+</template>

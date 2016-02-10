@@ -1,0 +1,56 @@
+
+Router.route('actors/index/:limit?/', {
+  name: 'actorsIndex',
+  controller: ActorsController,
+  action: 'index',
+});
+
+Router.route('actors/view/:_id?', {
+  name: 'actorsView',
+  controller: ActorsController,
+  action: 'view',
+});
+Router.route('actorsPage', {
+  path: '/actors/actors_page/:_id?',
+  waitOn: function() {
+    return [
+    Meteor.subscribe('actors'),
+    //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
+    Meteor.subscribe('comments', this.params._id),
+    Meteor.subscribe('myscripts'),
+    Meteor.subscribe('users'),
+    Meteor.subscribe("userData")
+    ];
+  },
+  controller: ActorsController,
+  data: function() {
+    return Actors.findOne(this.params._id);
+  }
+});
+Router.route('actorsEdit', {
+  path: '/actors/:_id/edit',
+  waitOn: function() {
+    return [
+    Meteor.subscribe('singleActor', this.params._id),
+    Meteor.subscribe('actortags'),
+    Meteor.subscribe('myscripts')
+    ];
+  },
+  data: function() {
+    console.log("router.js: actors edit id = " + this.params._id)
+    return Actors.findOne(this.params._id);
+  }
+});
+
+Router.route('actorsSubmit', {
+  path: '/actors/submit',
+  waitOn: function() {
+    return [
+      Meteor.subscribe('actortags'),
+      Meteor.subscribe('myscripts')
+    ];
+  },
+  disableProgress: true
+});
+
+/* EOF ACTORS */

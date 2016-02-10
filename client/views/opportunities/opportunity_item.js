@@ -175,5 +175,12 @@ Template.opportunityItem.events({
 		$('input[id=hdnOppID]').val(this._id);
 		return true;
 
+	},
+	'click .opp-detail-link': function(e) {
+		e.preventDefault();
+		Session.set('oppDetailId', this._id);
+		//$('input[id=hdnActorID]').val(this._id);
+		return true;
+
 	}
 });

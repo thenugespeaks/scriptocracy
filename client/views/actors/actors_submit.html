@@ -1,0 +1,127 @@
+<template name="actorsSubmit">
+
+	<form>
+		<div class="row-fluid">
+<!-- ................ TAGS ............ -->
+			<div class="col-md-4">
+				<div class="well">
+					<div class="well">
+		        <div><img id="profile-picture" class="cover" src=""/> </div>
+		        <button id="upload" type="button" style="margin-left: auto; margin-right: auto; display: block;">Upload New Profile Image</button>
+		      </div>
+				<div class="control-group">
+					<label class="control-label" for="tags">Tags (select below)</label>
+					{{#if isUserAdmin}}
+					<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+						<a class="btn btn-default add-tag" href="#">Add</a>
+					</span>
+					{{/if}}
+
+					<div class="controls">
+						<fieldset>
+							{{#each getTags}}
+							{{>actorTags}}
+							{{/each}}
+						
+						</fieldset>
+					</div>
+				</div>
+			</div>
+			</div>
+<!-- ................ TAGS END ............ -->
+
+			<div class="col-md-4">
+
+
+
+		<div class="control-group">
+			<label class="control-label" for="FirstName">First Name</label>
+			<div class="controls">
+				<input name="FirstName" type="text" value="" class="form-control input-sm" placeholder="First Name" />
+			</div>
+		</div>
+		<br>
+
+		<div class="control-group">
+			<label class="control-label" for="LastName">Last Name</label>
+			<div class="controls">
+				<input name="LastName" type="text" value="" class="form-control input-sm" placeholder="Last Name" />
+			</div>
+		</div>
+		<br>
+		<div class="control-group">
+			<label class="control-label" for="url">Website</label>
+			<div class="controls">
+				<input name="Website" id="Website" type="text" value="" class="form-control input-sm" placeholder="Website" />
+			</div>
+		</div>
+		<br>
+		<div class="control-group">
+			<label class="control-label" for="Email">Email</label>
+			<div class="controls">
+				<input name="Email" id="Email" type="text" value="" class="form-control input-sm" placeholder="Email" />
+			</div>
+		</div>
+		<br>
+		<div class="control-group">
+			<label class="control-label" for="Phone">Phone</label>
+			<div class="controls">
+				<input name="Phone" id="Phone" type="text" value="" class="form-control input-sm" placeholder="Phone" />
+			</div>
+		</div>
+		<br>
+
+		<div class="control-group">
+			<div class="controls">
+				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md" />
+			</div>
+		</div>
+		<hr/>
+		<div class="control-group">
+			<div class="controls">
+				<button class="btn btn-danger btn-block btn-md delete" href="#">Delete Actor</button>
+			</div>
+		</div>
+
+	</div>
+
+
+		<div class="col-md-4">
+			<br><br><br>
+			<div class="control-group">
+				<label class="control-label" for="Gender">Gender</label>
+					<div class="controls">
+						<select name="Gender" id="Gender" class="label label-primary">
+							<option value="M">Male </option>
+							<option value="F">Female</option>
+							<option value="T">Transgender</option>
+						</select>
+
+					</div>
+			</div>
+			<br>
+
+
+			<div class="control-group">
+					<label class="control-label" for="Location">Location</label>
+						<div class="controls">
+							{{>locationDropdown}}
+
+						</div>
+				</div>
+				<br>
+
+			<div class="control-group">
+				<label class="control-label" for="message">Notes</label>
+					<div class="controls">
+						{{loadTinyMCE}}
+						{{>tinyMCE}}
+					</div>
+			</div>
+
+
+		</div>
+	</div>
+
+	</form>
+</template>

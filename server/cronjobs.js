@@ -4,13 +4,48 @@ Meteor.startup(function () {
         process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
         Meteor.call('weeklyUserReport');
         Meteor.call('dailyUserReport');
+
+        var d = new Date();
+
+        var reportsLogAttributes = {
+          dateSent: d,
+          userId: "server admin",
+          userEmail: "admin@scriptocracy.net",
+          type: "cron: Cron Server Startup",
+          htmlBody: "********* STARTUP - initial reports " + d + " ****************"
+      };
+
+        Meteor.call('reportsLog', reportsLogAttributes,
+          function(error, id) {
+            if (error) {
+              //display error to user
+              console.log(error.reason);
+            }
+          });
     });
 
 
 var MyWeeklyCron = new Cron(); //defaults to 1 minute
 
 MyWeeklyCron.addJob(10080, function() {
-    console.log('********* WAKING UP AND CALLING WEEKLY REPORTS ****************');
+    var d = new Date();
+    console.log('********* WAKING UP AND CALLING WEEKLY REPORTS ' + d + ' ****************');
+
+    var reportsLogAttributes = {
+      dateSent: d,
+      userId: "server admin",
+      userEmail: "admin@scriptocracy.net",
+      type: "cron: MyWeeklyCron",
+      htmlBody: "********* WAKING UP AND CALLING WEEKLY REPORTS " + d + " ****************"
+  };
+
+    Meteor.call('reportsLog', reportsLogAttributes,
+      function(error, id) {
+        if (error) {
+          //display error to user
+          console.log(error.reason);
+        }
+      });
 
     //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
     process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
@@ -22,7 +57,24 @@ MyWeeklyCron.addJob(10080, function() {
 var MyDailyCron = new Cron(); //defaults to 1 minute
 
 MyDailyCron.addJob(1440, function() {
-    console.log('********* WAKING UP AND CALLING DAILY REPORTS ****************');
+    var d = new Date();
+    console.log('********* WAKING UP AND CALLING DAILY REPORTS ' + d + ' ****************');
+
+    var reportsLogAttributes = {
+      dateSent: d,
+      userId: "server admin",
+      userEmail: "admin@scriptocracy.net",
+      type: "cron: MyDailyCron",
+      htmlBody: "********* WAKING UP AND CALLING DAILY REPORTS " + d + " ****************"
+  };
+
+    Meteor.call('reportsLog', reportsLogAttributes,
+      function(error, id) {
+        if (error) {
+          //display error to user
+          console.log(error.reason);
+        }
+      });
 
     //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
     process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';

@@ -1,0 +1,206 @@
+Template.actorsSubmit.created = function(){
+  loadFilePicker('Aa9kl5bRmRhu4n9uTysMsz');
+  //can leave out key if its in settings
+
+};
+
+Template.actorsSubmit.helpers({
+	/*
+	getProfilePicture: function() {
+
+		Session.set('actorId', this._id);
+		var colActors = Actors.find({_id: this._id});
+
+    var pic = colActors.fetch();
+
+    if (pic) {
+
+			//center the image
+    var imgH = $("#profile-picture").height();
+    var imgW = $("#profile-picture").width();
+    if(imgW > imgH) {
+        $(".container img").css("height", "100%");
+        var conWidth = $(".container").width();
+        var imgWidth = $(".container img").width();
+        var gap = (imgWidth - conWidth)/2;
+        $(".container img").css("margin-left", -gap);
+    } else {
+        $(".container img").css("width", "100%");
+        var conHeight = $(".container").height();
+        var imgHeight = $(".container img").height();
+        var gap = (imgHeight - conHeight)/2;
+        $(".container img").css("margin-top", -gap);
+    }
+      return pic[0].profile.image;
+    } else return '/images/noimage.png';
+  },*/
+	getTags: function(){
+		return ActorTags.find({},{sort: ["tagName", "asc"]});
+	},
+	loadTinyMCE: function(){
+
+		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
+		  .done(function( script, textStatus ) {
+		  	tinymce.init({
+				    selector: "textarea",
+						plugins: "link",
+						relative_urls: false,
+						remove_script_host: false
+				 });
+		  	console.log("getscript done");
+		    console.log( textStatus );
+		  })
+		  .fail(function( jqxhr, settings, exception ) {
+		    console.log("getscript failed");
+		});
+
+	}
+});
+
+Template.actorsSubmit.events({
+	'submit form': function(e) {
+		e.preventDefault();
+
+		var actorId = this._id;
+		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+
+		var actorProperties = {
+			Gender: $(e.target).find('[name=Gender]').val(),
+			Website: $(e.target).find('[name=Website]').val(),
+			FirstName: $(e.target).find('[name=FirstName]').val(),
+			LastName: $(e.target).find('[name=LastName]').val(),
+			Email: $(e.target).find('[name=Email]').val(),
+			Phone: $(e.target).find('[name=Phone]').val(),
+			Location: $(e.target).find('[name=opp-location]').val(),
+			Notes: $(e.target).find('[name=message]').val(),
+			tags: checkedTags,
+			profileImage: Session.get("actorProfilePicUrl"),
+			ownerId: Meteor.userId()
+
+		}
+
+		/*
+		Actors.insert({$set: actorProperties}, function(error) {
+			if (error) {
+				//display the error to the user
+				throw Error(error.reason);
+			} else {
+				Router.go('actorsPage', {_id: actorId});
+			}
+		});
+		*/
+
+		//function call to collections/actors.js
+		Meteor.call('actors', actorProperties,
+			function(error, id) {
+				if (error) {
+					//display error to user
+					throwError(error.reason);
+
+					if (error.error === 302)
+						Router.go('actorsPage', {_id: error.details})
+				}
+				else {
+					Session.set("actorProfilePicUrl", null);
+					Router.go('actorsPage', {_id: id});
+				}
+			});
+	},
+	'click .message': function(e) {
+		//var noteIDs = e.currentTarget.id;
+		 $('input[name=hdnMessage]').val(e.currentTarget.id);
+		alert("e.currentTarget.id = " + e.currentTarget.id);
+
+		},
+		'click .add-tag': function(e) {
+			e.preventDefault();
+			var tagName = $('input:text[name=add-tag]').val();
+			console.log('tagName to add = ' + tagName);
+
+			Tags.insert({
+			tagName: tagName,
+			isAdmin: 1
+		});
+
+
+		},
+	'click .label-tags': function(e) {
+
+
+		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		console.log('checked tags: ' + checkedTags);
+
+
+		 $(e.target).find('[name=tags]').each(function () {
+       var sThisVal = (this.checked ? $(this).val() : "");
+
+  		});
+	},
+	'change #url': function(e) {
+		e.preventDefault();
+		var url = $('input:text[name=url]').val();
+		console.log('url=' + url);
+		Meteor.call('scrapeWebsite', url, function(error, results){
+
+			if (error) {
+				console.log("error: " + error);
+
+			} else if (results.statusCode == 200){
+				//console.log(results.content);
+
+				tinyMCE.activeEditor.settings.document_base_url = url;
+				tinyMCE.activeEditor.baseURI = url;
+
+				//var cleanHTML = CleanHTML(url, results.content);
+				var cleanHTML = results.content;
+				tinyMCE.activeEditor.setContent(cleanHTML);
+
+				//set title
+				var xmlString = cleanHTML;
+				parser = new DOMParser();
+				doc = parser.parseFromString(xmlString, "text/html");
+				var title = doc.getElementsByTagName('title');
+
+				if (title.length > 0) {
+
+					$('input[name=title]').val(title[0].innerText.trim());
+
+				}
+
+			}
+
+			//var content = JSON.parse(results.data);
+
+		});
+
+	},
+	'click #upload': function () {
+
+    console.log('uploading image');
+
+    filepicker.pick(
+    {
+      mimetypes: ['image/gif','image/jpeg','image/png'],
+      multiple: false
+    },
+    function(InkBlob){
+      //var image = Images.findOne({userId:Meteor.userId()});
+
+			//var actorId = Session.get('actorId')
+      //Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
+
+     	Session.set("actorProfilePicUrl", InkBlob.url);
+
+      //update profile picture
+      $('#profile-picture').attr("src", InkBlob.url);
+
+    },
+    function(FPError){
+      if(FPError && FPError.code !== 101)
+        alert(FPError.toString());
+      }
+    );
+  }
+
+
+});

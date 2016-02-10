@@ -85,6 +85,49 @@ Meteor.methods({
 	    			});
 
 	},
+	assignActor: function(myScriptId, actorID, chkRoleIds){
+		var user = Meteor.user();
+		console.log("inside assignActor: " + myScriptId + "-" + actorID);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to assign this actor");
+
+
+	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
+	    MyScripts.update({_id: myScriptId},{
+	    	$addToSet: {actors:
+	    					{ actorID: actorID,
+	    					  actorStatus: 'Watching',
+	    					  dateStarted: new Date(),
+									roles: chkRoleIds,
+	    					  notes: ''
+	    					}
+	    				}
+	    			});
+
+	},
+	addRoles: function(myScriptId, objRole){
+		var user = Meteor.user();
+		console.log("inside addRoles: " + myScriptId);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to add this role");
+
+
+	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
+	    MyScripts.update({_id: myScriptId},{
+	    	$addToSet: {roles:
+	    					{
+									_id: objRole._id,
+									character: objRole.character,
+	    					  description: objRole.description,
+									ageRange: objRole.ageRange,
+									gender: objRole.gender
+	    					}
+	    				}
+	    			});
+
+	},
 	changeStatus: function(scriptOppIDs, statusText){
 		var user = Meteor.user();
 
@@ -112,13 +155,56 @@ Meteor.methods({
 	    	$set: { 'opportunities.$.oppStatus': statusText.replace('\n', '') }
 	    			});
 	},
+	changeCastingStatus: function(scriptActorIDs, statusText){
+		var user = Meteor.user();
+
+		var params = scriptActorIDs.split('-');
+		var myScriptId = params[0];
+		var actorID = params[1];
+
+		console.log("inside changeStatus: myScriptId = " + myScriptId + " | actorID = " + actorID + " statusText = " + statusText);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to change this casting status");
+
+
+	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
+	    /*
+	    MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'opportunities.oppID': oppID},{
+	    	$set: {opportunities:
+	    					{
+	    					  oppStatus: statusText
+	    					}
+	    				}
+	    			});
+*/
+		MyScripts.update({_id: myScriptId, userId: Meteor.userId(), 'actors.actorID': actorID},{
+	    	$set: { 'actors.$.actorStatus': statusText.replace('\n', '') }
+	    			});
+	},
+	deleteActorFromRole: function(scriptActorRoleID){
+		var user = Meteor.user();
+		var params = scriptActorRoleID.split('~');
+		var scriptID = params[0];
+		var actorID = params[1];
+		var roleID = params[2];
+		//now we remove the watcher from the opportunity and decrement the watch count.
+
+	console.log("unassigning role: " + scriptActorRoleID);
+	MyScripts.update({_id: scriptID}, {$pull: {actors: { actorID: actorID, roles: roleID}}});
+
+	  //db.opportunities.update({_id: "BbNdFjjaGhLpn7yrQ"}, {$inc: {"watches": -1}}, {$pull: {watchers: { userId: "F2LaFXa8ZCkYCrADH"}}});
+	  //db.opportunities.update({_id: "BbNdFjjaGhLpn7yrQ"}, {$inc: {"watches": -1}});
+	 //Opportunities.update({_id: oppID}, {$inc: {watches: -1}}, false, false);
+
+ },
 	deleteOpportunityFromScript: function(hddnOppScriptID){
 		var user = Meteor.user();
 		var params = hddnOppScriptID.split('-');
 		var oppID = params[0];
 		var myScriptId = params[1];
 
-		
+
 		console.log("inside deleteOpportunityFromScript: myScriptId = " + myScriptId + " | oppID = " + oppID);
 		//ensure user is logged in
 		if (!user)

@@ -4,13 +4,14 @@ Meteor.publish('posts', function(sort, limit) {
 });
 */
 
-//for production - modulus
-if (process.env.ROOT_URL == 'http://localhost:3000/') {
+	//for production - modulus
+	if (process.env.ROOT_URL == 'http://localhost:3000/') {
 	//islocal
 	}
-	else {
+	else
+	{
 	//is production
-		if (process.NODE_ENV = 'stage') {
+		if (process.NODE_ENV == 'stage') {
 
 			console.log("This is the STAGING environment");
 
@@ -24,10 +25,11 @@ if (process.env.ROOT_URL == 'http://localhost:3000/') {
 		}
 
 	}
-
+/*
 Meteor.publish('posts', function(options) {
 	return Posts.find({}, options);
 });
+*/
 
 Meteor.publish('singlePost', function(id) {
 	return id && Posts.find(id);
@@ -65,6 +67,16 @@ Meteor.publish('users', function(options) {
 	return Meteor.users.find({}, options);
 });
 
+Meteor.publish('actors', function() {
+	return Actors.find({});
+});
+Meteor.publish('actortags', function() {
+	return ActorTags.find({});
+});
+
+Meteor.publish('singleActor', function(id) {
+	return id && Actors.find(id);
+});
 
 Meteor.publish("userData", function () {
 	if (this.userId) {

@@ -1,4 +1,4 @@
-Template.opportunityPage.helpers({
+Template.actorsPage.helpers({
 
 	comments: function() {
 		return Comments.find({postId: this._id});
@@ -56,13 +56,13 @@ Template.opportunityPage.helpers({
 	},
 });
 
-Template.opportunityPage.events = {
+Template.actorsPage.events = {
 
 	'click .savebttn': function(e) {
 		e.preventDefault();
 		var selScriptId = $('#script-list-multi option:selected').val();
 		var oppID = $('input[id=hdnOppID]').attr('value');
-		
+
 		Meteor.call('assignOpportunity', selScriptId, oppID);
 		//now close the dialog box
 		$('#modal-assign-script').modal("hide");

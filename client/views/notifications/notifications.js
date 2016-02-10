@@ -1,10 +1,15 @@
 Template.notifications.helpers({
 	notifications: function() {
+		console.log('getting notifications');
 		return	Notifications.find({userId: Meteor.userId(), read: false});
 	},
 	notificationCount: function() {
-		console.log('notificationCount');
-		return Notifications.find({userId: Meteor.userId(), read: false}).count();
+
+		var notificationCount = Notifications.find({userId: Meteor.userId(), read: false}).count();
+		console.log('notificationCount = ' + notificationCount);
+		if (notificationCount > 0) {
+			return notificationCount;
+		} else return 0;
 	},
 	notificationPostPath: function() {
 		return Router.routers.postPage.path({_id: this.postId});

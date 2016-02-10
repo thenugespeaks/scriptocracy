@@ -30,7 +30,8 @@ Template.myScriptSubmit.events({
 						Router.go('myScripts', {_id: error.details})
 				}
 				else {
-					Router.go('myScripts', {_id: id});
+					//Router.go('myScripts', {_id: id});
+					Router.go('rolesSubmit');
 				}
 			});
 			Router.go('myScripts');

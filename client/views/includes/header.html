@@ -1,6 +1,8 @@
 <template name="header">
+	{{#if isLoggedIn}}
 	<div style="background-color: #428bca; height: 3px;"></div>
 	<header class="navbar" style="margin-bottom: 10px;">
+
 
 		<nav class="navbar navbar-default">
 			<div class="container-fluid">
@@ -15,12 +17,16 @@
 					<a class="navbar-brand" href="{{pathFor 'dashboard'}}"><img src="/images/logo.png" class="circular-header"/></a>
 				</div>
 
+
 				<!-- Collect the nav links, forms, and other content for toggling -->
 				<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 					<ul class="nav navbar-nav">
+						{{#if hasWriting}}
 						<li class="{{activeRouteClass 'dashboard'}}">
 							<a href="{{pathFor 'dashboard'}}">Dashboard</a>
 						</li>
+						{{/if}}
+						{{#if hasWriting}}
 						<li class="dropdown">
 							<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Opportunities <span class="caret"></span></a>
 							<ul class="dropdown-menu" role="menu">
@@ -33,6 +39,7 @@
 								</li>
 								{{/if}}
 
+
 								{{#if isUserAdmin}}
 								<li class="divider"></li>
 								<li class="{{activeRouteClass 'writingQuoteSubmit'}}">
@@ -43,25 +50,48 @@
 
 							</ul>
 						</li>
+						{{/if}}
+
+						{{#if hasCasting}}
+						<li class="dropdown">
+							<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Actors <span class="caret"></span></a>
+							<ul class="dropdown-menu" role="menu">
+								<li class="{{activeRouteClass 'actors' 'newActors'}}">
+									<a href="{{pathFor 'actorsIndex'}}">Search</a>
+								</li>
+								{{#if isLoggedIn}}
+								<li class="{{activeRouteClass 'actorsSubmit'}}">
+									<a href="{{pathFor 'actorsSubmit'}}">Submit Actors</a>
+								</li>
+								{{/if}}
+							</ul>
+						</li>
+						{{/if}}
+
 
 						{{#if isLoggedIn}}
 							{{#if hasScript}}
 							<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" role="button" href="#">My Scripts <span class="caret"></span></a>
 								<ul class="dropdown-menu">
 									<li class="{{activeRouteClass 'myScripts'}}">
-										<a href="{{pathFor 'myScripts'}}">My Scripts</a>
+										<a href="{{pathFor 'myScripts'}}">My Scripts/Projects</a>
 									</li>
 									<li class="{{activeRouteClass 'myScriptSubmit'}}">
 										<a href="{{pathFor 'myScriptSubmit'}}">Add Script</a>
+									</li>
+									<li class="{{activeRouteClass 'rolesSubmit'}}">
+										<a href="{{pathFor 'rolesSubmit'}}">Add Roles</a>
 									</li>
 								</ul>
 							</li>
 							{{else}}
 							<li class="{{activeRouteClass 'myScripts'}}">
-								<a href="{{pathFor 'myScriptSubmit'}}">+ Add Scripts</a>
+								<a href="{{pathFor 'myScriptSubmit'}}"> Add Scripts</a>
 							</li>
 							{{/if}}
 						{{/if}}
+
+
 
 						<li>
 							<a href="{{pathFor 'help'}}">Help</a>
@@ -80,7 +110,7 @@
 
 						{{#if isLoggedIn}}
 						<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">
-							<span class="badge badge-primary user-badge-medium"><img id="profile-picture" class="circular-header" src="{{getProfilePicture}}"/> {{getProfileName}} </span>
+							<span class="badge badge-primary user-badge-medium"><img id="profile-picture" class="circular-header cover-header" src="{{getProfilePicture}}"/> {{getProfileName}} </span>
 							<span class="caret"></span></a>
 							<ul class="dropdown-menu">
 
@@ -104,6 +134,7 @@
 
 					</ul>
 				</div><!-- /.navbar-collapse -->
+
 			</div><!-- /.container-fluid -->
 		</nav>
 
@@ -111,5 +142,7 @@
 
 
 		</header>
+
+			{{/if}}
 
 </template>

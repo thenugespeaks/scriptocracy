@@ -44,6 +44,11 @@
                   <div class="dashboard-number">{{getScriptCount}}</div><div class="dashboard-badge-label">Active Scripts</div>
               </div>
             </a>
+            <a href="{{pathFor 'myScripts'}}">
+              <div class="dashboard-badge" style="float: left;">
+                  <div class="dashboard-number">{{getSentScriptsCount}}</div><div class="dashboard-badge-label">Sent Scripts</div>
+              </div>
+            </a>
 
             <a href="{{pathFor 'oppsIndex'}}">
               <div class="badge dashboard-badge" style="float: left;"><div class="dashboard-number">
@@ -70,14 +75,18 @@
                 </div>
               {{/each}}
             </div>
-
-
-
-            <!--
-            <div class="badge dashboard-badge" id="container" style="float: right;">
-              {{> highchartsHelper chartId="test" style="min-width: 200px; max-width: 200px; height: 200px; margin: 0 auto" chartObject=topGenresChart}}
+            <br>
+            <div style="float: left;">
+              <h4 class="dashboard-label-h4">Sent Scripts</h4>
+              {{#each getSentScripts}}
+                <div class="dashboard-sub-item">
+                  <a href="{{pathFor 'opportunityPage'}}">
+                    <span class="badge badge-warning">{{title}}</span>&nbsp;&nbsp;{{oppTitle}}
+                  </a>
+                </div>
+              {{/each}}
             </div>
-          -->
+
 
           </div>
           <!--new row -->

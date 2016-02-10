@@ -4,6 +4,12 @@ Router.route('myscripts/index/:limit?/', {
   action: 'index',
 });
 
+Router.route('myscripts/casting/index/:limit?/', {
+  name: 'castingIndex',
+  controller: MyScriptsController,
+  action: 'index',
+});
+
 Router.route('myScripts', {
     path: '/myscripts/',
     waitOn: function() {
@@ -40,8 +46,46 @@ Router.route('myScripts', {
     }
   });
 
+  Router.route('myscriptCastingPage', {
+    path: '/myscripts/casting/:_id',
+    waitOn: function() {
+
+      return [
+        Meteor.subscribe('actors'),
+        Meteor.subscribe('comments', this.params._id),
+        Meteor.subscribe('myscripts')
+      ];
+    },
+    data: function() {
+      return MyScripts.findOne(this.params._id);
+    }
+  });
+
+  Router.route('myscriptCastingByRolesPage', {
+    path: '/myscripts/casting/roles/:_id',
+    waitOn: function() {
+
+      return [
+        Meteor.subscribe('actors'),
+        Meteor.subscribe('comments', this.params._id),
+        Meteor.subscribe('myscripts')
+      ];
+    },
+    data: function() {
+      return MyScripts.findOne(this.params._id);
+    }
+  });
+
   Router.route('myScriptSubmit', {
     path: '/myscript/submit',
+    disableProgress: true,
+    data: function() {
+      return Meteor.subscribe('myscripts');
+    }
+  });
+
+  Router.route('rolesSubmit', {
+    path: '/myscript/casting/roles/submit',
     disableProgress: true,
     data: function() {
       return Meteor.subscribe('myscripts');

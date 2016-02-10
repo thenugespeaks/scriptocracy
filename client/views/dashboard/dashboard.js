@@ -3,7 +3,8 @@ Meteor.startup(function () {
 	console.log('startup');
 	if (!(Meteor.loggingIn() || Meteor.user())) {
 
-		Router.go('usersLogin');
+		//Router.go('usersLogin');
+		//Router.go('landingPage');
 	}
 
 });

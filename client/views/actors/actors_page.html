@@ -1,0 +1,92 @@
+<template name="actorsPage">
+
+	<div class="row-fluid">
+
+		<div class="col-md-3">
+			{{> actorItem}}
+		</div>
+		<div class="col-md-4 well">
+			<br>
+           <div>
+						 	<label class="control-label" for="tags">Website</label>&nbsp;
+								<span><a href="{{Website}}" target="_blank">{{Website}}</a></span>
+						</div>
+						<div>
+ 						 	<label class="control-label" for="tags">Email</label>&nbsp;
+ 								<span><a href="mailto:{{Email}}" target="_blank">{{Email}}</a></span>
+ 						</div>
+						<div>
+ 						 	<label class="control-label" for="tags">Phone</label>&nbsp;
+ 								<span>{{Phone}}</span>
+ 						</div>
+						<div>
+ 						 	<label class="control-label" for="tags">Location</label>&nbsp;
+ 								<span>{{Location}}</span>
+ 						</div>
+						<div>
+ 						 	<label class="control-label" for="tags">Notes</label>&nbsp;
+ 								<span>{{Notes}}</span>
+ 						</div>
+
+		</div>
+		<div class="col-md-4">
+     		 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
+
+
+
+				{{#each comments}}
+					{{> comment}}
+				{{/each}}
+
+
+			{{#if currentUser}}
+				{{> commentSubmit}}
+			{{else}}
+				<p>Please log in to leave a comment.</p>
+			{{/if}}
+		</div>
+
+
+
+	</div>
+
+	<!-- Add To Script Modal-->
+	<div class="modal fade" id="modal-assign-script" style="display:none">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+					<h4 class="modal-title" id="myModalLabel">Assign to script(s)...
+
+
+					</h4>
+
+				</div>
+				<form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+					<div class="modal-body">
+
+
+						<div class="span4">
+
+							<select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate" tabindex="-1">
+								{{#each getScriptList}}
+								<option value="{{this._id}}">{{title}}</option>
+								{{/each}}
+
+							</select>
+
+				<input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
+				</div>
+
+
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+				<button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
+			</div>
+		</form>
+	</div>
+</div>
+</div>
+
+</template>

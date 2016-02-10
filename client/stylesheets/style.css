@@ -12,6 +12,7 @@ body {
 	color: #666666;
 }
 
+
 select {
 	height: 29px;
 }
@@ -39,6 +40,43 @@ input[type=text], input[type=password], input[type=email] {
     height: 34px !important;
 }
 
+.landingPage {
+	background: url(/images/background3.jpg);
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: table;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+.cover-header {
+  object-fit: cover;
+  width: 20px;
+  height: 20px;
+}
+
+.cover-commentor {
+  object-fit: cover;
+  width: 50px;
+  height: 50px;
+}
+
+.cover {
+  object-fit: cover;
+  width: 250px;
+  height: 250px;
+}
+
+.cover-lg {
+  object-fit: cover;
+  width: 400px;
+  height: 400px;
+}
+
 .circular {
 	width: 150px;
 	height: 150px;
@@ -59,6 +97,25 @@ input[type=text], input[type=password], input[type=email] {
 	-webkit-border-radius: 150px;
 	-moz-border-radius: 150px;
 	background: url(/images/noimage.png) no-repeat;
+}
+
+.circular-actor {
+
+width: 75px;
+height: 75px;
+border-radius: 50%;
+-webkit-border-radius: 50%;
+-moz-border-radius: 50%;
+background: url(/images/noimage.png) no-repeat;
+    background-size: cover;
+}
+
+.square-actor {
+
+width: 75px;
+height: 75px;
+background: url(/images/noimage.png) no-repeat;
+    background-size: cover;
 }
 
 .circular-header {
@@ -706,3 +763,61 @@ input[type="file"] {
 	text-align: center;
 
 }
+
+.grid {
+    font-size: 0;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    position: relative;
+    text-align: left;
+	}
+
+	ol, ul {
+    list-style: none;
+	}
+
+	.grid:last-of-type {
+    margin-bottom: 0;
+	}
+
+	.styled-checkbox {
+		width: 24px;
+    height: 24px;
+    vertical-align: bottom;
+	}
+
+	.styled-checkbox-label {
+    vertical-align: top;
+    line-height: 24px;
+    margin: 2px 0;
+    display: block;
+    height: 24px;
+	}
+
+	/***** for image corner delete button ******/
+
+	.img-wrap {
+    position: relative;
+    display: inline-block;
+    font-size: 0;
+}
+.img-wrap .close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 100;
+    background-color: #FFF;
+    padding: 2px 2px 2px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: .2;
+    text-align: center;
+    font-size: 16px;
+    line-height: 10px;
+    border-radius: 50%;
+}
+.img-wrap:hover .close {
+    opacity: 1;
+}
+	/***** for image corner delete button ******/

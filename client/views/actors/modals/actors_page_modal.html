@@ -1,0 +1,103 @@
+<template name="actorsPageModal">
+	{{restyleModal}}
+	{{#each getActorCollection}}
+
+					<div class="row-fluid">
+
+						<div class="col-md-7">
+							<div class="grid-inline well">
+								<!--
+										<h4>{{FirstName}} {{LastName}} ({{Gender}})
+									{{#if ownActor}}<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>{{/if}}
+									</h4>
+								-->
+
+									<img id="profile-picture" class="cover-lg" src="{{getProfilePicture}}"/>
+
+										{{#if tags}}
+										<div class="tag-box">{{{makeTagLinks tags}}}</div>
+										<div><br></div>
+										{{/if}}
+
+									<footer class="">
+
+											{{#if isLoggedIn}}
+												<br>
+													<a href="#" data-toggle="tooltip" title="click to watch this actor" class="watchable watch {{watchClassLink}}">
+														<span class="{{watchClass}}"> {{watches}}
+															<span class="glyphicon glyphicon-eye-open"> </span>
+
+														</span>
+													</a>
+
+											{{/if}}
+
+											<a href="{{pathFor 'opportunityPage'}}" class="watch">
+												<span class="badge badge-warning"> {{commentsCount}}
+													<span class="glyphicon glyphicon-comment">  </span>
+
+													</span>
+												</a>
+
+												{{#if alreadyWatching}}
+													{{#if hasAssignedScripts}}
+														<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+														Assigned To:
+													{{/if}}
+													{{#each getAssignedScripts}}
+														<a href="{{pathFor 'myscriptCastingPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+													{{/each}}
+												{{/if}}
+
+
+
+									</footer>
+							</div>
+						</div>
+						<div class="col-md-5 well">
+							<br>
+									 <div>
+											<label class="control-label" for="tags">Website</label>&nbsp;
+												<span><a href="{{Website}}" target="_blank">{{Website}}</a></span>
+										</div>
+										<div>
+											<label class="control-label" for="tags">Email</label>&nbsp;
+												<span><a href="mailto:{{Email}}" target="_blank">{{Email}}</a></span>
+										</div>
+										<div>
+											<label class="control-label" for="tags">Phone</label>&nbsp;
+												<span>{{Phone}}</span>
+										</div>
+										<div>
+											<label class="control-label" for="tags">Location</label>&nbsp;
+												<span>{{Location}}</span>
+										</div>
+										<div>
+											<label class="control-label" for="tags">Notes</label>&nbsp;
+												<span>{{Notes}}</span>
+										</div>
+
+										<br>
+										<div class="col-md-12">
+												 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
+
+												{{#each comments}}
+													{{> comment this}}
+												{{/each}}
+
+											{{#if currentUser}}
+												{{> commentSubmit commentType="actors" id=_id}}
+											{{else}}
+												<p>Please log in to leave a comment.</p>
+											{{/if}}
+										</div>
+
+						</div>
+
+					</div>
+        
+
+{{/each}}
+
+
+</template>

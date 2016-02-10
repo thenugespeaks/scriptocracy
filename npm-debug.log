@@ -1,0 +1,83 @@
+0 info it worked if it ends with ok
+1 verbose cli [ '/usr/local/bin/node',
+1 verbose cli   '/usr/local/bin/npm',
+1 verbose cli   'bugs',
+1 verbose cli   'meteor-dev-bundle' ]
+2 info using npm@3.3.12
+3 info using node@v5.4.1
+4 silly fetchPackageMetaData meteor-dev-bundle
+5 silly fetchNamedPackageData meteor-dev-bundle
+6 silly mapToRegistry name meteor-dev-bundle
+7 silly mapToRegistry using default registry
+8 silly mapToRegistry registry https://registry.npmjs.org/
+9 silly mapToRegistry uri https://registry.npmjs.org/meteor-dev-bundle
+10 verbose request uri https://registry.npmjs.org/meteor-dev-bundle
+11 verbose request no auth needed
+12 info attempt registry request try #1 at 2:59:32 PM
+13 verbose request id 1f70a18fc03c7152
+14 http request GET https://registry.npmjs.org/meteor-dev-bundle
+15 http 404 https://registry.npmjs.org/meteor-dev-bundle
+16 verbose headers { 'content-type': 'application/json',
+16 verbose headers   'cache-control': 'max-age=0',
+16 verbose headers   'content-length': '2',
+16 verbose headers   'accept-ranges': 'bytes',
+16 verbose headers   date: 'Sun, 31 Jan 2016 19:59:33 GMT',
+16 verbose headers   via: '1.1 varnish',
+16 verbose headers   age: '0',
+16 verbose headers   connection: 'keep-alive',
+16 verbose headers   'x-served-by': 'cache-iad2142-IAD',
+16 verbose headers   'x-cache': 'MISS',
+16 verbose headers   'x-cache-hits': '0',
+16 verbose headers   'x-timer': 'S1454270373.091740,VS0,VE99' }
+17 silly get cb [ 404,
+17 silly get   { 'content-type': 'application/json',
+17 silly get     'cache-control': 'max-age=0',
+17 silly get     'content-length': '2',
+17 silly get     'accept-ranges': 'bytes',
+17 silly get     date: 'Sun, 31 Jan 2016 19:59:33 GMT',
+17 silly get     via: '1.1 varnish',
+17 silly get     age: '0',
+17 silly get     connection: 'keep-alive',
+17 silly get     'x-served-by': 'cache-iad2142-IAD',
+17 silly get     'x-cache': 'MISS',
+17 silly get     'x-cache-hits': '0',
+17 silly get     'x-timer': 'S1454270373.091740,VS0,VE99' } ]
+18 silly fetchPackageMetaData Error: Registry returned 404 for GET on https://registry.npmjs.org/meteor-dev-bundle
+18 silly fetchPackageMetaData     at makeError (/usr/local/lib/node_modules/npm/node_modules/npm-registry-client/lib/request.js:264:12)
+18 silly fetchPackageMetaData     at CachingRegistryClient.<anonymous> (/usr/local/lib/node_modules/npm/node_modules/npm-registry-client/lib/request.js:242:14)
+18 silly fetchPackageMetaData     at Request._callback (/usr/local/lib/node_modules/npm/node_modules/npm-registry-client/lib/request.js:172:14)
+18 silly fetchPackageMetaData     at Request.self.callback (/usr/local/lib/node_modules/npm/node_modules/request/request.js:198:22)
+18 silly fetchPackageMetaData     at emitTwo (events.js:87:13)
+18 silly fetchPackageMetaData     at Request.emit (events.js:172:7)
+18 silly fetchPackageMetaData     at Request.<anonymous> (/usr/local/lib/node_modules/npm/node_modules/request/request.js:1082:10)
+18 silly fetchPackageMetaData     at emitOne (events.js:82:20)
+18 silly fetchPackageMetaData     at Request.emit (events.js:169:7)
+18 silly fetchPackageMetaData     at IncomingMessage.<anonymous> (/usr/local/lib/node_modules/npm/node_modules/request/request.js:1009:12)
+18 silly fetchPackageMetaData  error for meteor-dev-bundle { [Error: Registry returned 404 for GET on https://registry.npmjs.org/meteor-dev-bundle] pkgid: 'meteor-dev-bundle', statusCode: 404, code: 'E404' }
+19 verbose stack Error: Registry returned 404 for GET on https://registry.npmjs.org/meteor-dev-bundle
+19 verbose stack     at makeError (/usr/local/lib/node_modules/npm/node_modules/npm-registry-client/lib/request.js:264:12)
+19 verbose stack     at CachingRegistryClient.<anonymous> (/usr/local/lib/node_modules/npm/node_modules/npm-registry-client/lib/request.js:242:14)
+19 verbose stack     at Request._callback (/usr/local/lib/node_modules/npm/node_modules/npm-registry-client/lib/request.js:172:14)
+19 verbose stack     at Request.self.callback (/usr/local/lib/node_modules/npm/node_modules/request/request.js:198:22)
+19 verbose stack     at emitTwo (events.js:87:13)
+19 verbose stack     at Request.emit (events.js:172:7)
+19 verbose stack     at Request.<anonymous> (/usr/local/lib/node_modules/npm/node_modules/request/request.js:1082:10)
+19 verbose stack     at emitOne (events.js:82:20)
+19 verbose stack     at Request.emit (events.js:169:7)
+19 verbose stack     at IncomingMessage.<anonymous> (/usr/local/lib/node_modules/npm/node_modules/request/request.js:1009:12)
+20 verbose statusCode 404
+21 verbose pkgid meteor-dev-bundle
+22 verbose cwd /Users/thenugespeaks/meteor-web-development/scriptocracy
+23 error Darwin 15.0.0
+24 error argv "/usr/local/bin/node" "/usr/local/bin/npm" "bugs" "meteor-dev-bundle"
+25 error node v5.4.1
+26 error npm  v3.3.12
+27 error code E404
+28 error 404 Registry returned 404 for GET on https://registry.npmjs.org/meteor-dev-bundle
+28 error 404
+28 error 404 'meteor-dev-bundle' is not in the npm registry.
+28 error 404 You should bug the author to publish it (or use the name yourself!)
+28 error 404
+28 error 404 Note that you can also install from a
+28 error 404 tarball, folder, http url, or git url.
+29 verbose exit [ 1, true ]

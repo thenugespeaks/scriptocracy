@@ -17,6 +17,15 @@ UI.registerHelper('formatDate', function(datetime) {
 		}
 });
 
+UI.registerHelper('formatVerboseDate', function(datetime) {
+  if (moment) {
+			return moment(datetime).format('dddd, MMMM Do YYYY');
+		}
+		else {
+			return datetime;
+		}
+});
+
 UI.registerHelper('getMonth', function(datetime) {
   if (moment) {
 			return moment(datetime).format('MMMM');
@@ -102,3 +111,27 @@ UI.registerHelper('isLoggedIn', function() {
         else return true;
 
 });
+/*
+UI.registerHelper('hasCasting', function() {
+
+    var hasCasting =  false;
+    hasCasting = Meteor.users.findOne({_id: Meteor.userId()}).profile.hasCasting;
+
+    if (hasCasting == true) {
+        return true;
+    } else { return false;}
+
+});
+
+UI.registerHelper('hasWriting', function() {
+
+    var hasWriting =  false;
+
+    hasWriting = Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting;
+
+    if (hasWriting == true) {
+        return true;
+    } else { return false;}
+
+});
+*/

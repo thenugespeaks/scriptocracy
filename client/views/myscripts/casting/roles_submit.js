@@ -1,0 +1,56 @@
+
+Template.rolesSubmit.helpers({
+
+	getScriptList: function(){
+    //console.log("getScriptList for user " + Meteor.userId());
+    //console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
+    return MyScripts.find({userId: Meteor.userId()}, {title: 1},{ sort: ['title','asc']});
+  },
+	getCurrentRoles: function(){
+
+		var scriptId = Session.get('selectedScriptId');
+		return MyScripts.find({_id: scriptId});
+	}
+
+});
+
+Template.rolesSubmit.events({
+	'change select': function(e) {
+
+		var scriptId = $( "#script-project" ).val();
+		Session.set('selectedScriptId', scriptId);
+
+	},
+	'submit form': function(e) {
+		e.preventDefault();
+
+		var scriptId = $(e.target).find('[name=script-project]').val();
+
+		var objRole = {
+			_id: Random.id(),
+			character: $(e.target).find('[name=Character]').val(),
+			gender: $(e.target).find('[name=Gender]').val(),
+			ageRange: $(e.target).find('[name=AgeRange]').val(),
+			description: $(e.target).find('[name=message]').val()
+		}
+		//Console.log("opp submit id = " + id);
+
+		//function call to collections/opportunities.js
+		Meteor.call('addRoles', scriptId, objRole,
+			function(error, id) {
+				if (error) {
+					//display error to user
+					throwError(error.reason);
+
+					if (error.error === 302)
+						Router.go('rolesSubmit', {_id: error.details})
+				}
+				else {
+					Router.go('rolesSubmit', {_id: id});
+				}
+			});
+			Router.go('rolesSubmit');
+		//post._id = Posts.insert(post);
+		//Router.go('postPage', post);
+	}
+});

@@ -1,3 +1,7 @@
+Meteor.subscribe('users');
+Meteor.subscribe('userData');
+Meteor.subscribe('myscripts');
+
 Template.header.helpers({
 	activeRouteClass: function() {
 		var args = Array.prototype.slice.call(arguments, 0);
@@ -22,20 +26,22 @@ Template.header.helpers({
 
 	},
 	getProfileName: function() {
-		
-		if (Meteor.user().profile.name){
-			return Meteor.user().profile.name;
+
+		if (Meteor.user()){
+			//return Meteor.user().profile.name;
+			return Meteor.users.findOne({_id: Meteor.userId()}).profile.name;
 		} else { return '';}
 
 	},
 	getProfilePicture: function() {
 
-		var pic = Meteor.users.findOne({_id: Meteor.userId()}).profile.image;
+		if (Meteor.user()){
+			var pic = Meteor.users.findOne({_id: Meteor.userId()}).profile.image;
+			if (pic) {
 
-		if (pic) {
-
-			return pic;
-		} else return '/images/noimage.png';
+				return pic;
+			} else return '/images/noimage.png';
+		}
 	},
 	hasScript: function() {
 		var scriptCount = MyScripts.find({userId: Meteor.userId()}).count();
@@ -43,35 +49,27 @@ Template.header.helpers({
 		if (scriptCount > 0) {
 			return true;
 		} else { return false;}
+	},
+	hasWriting: function() {
+		if (Meteor.user()){
+			return Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting;
+		} else { return false;}
+	},
+	hasCasting: function() {
+		if (Meteor.user()){
+			return Meteor.users.findOne({_id: Meteor.userId()}).profile.hasCasting;
+		} else { return false;}
 	}
-
-	/*,
-	isUserAdmin: function() {
-
-		if (Meteor.user())
-		{
-
-			var userEmail = Meteor.user().emails[0].address;
-
-			console.log("isadmin: " + userEmail);
-
-			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
-				return true;
-			} else return false;
-
-		}
-
-	}*/
 });
 
 Template.header.events({
 
 	'click #btnLogout': function(e) {
-
 		e.preventDefault();
-
 		console.log('logging user out');
 		Meteor.logout();
+		Router.go('usersLogin');
+
 	}
 
 

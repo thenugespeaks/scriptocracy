@@ -1,3 +1,4 @@
+
 Template.commentSubmit.events({
 	'submit form': function(e, template) {
 		e.preventDefault();
@@ -5,9 +6,11 @@ Template.commentSubmit.events({
 		console.log("comment submit post id = " + template.data._id);
 
 		var $body = $(e.target).find('[name=body]');
+		debugger
 		var comment = {
 			body: $body.val(),
-			postId: template.data._id
+			id: this.id,
+			commentType: this.commentType
 		};
 
 		Meteor.call('comment', comment,

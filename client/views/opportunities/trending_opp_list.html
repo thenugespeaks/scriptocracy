@@ -1,5 +1,6 @@
 <template name="trendingOppsList">
-        <a href="{{pathFor 'opportunityPage'}}" class="dashboard-trending-title">{{title}} </a> <br>
+        <a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
+        <!--<a href="{{pathFor 'opportunityPage'}}" class="dashboard-trending-title">{{title}} </a> <br>-->
         <span class="badge badge-success">{{watches}} <span class="glyphicon glyphicon-eye-open">  </span></span>
         <span class="badge badge-warning">{{commentsCount}} <span class="glyphicon glyphicon-comment">  </span></span>
 

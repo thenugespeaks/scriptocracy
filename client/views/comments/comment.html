@@ -2,10 +2,10 @@
 
 		<table style="padding: 5px;">
 				<tr><td style="padding: 5px;">
-					<img id="profile-picture" class="circular-commentor" src="{{getProfilePicture this.userId}}"/>
+					<img id="profile-picture" class="circular-commentor cover" src="{{getProfilePicture}}"/>
 				</td>
 				<td>
-					<b>{{getCommenter this.userId}}</b><br>
+					<b>{{getCommenter}}</b><br>
 					&ldquo;{{body}}&rdquo;<br>
 					<span class="comment-date">{{timeAgo submittedText}}</span>
 				</td></tr>

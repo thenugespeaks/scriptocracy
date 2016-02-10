@@ -1,0 +1,80 @@
+<template name="rolesSubmit">
+	<div class="row-fluid">
+		<div class="col-md-8">
+
+			{{#each getCurrentRoles}}
+			<h3>Add Roles to: {{title}}</h3>
+			<div>
+				{{#each roles}}
+				<div class="control-group">
+					<span class="col-md-3"><a href="">Edit</a> | {{character}}</span>
+					<span class="col-md-2">{{gender}} - {{ageRange}}</span>
+					<span class="col-md-6">{{description}}</span>
+				</div>
+				<br><br>
+				{{/each}}
+			</div>
+			{{/each}}
+		</div>
+
+		<div class="col-md-4">
+		<form class="main">
+
+			<div class="control-group">
+				<label class="control-label" for="script-type">Script/Project</label>
+					<div class="controls">
+						<select name="script-project" id="script-project" class="label label-primary small">
+							<option value="-1">Select an item</option>
+							{{#each getScriptList}}
+								<option value="{{_id}}">{{title}}</option>
+							{{/each}}
+						</select>
+
+					</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="Character">Character</label>
+				<div class="controls">
+					<input name="Character" id="Character" type="text" value="" class="form-control input-sm" placeholder="Character" />
+				</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="Gender">Gender</label>
+					<div class="controls">
+						<select name="Gender" id="Gender" class="label label-primary">
+							<option value="M">Male </option>
+							<option value="F">Female</option>
+							<option value="T">Transgender</option>
+						</select>
+					</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="Character"> Age Range</label>
+				<div class="controls">
+					<input name="AgeRange" id="AgeRange" type="text" value="" class="form-control input-sm" placeholder="Age Range" />
+				</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="message">Description</label>
+					<div class="controls">
+						<textarea name="message" class="form-control input-sm" type="text" value=""></textarea>
+					</div>
+			</div>
+			<br>
+			<div class="control-group">
+					<div class="controls">
+						<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md" />
+					</div>
+			</div>
+
+		</form>
+		</div>
+
+
+	</div>
+
+</template>

@@ -11,7 +11,6 @@ mrt:moment@2.8.1
 cron-tick
 cunneen:mailgun@0.9.1
 email
-x-editable-bootstrap
 iron:router
 bootstrap-3
 accounts-ui-bootstrap-3
@@ -31,5 +30,7 @@ npm-container
 mswartz:embedly
 aslagle:reactive-table
 service-configuration
-maazalik:highcharts
 chart:chart
+meteorhacks:kadira-debug
+msavin:mongol
+meteorhacks:kadira

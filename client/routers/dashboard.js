@@ -1,5 +1,4 @@
-
-Router.route('/', {
+Router.route('/dashboard', {
     name: 'dashboard',
     waitOn: function() {
       return [
@@ -8,7 +7,26 @@ Router.route('/', {
         Meteor.subscribe('myscripts'),
         Meteor.subscribe('writingquotes'),
         Meteor.subscribe('users'),
-        Meteor.subscribe('reportslog')
+        Meteor.subscribe('userData'),
+        Meteor.subscribe('reportslog'),
+        Meteor.subscribe('notifications')
       ];
     }
   });
+
+
+if (isLoggedIn()){
+
+    if (Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting){
+        Router.go("dashboard");
+    } else {
+        //hasCasting
+        Router.go("actorsIndex");
+    }
+
+
+} else {
+
+    Router.go("usersLogin");
+
+}

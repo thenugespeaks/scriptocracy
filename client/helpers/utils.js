@@ -3,6 +3,34 @@ RewriteUrlsToFriendly = function(url) {
   return true;
 }
 
+isLoggedIn = function(){
+    if (!(Meteor.loggingIn() || Meteor.user())) {
+
+          return false;
+        }
+        else return true;
+}
+
+hasCasting = function() {
+
+    var hasCasting =  false;
+    hasCasting = Meteor.users.findOne({_id: Meteor.userId()}).profile.hasCasting;
+
+    if (hasCasting == true) {
+        return true;
+    } else { return false;}
+}
+
+hasWriting = function() {
+    
+    var hasWriting =  false;
+    hasWriting = Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting;
+
+    if (hasWriting == true) {
+        return true;
+    } else { return false;}
+}
+
 StyleStatus = function(obj) {
 
   var myScriptID = obj.scriptID;
@@ -41,6 +69,52 @@ StyleStatus = function(obj) {
   }
   if (oppStatus == "Ongoing"){
     statusText = "<button class='label label-warning btn-flat' id='script-status'>" + oppStatus + "</button>";
+  }
+
+  //console.log("styleStatus() " + statusText);
+
+  return btnGroupHTML + statusText + btnOptionsHTML;
+
+}
+
+StyleCastingStatus = function(obj) {
+
+  var myScriptID = obj.scriptID;
+  var actorStatus = obj.actorStatus;
+  var statusText = "";
+  var statusID = myScriptID + "-" + obj.actorID;
+  var btnGroupHTML = "<div class='btn-group'>" +
+    "<button data-toggle='dropdown' class='btn btn-default dropdown-toggle' style='line-height: 8px;'>" +
+    "<span class='caret'></span></button>";
+
+  var btnOptionsHTML =  "<ul class='dropdown-menu'>" +
+    "<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" +
+      "<span class='label label-default'>Watching</span></a></li>" +
+    "<li><a href='#' id='"+statusID+"-Cast' class='statusID' name='statusID'>" +
+      "<span class='label label-success'>Cast</span></a></li>" +
+    "<li><a href='#' id='"+statusID+"-Offered' class='statusID' name='statusID'>" +
+      "<span class='label label-info'>Offered</span></a></li>" +
+    "<li><a href='#' id='"+statusID+"-Declined' class='statusID' name='statusID'>" +
+      "<span class='label label-danger'>Declined/Unavailable</span></a></li>" +
+    "<li><a href='#' id='"+statusID+"-Hold' class='statusID' name='statusID'>" +
+      "<span class='label label-warning'>Hold</a></span></li></ul></div>";
+
+  if (actorStatus == "Watching"){
+    statusText = "<button class='label label-default btn-flat' id='script-status'>" + actorStatus + "</button>";
+    //statusText = "<button data-toggle='dropdown' class='btn btn-default dropdown-toggle'>" + oppStatus + " <span class='caret'></span></button>";
+
+  }
+  if (actorStatus == "Cast"){
+    statusText = "<button class='label label-success btn-flat' id='script-status'>" + actorStatus + "</button>";
+  }
+  if (actorStatus == "Offered"){
+    statusText = "<button class='label label-info btn-flat' id='script-status'>" + actorStatus + "</button>";
+  }
+  if (actorStatus == "Declined/Unavailable"){
+    statusText = "<button class='label label-danger btn-flat' id='script-status'>" + actorStatus + "</button>";
+  }
+  if (actorStatus == "Hold"){
+    statusText = "<button class='label label-warning btn-flat' id='script-status'>" + actorStatus + "</button>";
   }
 
   //console.log("styleStatus() " + statusText);

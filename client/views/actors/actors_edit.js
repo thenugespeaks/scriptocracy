@@ -1,0 +1,238 @@
+Template.actorsEdit.created = function(){
+  loadFilePicker('Aa9kl5bRmRhu4n9uTysMsz');
+  //can leave out key if its in settings
+
+};
+
+Template.actorsEdit.helpers({
+	getProfilePicture: function() {
+
+		Session.set('actorId', this._id);
+		var colActors = Actors.find({_id: this._id});
+
+    var pic = colActors.fetch();
+
+    if (pic) {
+
+			//center the image
+    var imgH = $("#profile-picture").height();
+    var imgW = $("#profile-picture").width();
+    if(imgW > imgH) {
+        $(".container img").css("height", "100%");
+        var conWidth = $(".container").width();
+        var imgWidth = $(".container img").width();
+        var gap = (imgWidth - conWidth)/2;
+        $(".container img").css("margin-left", -gap);
+    } else {
+        $(".container img").css("width", "100%");
+        var conHeight = $(".container").height();
+        var imgHeight = $(".container img").height();
+        var gap = (imgHeight - conHeight)/2;
+        $(".container img").css("margin-top", -gap);
+    }
+      return pic[0].profile.image;
+    } else return '/images/noimage.png';
+  },
+	preselectGender: function(Gender){
+		//preselect dropdowns
+		Meteor.defer(function() {
+			$("#Gender").val(Gender);
+			console.log("preselectGender: " + $("#Gender option").length);
+		});
+
+	},
+	preselectOppLocation: function(Location){
+
+	 	//preselect dropdowns
+		Meteor.defer(function() {
+			$("#opp-location").val(Location);
+			console.log("preselectOppLocation: " + $("#opp-location option").length);
+
+			});
+	},
+	preCheckTags: function(tags){
+
+	 	console.log("preCheckTags: " + tags);
+
+
+		Meteor.defer(function() {
+
+			if (tags != null)
+			{
+				if (tags.length > 0)
+				{
+					var arrTags = tags.toString().split(",");
+
+					for (var i in arrTags) {
+						var tagId = ActorTags.findOne({tagName: arrTags[i]},{_id: 1});
+						console.log("setting tag id " + tagId['_id'] + "-"+arrTags[i]);
+						$('#' + tagId['_id']).prop('checked', true);
+					}
+				}
+			}
+
+		});
+
+	},
+	getTags: function(){
+		return ActorTags.find({},{sort: ["tagName", "asc"]});
+	},
+	loadTinyMCE: function(){
+
+		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
+		  .done(function( script, textStatus ) {
+		  	tinymce.init({
+				    selector: "textarea",
+						plugins: "link"
+				 });
+		  	console.log("getscript done");
+		    console.log( textStatus );
+		  })
+		  .fail(function( jqxhr, settings, exception ) {
+		    console.log("getscript failed");
+		});
+
+	}
+
+});
+
+
+Template.actorsEdit.events({
+	'submit form': function(e) {
+		e.preventDefault();
+
+		var actorId = this._id;
+
+		//format deadline date
+		//var deadline = $(e.target).find('[name=deadline]').val();
+		//deadline = new Date(deadline);
+		//deadline = Date.parse(deadline);
+		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
+
+		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+
+		var actorProperties = {
+			Gender: $(e.target).find('[name=Gender]').val(),
+			Website: $(e.target).find('[name=Website]').val(),
+			FirstName: $(e.target).find('[name=FirstName]').val(),
+			LastName: $(e.target).find('[name=LastName]').val(),
+			Email: $(e.target).find('[name=Email]').val(),
+			Phone: $(e.target).find('[name=Phone]').val(),
+			Location: $(e.target).find('[name=opp-location]').val(),
+			Notes: $(e.target).find('[name=Notes]').val(),
+			tags: checkedTags
+
+		}
+
+
+		//console.log("message = " + $(e.target).find('[name=message]').val());
+
+		Actors.update(actorId, {$set: actorProperties}, function(error) {
+			if (error) {
+				//display the error to the user
+				throw Error(error.reason);
+			} else {
+				Router.go('actorsPage', {_id: actorId});
+			}
+		});
+	},
+
+	'click .delete': function(e) {
+		e.preventDefault();
+
+		if (confirm("Delete this Actor?")) {
+			var actorId = this._id;
+			Actors.remove(actorId);
+			Router.go('actorsIndex');
+		}
+	},
+	'click .add-tag': function(e) {
+		e.preventDefault();
+		var tagName = $('input:text[name=add-tag]').val();
+		console.log('tagName to add = ' + tagName);
+
+		ActorTags.insert({
+		tagName: tagName,
+		isAdmin: 1
+	});
+
+	},
+	'change #url': function(e) {
+		e.preventDefault();
+		var url = $('input:text[name=url]').val();
+		console.log('url=' + url);
+		Meteor.call('scrapeWebsite', url, function(error, results){
+
+			if (error) {
+				console.log("error: " + error);
+
+			} else if (results.statusCode == 200){
+				//console.log(results.content);
+
+				tinyMCE.activeEditor.settings.document_base_url = url;
+				tinyMCE.activeEditor.baseURI = url;
+
+				//var cleanHTML = CleanHTML(url, results.content);
+				var cleanHTML = results.content;
+				tinyMCE.activeEditor.setContent(cleanHTML);
+
+				//don't set title on edit
+				/*
+				var xmlString = cleanHTML;
+				parser = new DOMParser();
+				doc = parser.parseFromString(xmlString, "text/html");
+				var title = doc.getElementsByTagName('title');
+
+				if (title.length > 0) {
+
+					$('input[name=title]').val(title[0].innerText.trim());
+
+				}
+				*/
+
+			}
+
+			//var content = JSON.parse(results.data);
+
+		});
+
+	},
+	'click .label-tags': function(e) {
+
+
+		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		console.log('checked tags: ' + checkedTags);
+
+
+		 $(e.target).find('[name=tags]').each(function () {
+       var sThisVal = (this.checked ? $(this).val() : "");
+
+  		});
+	},
+	'click #upload': function () {
+    console.log('uploading image');
+
+    filepicker.pick(
+    {
+      mimetypes: ['image/gif','image/jpeg','image/png'],
+      multiple: false
+    },
+    function(InkBlob){
+      //var image = Images.findOne({userId:Meteor.userId()});
+			debugger
+			var actorId = Session.get('actorId')
+      Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
+
+      console.log('InkBlob.url=' + InkBlob.url);
+
+      //update profile picture
+      $('#profile-picture').attr("src", InkBlob.url);
+
+    },
+    function(FPError){
+      if(FPError && FPError.code !== 101)
+        alert(FPError.toString());
+      }
+    );
+  }
+});
