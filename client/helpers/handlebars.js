@@ -85,12 +85,10 @@ UI.registerHelper('isUserAdmin', function() {
 
 	if (Meteor.user())
 		{
-
 			var userEmail = Meteor.user().emails[0].address;
 
-			console.log("isadmin: " + userEmail);
-
 			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
+				console.log("isadmin: " + userEmail);
 				return true;
 			} else return false;
 

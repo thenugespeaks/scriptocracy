@@ -8,14 +8,16 @@ Router.route('/dashboard', {
         Meteor.subscribe('writingquotes'),
         Meteor.subscribe('users'),
         Meteor.subscribe('userData'),
-        Meteor.subscribe('reportslog'),
+        Meteor.subscribe('reportsLog'),
         Meteor.subscribe('notifications')
       ];
     }
   });
 
+/*
 
 if (isLoggedIn()){
+    Router.go("dashboard");
 
     if (Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting){
         Router.go("dashboard");
@@ -30,3 +32,5 @@ if (isLoggedIn()){
     Router.go("usersLogin");
 
 }
+
+    */

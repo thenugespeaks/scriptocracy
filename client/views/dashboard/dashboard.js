@@ -1,15 +1,18 @@
 Meteor.startup(function () {
 
-	console.log('startup');
+	console.log('dashboard startup');
+	/*
 	if (!(Meteor.loggingIn() || Meteor.user())) {
-
 		//Router.go('usersLogin');
 		//Router.go('landingPage');
+
 	}
+	*/
 
 });
 
 Template.dashboard.helpers({
+
 	comments: function() {
 		return Comments.find({postId: this._id});
 	},
@@ -116,4 +119,5 @@ Template.dashboard.helpers({
 
 
 	}
+
 });

@@ -14,7 +14,8 @@ Template.usersLogin.events = {
 
         if (Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting) {
 
-            Router.go('dashboard');
+            //Router.go('dashboard');
+          Router.go('oppsIndex');
 
         } else {
             Router.go('actorsIndex');
