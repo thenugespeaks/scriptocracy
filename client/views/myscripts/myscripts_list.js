@@ -4,7 +4,10 @@ Template.myscriptsList.rendered = function() {
 	var divStr = '<a style="position: absolute; left: -100px; \
 	top: 10px;" href="/myscript/submit"><span class="glyphicon glyphicon-plus"></span> Add Script</a>' + this.find('.input-group').innerHTML;
 
+	divStr = divStr + '<div><button id="showWatchlist" class="showWatchlist btn-landing btn-primary-landing outline">Show Watchlist</button></div>';
 	this.find('.input-group').innerHTML = divStr;
+
+	 $('#showWatchlist').hide();
 
 }
 
@@ -93,7 +96,11 @@ Template.myscriptsList.helpers({
 							    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); }
 							    },*/
 									{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
-										return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
+										var strDateState = 'submitted '
+										if (obj.oppStatus == 'Watching') {
+											strDateState = 'watched '
+										}
+										return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small"> ' + strDateState + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 										//return new Handlebars.SafeString('<a href="opportunities/opportunity_page/'+ obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small">submitted ' + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 											//return oppTitle
@@ -153,6 +160,36 @@ Template.myscriptsList.events({
     //Session.set('post', post);
     //alert('script title = ' + myscript.title);
     return true;
+  },
+  'click .hideWatchlist': function(e) {
+	  console.log("toggling Watchlist display");
+
+	  var currTabElem = document.getElementById('myScript-reactive-table-container');
+
+	   $('#watchlist-container').hide();
+	   $('#toggleDisplayWatchlist').text("Show Watchlist");
+	   $('#showWatchlist').show();
+	   $('#hideWatchlist').hide();
+
+	   //resize reactive table
+	    currTabElem.setAttribute("class", "col-md-12");
+	    currTabElem.setAttribute("className", "col-md-12");
+
+	  return true;
+  },
+  'click .showWatchlist': function(e) {
+
+	  var currTabElem = document.getElementById('myScript-reactive-table-container');
+
+	  $('#watchlist-container').show();
+	  $('#toggleDisplayWatchlist').text("Hide Watchlist");
+	  $('#showWatchlist').hide();
+	  $('#hideWatchlist').show();
+	  //resize reactive table
+	   currTabElem.setAttribute("class", "col-md-9");
+	   currTabElem.setAttribute("className", "col-md-9");
+
+	  return true;
   },
 	'click .opp-detail-link2': function(e) {
 		e.preventDefault();

@@ -63,7 +63,7 @@ Template.opportunitySubmit.events({
 					Router.go('opportunityPage', {_id: id});
 				}
 			});
-			Router.go('opportunitiesList');
+			Router.go('oppsIndex');
 		//post._id = Posts.insert(post);
 		//Router.go('postPage', post);
 	},

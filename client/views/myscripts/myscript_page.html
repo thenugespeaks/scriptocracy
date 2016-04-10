@@ -3,7 +3,7 @@
 	  <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
 
     <div class="row-fluid">
-            <div class="col-md-9">
+            <div id="myScript-reactive-table-container" class="col-md-9">
                 <!-- <a href="{{pathFor 'myScriptSubmit'}}">
                     <span class="glyphicon glyphicon-plus"> Add Script</span></a>
 										<div class="post">
@@ -22,13 +22,17 @@
 										{{> reactiveTable collection=myCollection settings=settings}}
 
             </div>
-            <div class="col-md-3"><h3>Your Watchlist</h3>
-                <span>Top 25</span>
-                {{#each myScriptsOppWatchList}}
-                    {{> opportunityWatchList}}
-                {{/each}}
 
-            </div>
+			<button id="hideWatchlist" class="hideWatchlist btn-landing btn-primary-landing outline">Hide Watchlist</button>
+				<div name="watchlist-container" id="watchlist-container">
+					<div class="col-md-3"><h3>Your Watchlist</h3>
+				<span>Top 25</span>
+				{{#each myScriptsOppWatchList}}
+					{{> opportunityWatchList}}
+				{{/each}}
+			  </div>
+			</div>
+
 
     </div>
 
@@ -79,7 +83,7 @@
 	  </div>
 	</div>
 	</div>
-	
+
    <!--- modal dialogue -->
 <div class="modal fade" id="modal-delete-opportunity" style="display:none">
     <div class="modal-dialog">

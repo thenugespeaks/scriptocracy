@@ -5,7 +5,7 @@ Template.opportunityPage.helpers({
 
 	},
 	oppDetails: function() {
-		return Opportunities.find({_id: Session.get('oppDetailId')});
+		return Opportunities.find({_id: this._id});
 	},
 	domain: function() {
 		var a = document.createElement('a');

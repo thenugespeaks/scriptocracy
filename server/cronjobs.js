@@ -2,7 +2,7 @@ Meteor.startup(function () {
         // my code here
         //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
         process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
-        //Meteor.call('weeklyUserReport');
+        Meteor.call('weeklyUserReport');
         //Meteor.call('dailyUserReport');
 
         var d = new Date();

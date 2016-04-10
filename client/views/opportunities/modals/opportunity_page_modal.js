@@ -1,0 +1,191 @@
+Template.opportunityPageModal.helpers({
+	resizeModal: function() {
+		$('.modal-lg').width('95%');
+		$('.modal-footer').css({'border-top':'0px'});
+
+	},
+	oppDetails: function() {
+		return Opportunities.find({_id: Session.get('oppDetailId')});
+	},
+	domain: function() {
+		var a = document.createElement('a');
+		a.href = this.url;
+		return a.hostname;
+	},
+	getOppNameHeader: function(title){
+		debugger
+		 //var oppName = Opportunities.findOne({_id: Session.get('oppDetailId')});
+		 var strOppHeader = '';
+
+		 if(oppName.userId == Meteor.userId()){
+			 strOppHeader = strOppHeader + '<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span><a href="#opp-edit-link" class="opp-edit-link">'+title+' | Edit</a>';
+		 } else {
+			 strOppHeader = strOppHeader + '<span class="glyphicon glyphicon-globe" style="padding: 2px;"></span><a data-toggle="modal" href="#modal-opp-detail">' + title + '</a>';
+		 }
+			return strOppHeader;
+	},
+	comments: function() {
+		return Comments.find({id: this._id});
+	},
+	getOppDescription: function() {
+
+		return Opportunities.find({_id: this._id}, {message: 1});
+	},
+	alreadyWatching: function(){
+
+		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: Meteor.userId()}}).count();
+		if (alreadyWatching > 0) {
+			return true;
+		} else {
+			return false;
+		}
+
+	},
+	makeTagLinks: function(tags) {
+
+		var strLink = "";
+
+
+		if (tags != null)
+		{
+			if (tags.length > 0)
+			{
+				var arrTags = tags.toString().split(",");
+
+				for (var i in arrTags) {
+
+					//console.log("makeTagLinks: " + tags);
+
+				  strLink = strLink + "<a href='#' class='search-tags badge badge-default search-tag-badge'>" + arrTags[i] + "</a> ";
+				}
+				//console.log("Tags: " + strLink.substring(0, strLink.length-2));
+				return strLink.substring(0, strLink.length-2);
+			} else {
+
+				return strLink;
+			}
+		}
+		return strLink;
+
+
+	},
+	getAssignedScripts: function() {
+		console.log("getAssignedScripts oppid = " + this._id);
+		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id});
+	},
+	hasScripts: function() {
+
+		var hasScripts = MyScripts.find({userId: Meteor.userId()}).count();
+		if (hasScripts > 0) {
+			return true;
+		} else {
+			return false;
+		}
+
+	},
+	hasAssignedScripts: function() {
+
+		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
+		console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
+
+		if (numScripts > 0)
+		{
+			return true;
+		}
+		else return false;
+
+	},
+	watchClass: function() {
+		var userId = Meteor.userId();
+
+		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
+		//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
+		//if (userId && !_.include(this.watchers.userId, userId)) {
+		if (alreadyWatching > 0) {
+			//return 'disabled';
+			return 'badge badge-primary alreadyWatching';
+		} else {
+			//return 'btn -primary watchable';
+			return 'badge badge-watch-unwatch';
+		}
+
+	},
+	watchClassLink: function() {
+		var userId = Meteor.userId();
+
+		var alreadyWatching = Opportunities.find({_id: this._id, watchers: {userId: userId}}).count();
+		//console.log("watchclass oppid = " + this._id + " | count = " + alreadyWatching.count());
+		//if (userId && !_.include(this.watchers.userId, userId)) {
+		if (alreadyWatching > 0) {
+			//return 'disabled';
+			return 'watching';
+		} else {
+			//return 'btn -primary watchable';
+			return 'watching';
+		}
+
+	},
+	getScriptList: function(){
+    console.log("getScriptList for user " + Meteor.userId());
+    console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
+    return MyScripts.find({userId: Meteor.userId()});
+  },
+	getSuggestedOpportunities: function(oppCategory) {
+
+		console.log("suggestedopps category = " + oppCategory);
+
+		if (Meteor.userId() == null){
+			//if no on is logged in, only show public opps
+			console.log("getSuggestedOpportunities no one logged in userid = " + Meteor.userId());
+			return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}, createdByAdmin: '1'}, {sort: ["deadline", "asc"], limit: 5});
+
+		} else {
+			//otherwise show user/public opps
+			console.log("getSuggestedOpportunities logged in userid = " + Meteor.userId() + "opp id should not display = " + this._id);
+			return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}}, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}, {sort: ["deadline", "asc"], limit: 5});
+		}
+
+		//return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}}, {sort: ["deadline", "asc"], limit: 5});
+
+
+
+	},
+	getTrendingOpps: function() {
+
+		//return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
+		//return Opportunities.find({deadline: {"$gte": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
+	},
+});
+
+Template.opportunityPageModal.events = {
+
+	'click .savebttn': function(e) {
+		e.preventDefault();
+		var selScriptId = $('#script-list-multi option:selected').val();
+		var oppID = $('input[id=hdnOppID]').attr('value');
+
+		Meteor.call('assignOpportunity', selScriptId, oppID);
+		//now close the dialog box
+		$('#modal-assign-script').modal("hide");
+
+		return true;
+	},
+	'click .assign-script-link': function(e) {
+		e.preventDefault();
+		console.log("assign-script-link click id" + this._id);
+
+		$('input[id=hdnOppID]').val(this._id);
+		return true;
+
+	},
+	'click .watchable': function(e) {
+		e.preventDefault();
+		var mode = $(e.target).attr("class");
+		console.log("watchable click: " + mode);
+		Meteor.call('watchOpp', this._id, mode);
+		return true;
+	}
+
+
+};

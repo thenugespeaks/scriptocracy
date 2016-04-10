@@ -31,26 +31,6 @@ Router.route('opportunities/view/:_id?', {
   action: 'view',
 });
 
-/*
-Router.route('opportunityPage', {
-  path: '/opportunities/opportunity_page/:_id?',
-  waitOn: function() {
-    return [
-    Meteor.subscribe('opportunities'),
-    //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
-    Meteor.subscribe('comments', this.params._id),
-    Meteor.subscribe('myscripts'),
-    Meteor.subscribe('users'),
-    Meteor.subscribe("userData")
-    ];
-  },
-  controller: Opportunities2Controller,
-  data: function() {
-    return Opportunities.findOne(this.params._id);
-  }
-});
-*/
-
 Router.route('opportunityPageView', {
   path: '/opportunities/opportunity_page/:_id?',
   waitOn: function() {
@@ -92,6 +72,25 @@ Router.route('opportunitySubmit', {
     ];
   },
   disableProgress: true
+});
+
+
+Router.route('opportunityPage', {
+  path: '/opportunities/page/opportunity_page/:_id?',
+  waitOn: function() {
+    return [
+    Meteor.subscribe('opportunities'),
+    //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
+    Meteor.subscribe('comments', this.params._id),
+    Meteor.subscribe('myscripts'),
+    Meteor.subscribe('users'),
+    Meteor.subscribe("userData")
+    ];
+  },
+  controller: Opportunities2Controller,
+  data: function() {
+    return Opportunities.findOne(this.params._id);
+  }
 });
 
 /* EOF OPPORTUNITIES */
