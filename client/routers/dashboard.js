@@ -8,7 +8,7 @@ Router.route('/dashboard', {
         Meteor.subscribe('writingquotes'),
         Meteor.subscribe('users'),
         Meteor.subscribe('userData'),
-        Meteor.subscribe('reportsLog'),
+        //Meteor.subscribe('reportsLog'),
         Meteor.subscribe('notifications')
       ];
     }

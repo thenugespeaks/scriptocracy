@@ -215,11 +215,12 @@ Template.actorsEdit.events({
     filepicker.pick(
     {
       mimetypes: ['image/gif','image/jpeg','image/png'],
+      services: ['COMPUTER','DROPBOX','FACEBOOK','IMAGE_SEARCH','URL'],
       multiple: false
     },
     function(InkBlob){
       //var image = Images.findOne({userId:Meteor.userId()});
-			debugger
+			
 			var actorId = Session.get('actorId')
       Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
 

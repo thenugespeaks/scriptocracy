@@ -53,7 +53,8 @@ Router.route('myScripts', {
       return [
         Meteor.subscribe('actors'),
         Meteor.subscribe('comments', this.params._id),
-        Meteor.subscribe('myscripts')
+        Meteor.subscribe('myscripts'),
+        Meteor.subscribe('scriptRoles')
       ];
     },
     data: function() {
@@ -68,7 +69,8 @@ Router.route('myScripts', {
       return [
         Meteor.subscribe('actors'),
         Meteor.subscribe('comments', this.params._id),
-        Meteor.subscribe('myscripts')
+        Meteor.subscribe('myscripts'),
+        Meteor.subscribe('scriptRoles')
       ];
     },
     data: function() {
@@ -88,7 +90,10 @@ Router.route('myScripts', {
     path: '/myscript/casting/roles/submit',
     disableProgress: true,
     data: function() {
-      return Meteor.subscribe('myscripts');
+      return [
+         Meteor.subscribe('myscripts'),
+         Meteor.subscribe('scriptRoles')
+      ];
     }
   });
 

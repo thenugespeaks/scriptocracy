@@ -4,12 +4,17 @@ Template.rolesSubmit.helpers({
 	getScriptList: function(){
     //console.log("getScriptList for user " + Meteor.userId());
     //console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
-    return MyScripts.find({userId: Meteor.userId()}, {title: 1},{ sort: ['title','asc']});
+	return MyScripts.find({userId: Meteor.userId()}, {title: 1},{ sort: ['title','asc']});
   },
 	getCurrentRoles: function(){
-
+		debugger
 		var scriptId = Session.get('selectedScriptId');
-		return MyScripts.find({_id: scriptId});
+		return ScriptRoles.find({scriptID: scriptId});
+	},
+	getScriptTitle: function(){
+		var scriptId = Session.get('selectedScriptId');
+		var mySelScript = MyScripts.findOne({_id: scriptId});
+		return mySelScript.title;
 	}
 
 });
@@ -27,7 +32,7 @@ Template.rolesSubmit.events({
 		var scriptId = $(e.target).find('[name=script-project]').val();
 
 		var objRole = {
-			_id: Random.id(),
+			scriptID: scriptId,
 			character: $(e.target).find('[name=Character]').val(),
 			gender: $(e.target).find('[name=Gender]').val(),
 			ageRange: $(e.target).find('[name=AgeRange]').val(),
@@ -35,8 +40,8 @@ Template.rolesSubmit.events({
 		}
 		//Console.log("opp submit id = " + id);
 
-		//function call to collections/opportunities.js
-		Meteor.call('addRoles', scriptId, objRole,
+		//function call to collections/scriptRoles.js
+		Meteor.call('addScriptRole', objRole,
 			function(error, id) {
 				if (error) {
 					//display error to user

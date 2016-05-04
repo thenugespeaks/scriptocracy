@@ -3,26 +3,37 @@
 	  <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
 
     <div class="row-fluid">
-            <div class="col-md-9">
-                <!-- <a href="{{pathFor 'myScriptSubmit'}}">
-                    <span class="glyphicon glyphicon-plus"> Add Script</span></a>
-										<div class="post">
-											<div class="post-content">
-												<h3><a href="{{pathFor 'myscriptPage'}}">{{title}}</a><span>{{type}}</span>
-												</h3>
-											</div>
-										</div> -->
+		<div class="col-md-9">
+			<span><h3>{{getScriptTtile this._id}}</h3></span>
+		</div>
+		<div class="col-md-3">
+			<span><button id="toggleWatchlist" class="toggleWatchlist btn-landing btn-primary-landing outline">Hide Watchlist</button></span>
+		</div>
+	</div>
+	<div class="row-fluid">
+        <div class="col-md-9" id="myScript-reactive-table-container">
+			<input type="hidden" value="{{pathFor 'myscriptCastingByRolesPage'}}" class="hdnCastingRolePath" name="hdnCastingRolePath" id="hdnCastingRolePath" />
+			{{#each getScriptRoles}}
+				<div class="grid-inline grid-1-6 well"><h3>{{character}}</h3><h5> ({{gender}}) {{ageRange}}</h5>
+					{{#each getActorRoles this._id scriptID}}
+					<div>{{{ getActorDiv actorID scriptID this._id }}}</div>
+					{{/each}}
+				</div>
+			{{/each}}
+<!--
+			{{> reactiveTable collection=myCollection settings=settings rowsPerPage=25}}
+-->
+        </div>
 
-										<!--
-                    {{#with myScript this._id}}
-                        {{> myScriptItem}}
-                    {{/with}}
-									-->
-									<h3>By Roles</h3>
-
-										{{> reactiveTable collection=myCollection settings=settings}}
-
-            </div>
+        <div name="watchlist-container" id="watchlist-container">
+            <div class="col-md-3"><h3>Your Watchlist</h3>
+            <span>Top 25</span>
+			{{#each myScriptsActorWatchList}}
+                {{> actorWatchList}}
+            {{/each}}
+          </div>
+    	</div>
+			<!--
             <div class="col-md-3"><h3>Your Watchlist</h3>
                 <span>Top 25</span>
                 {{#each myScriptsActorWatchList}}
@@ -30,6 +41,8 @@
                 {{/each}}
 
             </div>
+		-->
+
 
     </div>
 

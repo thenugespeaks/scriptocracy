@@ -18,6 +18,7 @@ Router.route('actorsPage', {
     //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
     Meteor.subscribe('comments', this.params._id),
     Meteor.subscribe('myscripts'),
+    Meteor.subscribe('scriptRoles'),
     Meteor.subscribe('users'),
     Meteor.subscribe("userData")
     ];

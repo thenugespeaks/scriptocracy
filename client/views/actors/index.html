@@ -116,17 +116,15 @@
           <input type="hidden" value="" class="hdnRoleIDs" name="hdnRoleIDs" id="hdnRoleIDs" />
           <input type="hidden" value="" class="hdnActorDetailID" name="hdnActorDetailID" id="hdnActorDetailID" />
           </div>
-            <div class="span4">
-        			{{#each getCurrentRoles}}
+            <div class="span4">        		
         			<h4>Roles</h4>
         			<div>
-        				{{#each roles}}
+        				{{#each getCurrentRoles}}
         				<div class="control-group">
                   <label class="styled-checkbox-label"><input type="checkbox" class="styled-checkbox" id="chkRole" name="chkRole" value="{{_id}}">{{character}} ({{gender}}) {{ageRange}}</label>
         				</div>
         				{{/each}}
         			</div>
-        			{{/each}}
         		</div>
 
         </div>

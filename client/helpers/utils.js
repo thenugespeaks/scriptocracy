@@ -11,6 +11,21 @@ isLoggedIn = function(){
         else return true;
 }
 
+ eliminateDupeScriptIds = function(arr) {
+  var i,
+      len=arr.length,
+      out=[],
+      obj={};
+
+  for (i=0;i<len;i++) {
+    obj[arr[i].scriptID]=0;
+  }
+  for (i in obj) {
+    out.push(i);
+  }
+  return out;
+}
+
 hasCasting = function() {
 
     var hasCasting =  false;
@@ -22,7 +37,7 @@ hasCasting = function() {
 }
 
 hasWriting = function() {
-    
+
     var hasWriting =  false;
     hasWriting = Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting;
 

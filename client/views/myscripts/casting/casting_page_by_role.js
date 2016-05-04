@@ -18,16 +18,108 @@ Template.myscriptCastingByRolesPage.rendered = function() {
 }
 
 Template.myscriptCastingByRolesPage.helpers({
+	getScriptTtile: function(scriptID){
+
+		var scriptTitle =  MyScripts.findOne({userId: Meteor.userId(), _id: scriptID});
+		return scriptTitle.title;
+
+	},
 	getActorNameHeader: function(){
 		 var actor = Actors.findOne({_id: Session.get('actorDetailId')});
-		 var strActor = actor.FirstName + ' ' + actor.LastName + ' (' + actor.Gender + ')';
+		 var strActor = '';
 
-		 if(actor.ownerId == Meteor.userId()){
-			 strActor = strActor + '<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>';
-		 }
+		 if (Session.get('actorDetailId') != undefined){
+			strActor = actor.FirstName + ' ' + actor.LastName + ' (' + actor.Gender + ')';
+
+			if(actor.ownerId == Meteor.userId()){
+   			 strActor = strActor + '<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>';
+   		 }
+		}
 			return strActor;
 	},
+	getScriptRoles: function () {
+		return myScriptRoles = ScriptRoles.find({scriptID: this._id});
+	},
+	getActorRoles: function (roleID, scriptID) {
+		return myActorRoles = ActorRoles.find({roleID: roleID, scriptID: scriptID});
+	},
+	getActorDiv: function (actorID, scriptID, roleID) {
+		//get actor
+		console.log("inside getActor()");
+
+		var colActors = Actors.findOne({_id: actorID});
+		var strActorProfilePic = colActors.profile.image;
+		var strActors = '<div class="img-wrap"><button class="close" id="'+scriptID+'~'+actorID+'~'+roleID+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+actorID+'" role="button"><img id="profile-picture" data-id="'+scriptID+'~'+actorID+'~'+roleID+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
+
+		return strActors;
+	},
+	createRolesView: function () {
+
+		// 1. get script
+		// 2. get all roles of script
+		// 3. get all actors assigned to roles
+		var divStr = '';
+		var myScrTitle = MyScripts.findOne({_id: this._id}).title;
+		var myScriptRoles = new Mongo.Collection(null);
+
+		myScriptRoles.find(
+		{
+			scriptID: this._id
+
+		}).forEach(function(obj){
+
+				for (i=0; i< obj.length; i++){
+
+					//returns one array element
+					//var myActors = Actors.find({_id: obj.actors[i].actorID}).fetch();
+					divStr = divStr + '<div class="grid-inline grid-1-6 well"><h3>'+obj.roles[i].character+'<h3><h5>('+obj.roles[i].gender+') ' +obj.roles[i].ageRange+'</h5></div>';
+					MyScriptActors.insert(
+						{
+							'title': obj.title,
+							'type': obj.type,
+							'userId': obj.userId,
+							'scriptID': obj._id,
+							'character': obj.roles[i].character,
+							'ageRange': obj.roles[i].ageRange,
+							'gender': obj.roles[i].gender,
+							'roleID': obj.roles[i]._id
+						}
+					)
+					debugger
+
+					var currRoleId = obj.roles[i]._id;
+					//get all assigned actors
+					var arrAssignedActors = MyScripts.find({_id: obj._id},{actors: 1}).fetch();
+					var strActorId = '';
+					var strActorProfilePic = '';
+					var strActors = '';
+
+					//loop through all actor's assigned roles
+					for (i=0; i< arrAssignedActors[0].actors.length; i++){
+						strActorId = arrAssignedActors[0].actors[i].actorID;
+
+						var arrActorRoles = arrAssignedActors[0].actors[i].roles.split(',');
+						for (ii=0; ii< arrActorRoles.length; ii++){
+
+						if (arrActorRoles[ii] == currRoleId){
+							//get actor
+							var colActors = Actors.findOne({_id: strActorId});
+							strActorProfilePic = colActors.profile.image;
+							strActors = strActors + '<div class="img-wrap"><button class="close" id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+ strActorId+'" role="button"><img id="profile-picture" data-id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
+
+						}
+					}
+
+					}
+					divStr + strActors;
+
+				}
+		});
+
+		return new Handlebars.SafeString(divStr);
+		},
 	myCollection: function () {
+
 		var myScr = MyScripts.find({_id: this._id}).fetch();
 
 		MyScriptActors = new Mongo.Collection(null);
@@ -121,7 +213,6 @@ Template.myscriptCastingByRolesPage.helpers({
 									var strActorProfilePic = '';
 									var strActors = '';
 
-
 									//loop through all actor's assigned roles
 									for (i=0; i< arrAssignedActors[0].actors.length; i++){
 										strActorId = arrAssignedActors[0].actors[i].actorID;
@@ -183,6 +274,41 @@ Template.myscriptCastingByRolesPage.events({
     //Session.set('post', post);
     //alert('script title = ' + myscript.title);
     return true;
+  },
+  'click .toggleWatchlist': function(e) {
+	  console.log("toggling Watchlist display");
+
+	  var currTabElem = document.getElementById('myScript-reactive-table-container');
+	  var btnText = $('#toggleWatchlist').text();
+	  if (btnText == 'Hide Watchlist') {
+		  $('#watchlist-container').hide();
+		  $('#toggleWatchlist').text('Show Watchlist');
+		  //resize reactive table
+   	    currTabElem.setAttribute("class", "col-md-12");
+   	    currTabElem.setAttribute("className", "col-md-12");
+	  } else {
+		  $('#watchlist-container').show();
+		  $('#toggleWatchlist').text('Hide Watchlist');
+		  //resize reactive table
+   	    currTabElem.setAttribute("class", "col-md-9");
+   	    currTabElem.setAttribute("className", "col-md-9");
+	  }
+
+	  return true;
+  },
+  'click .showWatchlist': function(e) {
+
+	  var currTabElem = document.getElementById('myScript-reactive-table-container');
+
+	  $('#watchlist-container').show();
+	  $('#toggleDisplayWatchlist').text("Hide Watchlist");
+	  $('#showWatchlist').hide();
+	  $('#hideWatchlist').show();
+	  //resize reactive table
+	   currTabElem.setAttribute("class", "col-md-9");
+	   currTabElem.setAttribute("className", "col-md-9");
+
+	  return true;
   },
 	'click .savebttn': function(e) {
 

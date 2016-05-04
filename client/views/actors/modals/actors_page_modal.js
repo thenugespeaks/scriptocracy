@@ -25,7 +25,7 @@ Template.actorsPageModal.helpers({
 	},
 	hasAssignedScripts: function() {
 
-		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
+		var numScripts = ActorRoles.find({userID: Meteor.userId(), actorID: this._id}).count();
 		console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
 
 		if (numScripts > 0)

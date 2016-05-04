@@ -17,7 +17,7 @@
             <div class="span4">
 
               <select name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate label label-primary" tabindex="-1">
-                <option value="-1" selected="true">Select an item</option>
+                <option value="-1" selected>Select an item</option>
                 {{#each getScriptList}}
                 <option value="{{this._id}}">{{title}}</option>
                 {{/each}}
@@ -26,16 +26,14 @@
         <input type="hidden" value="" class="hdnRoleIDs" name="hdnRoleIDs" id="hdnRoleIDs" />
         </div>
           <div class="span4">
-            {{#each getCurrentRoles}}
             <h4>Roles</h4>
             <div>
-              {{#each roles}}
+              {{#each getCurrentRoles}}
               <div class="control-group">
                 <label class="styled-checkbox-label"><input type="checkbox" class="styled-checkbox" id="chkRole" name="chkRole" value="{{_id}}">{{character}} ({{gender}}) {{ageRange}}</label>
               </div>
               {{/each}}
             </div>
-            {{/each}}
           </div>
 
       </div>

@@ -107,11 +107,30 @@ Template.actorItem.helpers({
 	},
 	getAssignedScripts: function() {
 
-		return MyScripts.find({userId: Meteor.userId(), "actors.actorID": this._id}, {sort: ["actorStatus", "asc"]});
+		//var myScriptsCol = new Mongo.Collection(null);
+		var assignedScripts = ActorRoles.find({userID: Meteor.userId(), actorID: this._id},{fields: {scriptID: 1}}).fetch();
+		var arrDistinctScriptIDs = null;
+		var scriptTitle = '';
+		var assignedScriptsDiv = '';
+
+		if (assignedScripts.length > 0){
+
+			arrDistinctScriptIDs = eliminateDupeScriptIds(assignedScripts);
+
+			for (i=0; i< arrDistinctScriptIDs.length; i++){
+
+				scriptTitle = MyScripts.findOne({_id: arrDistinctScriptIDs[i]}).title;
+				assignedScriptsDiv = assignedScriptsDiv + '<a href="../myscripts/casting/roles/'+arrDistinctScriptIDs[i]+'"><span class="badge badge-warning">'+scriptTitle+'</span></a>';
+			}
+		};
+
+		return new Handlebars.SafeString(assignedScriptsDiv);
 	},
 	hasAssignedScripts: function() {
 
-		var numScripts = MyScripts.find({userId: Meteor.userId(), "actors.actorID": this._id}).count();
+		//var numScripts = MyScripts.find({userId: Meteor.userId(), "actors.actorID": this._id}).count();
+
+		var numScripts = ActorRoles.find({userID: Meteor.userId(), actorID: this._id}).count();
 		console.log("hasAssigned numScripts = " + numScripts + "for actor " + this._id);
 
 		if (numScripts > 0)

@@ -355,6 +355,7 @@ background: url(/images/noimage.png) no-repeat;
 
 width: 75px;
 height: 75px;
+margin-top: 5px;
 background: url(/images/noimage.png) no-repeat;
     background-size: cover;
 }

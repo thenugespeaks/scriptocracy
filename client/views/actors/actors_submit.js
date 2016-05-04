@@ -181,6 +181,7 @@ Template.actorsSubmit.events({
     filepicker.pick(
     {
       mimetypes: ['image/gif','image/jpeg','image/png'],
+      services: ['COMPUTER','DROPBOX','FACEBOOK','IMAGE_SEARCH','URL'],
       multiple: false
     },
     function(InkBlob){

@@ -2,10 +2,11 @@
 	<div class="row-fluid">
 		<div class="col-md-8">
 
-			{{#each getCurrentRoles}}
-			<h3>Add Roles to: {{title}}</h3>
+
+			<h3>Add Roles to: {{getScriptTitle}}</h3>
+
 			<div>
-				{{#each roles}}
+				{{#each getCurrentRoles}}
 				<div class="control-group">
 					<span class="col-md-3"><a href="">Edit</a> | {{character}}</span>
 					<span class="col-md-2">{{gender}} - {{ageRange}}</span>
@@ -14,7 +15,6 @@
 				<br><br>
 				{{/each}}
 			</div>
-			{{/each}}
 		</div>
 
 		<div class="col-md-4">

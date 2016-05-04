@@ -18,10 +18,13 @@
 						<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
 							 <span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
 						</a>
-					-->
-						{{#each getAssignedScripts}}
-							<a href="{{pathFor 'myscriptCastingPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a><br>
+
+						{{#each getAssignedRoles}}
+
 						{{/each}}
+						-->
+						{{{getAssignedScripts}}}
+
 					{{/if}}
 					</div>
 

@@ -1,9 +1,9 @@
+/*
 var getCurrentRolesHelper = function() {
-
 		var scriptId = Session.get('selectedScriptId');
     if (scriptId){
       if (scriptId != -1) {
-        return MyScripts.find({_id: scriptId});
+        return ScriptRoles.find({scriptID: scriptId});
       }
     } else {
       Session.set('selectedScriptId','-1');
@@ -11,6 +11,7 @@ var getCurrentRolesHelper = function() {
     }
 
 };
+*/
 Template.actorsIndex.helpers({
   oppListOppWatchList: function(){
     //alert("userid = " + Meteor.userId());
@@ -47,22 +48,32 @@ Template.actorsIndex.helpers({
     //return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
     //return Opportunities.find({deadline: {"$gte": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
     return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
-  },
-  getCurrentRoles: getCurrentRolesHelper
+},
+  getCurrentRoles: function(){
+	  var scriptId = Session.get('selectedScriptId');
+	  if (scriptId){
+		if (scriptId != -1) {
+		  return ScriptRoles.find({scriptID: scriptId});
+		}
+	  } else {
+		Session.set('selectedScriptId','-1');
+		return false;
+	  }
+  }
+
 
 });
 
 Template.actorsIndex.events = {
   'change select': function(e) {
-
-		var scriptId = $( "#script-list-multi" ).val();
+	var scriptId = $( "#script-list-multi" ).val();
     Session.set('chkRoleIds', '-1');
 
     if (scriptId) {
       if (scriptId != -1) {
         Session.set('selectedScriptId',scriptId);
-        var temp = getCurrentRolesHelper();
-        return;
+        //var temp = getCurrentRolesHelper();
+        return true;
         }
       }
      else {
@@ -99,6 +110,7 @@ Template.actorsIndex.events = {
       var selScriptId = $('#script-list-multi option:selected').val();
       var actorID = $('input[id=hdnActorID]').attr('value');
       var chkRoleIds = Session.get('chkRoleIds')
+	 
       chkRoleIds = chkRoleIds.substr(3, chkRoleIds.length);
 
       Meteor.call('assignActor', selScriptId, actorID, chkRoleIds);

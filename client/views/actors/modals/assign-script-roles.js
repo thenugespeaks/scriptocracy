@@ -1,9 +1,10 @@
+/*
 var getCurrentRolesHelper = function() {
-
+debugger
 		var scriptId = Session.get('selectedScriptId');
     if (scriptId){
       if (scriptId != -1) {
-        return MyScripts.find({_id: scriptId});
+        return ScriptRoles.find({scriptID: scriptId});
       }
     } else {
       Session.set('selectedScriptId','-1');
@@ -11,6 +12,8 @@ var getCurrentRolesHelper = function() {
     }
 
 };
+*/
+
 Template.modalAssignScriptRoles.helpers({
   getActorNameHeader: function(){
      var actor = Actors.findOne({_id: Session.get('actorDetailId')});
@@ -25,22 +28,49 @@ Template.modalAssignScriptRoles.helpers({
     console.log("getScriptList for user " + Meteor.userId());
     console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
     return MyScripts.find({userId: Meteor.userId()});
-  },
-  getCurrentRoles: getCurrentRolesHelper
+   },
+    getCurrentRoles: function(){
+
+        var scriptId = Session.get('selectedScriptId');
+        if (scriptId){
+          if (scriptId != -1) {
+            return ScriptRoles.find({scriptID: scriptId});
+          }
+        } else {
+          Session.set('selectedScriptId','-1');
+          return false;
+        }
+
+        /*
+        var selOption = $('#script-list-multi option:selected').val();
+        if (selOption === undefined || selOption == '-1'){
+            //Session.set('selectedScriptId','-1');
+      	  return false;
+      } else{
+          var scriptId = Session.get('selectedScriptId');
+          if (scriptId){
+            if (scriptId != -1) {
+              return ScriptRoles.find({scriptID: scriptId});
+            }
+          } else {
+            Session.set('selectedScriptId','-1');
+            return false;
+          }
+      }*/
+
+
+    }
 
 });
 
 Template.modalAssignScriptRoles.events = {
   'change select': function(e) {
-
 		var scriptId = $( "#script-list-multi" ).val();
     Session.set('chkRoleIds', '-1');
-
     if (scriptId) {
       if (scriptId != -1) {
         Session.set('selectedScriptId',scriptId);
-        var temp = getCurrentRolesHelper();
-        return;
+        return true;
         }
       }
      else {

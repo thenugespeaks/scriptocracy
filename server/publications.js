@@ -52,7 +52,15 @@ Meteor.publish('singleOpportunity', function(id) {
 });
 
 Meteor.publish('myscripts', function() {
-	return MyScripts.find({});
+	return MyScripts.find({userId: this.userId});
+});
+
+Meteor.publish('scriptRoles', function() {
+	return ScriptRoles.find({userID: this.userId});
+});
+
+Meteor.publish('actorRoles', function() {
+	return ActorRoles.find({userID: this.userId});
 });
 
 Meteor.publish('writingquotes', function() {
@@ -68,7 +76,7 @@ Meteor.publish('users', function(options) {
 });
 
 Meteor.publish('actors', function() {
-	return Actors.find({});
+	return Actors.find({ownerId: this.userId});
 });
 Meteor.publish('actortags', function() {
 	return ActorTags.find({});
