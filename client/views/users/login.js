@@ -4,7 +4,7 @@ Template.usersLogin.events = {
 
     var $email = $(e.target).find('[name=email]').val();
     var $password = $(e.target).find('[name=password]').val();
-    
+
     Meteor.loginWithPassword($email, $password, function(err) {
 
       if (err) {
@@ -26,5 +26,5 @@ Template.usersLogin.events = {
     });
 
     return true;
-  },
+  }
 };

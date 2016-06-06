@@ -38,16 +38,24 @@
 
 													</span>
 												</a>
-
+											<!--
 												{{#if alreadyWatching}}
+
 													{{#if hasAssignedScripts}}
 														<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 														Assigned To:
 													{{/if}}
+
+
+													{{{getAssignedScripts}}}
+
 													{{#each getAssignedScripts}}
-														<a href="{{pathFor 'myscriptCastingPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+														<a href="{{pathFor 'myscriptCastingByRolesPage'}}"><span class="badge badge-warning">{{title}}</span></a>
 													{{/each}}
+
 												{{/if}}
+
+											-->
 
 
 
@@ -95,7 +103,7 @@
 						</div>
 
 					</div>
-        
+
 
 {{/each}}
 

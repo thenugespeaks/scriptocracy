@@ -6,7 +6,7 @@ Template.commentSubmit.events({
 		console.log("comment submit post id = " + template.data._id);
 
 		var $body = $(e.target).find('[name=body]');
-		debugger
+		
 		var comment = {
 			body: $body.val(),
 			id: this.id,

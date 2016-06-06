@@ -19,10 +19,11 @@ Template.actorsPageModal.helpers({
 
 		return Opportunities.find({_id: this._id}, {message: 1});
 	},
+	/*
 	getAssignedScripts: function() {
 		console.log("getAssignedScripts oppid = " + this._id);
 		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id});
-	},
+	},*/
 	hasAssignedScripts: function() {
 
 		var numScripts = ActorRoles.find({userID: Meteor.userId(), actorID: this._id}).count();
@@ -250,7 +251,7 @@ Template.actorsPageModal.events = {
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
-		debugger;
+
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);

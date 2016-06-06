@@ -62,7 +62,7 @@ Template.myscriptsList.helpers({
 		});
 
 
-		return MyScriptOpps.find();
+		return MyScriptOpps.find({},{sort: ["oppDeadline", "desc"]});
 
     },
 		settings: function () {

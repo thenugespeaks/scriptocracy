@@ -13,7 +13,7 @@ Template.opportunityPageModal.helpers({
 		return a.hostname;
 	},
 	getOppNameHeader: function(title){
-		debugger
+		
 		 //var oppName = Opportunities.findOne({_id: Session.get('oppDetailId')});
 		 var strOppHeader = '';
 

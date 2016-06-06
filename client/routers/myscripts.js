@@ -14,20 +14,12 @@ Router.route('myScripts', {
     path: '/myscripts/',
     waitOn: function() {
       //return Meteor.subscribe('myscripts');
+      //actually points to myscriptsList 
       return [
         Meteor.subscribe('myscripts'),
         Meteor.subscribe('opportunities')
       ];
     },
-    /*
-    after: function(){
-      $(document).ready(function(){
-        debugger
-				var divStr = $('.div.input-group').html();
-		    $('.div.input-group').html('<button style="position: absolute; left: -600px; \
-		    top: 10px;">Add Script</button>' + divStr);
-			});
-    },*/
     controller: MyScriptsListController
   });
 

@@ -247,7 +247,7 @@ Template.opportunitiesList.events({
 	},
 	'keyup #search': function(e, t) {
 		e.preventDefault();
-		debugger
+		
 		console.log('search value = ' +  t.find('#search').value);
 		Router.go('searchBarOpportunities', {limit: this.limit()}, {query: "q=" + t.find('#search').value});
 

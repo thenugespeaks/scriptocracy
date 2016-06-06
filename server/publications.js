@@ -76,7 +76,22 @@ Meteor.publish('users', function(options) {
 });
 
 Meteor.publish('actors', function() {
-	return Actors.find({ownerId: this.userId});
+	var ownerId = "";
+	var isOrg = Meteor.users.findOne({_id: this.userId}).profile.isOrg;
+	var accountEmail = Meteor.users.findOne({_id: this.userId}).emails[0].address;
+
+	if(isOrg != undefined){
+		if (isOrg == 'true' || isOrg == true){
+			ownerId = this.userId;
+		}
+	} else {
+		//use accounts invitationHostID
+		if (accountEmail != ""){
+			ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+		}
+
+	}
+	return Actors.find({ownerId: ownerId});
 });
 Meteor.publish('actortags', function() {
 	return ActorTags.find({});
@@ -84,6 +99,14 @@ Meteor.publish('actortags', function() {
 
 Meteor.publish('singleActor', function(id) {
 	return id && Actors.find(id);
+});
+
+Meteor.publish('invitations', function() {
+	return Invitations.find();
+});
+
+Meteor.publish('acceptiInvitations', function(id) {
+	return id && Invitations.find(id);
 });
 
 Meteor.publish("userData", function () {

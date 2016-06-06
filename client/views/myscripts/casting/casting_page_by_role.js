@@ -41,6 +41,7 @@ Template.myscriptCastingByRolesPage.helpers({
 		return myScriptRoles = ScriptRoles.find({scriptID: this._id});
 	},
 	getActorRoles: function (roleID, scriptID) {
+		Meteor.subscribe('actorRoles');
 		return myActorRoles = ActorRoles.find({roleID: roleID, scriptID: scriptID});
 	},
 	getActorDiv: function (actorID, scriptID, roleID) {
@@ -85,8 +86,7 @@ Template.myscriptCastingByRolesPage.helpers({
 							'roleID': obj.roles[i]._id
 						}
 					)
-					debugger
-
+					
 					var currRoleId = obj.roles[i]._id;
 					//get all assigned actors
 					var arrAssignedActors = MyScripts.find({_id: obj._id},{actors: 1}).fetch();

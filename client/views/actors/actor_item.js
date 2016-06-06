@@ -120,7 +120,7 @@ Template.actorItem.helpers({
 			for (i=0; i< arrDistinctScriptIDs.length; i++){
 
 				scriptTitle = MyScripts.findOne({_id: arrDistinctScriptIDs[i]}).title;
-				assignedScriptsDiv = assignedScriptsDiv + '<a href="../myscripts/casting/roles/'+arrDistinctScriptIDs[i]+'"><span class="badge badge-warning">'+scriptTitle+'</span></a>';
+				assignedScriptsDiv = assignedScriptsDiv + '<a href="/myscripts/casting/roles/'+arrDistinctScriptIDs[i]+'"><span class="badge badge-warning">'+scriptTitle+'</span></a>';
 			}
 		};
 
@@ -213,7 +213,7 @@ Template.actorItem.events({
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
-		debugger;
+	
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);

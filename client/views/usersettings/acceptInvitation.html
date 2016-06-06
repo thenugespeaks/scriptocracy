@@ -1,0 +1,59 @@
+<template name="acceptInvitation">
+
+    <div class="container sign-form">
+      <div class="row">
+        <div  class="col-md-4"></div>
+        <div  class="col-md-4">
+          <h2 style="align: center; margin-top: 150px; margin-bottom: 30px;">Welcome to Scriptocracy</h2>
+          <form role="form">
+              {{#if checkExistingAccount}}
+                  <h4>It appears an account already exists for this email address.  Please log in to accept your invitation.</h4>
+                  {{#with getInvitationDetails}}
+                <div class="form-group">
+                  <label class="sr-only" for="email">Email {{email}}</label>
+                  <input type="text" class="form-control input-lg" id="email" name="email" placeholder="Email" value="{{email}}">
+                </div>
+                <div class="form-group">
+                  <label class="sr-only" for="password">Password</label>
+                  <input type="password" class="form-control input-lg" id="password" name="password" placeholder="Password">
+                </div>
+                <input type="hidden" id="hdnInviteId" name="hdnInviteId" value="{{_id}}">
+                <input type="hidden" id="hdnLogin" name="hdnLogin" value="login">
+                <div class="form-group" align=center>
+                    <button id="btnLogin" class="btn-landing btn-primary-landing btn-lg-landing outline" type="submit" value="LogIn">Log In</button>
+                </div>
+                {{/with}}
+
+              {{else}}
+                  <h4>In order to complete your invitation, you must created a username and password:</h4>
+                  {{#with getInvitationDetails}}
+                <div class="form-group">
+                  <label class="sr-only" for="email">Email {{email}}</label>
+                  <input type="text" class="form-control input-lg" id="email" name="email" placeholder="Email" value="{{email}}">
+                </div>
+                <div class="form-group">
+                  <label class="sr-only" for="password">Password</label>
+                  <input type="password" class="form-control input-lg" id="password" name="password" placeholder="Password">
+                </div>
+                <div class="form-group">
+                  <label class="sr-only" for="name">Username</label>
+                  <input type="text" class="form-control input-lg" id="username" name="username" placeholder="Username">
+                </div>
+                <input type="hidden" id="hdnInviteId" name="hdnInviteId" value="{{_id}}">
+                <input type="hidden" id="hdnLogin" name="hdnLogin" value="register">
+                <div class="form-group" align=center>
+                    <button id="btnRegister" class="btn-landing btn-primary-landing btn-lg-landing outline" type="submit" value="Register">Register</button>
+                </div>
+                {{/with}}
+
+              {{/if}}
+
+          </form>
+
+        </div>
+
+        <div  class="col-md-4"></div>
+      </div>
+    </div>
+
+</template>

@@ -12,6 +12,11 @@ var getCurrentRolesHelper = function() {
 
 };
 */
+Template.actorItem.rendered = function(){
+    //Session.set('searchCategoryParms', '');
+    //Session.set('searchActorTextParms','');
+    //Session.set('searchTagParms','');
+};
 Template.actorsIndex.helpers({
   oppListOppWatchList: function(){
     //alert("userid = " + Meteor.userId());
@@ -96,8 +101,9 @@ Template.actorsIndex.events = {
     },
     'keyup #search': function(e, t) {
         e.preventDefault();
-
-        Router.current().search(t);
+        //t = Session.get('searchActorParms');
+         Session.set('searchActorTextParms',$('#search').val());
+        //Router.current().search(t);
     },
     /* check all checkbox */
     'change #chkRole': function(e) {
@@ -110,7 +116,7 @@ Template.actorsIndex.events = {
       var selScriptId = $('#script-list-multi option:selected').val();
       var actorID = $('input[id=hdnActorID]').attr('value');
       var chkRoleIds = Session.get('chkRoleIds')
-	 
+
       chkRoleIds = chkRoleIds.substr(3, chkRoleIds.length);
 
       Meteor.call('assignActor', selScriptId, actorID, chkRoleIds);
@@ -129,7 +135,7 @@ Template.actorsIndex.events = {
     },
     'click .chkRole': function(e) {
       e.preventDefault();
-      debugger
+      
       var roleId = $('#chkRole').value();
       $('input[id=hdnRoleIDs]').value(roleId) ;
       return true;

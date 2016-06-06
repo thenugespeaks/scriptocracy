@@ -45,6 +45,7 @@ Template.actorsEdit.helpers({
 
 	 	//preselect dropdowns
 		Meteor.defer(function() {
+
 			$("#opp-location").val(Location);
 			console.log("preselectOppLocation: " + $("#opp-location option").length);
 
@@ -220,7 +221,7 @@ Template.actorsEdit.events({
     },
     function(InkBlob){
       //var image = Images.findOne({userId:Meteor.userId()});
-			
+
 			var actorId = Session.get('actorId')
       Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
 

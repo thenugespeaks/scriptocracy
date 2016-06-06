@@ -34,6 +34,7 @@ Router.route('opportunities/view/:_id?', {
 Router.route('opportunityPageView', {
   path: '/opportunities/opportunity_page/:_id?',
   waitOn: function() {
+      console.log("ROUTE opportunity_page/this._id = " + this.params._id);
     return [
       //Meteor.subscribe('opportunities'),
        Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),

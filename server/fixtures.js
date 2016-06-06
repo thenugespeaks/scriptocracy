@@ -1,5 +1,16 @@
 console.log("inside fixture: creating records into collection");
 
+if (Invitations.find().count() == 0)
+{
+	var id = Meteor.users.findOne({username: 'administrator'})._id
+	Invitations.insert({
+		email: "admin@scriptocracy.net",
+		status: "sent",
+		invitationHost: id
+	});
+
+}
+
 if (ActorTags.find().count() == 0)
 {
 		ActorTags.insert({

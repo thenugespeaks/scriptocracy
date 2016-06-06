@@ -140,7 +140,6 @@ StyleCastingStatus = function(obj) {
 
 GetNoteComponent = function(obj) {
 
-  debugger
   var oppNote = '<a href="#" id="oppNotes-'+obj.oppID+'-'+obj.scriptID+'" data-type="textarea" \
   class="oppNotes" name="oppNotes" data-pk="1">'+obj.note+'</a>\
     <script>\
@@ -168,7 +167,6 @@ CleanHTML = function(url, html) {
   var script = doc.getElementsByTagName('script');
   var aLinks = doc.getElementsByTagName('a');
 
-  debugger;
 
   //get base url
   var arrUrl = url.split('/');

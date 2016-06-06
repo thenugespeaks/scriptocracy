@@ -7,7 +7,7 @@ Template.rolesSubmit.helpers({
 	return MyScripts.find({userId: Meteor.userId()}, {title: 1},{ sort: ['title','asc']});
   },
 	getCurrentRoles: function(){
-		debugger
+		
 		var scriptId = Session.get('selectedScriptId');
 		return ScriptRoles.find({scriptID: scriptId});
 	},

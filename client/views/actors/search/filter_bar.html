@@ -1,16 +1,59 @@
 <template name="actorsFilterBar">
 
   <div class="well">
-      Filter by:
-      <a href="{{pathFor 'actorsIndex'}}">All</a> |
-      <a href="#" class="search-category">Male</a> |
-      <a href="#" class="search-category">Female</a> |
-      <a href="#" class="search-category">Transgender</a>
-      <div>Tags:
+    <div class="col-md-3 well">
+        <div>
+           <label>
+              <span>Filter by: </span>
+           </label>
+        </div>
+        <div id="ck-button">
+           <label>
+              <input type="checkbox" name="chkClear" class="chkClear" value="Clear" hidden><span>Clear</span>
+           </label>
+        </div>
+
+       <div id="ck-button">
+          <label>
+             <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="M" hidden><span>Male</span>
+          </label>
+       </div>
+       <div id="ck-button">
+           <label>
+              <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="F" hidden><span>Female</span>
+           </label>
+        </div>
+        <div id="ck-button">
+            <label>
+               <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="T" hidden><span>Transgender</span>
+            </label>
+         </div>
+         <hr>
+         <label class="control-label" for="Location">Location</label>
+                 {{>locationDropdown}}
+                 {{preselectLocation}}
+
+     </div>
+
+    <div class="col-md-9 well">
+        <div>
+           <label>
+              <span>Tags: </span>
+           </label>
+        </div>
           {{#each getActorTags}}
-               <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a>
+               <!--
+                   <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a>
+            -->
+               <div id="ck-button">
+                   <label>
+                      <input type="checkbox" value="{{tagName}}" id="ck-button" class="chkSearchTags" hidden><span>{{tagName}}</span>
+                   </label>
+                </div>
           {{/each}}
-      </div>
+          {{preCheckSearchTags}}
+
+  </div>
 
 <!--
       <a href="#" id="location" style="display: inline;" data-type="select" data-pk="1" data-name="location" data-title="Select Location">Location</a>

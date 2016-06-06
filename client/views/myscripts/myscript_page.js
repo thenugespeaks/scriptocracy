@@ -3,7 +3,9 @@ Template.myscriptPage.rendered = function() {
 
 	var divStr = '<span class="post-content" style="position: absolute; left: -525px; \
 	top: -15px; max-width: 350px;"><h3><a href="">'+this.data.title+'</a>\
-	<span class="script-category-small">'+this.data.type+'</span></h3></span>' + this.find('.input-group').innerHTML;
+	<span class="script-category-small">'+this.data.type+'</span>\
+	<span><a class="badge badge-primary user-badge-medium" href="/myscripts/casting/roles/'+this.data._id+'">Casting</a></span></h3>\
+	</span>' + this.find('.input-group').innerHTML;
 
 	divStr = divStr + '<div><button id="showWatchlist" class="showWatchlist btn-landing btn-primary-landing outline">Show Watchlist</button></div>';
 	this.find('.input-group').innerHTML = divStr;
@@ -64,8 +66,7 @@ Template.myscriptPage.helpers({
 
 		});
 
-
-		return MyScriptOpps.find();
+		return MyScriptOpps.find({},{sort: {"oppTitle": -1}});
 
     },
 	myScript: function(scriptID){

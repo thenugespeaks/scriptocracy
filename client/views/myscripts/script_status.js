@@ -1,7 +1,6 @@
 Template.myScriptItem.helpers({
 
   styleStatus: function(oppStatus, myScriptID) {
-    debugger
     //var myScriptID = Session.get('myScriptID');
     var myScriptID = myScriptID;
 

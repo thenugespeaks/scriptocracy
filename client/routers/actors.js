@@ -1,15 +1,28 @@
 
 Router.route('actors/index/:limit?/', {
   name: 'actorsIndex',
+  waitOn: function() {
+    return [
+        Meteor.subscribe('invitations'),
+        Meteor.subscribe('actors')
+    ];
+  },
   controller: ActorsController,
   action: 'index',
 });
 
 Router.route('actors/view/:_id?', {
   name: 'actorsView',
+  waitOn: function() {
+    return [
+        Meteor.subscribe('invitations'),
+        Meteor.subscribe('actors')
+    ];
+  },
   controller: ActorsController,
   action: 'view',
 });
+
 Router.route('actorsPage', {
   path: '/actors/actors_page/:_id?',
   waitOn: function() {
@@ -28,6 +41,7 @@ Router.route('actorsPage', {
     return Actors.findOne(this.params._id);
   }
 });
+
 Router.route('actorsEdit', {
   path: '/actors/:_id/edit',
   waitOn: function() {

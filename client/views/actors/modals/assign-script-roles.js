@@ -1,6 +1,5 @@
 /*
 var getCurrentRolesHelper = function() {
-debugger
 		var scriptId = Session.get('selectedScriptId');
     if (scriptId){
       if (scriptId != -1) {
@@ -108,7 +107,7 @@ Template.modalAssignScriptRoles.events = {
     },
     'click .chkRole': function(e) {
       e.preventDefault();
-      debugger
+
       var roleId = $('#chkRole').value();
       $('input[id=hdnRoleIDs]').value(roleId) ;
       return true;
