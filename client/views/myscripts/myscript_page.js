@@ -55,6 +55,9 @@ Template.myscriptPage.helpers({
 							'oppDeadline': myOpps[0].deadline,
 							'oppCategory': myOpps[0].category,
 							'oppDateStarted': obj.opportunities[i].dateStarted,
+							'oppDateSent': obj.opportunities[i].dateSent,
+							'oppDateRejected': obj.opportunities[i].dateRejected,
+							'oppDateAccepted': obj.opportunities[i].dateAccepted,
 							'scriptID': obj._id
 
 						}
@@ -119,10 +122,24 @@ Template.myscriptPage.helpers({
 						    },*/
 								{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
 									var strDateState = 'submitted '
+									var strStatusDate = "";
 									if (obj.oppStatus == 'Watching') {
 										strDateState = 'watched '
+										strStatuDate = obj.oppDateStarted;
 									}
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small"> ' + strDateState + moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
+									else if (obj.oppStatus == 'Sent') {
+										strDateState = 'sent '
+										strStatuDate = obj.oppDateSent;
+									}
+									else if (obj.oppStatus == 'Accepted') {
+										strDateState = 'accepted '
+										strStatuDate = obj.oppDateAccepted;
+									}
+									else if (obj.oppStatus == 'Rejected') {
+										strDateState = 'rejected '
+										strStatuDate = obj.oppDateRejected;
+									}
+									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small"> ' + strDateState + moment(strStatuDate).startOf('day').fromNow() +'</span>');
 									//return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 										//return oppTitle

@@ -12,7 +12,7 @@ Template.actorItem.helpers({
 		if (strPath == '/actors/actors_page') {
 			return 'grid-inline well';
 		} else {
-			return 'grid-inline grid-1-4 well';
+			return 'grid-inline grid-1-6 well';
 		}
 	},
 	getProfilePicture: function() {
@@ -213,7 +213,7 @@ Template.actorItem.events({
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
-	
+
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);

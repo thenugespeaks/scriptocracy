@@ -3,25 +3,37 @@
 		<div class="{{getSize}}">
 
 				<!--<a href="{{pathFor 'actorsPage'}}">-->
+				<h4>
 				<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link-index-pg" style="line-height: 10px;">
-					<h4>{{FirstName}} {{LastName}} ({{Gender}})</h4>
+					{{FirstName}} {{LastName}}
 				</a>
 				{{#if ownActor}}
-					<h4>
-							<a href="{{pathFor 'actorsEdit'}}"> | Edit</a>
-					</h4>
+					<a href="{{pathFor 'actorsEdit'}}"> <span class="glyphicon glyphicon-edit"> </span></a>
 				{{/if}}
+				</h4>
 				<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link-index-pg" style="line-height: 10px;">
-					<img id="profile-picture" class="cover" src="{{getProfilePicture}}"/>
+					<img id="profile-picture" class="cover-sm" src="{{getProfilePicture}}"/>
 				</a>
+				<!--
 					{{#if tags}}
 					<div class="tag-box">{{{makeTagLinks tags}}}</div>
 					<div><br></div>
 					{{/if}}
+				-->
+
+
 
 				<footer class="">
 
 						{{#if isLoggedIn}}
+						<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+						<span style="color: black; font-size: small;">
+							<span>Gender: {{Gender}}</span><br>
+							<span>Location: {{Location}}</span><br>
+							<span>Ethnicity: {{EthnicRegion}}</span><br>
+							<span>Union Status: {{UnionStatus}}</span><br>
+						</span>
+						<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 							<br>
 							<span style="padding: 5px;">
 								<a href="#" data-toggle="tooltip" title="click to watch this actor" class="watchable watch {{watchClassLink}}">
@@ -34,13 +46,10 @@
 
 
 						<a href="{{pathFor 'opportunityPage'}}" class="watch">
-							<span class="badge badge-warning"> {{commentsCount}}
+							<span class="badge badge-warning" style="margin-left: 5px;"> {{commentsCount}}
 								<span class="glyphicon glyphicon-comment">  </span>
 								</span>
 							</a>
-						</span>
-
-							{{/if}}
 
 							{{#if alreadyWatching}}
 								{{#if hasScripts}}
@@ -61,6 +70,11 @@
 
 								{{/if}}
 							{{/if}}
+						</span>
+
+							{{/if}}
+
+
 
 
 

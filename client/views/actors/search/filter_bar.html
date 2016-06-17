@@ -1,18 +1,15 @@
 <template name="actorsFilterBar">
-
-  <div class="well">
-    <div class="col-md-3 well">
-        <div>
-           <label>
-              <span>Filter by: </span>
-           </label>
-        </div>
         <div id="ck-button">
            <label>
-              <input type="checkbox" name="chkClear" class="chkClear" value="Clear" hidden><span>Clear</span>
+              <input type="checkbox" name="chkClear" class="chkClear" value="Clear" hidden><span>Clear All</span>
            </label>
         </div>
-
+        <br><br>
+        <div>
+           <label>
+              <span>Gender </span>
+           </label>
+        </div>
        <div id="ck-button">
           <label>
              <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="M" hidden><span>Male</span>
@@ -28,32 +25,83 @@
                <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="T" hidden><span>Transgender</span>
             </label>
          </div>
-         <hr>
-         <label class="control-label" for="Location">Location</label>
-                 {{>locationDropdown}}
-                 {{preselectLocation}}
+         <!--
+         <br><br>
+         <div>
+          <label class="control-label" for="Location">Location</label>
+              {{>locationDropdown}}
+              {{preselectLocation}}
+         </div>
+         -->
+         <br><br>
+         <div>
+             <label>
+                 <span>Location</span><br>
+                 {{makeLocationMultiSelect}}
+                 <!-- Initialize the plugin: -->
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('#location-multiselect').multiselect({
+                            enableCaseInsensitiveFiltering: true,
+                            buttonWidth: '200px'
+                        });
+                    });
+                </script>
+             </label>
+          </div>
+         <div>
+             <label>
+                 <span>Ethnicity</span><br>
+                 {{makeEthnicityMultiSelect}}
+                 <!-- Initialize the plugin: -->
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('#ethnicity-multiselect').multiselect({
+                            buttonWidth: '200px'
+                        });
+                    });
+                </script>
+             </label>
+          </div>
+          <div>
+              <label>
+                  <span>Union Status</span><br>
+                  {{makeUnionStatusMS}}
+                  <!-- Initialize the plugin: -->
+                 <script type="text/javascript">
+                     $(document).ready(function() {
+                         $('#union-status-multiselect').multiselect({
+                             buttonWidth: '200px'
+                         });
+                     });
+                 </script>
+              </label>
+           </div>
+          <div>
+              <div>
+                 <label>
+                    <span>Tags: </span>
+                 </label>
+              </div>
+                {{#each getActorTags}}
+                     <!--
+                         <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a>
+                  -->
+                     <div id="ck-button">
+                         <label>
+                            <input type="checkbox" value="{{tagName}}" id="ck-button" class="chkSearchTags" hidden><span>{{tagName}}</span>
+                         </label>
+                      </div>
+                {{/each}}
+                {{preCheckSearchTags}}
+          </div>
 
-     </div>
 
-    <div class="col-md-9 well">
-        <div>
-           <label>
-              <span>Tags: </span>
-           </label>
-        </div>
-          {{#each getActorTags}}
-               <!--
-                   <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a>
-            -->
-               <div id="ck-button">
-                   <label>
-                      <input type="checkbox" value="{{tagName}}" id="ck-button" class="chkSearchTags" hidden><span>{{tagName}}</span>
-                   </label>
-                </div>
-          {{/each}}
-          {{preCheckSearchTags}}
 
-  </div>
+
+
+
+
 
 <!--
       <a href="#" id="location" style="display: inline;" data-type="select" data-pk="1" data-name="location" data-title="Select Location">Location</a>
@@ -173,7 +221,7 @@ $(function(){
       <!--<span class="searchLocationDropdown">{{>locationDropdown}}</span>-->
 
 
-  </div>
+
 
 
 

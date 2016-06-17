@@ -41,6 +41,18 @@ Template.actorsEdit.helpers({
 		});
 
 	},
+    preselectEthnicity: function(EthnicRegion){
+        //preselect dropdowns
+		Meteor.defer(function() {
+			$("#ethnicityDropdown").val(EthnicRegion);
+		});
+    },
+    preselectUnionStatus: function(UnionStatus){
+        //preselect dropdowns
+		Meteor.defer(function() {
+			$("#sel-union-status").val(UnionStatus);
+		});
+    },
 	preselectOppLocation: function(Location){
 
 	 	//preselect dropdowns
@@ -120,13 +132,12 @@ Template.actorsEdit.events({
 			Email: $(e.target).find('[name=Email]').val(),
 			Phone: $(e.target).find('[name=Phone]').val(),
 			Location: $(e.target).find('[name=opp-location]').val(),
+            EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
+            UnionStatus: $(e.target).find('[name=sel-union-status]').val(),
 			Notes: $(e.target).find('[name=Notes]').val(),
 			tags: checkedTags
 
 		}
-
-
-		//console.log("message = " + $(e.target).find('[name=message]').val());
 
 		Actors.update(actorId, {$set: actorProperties}, function(error) {
 			if (error) {

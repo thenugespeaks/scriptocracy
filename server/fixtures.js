@@ -48,8 +48,8 @@ if (ActorTags.find().count() == 0)
 }
 if (process.env.NODE_ENV != 'stage') {
 
-	//var mayiUserId = Meteor.users.find({'profile.name': 'mayi'}).fetch();
-	var mayiUserId = Meteor.users.find({'profile.name': 'Admin'}).fetch();
+	var mayiUserId = Meteor.users.find({'profile.name': 'mayi'}).fetch();
+	//var mayiUserId = Meteor.users.find({'profile.name': 'Admin'}).fetch();
 	/*
 	if (mayiUserId == null) {
 		console.log('cannot find mayi user id.  Fetching admin user instead');

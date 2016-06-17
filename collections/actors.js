@@ -12,7 +12,7 @@ Meteor.methods({
 		if (!user)
 			throw new Meteor.Error(401, "You need to login to submit an actor");
 
-		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','AgeRange','Location','Notes','tags'), {
+		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','UnionStatus','AgeRange','Location','Notes','tags'), {
 
       Gender: actorAttributes.Gender,
     	FirstName: actorAttributes.FirstName,
@@ -21,6 +21,7 @@ Meteor.methods({
     	Phone: actorAttributes.Phone,
     	Website: actorAttributes.Website,
     	EthnicRegion: actorAttributes.EthnicRegion,
+		UnionStatus: actorAttributes.UnionStatus,
     	AgeRange: actorAttributes.AgeRange,
     	Location: actorAttributes.Location,
     	Notes: actorAttributes.Notes,
@@ -33,7 +34,7 @@ Meteor.methods({
 		var actorId = Actors.insert(actors);
 
 		Actors.update( { _id: actorId }, { $set: { 'profile.image': actorAttributes.profileImage, 'profile.updatedAt': new Date() }} );
-		
+
 		return actorId;
 
 	},

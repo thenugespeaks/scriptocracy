@@ -105,13 +105,37 @@
 
 
 			<div class="control-group">
-					<label class="control-label" for="Location">Location</label>
+				<label class="control-label" for="Location">Location</label>
+					<div class="controls">
+						{{>locationDropdown}}
+						{{preselectOppLocation Location}}
+					</div>
+			</div>
+			<br>
+
+			<div class="control-group">
+				<label class="control-label" for="Location">Ethnicity</label>
+					<div class="controls">
+						{{>ethnicityDropdown}}
+						{{preselectEthnicity EthnicRegion}}
+					</div>
+			</div>
+				<br>
+
+				<div class="control-group">
+					<label class="control-label" for="Location">Union Status</label>
 						<div class="controls">
-							{{>locationDropdown}}
-							{{preselectOppLocation Location}}
+							<select id="sel-union-status" name="sel-union-status" class="sel-union-status" placeholder="Union Status">';
+								<option value="">Select Union Status</option>
+								<option value="Nonunion">Nonunion</option>
+								<option value="SAG-AFTRA">SAG-AFTRA</option>
+								<option value="Equity">Equity</option>
+								</select>
+							{{preselectUnionStatus UnionStatus}}
 						</div>
 				</div>
-				<br>
+					<br>
+
 
 			<div class="control-group">
 				<label class="control-label" for="message">Notes</label>
