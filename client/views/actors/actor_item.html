@@ -8,7 +8,7 @@
 					{{FirstName}} {{LastName}}
 				</a>
 				{{#if ownActor}}
-					<a href="{{pathFor 'actorsEdit'}}"> <span class="glyphicon glyphicon-edit"> </span></a>
+					<a href="{{pathFor 'actorsEdit'}}"> <span class="glyphicon glyphicon-edit" style="float: right;"> </span></a>
 				{{/if}}
 				</h4>
 				<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link-index-pg" style="line-height: 10px;">
@@ -31,13 +31,13 @@
 							<span>Gender: {{Gender}}</span><br>
 							<span>Location: {{Location}}</span><br>
 							<span>Ethnicity: {{EthnicRegion}}</span><br>
-							<span>Union Status: {{UnionStatus}}</span><br>
+							<span>Union Status: {{getUnionStatus}}</span><br>
 						</span>
 						<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 							<br>
-							<span style="padding: 5px;">
+							<span>
 								<a href="#" data-toggle="tooltip" title="click to watch this actor" class="watchable watch {{watchClassLink}}">
-									<span class="{{watchClass}}"> {{watches}}
+									<span class="{{watchClass}}" style="vertical-align: bottom;"> {{watches}}
 										<span class="glyphicon glyphicon-eye-open"> </span>
 
 									</span>
@@ -46,7 +46,7 @@
 
 
 						<a href="{{pathFor 'opportunityPage'}}" class="watch">
-							<span class="badge badge-warning" style="margin-left: 5px;"> {{commentsCount}}
+							<span class="badge badge-warning" style="margin-left: 5px; vertical-align: bottom;"> {{commentsCount}}
 								<span class="glyphicon glyphicon-comment">  </span>
 								</span>
 							</a>

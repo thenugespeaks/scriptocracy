@@ -62,8 +62,16 @@ Template.actorsSubmit.events({
 		e.preventDefault();
 
 		var actorId = this._id;
+        var checkedSAGAFTRA = "";
+        var checkedEquity = "";
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 
+        if($(e.target).find('[name=chkSAG-AFTRA]').prop('checked')){
+            checkedSAGAFTRA = $(e.target).find('[name=chkSAG-AFTRA]').val()
+        }
+        if($(e.target).find('[name=chkEquity]').prop('checked')){
+            checkedEquity = $(e.target).find('[name=chkEquity]').val()
+        }
 		var actorProperties = {
 			Gender: $(e.target).find('[name=Gender]').val(),
 			Website: $(e.target).find('[name=Website]').val(),
@@ -72,8 +80,11 @@ Template.actorsSubmit.events({
 			Email: $(e.target).find('[name=Email]').val(),
 			Phone: $(e.target).find('[name=Phone]').val(),
 			Location: $(e.target).find('[name=opp-location]').val(),
+            EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
 			Notes: $(e.target).find('[name=message]').val(),
 			tags: checkedTags,
+            isSAGAFTRA: checkedSAGAFTRA,
+            isEquity: checkedEquity,
 			profileImage: Session.get("actorProfilePicUrl"),
 			ownerId: Meteor.userId()
 

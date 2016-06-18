@@ -11,6 +11,16 @@ Template.actorsPage.helpers({
 		console.log("getAssignedScripts oppid = " + this._id);
 		return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id});
 	},
+	getUnionStatus: function() {
+		var arrUnionStatus = [];
+		if(this.isSAGAFTRA == 'SAG-AFTRA'){
+			arrUnionStatus.push(this.isSAGAFTRA);
+		}
+		if (this.isEquity == 'Equity'){
+			arrUnionStatus.push(this.isEquity);
+		}
+		return arrUnionStatus.join(', ').toString();
+	},
 	hasAssignedScripts: function() {
 
 		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();

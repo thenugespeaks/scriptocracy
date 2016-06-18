@@ -205,6 +205,8 @@ Template.actorsFilterBar.events({
 			Session.set('searchActorTextParms', '');
 			Session.set('searchLocationMSParms', '');
 			Session.set('searchEthnicityParms', '');
+			Session.set('searchSAG-AFTRA-Parms', '');
+			Session.set('searchEquityParms', '');
 
 			//deselect MultiSelects
 			$('option', $('#ethnicity-multiselect')).each(function(element) {
@@ -248,6 +250,22 @@ Template.actorsFilterBar.events({
 		Session.set('searchCategoryParms', str);
 		Router.current().searchMega(str);
 
+	},
+	'click .chkSearchSAG-AFTRA': function(e) {
+		var checkedSAGAFTRA = "";
+		if($(e.target).find('[name=chkSearchSAG-AFTRA]').context.checked){
+            checkedSAGAFTRA = $(e.target).find('[name=chkSearchSAG-AFTRA]').context.value;
+        }
+		Session.set('searchSAG-AFTRA-Parms', checkedSAGAFTRA);
+		Router.current().searchMega(checkedSAGAFTRA);
+	},
+	'click .chkSearchEquity': function(e) {
+		var checkedEquity = "";
+		if($(e.target).find('[name=chkSearchEquity]').context.checked){
+            checkedEquity = $(e.target).find('[name=chkSearchEquity]').context.value;
+        }
+		Session.set('searchEquityParms', checkedEquity);
+		Router.current().searchMega(checkedEquity);
 	},
 	'change #opp-location': function(e) {
 		//e.preventDefault();

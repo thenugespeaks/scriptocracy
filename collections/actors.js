@@ -12,7 +12,7 @@ Meteor.methods({
 		if (!user)
 			throw new Meteor.Error(401, "You need to login to submit an actor");
 
-		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','UnionStatus','AgeRange','Location','Notes','tags'), {
+		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRange','Location','Notes','tags'), {
 
       Gender: actorAttributes.Gender,
     	FirstName: actorAttributes.FirstName,
@@ -21,7 +21,8 @@ Meteor.methods({
     	Phone: actorAttributes.Phone,
     	Website: actorAttributes.Website,
     	EthnicRegion: actorAttributes.EthnicRegion,
-		UnionStatus: actorAttributes.UnionStatus,
+		isSAGAFTRA: actorAttributes.isSAGAFTRA,
+		isEquity: actorAttributes.isEquity,
     	AgeRange: actorAttributes.AgeRange,
     	Location: actorAttributes.Location,
     	Notes: actorAttributes.Notes,

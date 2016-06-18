@@ -27,7 +27,7 @@ Template.actorsIndex.helpers({
   getActorNameHeader: function(){
 
      var actor = Actors.findOne({_id: Session.get('actorDetailId')});
-     var strActor = actor.FirstName + ' ' + actor.LastName + ' (' + actor.Gender + ')';
+     var strActor = actor.FirstName + ' ' + actor.LastName;
 		 /*
      if(actor.ownerId == Meteor.userId()){
        strActor = strActor + '<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>';
@@ -135,7 +135,7 @@ Template.actorsIndex.events = {
     },
     'click .chkRole': function(e) {
       e.preventDefault();
-      
+
       var roleId = $('#chkRole').value();
       $('input[id=hdnRoleIDs]').value(roleId) ;
       return true;

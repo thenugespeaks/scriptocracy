@@ -47,10 +47,19 @@ Template.actorsEdit.helpers({
 			$("#ethnicityDropdown").val(EthnicRegion);
 		});
     },
-    preselectUnionStatus: function(UnionStatus){
-        //preselect dropdowns
+    preselectSAGAFTRA: function(SAGAFTRA){
 		Meteor.defer(function() {
-			$("#sel-union-status").val(UnionStatus);
+            if (SAGAFTRA == 'SAG-AFTRA'){
+                $(".chkSAG-AFTRA").prop("checked", true);
+            }
+
+		});
+    },
+    preselectEquity: function(Equity){
+		Meteor.defer(function() {
+            if (Equity == 'Equity'){
+                $(".chkEquity").prop("checked", true);
+            }
 		});
     },
 	preselectOppLocation: function(Location){
@@ -115,14 +124,17 @@ Template.actorsEdit.events({
 		e.preventDefault();
 
 		var actorId = this._id;
-
-		//format deadline date
-		//var deadline = $(e.target).find('[name=deadline]').val();
-		//deadline = new Date(deadline);
-		//deadline = Date.parse(deadline);
-		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
+        var checkedSAGAFTRA = "";
+        var checkedEquity = "";
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+
+        if($(e.target).find('[name=chkSAG-AFTRA]').prop('checked')){
+            checkedSAGAFTRA = $(e.target).find('[name=chkSAG-AFTRA]').val()
+        }
+        if($(e.target).find('[name=chkEquity]').prop('checked')){
+            checkedEquity = $(e.target).find('[name=chkEquity]').val()
+        }
 
 		var actorProperties = {
 			Gender: $(e.target).find('[name=Gender]').val(),
@@ -133,7 +145,8 @@ Template.actorsEdit.events({
 			Phone: $(e.target).find('[name=Phone]').val(),
 			Location: $(e.target).find('[name=opp-location]').val(),
             EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
-            UnionStatus: $(e.target).find('[name=sel-union-status]').val(),
+            isSAGAFTRA: checkedSAGAFTRA,
+            isEquity: checkedEquity,
 			Notes: $(e.target).find('[name=Notes]').val(),
 			tags: checkedTags
 

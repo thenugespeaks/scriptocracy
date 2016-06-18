@@ -25,14 +25,21 @@
                <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="T" hidden><span>Transgender</span>
             </label>
          </div>
-         <!--
-         <br><br>
          <div>
-          <label class="control-label" for="Location">Location</label>
-              {{>locationDropdown}}
-              {{preselectLocation}}
-         </div>
-         -->
+             <label>
+                 <span>Union Status</span><br>
+             </label>
+          </div>
+          <div id="ck-button">
+             <label>
+                <input type="checkbox" name="chkSearchSAG-AFTRA" class="chkSearchSAG-AFTRA" value="SAG-AFTRA" hidden><span>SAG-AFTRA</span>
+             </label>
+          </div>
+          <div id="ck-button">
+              <label>
+                 <input type="checkbox" name="chkSearchEquity" class="chkSearchEquity" value="Equity" hidden><span>Equity</span>
+              </label>
+           </div>
          <br><br>
          <div>
              <label>
@@ -63,21 +70,9 @@
                 </script>
              </label>
           </div>
-          <div>
-              <label>
-                  <span>Union Status</span><br>
-                  {{makeUnionStatusMS}}
-                  <!-- Initialize the plugin: -->
-                 <script type="text/javascript">
-                     $(document).ready(function() {
-                         $('#union-status-multiselect').multiselect({
-                             buttonWidth: '200px'
-                         });
-                     });
-                 </script>
-              </label>
-           </div>
-          <div>
+
+          <div><br><br>
+              <hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
               <div>
                  <label>
                     <span>Tags: </span>

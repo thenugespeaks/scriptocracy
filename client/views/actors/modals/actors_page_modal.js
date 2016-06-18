@@ -19,6 +19,16 @@ Template.actorsPageModal.helpers({
 
 		return Opportunities.find({_id: this._id}, {message: 1});
 	},
+	getUnionStatus: function() {
+		var arrUnionStatus = [];
+		if(this.isSAGAFTRA == 'SAG-AFTRA'){
+			arrUnionStatus.push(this.isSAGAFTRA);
+		}
+		if (this.isEquity == 'Equity'){
+			arrUnionStatus.push(this.isEquity);
+		}
+		return arrUnionStatus.join(', ').toString();
+	},
 	/*
 	getAssignedScripts: function() {
 		console.log("getAssignedScripts oppid = " + this._id);

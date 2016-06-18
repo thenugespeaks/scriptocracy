@@ -12,9 +12,8 @@ Template.myscriptsList.rendered = function() {
 }
 
 Template.myscriptsList.helpers({
-
 	myCollection: function () {
-
+		debugger;
 			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
 
 
@@ -30,7 +29,7 @@ Template.myscriptsList.helpers({
 		).forEach(function(obj){
 
 				console.log(obj.opportunities.length);
-
+			if(obj.opportunities.length > 0){
 				for (i=0; i< obj.opportunities.length; i++){
 
 					//returns one array element
@@ -61,12 +60,32 @@ Template.myscriptsList.helpers({
 
 				}
 
+			} else {
+				//what to do if scripts have no opps assigned?
+				MyScriptOpps.insert(
+					{
+						'title': obj.title,
+						'type': obj.type,
+						'userId': Meteor.userId(),
+						'oppStatus': obj.userId,
+						'oppID': '',
+						'oppNote': '',
+						'oppTitle': '',
+						'oppDeadline': '',
+						'oppCategory': '',
+						'oppDateStarted': '',
+						'oppDateSent': '',
+						'oppDateRejected': '',
+						'oppDateAccepted': '',
+						'scriptID': obj._id
+
+					}
+				)
+			}
 
 		});
 
-
 		return MyScriptOpps.find({},{sort: ["oppDeadline", "desc"]});
-
     },
 		settings: function () {
 

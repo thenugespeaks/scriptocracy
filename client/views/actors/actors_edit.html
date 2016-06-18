@@ -125,6 +125,27 @@
 				<div class="control-group">
 					<label class="control-label" for="Location">Union Status</label>
 						<div class="controls">
+							<div id="ck-button">
+				               <label>
+								   <input type="checkbox" name="chkSAG-AFTRA" class="chkSAG-AFTRA" value="SAG-AFTRA" hidden><span>SAG-AFTRA</span>
+ 	  							{{preselectSAGAFTRA isSAGAFTRA}}
+				               </label>
+				            </div>
+							<div id="ck-button">
+				               <label>
+								   <input type="checkbox" name="chkEquity" class="chkEquity" value="Equity" hidden><span>Equity</span>
+	   								{{preselectEquity isEquity}}
+				               </label>
+				            </div>
+						</div>
+				</div>
+				<br><br>
+					<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+
+<!--
+				<div class="control-group">
+					<label class="control-label" for="Location">Union Status</label>
+						<div class="controls">
 							<select id="sel-union-status" name="sel-union-status" class="sel-union-status" placeholder="Union Status">';
 								<option value="">Select Union Status</option>
 								<option value="Nonunion">Nonunion</option>
@@ -135,6 +156,7 @@
 						</div>
 				</div>
 					<br>
+-->
 
 
 			<div class="control-group">

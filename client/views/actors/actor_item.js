@@ -15,6 +15,16 @@ Template.actorItem.helpers({
 			return 'grid-inline grid-1-6 well';
 		}
 	},
+	getUnionStatus: function() {
+		var arrUnionStatus = [];
+		if(this.isSAGAFTRA == 'SAG-AFTRA'){
+			arrUnionStatus.push(this.isSAGAFTRA);
+		}
+		if (this.isEquity == 'Equity'){
+			arrUnionStatus.push(this.isEquity);
+		}
+		return arrUnionStatus.join(', ').toString();
+	},
 	getProfilePicture: function() {
 
 	//	Session.set('actorId', this._id);
