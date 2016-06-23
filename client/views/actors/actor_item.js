@@ -28,8 +28,7 @@ Template.actorItem.helpers({
 	getProfilePicture: function() {
 
 	//	Session.set('actorId', this._id);
-		var colActors = Actors.find({_id: this._id});
-
+	var colActors = Actors.find({_id: this._id});
     var pic = colActors.fetch();
 
     if (pic) {
@@ -50,8 +49,12 @@ Template.actorItem.helpers({
         var gap = (imgHeight - conHeight)/2;
         $(".container img").css("margin-top", -gap);
     }
+		if (pic[0].profile.image != null){
+			return pic[0].profile.image;
+		} else {
+			return '/images/noimage.png';
+		}
 
-      return pic[0].profile.image;
     } else return '/images/noimage.png';
   },
 	domain: function() {

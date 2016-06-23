@@ -72,6 +72,7 @@ Template.actorsSubmit.events({
         if($(e.target).find('[name=chkEquity]').prop('checked')){
             checkedEquity = $(e.target).find('[name=chkEquity]').val()
         }
+    
 		var actorProperties = {
 			Gender: $(e.target).find('[name=Gender]').val(),
 			Website: $(e.target).find('[name=Website]').val(),
