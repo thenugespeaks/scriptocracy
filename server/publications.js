@@ -75,6 +75,14 @@ Meteor.publish('users', function(options) {
 	return Meteor.users.find({}, options);
 });
 
+Meteor.publish('invitations', function() {
+	return Invitations.find();
+});
+
+Meteor.publish('acceptiInvitations', function(id) {
+	return id && Invitations.find(id);
+});
+
 Meteor.publish('actors', function() {
 	var ownerId = "";
 	var isOrg = Meteor.users.findOne({_id: this.userId}).profile.isOrg;
@@ -88,13 +96,15 @@ Meteor.publish('actors', function() {
 		//use accounts invitationHostID
 		if (accountEmail != ""){
 			if (Invitations.findOne({email: accountEmail}) != undefined){
-				if (Invitations.findOne({email: accountEmail}).count() > 0) {
-					//an invite exists
-					ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
-				} else {
-					//invite doesn't exist.  Set ownerId = userId
-					ownerId = this.userId;
-				}
+				ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+				// if (Invitations.findOne({email: accountEmail}).count() > 0) {
+				// 	//an invite exists
+				// 	ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+				// } else {
+				// 	//invite doesn't exist.  Set ownerId = userId
+				// 	ownerId = this.userId;
+				// }
+
 			} else {
 				//invite doesn't exist.  Set ownerId = userId
 				ownerId = this.userId;
@@ -112,14 +122,6 @@ Meteor.publish('actortags', function() {
 
 Meteor.publish('singleActor', function(id) {
 	return id && Actors.find(id);
-});
-
-Meteor.publish('invitations', function() {
-	return Invitations.find();
-});
-
-Meteor.publish('acceptiInvitations', function(id) {
-	return id && Invitations.find(id);
 });
 
 Meteor.publish("userData", function () {

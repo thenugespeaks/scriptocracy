@@ -41,8 +41,6 @@ Template.acceptInvitation.events = {
       var $password = $(e.target).find('[name=password]').val();
       var inviteId = $(e.target).find('[name=hdnInviteId]').val();
 
-      debugger;
-
       Meteor.call('updateInvitationStatus', inviteId.trim(),
       function(error, id) {
         if (error) {
