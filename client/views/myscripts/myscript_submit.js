@@ -31,10 +31,15 @@ Template.myScriptSubmit.events({
 				}
 				else {
 					//Router.go('myScripts', {_id: id});
-					Router.go('rolesSubmit');
+					// Session.set('selScriptId', _id);
+					// Router.go('rolesSubmit');
 				}
 			});
-			Router.go('myScripts');
+	
+			var id = MyScripts.findOne({title: myscript.title})._id;
+			Session.set('selScriptId', id);
+			Router.go('rolesSubmit');
+			//Router.go('myScripts');
 		//post._id = Posts.insert(post);
 		//Router.go('postPage', post);
 	}

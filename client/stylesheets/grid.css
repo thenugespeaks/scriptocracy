@@ -5,6 +5,7 @@ $gutter : 10px;
 }
 
 .grid-inline {
+    max-width: 240px;
   display: inline-block;
  *display: inline;
   zoom: 1;

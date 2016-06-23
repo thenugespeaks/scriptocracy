@@ -24,6 +24,15 @@ Template.actorsFilterBar.helpers({
 			return new Handlebars.SafeString(strUnionMS);
 
 	},
+	makeGenderMS: function(){
+		var strGenderMS = '<select id="gender-multiselect" class="gender-multiselect" multiple="multiple" placeholder="Search Gender">';
+			strGenderMS = strGenderMS + '<option value="M">Male</option>';
+			strGenderMS = strGenderMS + '<option value="F">Female</option>';
+			strGenderMS = strGenderMS + '<option value="T">Transgender</option>';
+			strGenderMS = strGenderMS + '</select>';
+			return new Handlebars.SafeString(strGenderMS);
+
+	},
 	makeLocationMultiSelect: function(){
 
 		var strLocationMS = '<select name="location-multiselect" id="location-multiselect" class="location-multiselect" multiple="multiple" placeholder="Search Location">';
@@ -165,6 +174,11 @@ Template.actorsFilterBar.helpers({
 });
 
 Template.actorsFilterBar.events({
+	'change #gender-multiselect': function (e) {
+		var selGender = $('#gender-multiselect').val();
+		Session.set('searchGenderParms', selGender);
+		Router.current().searchMega(selGender);
+	},
 	'change #ethnicity-multiselect': function (e) {
 		var selEthnicity = $('#ethnicity-multiselect').val();
 		Session.set('searchEthnicityParms', selEthnicity);
@@ -205,27 +219,47 @@ Template.actorsFilterBar.events({
 			Session.set('searchActorTextParms', '');
 			Session.set('searchLocationMSParms', '');
 			Session.set('searchEthnicityParms', '');
-			Session.set('searchSAG-AFTRA-Parms', '');
+			Session.set('searchUnionParms', '');
 			Session.set('searchEquityParms', '');
+			Session.set('searchGenderParms', '');
+
+			$('#search').val('');
 
 			//deselect MultiSelects
 			$('option', $('#ethnicity-multiselect')).each(function(element) {
 			  $(this).removeAttr('selected').prop('selected', false);
 			  });
-			  $('#ethnicity-multiselect').multiselect('destroy');
-				//$('#ethnicity-multiselect').multiselect('rebuild');
+			 // $('#ethnicity-multiselect').multiselect('destroy');
+			 // $('#ethnicity-multiselect').multiselect('rebuild');
 				$(':checkbox').each(function() {
 					this.checked = false;
 				});
 
-				$('option', $('#location-multiselect')).each(function(element) {
-				  $(this).removeAttr('selected').prop('selected', false);
-				  });
-				  $('#location-multiselect').multiselect('destroy');
-					//$('#ethnicity-multiselect').multiselect('rebuild');
-					$(':checkbox').each(function() {
-						this.checked = false;
-					});
+			$('option', $('#location-multiselect')).each(function(element) {
+			  $(this).removeAttr('selected').prop('selected', false);
+			  });
+			 // $('#location-multiselect').multiselect('destroy');
+			  //$('#location-multiselect').multiselect('rebuild');
+				$(':checkbox').each(function() {
+					this.checked = false;
+				});
+
+			$('option', $('#gender-multiselect')).each(function(element) {
+			  $(this).removeAttr('selected').prop('selected', false);
+			  });
+			 // $('#gender-multiselect').multiselect('destroy');
+			  //$('#gender-multiselect').multiselect('rebuild');
+				$(':checkbox').each(function() {
+					this.checked = false;
+				});
+			$('option', $('#union-multiselect')).each(function(element) {
+			  $(this).removeAttr('selected').prop('selected', false);
+			  });
+			   //$('#union-multiselect').multiselect('destroy');
+			  //$('#union-multiselect').multiselect('rebuild');
+				$(':checkbox').each(function() {
+					this.checked = false;
+				});
 		}
 
 		Router.current().searchMega('');

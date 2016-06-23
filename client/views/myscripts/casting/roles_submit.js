@@ -7,7 +7,7 @@ Template.rolesSubmit.helpers({
 	return MyScripts.find({userId: Meteor.userId()}, {title: 1},{ sort: ['title','asc']});
   },
 	getCurrentRoles: function(){
-		
+
 		var scriptId = Session.get('selectedScriptId');
 		return ScriptRoles.find({scriptID: scriptId});
 	},
@@ -15,6 +15,12 @@ Template.rolesSubmit.helpers({
 		var scriptId = Session.get('selectedScriptId');
 		var mySelScript = MyScripts.findOne({_id: scriptId});
 		return mySelScript.title;
+	},
+	preselectScript: function () {
+		Meteor.defer(function() {
+			$("#script-project").val(Session.get("selScriptId"));
+
+			});
 	}
 
 });

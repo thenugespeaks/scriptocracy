@@ -4,74 +4,56 @@
               <input type="checkbox" name="chkClear" class="chkClear" value="Clear" hidden><span>Clear All</span>
            </label>
         </div>
-        <br><br>
-        <div>
-           <label>
-              <span>Gender </span>
-           </label>
-        </div>
-       <div id="ck-button">
-          <label>
-             <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="M" hidden><span>Male</span>
-          </label>
-       </div>
-       <div id="ck-button">
-           <label>
-              <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="F" hidden><span>Female</span>
-           </label>
-        </div>
-        <div id="ck-button">
-            <label>
-               <input type="checkbox" name="chkSearchCategory" class="chkSearchCategory" value="T" hidden><span>Transgender</span>
-            </label>
-         </div>
-         <div>
-             <label>
-                 <span>Union Status</span><br>
-             </label>
-          </div>
-          <div id="ck-button">
-             <label>
-                <input type="checkbox" name="chkSearchSAG-AFTRA" class="chkSearchSAG-AFTRA" value="SAG-AFTRA" hidden><span>SAG-AFTRA</span>
-             </label>
-          </div>
-          <div id="ck-button">
-              <label>
-                 <input type="checkbox" name="chkSearchEquity" class="chkSearchEquity" value="Equity" hidden><span>Equity</span>
-              </label>
-           </div>
-         <br><br>
-         <div>
-             <label>
-                 <span>Location</span><br>
-                 {{makeLocationMultiSelect}}
-                 <!-- Initialize the plugin: -->
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('#location-multiselect').multiselect({
-                            enableCaseInsensitiveFiltering: true,
-                            buttonWidth: '200px'
-                        });
-                    });
-                </script>
-             </label>
-          </div>
-         <div>
-             <label>
-                 <span>Ethnicity</span><br>
-                 {{makeEthnicityMultiSelect}}
-                 <!-- Initialize the plugin: -->
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('#ethnicity-multiselect').multiselect({
-                            buttonWidth: '200px'
-                        });
-                    });
-                </script>
-             </label>
-          </div>
 
-          <div><br><br>
+        <span>
+         {{makeGenderMS}}
+         <script>
+             $(document).ready(function() {
+                 $('#gender-multiselect').multiselect({
+                     nonSelectedText: 'Gender',
+                     buttonWidth: '130px'
+                 });
+             });
+         </script>
+       </span>
+         <span>
+          {{makeUnionStatusMS}}
+          <script>
+              $(document).ready(function() {
+                  $('#union-status-multiselect').multiselect({
+                      nonSelectedText: 'Union Status',
+                      buttonWidth: '130px'
+                  });
+              });
+          </script>
+        </span>
+         <span>
+            {{makeLocationMultiSelect}}
+            <script>
+                $(document).ready(function() {
+                    $('#location-multiselect').multiselect({
+                        enableCaseInsensitiveFiltering: true,
+                        nonSelectedText: 'Location',
+                        buttonWidth: '130px'
+                    });
+                });
+            </script>
+          </span>
+         <span>
+             {{makeEthnicityMultiSelect}}
+             <script>
+                 $(document).ready(function() {
+                     $('#ethnicity-multiselect').multiselect({
+     					nonSelectedText: 'Ethnicity',
+                        buttonWidth: '130px'
+     				});
+                 });
+             </script>
+          </span>
+
+<!--
+          <div>
+              <br><br>
               <hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
               <div>
                  <label>
@@ -79,9 +61,9 @@
                  </label>
               </div>
                 {{#each getActorTags}}
-                     <!--
+
                          <a href="#" class="search-tags"><span class="badge badge-default search-tag-badge">{{tagName}}</span></a>
-                  -->
+
                      <div id="ck-button">
                          <label>
                             <input type="checkbox" value="{{tagName}}" id="ck-button" class="chkSearchTags" hidden><span>{{tagName}}</span>
@@ -90,7 +72,7 @@
                 {{/each}}
                 {{preCheckSearchTags}}
           </div>
-
+-->
 
 
 

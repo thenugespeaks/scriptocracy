@@ -70,6 +70,13 @@ Template.actorsIndex.helpers({
 });
 
 Template.actorsIndex.events = {
+    'shown.bs.modal #modal-assign-script': function(e){
+        //reset select item to default
+        $("#script-list-multi option:selected").prop("selected", false);
+        $("#script-list-multi option:first").prop("selected", "selected");
+        Session.set('chkRoleIds', null);
+        Session.set('selectedScriptId','-1');
+},
   'change select': function(e) {
 	var scriptId = $( "#script-list-multi" ).val();
     Session.set('chkRoleIds', '-1');

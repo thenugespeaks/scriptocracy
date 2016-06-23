@@ -87,7 +87,20 @@ Meteor.publish('actors', function() {
 	} else {
 		//use accounts invitationHostID
 		if (accountEmail != ""){
-			ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+			if (Invitations.findOne({email: accountEmail}) != undefined){
+				if (Invitations.findOne({email: accountEmail}).count() > 0) {
+					//an invite exists
+					ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+				} else {
+					//invite doesn't exist.  Set ownerId = userId
+					ownerId = this.userId;
+				}
+			} else {
+				//invite doesn't exist.  Set ownerId = userId
+				ownerId = this.userId;
+			}
+
+
 		}
 
 	}
