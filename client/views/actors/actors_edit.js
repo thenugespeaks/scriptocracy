@@ -99,14 +99,17 @@ Template.actorsEdit.helpers({
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
-	loadTinyMCE: function(){
+	loadTinyMCE: function(actorNote){
 
 		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
 		  .done(function( script, textStatus ) {
 		  	tinymce.init({
 				    selector: "textarea",
-						plugins: "link"
+						plugins: "link",
+                        statusbar: false
 				 });
+
+            tinymce.activeEditor.setContent(actorNote);
 		  	console.log("getscript done");
 		    console.log( textStatus );
 		  })
@@ -147,7 +150,8 @@ Template.actorsEdit.events({
             EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
             isSAGAFTRA: checkedSAGAFTRA,
             isEquity: checkedEquity,
-			Notes: $(e.target).find('[name=Notes]').val(),
+            Notes: $(e.target).find('[name=message]').val(),
+            dateUpdated: new Date(),
 			tags: checkedTags
 
 		}
@@ -157,7 +161,8 @@ Template.actorsEdit.events({
 				//display the error to the user
 				throw Error(error.reason);
 			} else {
-				Router.go('actorsPage', {_id: actorId});
+				//Router.go('actorsPage', {_id: actorId});
+                Router.go('actorsIndex');
 			}
 		});
 	},

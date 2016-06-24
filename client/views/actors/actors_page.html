@@ -33,22 +33,20 @@
 						</div>
 						<div>
  						 	<label class="control-label" for="tags">Notes</label>&nbsp;
- 								<span>{{Notes}}</span>
+ 								<span>{{{ Notes }}}</span>
  						</div>
 
 		</div>
 		<div class="col-md-4">
      		 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
 
-
-
 				{{#each comments}}
-					{{> comment}}
+					{{> comment this}}
+					<hr style="margin-top: 1px; margin-bottom: 1px; border: 1; border-top: 1px solid #BEC3CA">
 				{{/each}}
 
-
 			{{#if currentUser}}
-				{{> commentSubmit}}
+				{{> commentSubmit commentType="actors" id=_id}}
 			{{else}}
 				<p>Please log in to leave a comment.</p>
 			{{/if}}

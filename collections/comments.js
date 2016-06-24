@@ -2,6 +2,7 @@ Comments = new Meteor.Collection('comments');
 
 Meteor.methods({
 	comment: function(commentAttributes) {
+	
 		var user = Meteor.user();
 		var commentType = commentAttributes.commentType;
 
@@ -91,6 +92,11 @@ Meteor.methods({
 
 
 		return comment._id;
+	},
+	deleteComment: function(id){
+		Comments.remove({_id: id});
+		return true;
+
 	}
 
 });

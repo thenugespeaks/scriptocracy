@@ -95,7 +95,7 @@
 										</div>
 										<div>
 											<label class="control-label" for="tags">Notes</label>&nbsp;
-												<span>{{Notes}}</span>
+												<span>{{{ Notes }}}</span>
 										</div>
 
 										<br>
@@ -104,14 +104,14 @@
 
 												{{#each comments}}
 													{{> comment this}}
+													<hr style="margin-top: 1px; margin-bottom: 1px; border: 1; border-top: 1px solid #BEC3CA">
 												{{/each}}
-
-											{{#if currentUser}}
-												{{> commentSubmit commentType="actors" id=_id}}
-											{{else}}
-												<p>Please log in to leave a comment.</p>
-											{{/if}}
 										</div>
+										{{#if currentUser}}
+											{{> commentSubmit commentType="actors" id=_id}}
+										{{else}}
+											<p>Please log in to leave a comment.</p>
+										{{/if}}
 
 						</div>
 

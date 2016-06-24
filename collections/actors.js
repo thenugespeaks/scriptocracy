@@ -27,6 +27,8 @@ Meteor.methods({
     	Location: actorAttributes.Location,
     	Notes: actorAttributes.Notes,
 		tags: actorAttributes.tags,
+		dateCreated: new Date(),
+		dateUpdated: new Date(),
 			ownerId: Meteor.userId()
 
 		});

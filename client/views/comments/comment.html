@@ -1,15 +1,24 @@
 <template name="comment">
 
 		<table style="padding: 5px;">
-				<tr><td style="padding: 5px;">
+				<tr>
+					<td style="padding: 5px;">
 					<img id="profile-picture" class="circular-commentor cover" src="{{getProfilePicture}}"/>
 				</td>
-				<td>
-					<b>{{getCommenter}}</b><br>
+				<td style="width: 86%">
+					<span class="script-category-small"><b>{{getCommenter}}</b></span><br>
 					&ldquo;{{body}}&rdquo;<br>
 					<span class="comment-date">{{timeAgo submittedText}}</span>
-				</td></tr>
+				</td>
+				<td>
+					<button class="close-comment" id="{{_id}}">
+						<span class="glyphicon glyphicon-remove"></span>
+					</button>
+					</td>
+
+			</tr>
 		</table>
+
 		<!--
 		<div>
 			<div style="float: left;">
