@@ -2,35 +2,35 @@
 
 	<form>
 		<div class="row-fluid">
-<!-- ................ TAGS ............ -->
+
 			<div class="col-md-4">
 				<div class="well">
 					<div class="well">
-		        <div><img id="profile-picture" class="cover grid-1-1" src=""/> </div>
-		        <button id="upload" type="button" style="margin-left: auto; margin-right: auto; display: block;">Upload New Profile Image</button>
-		      </div>
-			  <!--
-				<div class="control-group">
-					<label class="control-label" for="tags">Tags (select below)</label>
-					{{#if isUserAdmin}}
-					<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
-						<a class="btn btn-default add-tag" href="#">Add</a>
-					</span>
-					{{/if}}
-
-					<div class="controls">
-						<fieldset>
-							{{#each getTags}}
-							{{>actorTags}}
-							{{/each}}
-
-						</fieldset>
-					</div>
+				        <div><img id="profile-picture" class="cover grid-1-1" src=""/> </div>
+				        <button id="upload" type="button" style="margin-left: auto; margin-right: auto; display: block;">Upload New Profile Image</button>
+				     </div>
 				</div>
-			-->
+
+				<div class="control-group">
+	  			  <label class="control-label" for="tags">Special Skills (select below)</label>
+	  			  {{#if isUserAdmin}}
+	  			  <span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+	  				  <a class="btn btn-default add-tag" href="#">Add</a>
+	  			  </span>
+	  			  {{/if}}
+
+	  			  <div class="controls">
+	  				  <fieldset>
+	  					  {{#each getTags}}
+	  					  {{>actorTags}}
+	  					  {{/each}}
+
+	  				  </fieldset>
+	  			  </div>
+	  		  </div>
+			  
 			</div>
-			</div>
-<!-- ................ TAGS END ............ -->
+
 
 			<div class="col-md-4">
 
@@ -72,6 +72,7 @@
 			</div>
 		</div>
 		<br>
+
 
 		<div class="control-group">
 			<div class="controls">

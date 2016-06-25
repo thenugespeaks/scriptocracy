@@ -843,6 +843,7 @@ background: url(/images/noimage.png) no-repeat;
 	color: #ffffff;
 	background-color: #1481CA;
 	font-weight: normal;
+	margin: 1px;
 }
 
 .search-tags {
@@ -855,6 +856,11 @@ background: url(/images/noimage.png) no-repeat;
 .tag-box {
 	border: 1px;
 	margin-top: 7px;
+}
+
+.badge-script {
+	font-weight: 400;
+	margin: 1px;
 }
 
 .badge-watch-enabled {

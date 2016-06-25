@@ -53,15 +53,8 @@ Template.opportunitiesList.helpers({
 			//iterate through and remove opps based on blacklist
 			var myArr = new Array();
 			var strBlackList = "";
-
-
-			// Wait for user to resume.
-			//debugger
-
-    //var item;
-
-    var items = Meteor.users.find({_id : Meteor.userId() },{'oppBlacklist': true,'_id':0});
-		console.log("items count = " + items.count());
+    		var items = Meteor.users.find({_id : Meteor.userId() },{'oppBlacklist': true,'_id':0});
+			console.log("items count = " + items.count());
 
 		if (items.fields != undefined){
 
@@ -247,7 +240,7 @@ Template.opportunitiesList.events({
 	},
 	'keyup #search': function(e, t) {
 		e.preventDefault();
-		
+
 		console.log('search value = ' +  t.find('#search').value);
 		Router.go('searchBarOpportunities', {limit: this.limit()}, {query: "q=" + t.find('#search').value});
 

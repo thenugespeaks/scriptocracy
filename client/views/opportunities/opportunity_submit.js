@@ -27,7 +27,6 @@ Template.opportunitySubmit.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
-		//debugger;
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log("tags = " + checkedTags);
 

@@ -133,7 +133,7 @@ Template.actorItem.helpers({
 			for (i=0; i< arrDistinctScriptIDs.length; i++){
 
 				scriptTitle = MyScripts.findOne({_id: arrDistinctScriptIDs[i]}).title;
-				assignedScriptsDiv = assignedScriptsDiv + '<a href="/myscripts/casting/roles/'+arrDistinctScriptIDs[i]+'"><span class="badge badge-warning">'+scriptTitle+'</span></a>';
+				assignedScriptsDiv = assignedScriptsDiv + '<a href="/myscripts/casting/roles/'+arrDistinctScriptIDs[i]+'"><span class="badge badge-warning badge-script">'+scriptTitle+'</span></a>';
 			}
 		};
 
@@ -188,14 +188,11 @@ Template.actorItem.helpers({
 
 Template.actorItem.rendered = function(){
   // animate opportunity from previous position to new position
-  //debugger;
   var instance = this;
   var rank = instance.data._rank;
   var $this = $(this.firstNode);
   var oppHeight = 80;
   var newPosition = rank * oppHeight;
-
-  //debugger;
 
   // if element has a currentPosition (i.e. it's not the first ever render)
   if (typeof(instance.currentPosition) !== 'undefined') {

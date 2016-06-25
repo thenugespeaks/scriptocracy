@@ -50,6 +50,18 @@
                  });
              </script>
           </span>
+          <span>
+              {{makeTagsMultiSelect}}
+              <script>
+                  $(document).ready(function() {
+                      $('#tags-multiselect').multiselect({
+                          enableCaseInsensitiveFiltering: true,
+      					nonSelectedText: 'Skills/Attributes',
+                         buttonWidth: '130px'
+      				});
+                  });
+              </script>
+           </span>
 
 <!--
           <div>

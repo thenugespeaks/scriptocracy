@@ -85,36 +85,36 @@ Meteor.publish('acceptiInvitations', function(id) {
 
 Meteor.publish('actors', function() {
 	var ownerId = "";
+
+	//is this account an org or a individual?
 	var isOrg = Meteor.users.findOne({_id: this.userId}).profile.isOrg;
 	var accountEmail = Meteor.users.findOne({_id: this.userId}).emails[0].address;
 
 	if(isOrg != undefined){
 		if (isOrg == 'true' || isOrg == true){
 			ownerId = this.userId;
+			//just return actors for this org
+			return Actors.find({ownerId: ownerId});
 		}
 	} else {
 		//use accounts invitationHostID
 		if (accountEmail != ""){
 			if (Invitations.findOne({email: accountEmail}) != undefined){
 				ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
-				// if (Invitations.findOne({email: accountEmail}).count() > 0) {
-				// 	//an invite exists
-				// 	ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
-				// } else {
-				// 	//invite doesn't exist.  Set ownerId = userId
-				// 	ownerId = this.userId;
-				// }
-
+				console.log("publishing actors for org and invidual: " + ownerId + ", " + this.Meteor.userId);
+				return Actors.find({ownerId: { $in: [ownerId, this.userId]}});
 			} else {
 				//invite doesn't exist.  Set ownerId = userId
 				ownerId = this.userId;
+				//just return actors for this user
+				return Actors.find({ownerId: ownerId});
 			}
 
 
 		}
 
 	}
-	return Actors.find({ownerId: ownerId});
+
 });
 Meteor.publish('actortags', function() {
 	return ActorTags.find({});

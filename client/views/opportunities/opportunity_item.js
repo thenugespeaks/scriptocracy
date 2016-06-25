@@ -114,14 +114,12 @@ Template.opportunityItem.helpers({
 
 Template.opportunityItem.rendered = function(){
   // animate opportunity from previous position to new position
-  //debugger;
+
   var instance = this;
   var rank = instance.data._rank;
   var $this = $(this.firstNode);
   var oppHeight = 80;
   var newPosition = rank * oppHeight;
-
-  //debugger;
 
   // if element has a currentPosition (i.e. it's not the first ever render)
   if (typeof(instance.currentPosition) !== 'undefined') {
@@ -152,7 +150,7 @@ Template.opportunityItem.events({
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
-		debugger;
+
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);

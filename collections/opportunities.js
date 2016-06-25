@@ -15,7 +15,7 @@ Opportunities.deny({
 
 Meteor.methods({
 	opportunity: function(oppAttributes) {
-		//debugger;
+	
 		var user = Meteor.user(),
 		oppWithSameLink = Opportunities.findOne({url: oppAttributes.url});
 

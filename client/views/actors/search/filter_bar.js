@@ -1,4 +1,17 @@
 Template.actorsFilterBar.helpers({
+	makeTagsMultiSelect: function(){
+		var actorTags = ActorTags.find({},{sort: ["tagName", "asc"]}).fetch();
+		var strTagsMS = '<select id="tags-multiselect" class="tags-multiselect" multiple="multiple" placeholder="Search Skills/Attributes">';
+
+		for (i = 0; i < actorTags.length; i++)
+		{
+			strTagsMS = strTagsMS + '<option value="'+actorTags[i].tagName+'">'+actorTags[i].tagName+'</option>';
+		}
+
+		strTagsMS = strTagsMS + '</select>';
+		return new Handlebars.SafeString(strTagsMS);
+
+	},
 	makeEthnicityMultiSelect: function(){
 		var strEthnicityMS = '<select id="ethnicity-multiselect" class="ethnicity-multiselect" multiple="multiple" placeholder="Search Ethnicity">';
 			strEthnicityMS = strEthnicityMS + '<option value="Caucasian">Caucasian</option>';
@@ -194,6 +207,11 @@ Template.actorsFilterBar.events({
 		Session.set('searchLocationMSParms', selLocation);
 		Router.current().searchMega(selLocation);
 	},
+	'change #tags-multiselect': function (e) {
+		var selTags = $('#tags-multiselect').val();
+		Session.set('searchTagsParms', selTags);
+		Router.current().searchMega(selTags);
+	},
 	'click .search-tags': function(e) {
 		e.preventDefault();
 
@@ -222,6 +240,7 @@ Template.actorsFilterBar.events({
 			Session.set('searchUnionParms', '');
 			Session.set('searchEquityParms', '');
 			Session.set('searchGenderParms', '');
+			Session.set('searchTagsParms', '');
 
 			$('#search').val('');
 
@@ -253,6 +272,14 @@ Template.actorsFilterBar.events({
 					this.checked = false;
 				});
 			$('option', $('#union-multiselect')).each(function(element) {
+			  $(this).removeAttr('selected').prop('selected', false);
+			  });
+			   //$('#union-multiselect').multiselect('destroy');
+			  //$('#union-multiselect').multiselect('rebuild');
+				$(':checkbox').each(function() {
+					this.checked = false;
+				});
+			$('option', $('#tags-multiselect')).each(function(element) {
 			  $(this).removeAttr('selected').prop('selected', false);
 			  });
 			   //$('#union-multiselect').multiselect('destroy');

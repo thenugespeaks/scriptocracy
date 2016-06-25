@@ -149,7 +149,8 @@ Template.actorsPageModal.helpers({
 
 					//console.log("makeTagLinks: " + tags);
 
-				  strLink = strLink + "<a href='#' class='search-tags'><span class='badge badge-default search-tag-badge'>" + arrTags[i] + "</span></a>";
+				  //strLink = strLink + "<a href='#' class='search-tags'><span class='badge badge-default search-tag-badge'>" + arrTags[i] + "</span></a>";
+				  strLink = strLink + "<span class='badge badge-default search-tag-badge'>" + arrTags[i] + "</span>";
 				}
 				//console.log("Tags: " + strLink.substring(0, strLink.length-2));
 				//return strLink.substring(0, strLink.length-2);

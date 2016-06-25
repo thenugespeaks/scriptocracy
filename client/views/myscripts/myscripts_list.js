@@ -13,7 +13,7 @@ Template.myscriptsList.rendered = function() {
 
 Template.myscriptsList.helpers({
 	myCollection: function () {
-		debugger;
+
 			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
 
 

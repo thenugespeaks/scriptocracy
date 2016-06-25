@@ -80,13 +80,6 @@ Template.castingIndex.events = {
         //iterate through and remove opps based on blacklist
         var myArr = new Array();
         var strBlackList = "";
-
-
-        // Wait for user to resume.
-        //debugger
-
-        //var item;
-
         var items = Meteor.users.find({_id : Meteor.userId() },{'oppBlacklist': true,'_id':0});
         console.log("items count = " + items.count());
 
