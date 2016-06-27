@@ -73,6 +73,18 @@ Template.actorsSubmit.events({
             checkedEquity = $(e.target).find('[name=chkEquity]').val()
         }
 
+        var profilePic = "";
+
+        if (Session.get('filePickerBlobURL') != ""){
+            profilePic = Session.get('filePickerBlobURL');
+        } else if (Session.get("actorProfilePicUrl") != "") {
+            profilePic = Session.get('actorProfilePicUrl');
+        }
+
+        //flush the following sessions
+        Session.set('filePickerBlobURL', null);
+        Session.set('actorProfilePicUrl', null);
+
 		var actorProperties = {
 			Gender: $(e.target).find('[name=Gender]').val(),
 			Website: $(e.target).find('[name=Website]').val(),
@@ -86,7 +98,7 @@ Template.actorsSubmit.events({
 			tags: checkedTags,
             isSAGAFTRA: checkedSAGAFTRA,
             isEquity: checkedEquity,
-			profileImage: Session.get("actorProfilePicUrl"),
+			profileImage: profilePic,
 			ownerId: Meteor.userId()
 
 		}
@@ -147,6 +159,63 @@ Template.actorsSubmit.events({
        var sThisVal = (this.checked ? $(this).val() : "");
 
   		});
+	},
+    'change #LastName': function(e) {
+
+        //get actor pic suggestions
+        var suggestionString = '%22' + $('#FirstName').val() + '+' + $('#LastName').val() + '%22+actor+headshots';
+        Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
+
+    },
+    'click .image-suggestion': function(e) {
+        e.preventDefault();
+    
+        var imgSrc = $(e.target).context.src;
+        var imgId = $(e.target).context.parentNode.id;
+        filepicker.setKey("Aa9kl5bRmRhu4n9uTysMsz");
+
+        console.log('Storing...');
+        filepicker.storeUrl(
+          imgSrc,
+          {filename: 'actor-headshot-'+imgId},
+          function(Blob){
+            console.log(JSON.stringify(Blob));
+            $('#profile-picture').attr("src", Blob.url);
+            Session.set('filePickerBlobURL', Blob.url);
+          }
+        );
+        // target = 'https://www.filestackapi.com/api/file/Aa9kl5bRmRhu4n9uTysMsz';
+
+        // URL = imgSrc;
+        //
+        // var blob = { url: imgSrc,
+        //     filename:imgId,
+        //     mimetype:"image/png",
+        //     size:50880, isWriteable:true
+        // };
+        // console.log("Writing to "+blob.filename);
+        //
+        // filepicker.writeUrl(
+        //     target,
+        //     URL, [{
+        //         base64decode: true
+        //     }],
+        //     function onSuccess(Blob) {
+        //         console.log('write success');
+        //         console.log(Blob);
+        //         $('#profile-picture').attr('src', Blob.url);
+        //     },
+        //     function onError(FPError) {
+        //         console.log('write onError');
+        //         console.log(FPError);
+        //     },
+        //     function onProgress(percent) {
+        //         console.log('write onProgress');
+        //         console.log(percent);
+        //     }
+        // );
+
+        //$('#profile-picture').attr("src", Blob.url);
 	},
 	'change #url': function(e) {
 		e.preventDefault();

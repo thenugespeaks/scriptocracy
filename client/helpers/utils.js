@@ -1,3 +1,57 @@
+getPicSuggestions = function(q, className){
+
+    var url = "https://www.google.com/search?q=" + q + '&espv=2&biw=1278&bih=678&tbm=isch';
+
+    var imageHTML = "looking up suggestions...";
+
+    Meteor.call('scrapeWebsite', url, function(error, results){
+
+        if (error) {
+            console.log("error: " + error);
+
+        } else if (results.statusCode == 200){
+            //console.log(results.content);
+
+            var cleanHTML = results.content;
+            var tempHTML = "";
+
+            //set title
+            var xmlString = cleanHTML;
+            parser = new DOMParser();
+            doc = parser.parseFromString(xmlString, "text/html");
+            var images = doc.getElementsByTagName('img');
+            var imgSrc = "";
+
+            if (images.length == 0){
+                imageHTML = "no suggestions found";
+            } else {
+                imageHTML = "";
+            }
+            debugger;
+
+            for (i=0; i<5; i++){
+                //loop through and build html SafeString
+
+              imgSrc = extractImgSrc(images[i].outerHTML);
+             
+                tempHTML = '<a href="#" id="image-suggestion-'+i+'" class="image-suggestion"><img class="cover-xs" src='+imgSrc+'></a>';
+                imageHTML = imageHTML + tempHTML;
+            }
+            if (imageHTML != undefined){
+                $(className).html("<h3>Suggestions</h3>" + imageHTML);
+            }
+
+        }
+
+    });
+
+}
+
+extractImgSrc = function(imgHTML){
+    srcWithQuotes = imgHTML.match(/src\=([^\s]*)\s/)[1],
+    src = srcWithQuotes.substring(1, srcWithQuotes.length - 1);
+    return src;
+}
 
 RewriteUrlsToFriendly = function(url) {
   return true;

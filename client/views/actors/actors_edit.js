@@ -9,29 +9,32 @@ Template.actorsEdit.helpers({
 
 		Session.set('actorId', this._id);
 		var colActors = Actors.find({_id: this._id});
+        var pic = colActors.fetch();
 
-    var pic = colActors.fetch();
+        //get actor pic suggestions
+        var suggestionString = pic[0].FirstName + '+' + pic[0].LastName + '+actor+headshots';
+        Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
 
-    if (pic) {
+        if (pic) {
 
-			//center the image
-    var imgH = $("#profile-picture").height();
-    var imgW = $("#profile-picture").width();
-    if(imgW > imgH) {
-        $(".container img").css("height", "100%");
-        var conWidth = $(".container").width();
-        var imgWidth = $(".container img").width();
-        var gap = (imgWidth - conWidth)/2;
-        $(".container img").css("margin-left", -gap);
-    } else {
-        $(".container img").css("width", "100%");
-        var conHeight = $(".container").height();
-        var imgHeight = $(".container img").height();
-        var gap = (imgHeight - conHeight)/2;
-        $(".container img").css("margin-top", -gap);
-    }
-      return pic[0].profile.image;
-    } else return '/images/noimage.png';
+    			//center the image
+        var imgH = $("#profile-picture").height();
+        var imgW = $("#profile-picture").width();
+        if(imgW > imgH) {
+            $(".container img").css("height", "100%");
+            var conWidth = $(".container").width();
+            var imgWidth = $(".container img").width();
+            var gap = (imgWidth - conWidth)/2;
+            $(".container img").css("margin-left", -gap);
+        } else {
+            $(".container img").css("width", "100%");
+            var conHeight = $(".container").height();
+            var imgHeight = $(".container img").height();
+            var gap = (imgHeight - conHeight)/2;
+            $(".container img").css("margin-top", -gap);
+        }
+          return pic[0].profile.image;
+        } else return '/images/noimage.png';
   },
 	preselectGender: function(Gender){
 		//preselect dropdowns
