@@ -3,6 +3,7 @@ Meteor.publish('posts', function(sort, limit) {
 	return Posts.find({}, {sort: sort, limit: limit});
 });
 */
+console.log("process.env.NODE_ENV = " + process.env.NODE_ENV);
 
 	//for production - modulus
 	if (process.env.ROOT_URL == 'http://localhost:3000/') {
@@ -11,7 +12,7 @@ Meteor.publish('posts', function(sort, limit) {
 	else
 	{
 	//is production
-		if (process.NODE_ENV == 'stage') {
+		if (process.env.NODE_ENV == 'stage') {
 
 			console.log("This is the STAGING environment");
 
@@ -89,22 +90,26 @@ Meteor.publish('actors', function() {
 	//is this account an org or a individual?
 	var isOrg = Meteor.users.findOne({_id: this.userId}).profile.isOrg;
 	var accountEmail = Meteor.users.findOne({_id: this.userId}).emails[0].address;
+	console.log('accountEmail: ' + accountEmail);
 
 	if(isOrg != undefined){
 		if (isOrg == 'true' || isOrg == true){
 			ownerId = this.userId;
 			//just return actors for this org
+			console.log('is org, just return actors for this org');
 			return Actors.find({ownerId: ownerId});
 		}
 	} else {
 		//use accounts invitationHostID
 		if (accountEmail != ""){
+			console.log('lookup invitation');
 			if (Invitations.findOne({email: accountEmail}) != undefined){
 				ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
-				console.log("publishing actors for org and invidual: " + ownerId + ", " + this.Meteor.userId);
+				console.log("publishing actors for org and invidual: " + ownerId + ", " + this.userId);
 				return Actors.find({ownerId: { $in: [ownerId, this.userId]}});
 			} else {
 				//invite doesn't exist.  Set ownerId = userId
+				console.log('invitation not exist. set ownerId = userId: ' + this.userId);
 				ownerId = this.userId;
 				//just return actors for this user
 				return Actors.find({ownerId: ownerId});
