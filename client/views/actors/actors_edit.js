@@ -169,7 +169,6 @@ Template.actorsEdit.events({
 			}
 		});
 	},
-
 	'click .delete': function(e) {
 		e.preventDefault();
 

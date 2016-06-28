@@ -1,8 +1,9 @@
 getPicSuggestions = function(q, className){
 
-    var url = "https://www.google.com/search?q=" + q + '&espv=2&biw=1278&bih=678&tbm=isch';
+    var url = "https://dialog.filepicker.io/api/path/Imagesearch%2F"+q+"?_cachebust=1467080358&format=info&js_session=%7B%22apikey%22:%22l5uQ3k7FQ5GoYCHyTdZV%22,%22mimetypes%22:%5B%22image%2F*%22%5D,%22persist%22:false,%22version%22:%22v2%22,%22storeLocation%22:null,%22storePath%22:null,%22storeContainer%22:null,%22storeAccess%22:%22private%22,%22storeRegion%22:null%7D";
 
     var imageHTML = "looking up suggestions...";
+    var decodedImgSrc = "";
 
     Meteor.call('scrapeWebsite', url, function(error, results){
 
@@ -11,30 +12,24 @@ getPicSuggestions = function(q, className){
 
         } else if (results.statusCode == 200){
             //console.log(results.content);
+            var obj = JSON.parse(results.content);
 
-            var cleanHTML = results.content;
-            var tempHTML = "";
-
-            //set title
-            var xmlString = cleanHTML;
-            parser = new DOMParser();
-            doc = parser.parseFromString(xmlString, "text/html");
-            var images = doc.getElementsByTagName('img');
-            var imgSrc = "";
-
-            if (images.length == 0){
+            if (obj.contents.length == 0){
                 imageHTML = "no suggestions found";
             } else {
                 imageHTML = "";
             }
-            debugger;
 
-            for (i=0; i<5; i++){
+            for (i=0; i<obj.contents.length; i++){
                 //loop through and build html SafeString
 
-              imgSrc = extractImgSrc(images[i].outerHTML);
-             
-                tempHTML = '<a href="#" id="image-suggestion-'+i+'" class="image-suggestion"><img class="cover-xs" src='+imgSrc+'></a>';
+              arrImgSrc = obj.contents[i].link_path.split('/');
+              imgSrc = arrImgSrc[4];
+
+              decodedImgSrc = decodeURIComponent(imgSrc);
+              decodedImgSrc = decodeURIComponent(decodedImgSrc);
+
+                tempHTML = '<a href="#" id="image-suggestion-'+i+'" class="image-suggestion"><img height="75px" class="cover-xs" src='+decodedImgSrc+'></a>';
                 imageHTML = imageHTML + tempHTML;
             }
             if (imageHTML != undefined){

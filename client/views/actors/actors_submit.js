@@ -75,60 +75,60 @@ Template.actorsSubmit.events({
 
         var profilePic = "";
 
-        if (Session.get('filePickerBlobURL') != ""){
-            profilePic = Session.get('filePickerBlobURL');
-        } else if (Session.get("actorProfilePicUrl") != "") {
-            profilePic = Session.get('actorProfilePicUrl');
-        }
+        var imgFileName = $(e.target).find('[name=FirstName]').val() + '-' + $(e.target).find('[name=LastName]').val()
 
-        //flush the following sessions
-        Session.set('filePickerBlobURL', null);
-        Session.set('actorProfilePicUrl', null);
+        //upload selected image to filePicker
+        filepicker.setKey("Aa9kl5bRmRhu4n9uTysMsz");
+        console.log('storing image: actor-headshot-' + imgFileName);
+        filepicker.storeUrl(
+          $('#profile-picture').attr("src"),
+          {filename: 'actor-headshot-' + imgFileName},
+          function(Blob){
+            console.log(JSON.stringify(Blob));
+            //$('#profile-picture').attr("src", Blob.url);
+            //Session.set('filePickerBlobURL', Blob.url);
+            console.log('filepicker image url: '+Blob.url);
+            profilePic = Blob.url;
 
-		var actorProperties = {
-			Gender: $(e.target).find('[name=Gender]').val(),
-			Website: $(e.target).find('[name=Website]').val(),
-			FirstName: $(e.target).find('[name=FirstName]').val(),
-			LastName: $(e.target).find('[name=LastName]').val(),
-			Email: $(e.target).find('[name=Email]').val(),
-			Phone: $(e.target).find('[name=Phone]').val(),
-			Location: $(e.target).find('[name=opp-location]').val(),
-            EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
-			Notes: $(e.target).find('[name=message]').val(),
-			tags: checkedTags,
-            isSAGAFTRA: checkedSAGAFTRA,
-            isEquity: checkedEquity,
-			profileImage: profilePic,
-			ownerId: Meteor.userId()
+            //flush the following sessions
+            Session.set('filePickerBlobURL', null);
+            Session.set('actorProfilePicUrl', null);
 
-		}
+    		var actorProperties = {
+    			Gender: $(e.target).find('[name=Gender]').val(),
+    			Website: $(e.target).find('[name=Website]').val(),
+    			FirstName: $(e.target).find('[name=FirstName]').val(),
+    			LastName: $(e.target).find('[name=LastName]').val(),
+    			Email: $(e.target).find('[name=Email]').val(),
+    			Phone: $(e.target).find('[name=Phone]').val(),
+    			Location: $(e.target).find('[name=opp-location]').val(),
+                EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
+    			Notes: $(e.target).find('[name=message]').val(),
+    			tags: checkedTags,
+                isSAGAFTRA: checkedSAGAFTRA,
+                isEquity: checkedEquity,
+    			profileImage: profilePic,
+    			ownerId: Meteor.userId()
 
-		/*
-		Actors.insert({$set: actorProperties}, function(error) {
-			if (error) {
-				//display the error to the user
-				throw Error(error.reason);
-			} else {
-				Router.go('actorsPage', {_id: actorId});
-			}
-		});
-		*/
+    		}
 
-		//function call to collections/actors.js
-		Meteor.call('actors', actorProperties,
-			function(error, id) {
-				if (error) {
-					//display error to user
-					throwError(error.reason);
+    		//function call to collections/actors.js
+    		Meteor.call('actors', actorProperties,
+    			function(error, id) {
+    				if (error) {
+    					//display error to user
+    					throwError(error.reason);
 
-					if (error.error === 302)
-						Router.go('actorsPage', {_id: error.details})
-				}
-				else {
-					Session.set("actorProfilePicUrl", null);
-					Router.go('actorsPage', {_id: id});
-				}
-			});
+    					if (error.error === 302)
+    						Router.go('actorsPage', {_id: error.details})
+    				}
+    				else {
+    					Session.set("actorProfilePicUrl", null);
+    					Router.go('actorsPage', {_id: id});
+    				}
+    			});
+          }
+        );
 	},
 	'click .message': function(e) {
 		//var noteIDs = e.currentTarget.id;
@@ -163,59 +163,16 @@ Template.actorsSubmit.events({
     'change #LastName': function(e) {
 
         //get actor pic suggestions
-        var suggestionString = '%22' + $('#FirstName').val() + '+' + $('#LastName').val() + '%22+actor+headshots';
+        var suggestionString = $('#FirstName').val() + '%20' + $('#LastName').val() + '%20actor%20headshots';
         Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
 
     },
     'click .image-suggestion': function(e) {
         e.preventDefault();
-    
+
         var imgSrc = $(e.target).context.src;
         var imgId = $(e.target).context.parentNode.id;
-        filepicker.setKey("Aa9kl5bRmRhu4n9uTysMsz");
-
-        console.log('Storing...');
-        filepicker.storeUrl(
-          imgSrc,
-          {filename: 'actor-headshot-'+imgId},
-          function(Blob){
-            console.log(JSON.stringify(Blob));
-            $('#profile-picture').attr("src", Blob.url);
-            Session.set('filePickerBlobURL', Blob.url);
-          }
-        );
-        // target = 'https://www.filestackapi.com/api/file/Aa9kl5bRmRhu4n9uTysMsz';
-
-        // URL = imgSrc;
-        //
-        // var blob = { url: imgSrc,
-        //     filename:imgId,
-        //     mimetype:"image/png",
-        //     size:50880, isWriteable:true
-        // };
-        // console.log("Writing to "+blob.filename);
-        //
-        // filepicker.writeUrl(
-        //     target,
-        //     URL, [{
-        //         base64decode: true
-        //     }],
-        //     function onSuccess(Blob) {
-        //         console.log('write success');
-        //         console.log(Blob);
-        //         $('#profile-picture').attr('src', Blob.url);
-        //     },
-        //     function onError(FPError) {
-        //         console.log('write onError');
-        //         console.log(FPError);
-        //     },
-        //     function onProgress(percent) {
-        //         console.log('write onProgress');
-        //         console.log(percent);
-        //     }
-        // );
-
-        //$('#profile-picture').attr("src", Blob.url);
+        $('#profile-picture').attr("src", imgSrc);
 	},
 	'change #url': function(e) {
 		e.preventDefault();
