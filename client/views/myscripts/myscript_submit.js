@@ -35,9 +35,10 @@ Template.myScriptSubmit.events({
 					// Router.go('rolesSubmit');
 				}
 			});
-	
+
 			var id = MyScripts.findOne({title: myscript.title})._id;
-			Session.set('selScriptId', id);
+			//Session.set('selScriptId', id);
+			Session.set('selectedScriptId',id);
 			Router.go('rolesSubmit');
 			//Router.go('myScripts');
 		//post._id = Posts.insert(post);

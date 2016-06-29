@@ -125,21 +125,21 @@ Template.myscriptPage.helpers({
 									var strStatusDate = "";
 									if (obj.oppStatus == 'Watching') {
 										strDateState = 'watched '
-										strStatuDate = obj.oppDateStarted;
+										strStatusDate = obj.oppDateStarted;
 									}
 									else if (obj.oppStatus == 'Sent') {
 										strDateState = 'sent '
-										strStatuDate = obj.oppDateSent;
+										strStatusDate = obj.oppDateSent;
 									}
 									else if (obj.oppStatus == 'Accepted') {
 										strDateState = 'accepted '
-										strStatuDate = obj.oppDateAccepted;
+										strStatusDate = obj.oppDateAccepted;
 									}
 									else if (obj.oppStatus == 'Rejected') {
 										strDateState = 'rejected '
-										strStatuDate = obj.oppDateRejected;
+										strStatusDate = obj.oppDateRejected;
 									}
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small"> ' + strDateState + moment(strStatuDate).startOf('day').fromNow() +'</span>');
+									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small"> ' + strDateState + moment(strStatusDate).startOf('day').fromNow() +'</span>');
 									//return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 										//return oppTitle

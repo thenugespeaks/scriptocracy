@@ -10,10 +10,10 @@ Template.actorsEdit.helpers({
 		Session.set('actorId', this._id);
 		var colActors = Actors.find({_id: this._id});
         var pic = colActors.fetch();
-
+        
         //get actor pic suggestions
-        var suggestionString = pic[0].FirstName + '+' + pic[0].LastName + '+actor+headshots';
-        Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
+        //var suggestionString = pic[0].FirstName + '+' + pic[0].LastName + '+actor+headshots';
+        //Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
 
         if (pic) {
 
@@ -231,7 +231,6 @@ Template.actorsEdit.events({
 	},
 	'click .label-tags': function(e) {
 
-
 		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log('checked tags: ' + checkedTags);
 
@@ -241,31 +240,33 @@ Template.actorsEdit.events({
 
   		});
 	},
-	'click #upload': function () {
-    console.log('uploading image');
+	'click #upload-edit': function (e) {
+        e.preventDefault();
+        console.log('uploading image');
 
-    filepicker.pick(
-    {
-      mimetypes: ['image/gif','image/jpeg','image/png'],
-      services: ['COMPUTER','DROPBOX','FACEBOOK','IMAGE_SEARCH','URL'],
-      multiple: false
-    },
-    function(InkBlob){
-      //var image = Images.findOne({userId:Meteor.userId()});
+        filepicker.pick(
+        {
+          mimetypes: ['image/gif','image/jpeg','image/png'],
+          services: ['COMPUTER','DROPBOX','FACEBOOK','IMAGE_SEARCH','URL'],
+          multiple: false
+        },
+        function(InkBlob){
+          //var image = Images.findOne({userId:Meteor.userId()});
 
-			var actorId = Session.get('actorId')
-      Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
+    			var actorId = Session.get('actorId')
+          Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
 
-      console.log('InkBlob.url=' + InkBlob.url);
+          console.log('InkBlob.url=' + InkBlob.url);
 
-      //update profile picture
-      $('#profile-picture').attr("src", InkBlob.url);
+          //update profile picture
+          $('#profile-picture').attr("src", InkBlob.url);
 
-    },
-    function(FPError){
-      if(FPError && FPError.code !== 101)
-        alert(FPError.toString());
-      }
-    );
+        },
+        function(FPError){
+          if(FPError && FPError.code !== 101)
+            alert(FPError.toString());
+          }
+        );
   }
+
 });

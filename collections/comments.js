@@ -2,7 +2,7 @@ Comments = new Meteor.Collection('comments');
 
 Meteor.methods({
 	comment: function(commentAttributes) {
-	
+
 		var user = Meteor.user();
 		var commentType = commentAttributes.commentType;
 
@@ -85,18 +85,12 @@ Meteor.methods({
 		if (!commentAttributes.body)
 			throw new Meteor.Error(422, "Please write some content");
 
-
-
-
 		console.log("comment email sent! " + htmlBody);
-
-
 		return comment._id;
 	},
 	deleteComment: function(id){
 		Comments.remove({_id: id});
 		return true;
-
 	}
 
 });

@@ -13,11 +13,19 @@
 								-->
 
 									<img id="profile-picture" class="cover-lg" src="{{getProfilePicture}}"/>
-										<label class="control-label" for="tag-box">Special Skills/Atributes:</label>
+									<div id="image-suggestions" name="image-suggestions">
+										<h4>Similar actors:</h4>
+										{{#each getSimilarActors}}
+										<a href="#" id="{{_id}}" class="image-related">
+											<img height="75px" class="cover-xs" src='{{profile.image}}'>
+										</a>
+										{{/each}}
+									</div>
+										<!-- <h4>Special Skills/Atributes:</h4>
 										{{#if tags}}
 										<div class="tag-box">{{{makeTagLinks tags}}}</div>
 										<div><br></div>
-										{{/if}}
+										{{/if}} -->
 
 									<footer class="">
 
@@ -64,54 +72,60 @@
 						</div>
 						<div class="col-md-5 well">
 							<br>
+								<h4>Special Skills/Atributes:</h4>
+								{{#if tags}}
+								<div class="tag-box">{{{makeTagLinks tags}}}</div>
+								<div><br></div>
+								{{/if}}
 
-										<div>
-											<label class="control-label" for="tags">Gender</label>&nbsp;
-												<span>{{Gender}}</span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Location</label>&nbsp;
-												<span>{{Location}}</span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Ethnicity</label>&nbsp;
-												<span>{{EthnicRegion}}</span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Union Status</label>&nbsp;
-												<span>{{getUnionStatus}}</span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Website</label>&nbsp;
-												<span><a href="{{Website}}" target="_blank">{{Website}}</a></span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Email</label>&nbsp;
-												<span><a href="mailto:{{Email}}" target="_blank">{{Email}}</a></span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Phone</label>&nbsp;
-												<span>{{Phone}}</span>
-										</div>
-										<div>
-											<label class="control-label" for="tags">Notes</label>&nbsp;
-												<span>{{{ Notes }}}</span>
-										</div>
+								<div>
+									<label class="control-label" for="tags">Gender</label>&nbsp;
+										<span>{{Gender}}</span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Location</label>&nbsp;
+										<span>{{Location}}</span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Ethnicity</label>&nbsp;
+										<span>{{EthnicRegion}}</span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Union Status</label>&nbsp;
+										<span>{{getUnionStatus}}</span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Website</label>&nbsp;
+										<span><a href="{{Website}}" target="_blank">{{Website}}</a></span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Email</label>&nbsp;
+										<span><a href="mailto:{{Email}}" target="_blank">{{Email}}</a></span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Phone</label>&nbsp;
+										<span>{{Phone}}</span>
+								</div>
+								<div>
+									<label class="control-label" for="tags">Notes</label>&nbsp;
+										<span>{{{ Notes }}}</span>
+								</div>
 
-										<br>
-										<div class="col-md-12">
-												 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
+								<br>
+								<div class="col-md-12">
+										 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
 
-												{{#each comments}}
-													{{> comment this}}
-													<hr style="margin-top: 1px; margin-bottom: 1px; border: 1; border-top: 1px solid #BEC3CA">
-												{{/each}}
-										</div>
-										{{#if currentUser}}
-											{{> commentSubmit commentType="actors" id=_id}}
-										{{else}}
-											<p>Please log in to leave a comment.</p>
-										{{/if}}
+										{{#each comments}}
+											{{> comment this}}
+											<hr style="margin-top: 1px; margin-bottom: 1px; border: 1; border-top: 1px solid #BEC3CA">
+										{{/each}}
+								</div>
+
+								{{#if currentUser}}
+									{{> commentSubmit commentType="actors" id=_id}}
+								{{else}}
+									<p>Please log in to leave a comment.</p>
+								{{/if}}
 
 						</div>
 

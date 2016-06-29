@@ -18,7 +18,7 @@ Template.rolesSubmit.helpers({
 	},
 	preselectScript: function () {
 		Meteor.defer(function() {
-			$("#script-project").val(Session.get("selScriptId"));
+			$("#script-project").val(Session.get("selectedScriptId"));
 
 			});
 	}

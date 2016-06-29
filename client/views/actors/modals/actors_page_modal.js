@@ -8,6 +8,19 @@ Template.actorsPageModal.helpers({
 		$('.modal-footer').css({'border-top':'0px'});
 
 	},
+	getSimilarActors: function(){
+
+		var colActors = Actors.find({
+			Gender: this.Gender,
+			EthnicRegion: this.EthnicRegion,
+			_id: {$ne: this._id}
+		},
+		{
+			limit: 5
+		});
+
+		return colActors;
+	},
 	ownActor: function() {
 		return this.userId == Meteor.userId();
 	},
@@ -262,7 +275,6 @@ Template.actorsPageModal.events = {
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
-
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);
@@ -272,11 +284,16 @@ Template.actorsPageModal.events = {
 		e.preventDefault();
 
 		var searchText = $(e.target).text();
-
 		console.log("search-tags click!" + searchText);
-
 		//Router.go('searchBarOpportunities', {_id: "Tags: " + searchText});
 		Router.current().searchTags(searchText);
+	},
+	'click .image-related': function(e) {
+		e.preventDefault();
+		var actorId = $(e.target).context.parentNode.id;
+		Session.set('actorDetailId', actorId);
+
+
 	}
 
 
