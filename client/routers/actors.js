@@ -27,9 +27,10 @@ Router.route('actorsPage', {
   path: '/actors/actors_page/:_id?',
   waitOn: function() {
     return [
-    Meteor.subscribe('actors'),
+    Meteor.subscribe('singleActor', this.params._id),
     //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
-    Meteor.subscribe('comments', this.params._id),
+    //Meteor.subscribe('comments', this.params._id),
+    Meteor.subscribe('comments'),
     Meteor.subscribe('myscripts'),
     Meteor.subscribe('scriptRoles'),
     Meteor.subscribe('users'),

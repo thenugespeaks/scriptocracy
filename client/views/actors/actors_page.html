@@ -48,7 +48,7 @@
 			{{#if currentUser}}
 				{{> commentSubmit commentType="actors" id=_id}}
 			{{else}}
-				<p>Please log in to leave a comment.</p>
+				<p><h3>Please <a href="{{pathFor 'usersLogin'}}">log in</a> to leave a comment.</h3></p>
 			{{/if}}
 		</div>
 

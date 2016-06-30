@@ -60,6 +60,13 @@ isLoggedIn = function(){
         else return true;
 }
 
+isLoggedInServerSide = function(){
+    if (!(Meteor.loggingIn() || Meteor.user())) {
+          Route.go('usersLogin');
+        }
+        else return true;
+}
+
  eliminateDupeScriptIds = function(arr) {
   var i,
       len=arr.length,

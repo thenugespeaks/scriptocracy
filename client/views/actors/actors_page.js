@@ -1,7 +1,7 @@
 Template.actorsPage.helpers({
 
 	comments: function() {
-		return Comments.find({postId: this._id});
+		return Comments.find({id: this._id});
 	},
 	getOppDescription: function() {
 

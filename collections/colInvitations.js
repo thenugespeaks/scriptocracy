@@ -42,8 +42,7 @@ Meteor.methods({
 	        var txtInvitationHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>Invitation to join</h4>"
 
 	         var txtEmailFooter = "<br><div style='padding:0px 15px 15px 15px;font-family:Helvetica Neue,Arial,sans-serif;text-align:left;color:#999999;font-size:12px;line-height:16px;text-decoration:none;border-bottom:1px #e0e7f0 solid;'>" +
-	            "You are receiving this e-mail because you are using or someone you know is using the Scriptocracy service.  If you would like to stop receiving these e-mails or change the frequency of e-mails, please visit: " +
-	            "<a href='"+ hostName + "usersettings/emailsubscription/" + "' target='_blank'>Update your email subscription</a></div>";
+	            "You are receiving this e-mail because you are using or someone you know is using the Scriptocracy service.</div>";
 
 			var invitationBody = "<div>" + userName + " has invited you to join its organization page on Scriptocracy. Please click on the following link to accept:<br>" +
 	         "<a href='"+ hostName + "usersettings/acceptInvitation/"+invitationId + "' target='_blank'>Accept invitation</a></div>";

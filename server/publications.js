@@ -84,41 +84,49 @@ Meteor.publish('acceptiInvitations', function(id) {
 	return id && Invitations.find(id);
 });
 
-Meteor.publish('actors', function() {
+Meteor.publish('actors', function(err) {
 	var ownerId = "";
 
-	//is this account an org or a individual?
-	var isOrg = Meteor.users.findOne({_id: this.userId}).profile.isOrg;
-	var accountEmail = Meteor.users.findOne({_id: this.userId}).emails[0].address;
-	console.log('accountEmail: ' + accountEmail);
+	//make sure user is logged in.  Could be coming from external link of email
+	if (this.userId != null){
+		//is this account an org or a individual?
+		var isOrg = Meteor.users.findOne({_id: this.userId}).profile.isOrg;
+		var accountEmail = Meteor.users.findOne({_id: this.userId}).emails[0].address;
+		console.log('accountEmail: ' + accountEmail);
 
-	if(isOrg != undefined){
-		if (isOrg == 'true' || isOrg == true){
-			ownerId = this.userId;
-			//just return actors for this org
-			console.log('is org, just return actors for this org');
-			return Actors.find({ownerId: ownerId});
-		}
-	} else {
-		//use accounts invitationHostID
-		if (accountEmail != ""){
-			console.log('lookup invitation');
-			if (Invitations.findOne({email: accountEmail}) != undefined){
-				ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
-				console.log("publishing actors for org and invidual: " + ownerId + ", " + this.userId);
-				return Actors.find({ownerId: { $in: [ownerId, this.userId]}});
-			} else {
-				//invite doesn't exist.  Set ownerId = userId
-				console.log('invitation not exist. set ownerId = userId: ' + this.userId);
+		if(isOrg != undefined){
+			if (isOrg == 'true' || isOrg == true){
 				ownerId = this.userId;
-				//just return actors for this user
+				//just return actors for this org
+				console.log('is org, just return actors for this org');
 				return Actors.find({ownerId: ownerId});
 			}
-
-
+		} else {
+			//use accounts invitationHostID
+			if (accountEmail != ""){
+				console.log('lookup invitation');
+				if (Invitations.findOne({email: accountEmail}) != undefined){
+					ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+					console.log("publishing actors for org and invidual: " + ownerId + ", " + this.userId);
+					return Actors.find({ownerId: { $in: [ownerId, this.userId]}});
+				} else {
+					//invite doesn't exist.  Set ownerId = userId
+					console.log('invitation not exist. set ownerId = userId: ' + this.userId);
+					ownerId = this.userId;
+					//just return actors for this user
+					return Actors.find({ownerId: ownerId});
+				}
+			}
 		}
-
+	} else {
+		//MeteorisFlash.set('danger', 'User must login');
+		 //Router.render('usersLogin');
+		//throw new Meteor.Error(err);
 	}
+	if (err) {
+		return false;
+	};
+
 
 });
 Meteor.publish('actortags', function() {

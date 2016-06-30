@@ -11,10 +11,12 @@
 					<span class="comment-date">{{timeAgo submittedText}}</span>
 				</td>
 				<td>
+					{{#if isLoggedIn}}
 					<button class="close-comment" id="{{_id}}">
 						<span class="glyphicon glyphicon-remove"></span>
 					</button>
-					</td>
+					{{/if}}
+				</td>
 
 			</tr>
 		</table>
