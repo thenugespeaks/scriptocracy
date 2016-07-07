@@ -252,6 +252,12 @@ Template.actorItem.events({
 		Session.set('actorDetailId', this._id);
 		return true;
 
+	},
+	'click .actor-edit-link-index-pg': function(e) {
+		e.preventDefault();
+		Session.set('actorDetailId', this._id);
+		return true;
+
 	}
 
 

@@ -8,7 +8,8 @@
 					{{FirstName}} {{LastName}}
 				</a>
 				{{#if ownActor}}
-					<a href="{{pathFor 'actorsEdit'}}"> <span class="glyphicon glyphicon-edit" style="float: right;"> </span></a>
+					<!--<a href="{{pathFor 'actorsEdit'}}"> <span class="glyphicon glyphicon-edit" style="float: right;"> </span></a>-->
+					<a data-toggle="modal" href="#modal-actor-edit" class="actor-edit-link-index-pg"> <span class="glyphicon glyphicon-edit" style="float: right;"> </span></a>
 				{{/if}}
 				</h4>
 				<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link-index-pg" style="line-height: 10px;">
@@ -45,11 +46,11 @@
 
 
 
-						<a href="{{pathFor 'opportunityPage'}}" class="watch">
+
 							<span class="badge badge-warning" style="margin-left: 5px; vertical-align: bottom;"> {{commentsCount}}
 								<span class="glyphicon glyphicon-comment">  </span>
 								</span>
-							</a>
+
 
 							{{#if alreadyWatching}}
 								{{#if hasScripts}}
