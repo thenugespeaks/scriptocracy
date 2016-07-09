@@ -95,34 +95,52 @@
 		<div class="col-md-4">
 			<br><br><br>
 			<div class="control-group">
-				<label class="control-label" for="Gender">Gender</label>
-					<div class="controls">
-						<select name="Gender" id="Gender" class="label label-primary">
-							<option value="M">Male </option>
-							<option value="F">Female</option>
-							<option value="T">Transgender</option>
-						</select>
-
-					</div>
+				<label class="control-label" for="Location">Location(s)</label><br>
+					<span>
+					 {{makeLocationMultiSelect}}
+					 <script>
+		                 $(document).ready(function() {
+		                     $('#location-multiselect-submit').multiselect({
+		     					nonSelectedText: 'Location',
+		                        buttonWidth: '130px'
+		     				});
+		                 });
+						 </script>
+				   </span>
 			</div>
 			<br>
 
+			<div class="control-group">
+				<label class="control-label" for="Gender">Gender(s)</label><br>
+					<span>
+					 {{makeGenderMultiSelect}}
+					 <script>
+		                 $(document).ready(function() {
+		                     $('#gender-multiselect-submit').multiselect({
+		     					nonSelectedText: 'Gender',
+		                        buttonWidth: '130px'
+		     				});
+		                 });
+						 </script>
+				   </span>
+			</div>
+			<br>
 
 			<div class="control-group">
-					<label class="control-label" for="Location">Location</label>
-						<div class="controls">
-							{{>locationDropdown}}
-
-						</div>
-				</div>
+				<label class="control-label" for="Ethnicity">Ethnicities</label><br>
+					<span>
+					 {{makeEthnicityMultiSelect}}
+					 <script>
+		                 $(document).ready(function() {
+		                     $('#ethnicity-multiselect-submit').multiselect({
+		     					nonSelectedText: 'Ethnicity',
+		                        buttonWidth: '130px'
+		     				});
+		                 });
+						 </script>
+				   </span>
+			</div>
 				<br>
-				<div class="control-group">
-					<label class="control-label" for="Location">Ethnicity</label>
-						<div class="controls">
-							{{>ethnicityDropdown}}
-						</div>
-				</div>
-					<br>
 
 				<div class="control-group">
 					<label class="control-label" for="Location">Union Status</label>

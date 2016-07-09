@@ -11,6 +11,17 @@
           </div>
             <div class="col-md-9">
                 {{>actorsFilterBar}}
+                <br>
+                <button class="search-bar-stats btn btn-sm" type="button">
+                    <span>Total Actors </span>
+                    <span class="badge badge-warning">{{getActorCount}}</span>
+                </button>
+                <button class="search-bar-stats btn btn-sm" type="button">
+                    <a href="#" class="show-new-actors">
+                        <span>New this week </span>
+                        <span class="badge badge-warning">{{getActorsThisWeek}}</span>
+                    </a>
+                </button>
             </div>
         </div>
     </div>
@@ -161,7 +172,7 @@
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal">×</button>
+          <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
           <h4 class="modal-title" id="myModalLabel">{{getActorNameHeader}}
 						</h4>
         </div>
@@ -181,7 +192,7 @@
   <div class="modal-dialog modal-lg full-screen">
     <div class="modal-content">
       <div class="modal-header">
-        <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal">×</button>
+        <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
         <h4 class="modal-title" id="myModalLabel">{{getActorNameHeader}}
                       </h4>
       </div>
@@ -189,7 +200,8 @@
         {{>actorsEditModal}}
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary btn-lg closeActorModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeActorModalbttn2" data-dismiss="modal">Close</button>
+          <br><br>
+        <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeActorModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeActorModalbttn2" data-dismiss="modal">Close</button>
       </div>
 
 </div>

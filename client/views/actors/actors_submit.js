@@ -34,6 +34,24 @@ Template.actorsSubmit.helpers({
       return pic[0].profile.image;
     } else return '/images/noimage.png';
   },*/
+  makeEthnicityMultiSelect: function(){
+       var strEthnicityMS = '<select id="ethnicity-multiselect-submit" class="ethnicity-multiselect-submit" multiple="multiple" placeholder="Search Ethnicity">';
+            //call util function to get option items
+          strEthnicityMS = strEthnicityMS + ethnicityDDItems + '</select>';
+          return new Handlebars.SafeString(strEthnicityMS);
+  },
+  makeGenderMultiSelect: function(){
+       var strGenderMS = '<select id="gender-multiselect-submit" class="gender-multiselect-submit" multiple="multiple" placeholder="Search Gender">';
+            //call util function to get option items
+          strGenderMS = strGenderMS + genderDDItems + '</select>';
+          return new Handlebars.SafeString(strGenderMS);
+  },
+  makeLocationMultiSelect: function(){
+       var strLocationMS = '<select id="location-multiselect-submit" class="locaation-multiselect-submit" multiple="multiple" placeholder="Search Location">';
+            //call util function to get option items
+          strLocationMS = strLocationMS + locationDDItems + '</select>';
+          return new Handlebars.SafeString(strLocationMS);
+  },
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
@@ -95,14 +113,14 @@ Template.actorsSubmit.events({
             Session.set('actorProfilePicUrl', null);
 
     		var actorProperties = {
-    			Gender: $(e.target).find('[name=Gender]').val(),
+    			Gender: $('#gender-multiselect-submit').val(),
     			Website: $(e.target).find('[name=Website]').val(),
     			FirstName: $(e.target).find('[name=FirstName]').val(),
     			LastName: $(e.target).find('[name=LastName]').val(),
     			Email: $(e.target).find('[name=Email]').val(),
     			Phone: $(e.target).find('[name=Phone]').val(),
-    			Location: $(e.target).find('[name=opp-location]').val(),
-                EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
+    			Location: $('#location-multiselect-submit').val(),
+                EthnicRegion: $('#ethnicity-multiselect-submit').val(),
     			Notes: $(e.target).find('[name=message]').val(),
     			tags: checkedTags,
                 isSAGAFTRA: checkedSAGAFTRA,

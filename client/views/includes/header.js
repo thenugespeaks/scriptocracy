@@ -70,6 +70,22 @@ Template.header.events({
 		Meteor.logout();
 		Router.go('usersLogin');
 
+	},
+	'click .search-menu-actors': function(e) {
+		e.preventDefault();
+
+      Session.set('searchCategoryParms', '');
+      Session.set('searchTagParms', '');
+      Session.set('searchActorTextParms', '');
+      Session.set('searchLocationMSParms', '');
+      Session.set('searchEthnicityParms', '');
+      Session.set('searchUnionParms', '');
+      Session.set('searchEquityParms', '');
+      Session.set('searchGenderParms', '');
+      Session.set('searchTagsParms', '');
+
+	  Router.go('actorsIndex');
+
 	}
 
 

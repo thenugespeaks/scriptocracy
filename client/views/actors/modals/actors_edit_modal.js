@@ -39,19 +39,37 @@ Template.actorsEditModal.helpers({
           return pic[0].profile.image;
         } else return '/images/noimage.png';
   },
+  makeEthnicityMultiSelect: function(){
+       var strEthnicityMS = '<select id="ethnicity-multiselect-edit" class="ethnicity-multiselect-edit" multiple="multiple" placeholder="Search Ethnicity">';
+            //call util function to get option items
+          strEthnicityMS = strEthnicityMS + ethnicityDDItems + '</select>';
+          return new Handlebars.SafeString(strEthnicityMS);
+  },
+  makeGenderMultiSelect: function(){
+       var strGenderMS = '<select id="gender-multiselect-edit" class="gender-multiselect-edit" multiple="multiple" placeholder="Search Gender">';
+            //call util function to get option items
+          strGenderMS = strGenderMS + genderDDItems + '</select>';
+          return new Handlebars.SafeString(strGenderMS);
+  },
+  makeLocationMultiSelect: function(){
+       var strLocationMS = '<select id="location-multiselect-edit" class="locaation-multiselect-edit" multiple="multiple" placeholder="Search Location">';
+            //call util function to get option items
+          strLocationMS = strLocationMS + locationDDItems + '</select>';
+          return new Handlebars.SafeString(strLocationMS);
+  },
 	preselectGender: function(Gender){
 		//preselect dropdowns
 		Meteor.defer(function() {
-			$("#Gender").val(Gender);
-			console.log("preselectGender: " + $("#Gender option").length);
+            $('#gender-multiselect-edit').multiselect('select', Gender);
 		});
 
 	},
     preselectEthnicity: function(EthnicRegion){
         //preselect dropdowns
 		Meteor.defer(function() {
-			$("#ethnicityDropdown").val(EthnicRegion);
+            $('#ethnicity-multiselect-edit').multiselect('select', EthnicRegion);
 		});
+
     },
     preselectSAGAFTRA: function(SAGAFTRA){
 		Meteor.defer(function() {
@@ -68,14 +86,11 @@ Template.actorsEditModal.helpers({
             }
 		});
     },
-	preselectOppLocation: function(Location){
+	preselectLocation: function(Location){
 
 	 	//preselect dropdowns
 		Meteor.defer(function() {
-
-			$("#opp-location").val(Location);
-			console.log("preselectOppLocation: " + $("#opp-location option").length);
-
+            $('#location-multiselect-edit').multiselect('select', Location);
 			});
 	},
 	preCheckTags: function(tags){
@@ -149,14 +164,14 @@ Template.actorsEditModal.events({
         }
 
 		var actorProperties = {
-			Gender: $(e.target).find('[name=Gender]').val(),
+			Gender: $('#gender-multiselect-edit').val(),
 			Website: $(e.target).find('[name=Website]').val(),
 			FirstName: $(e.target).find('[name=FirstName]').val(),
 			LastName: $(e.target).find('[name=LastName]').val(),
 			Email: $(e.target).find('[name=Email]').val(),
 			Phone: $(e.target).find('[name=Phone]').val(),
-			Location: $(e.target).find('[name=opp-location]').val(),
-            EthnicRegion: $(e.target).find('[name=ethnicityDropdown]').val(),
+			Location: $('#location-multiselect-edit').val(),
+            EthnicRegion: $('#ethnicity-multiselect-edit').val(),
             isSAGAFTRA: checkedSAGAFTRA,
             isEquity: checkedEquity,
             Notes: $(e.target).find('[name=message]').val(),
@@ -175,6 +190,11 @@ Template.actorsEditModal.events({
                 $('#modal-actor-edit').modal("hide");
 			}
 		});
+	},
+    'change #ethnicity-multiselect-edit': function (e) {
+		var selEthnicity = $('#ethnicity-multiselect-edit').val();
+		Session.set('actor-edit-ethnicities', selEthnicity);
+		//Router.current().searchMega(selEthnicity);
 	},
 	'click .delete': function(e) {
 		e.preventDefault();

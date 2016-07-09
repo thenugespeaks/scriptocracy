@@ -35,6 +35,27 @@ Template.actorsIndex.helpers({
 		 */
       return strActor;
   },
+  getActorCount: function(){
+      var actorCount = Session.get('actorCount');
+      if (actorCount != null){
+          return actorCount;
+      } else {
+          actorCount = Actors.find().count();
+          Session.set('actorCount', actorCount);
+          return actorCount;
+      }
+
+  },
+  getActorsThisWeek: function(){
+      //7 days ago
+      var d = new Date();
+      d.setDate(d.getDate()-7);
+      //today
+      var d2 = new Date();
+      d2.setDate(d2.getDate());
+
+      return Actors.find({dateCreated: {$gte: d}, dateCreated: {$lte: d2}}).count();
+  },
   hasMoreOportunities: function() {
     this.opportunities.rewind();
     return Router.current().limit() == this.opportunities.fetch().length;
@@ -152,6 +173,11 @@ Template.actorsIndex.events = {
   		$('#modal-actor-detail').modal("hide");
   		$('.modal-backdrop').remove();
   		Router.go('actorsEdit', {_id: Session.get('actorDetailId')});
+  	},
+    'click .show-new-actors': function(e) {
+  		e.preventDefault();
+        Session.set('searchNewActors', true);
+		Router.current().searchNewActors();
   	},
     opportunitiesWithRank: function(category){
       this.opportunities.rewind();

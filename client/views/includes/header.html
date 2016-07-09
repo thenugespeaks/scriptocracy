@@ -4,7 +4,7 @@
 	<header class="navbar" style="margin-bottom: 10px;">
 
 
-		<nav class="navbar navbar-default">
+		<nav class="navbar navbar-default" style="margin-bottom: 1px !important;">
 			<div class="container-fluid">
 				<!-- Brand and toggle get grouped for better mobile display -->
 				<div class="navbar-header">
@@ -57,7 +57,7 @@
 							<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Actors <span class="caret"></span></a>
 							<ul class="dropdown-menu" role="menu">
 								<li class="{{activeRouteClass 'actors' 'newActors'}}">
-									<a href="{{pathFor 'actorsIndex'}}">Search</a>
+									<a href="#" class="search-menu-actors">Search</a>
 								</li>
 								{{#if isLoggedIn}}
 								<li class="{{activeRouteClass 'actorsSubmit'}}">

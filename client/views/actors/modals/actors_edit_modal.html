@@ -94,35 +94,55 @@
 
 		<div class="col-md-4">
 			<br><br><br>
+			
 			<div class="control-group">
-				<label class="control-label" for="Gender">Gender</label>
-					<div class="controls">
-						<select name="Gender" id="Gender" class="label label-primary">
-							<option value="M">Male </option>
-							<option value="F">Female</option>
-							<option value="T">Transgender</option>
-						</select>
-						{{preselectGender Gender}}
-					</div>
-			</div>
-			<br>
-
-
-			<div class="control-group">
-				<label class="control-label" for="Location">Location</label>
-					<div class="controls">
-						{{>locationDropdown}}
-						{{preselectOppLocation Location}}
-					</div>
+				<label class="control-label" for="Location">Location(s)</label><br>
+					<span>
+					 {{makeLocationMultiSelect}}
+					 <script>
+		                 $(document).ready(function() {
+		                     $('#gender-multiselect-edit').multiselect({
+		     					nonSelectedText: 'Location',
+		                        buttonWidth: '130px'
+		     				});
+		                 });
+						 </script>
+					 {{preselectLocation Location}}
+				   </span>
 			</div>
 			<br>
 
 			<div class="control-group">
-				<label class="control-label" for="Location">Ethnicity</label>
-					<div class="controls">
-						{{>ethnicityDropdown}}
-						{{preselectEthnicity EthnicRegion}}
-					</div>
+				<label class="control-label" for="Gender">Gender(s)</label><br>
+					<span>
+					 {{makeGenderMultiSelect}}
+					 <script>
+		                 $(document).ready(function() {
+		                     $('#gender-multiselect-edit').multiselect({
+		     					nonSelectedText: 'Gender',
+		                        buttonWidth: '130px'
+		     				});
+		                 });
+						 </script>
+					 {{preselectGender Gender}}
+				   </span>
+			</div>
+			<br>
+
+			<div class="control-group">
+				<label class="control-label" for="Ethnicity">Ethnicities</label><br>
+					<span>
+					 {{makeEthnicityMultiSelect}}
+					 <script>
+		                 $(document).ready(function() {
+		                     $('#ethnicity-multiselect-edit').multiselect({
+		     					nonSelectedText: 'Ethnicity',
+		                        buttonWidth: '130px'
+		     				});
+		                 });
+						 </script>
+					 {{preselectEthnicity EthnicRegion}}
+				   </span>
 			</div>
 				<br>
 
