@@ -122,12 +122,18 @@ Template.actorsEditModal.helpers({
 	},
 	loadTinyMCE: function(actorNote){
         if (Session.get('uploadProfilePicInitiated') != true){
-            $.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
+            $.getScript( "//cdn.tinymce.com/4/tinymce.min.js" )
     		  .done(function( script, textStatus ) {
     		  	tinymce.init({
     				    selector: "textarea",
-    						plugins: "link",
-                            statusbar: false
+    					plugins: "link",
+                        statusbar: false,
+                        height: 300,
+                        content_css: [
+                            '//fonts.googleapis.com/css?family=Lato:300,300i,400,400i',
+                            '//cdnjs.cloudflare.com/ajax/libs/prism/0.0.1/prism.css',
+                            '//www.tinymce.com/css/codepen.min.css'
+                          ]
     				 });
 
                 tinymce.activeEditor.setContent(actorNote);

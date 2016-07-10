@@ -12,16 +12,31 @@
             <div class="col-md-9">
                 {{>actorsFilterBar}}
                 <br>
-                <button class="search-bar-stats btn btn-sm" type="button">
-                    <span>Total Actors </span>
-                    <span class="badge badge-warning">{{getActorCount}}</span>
-                </button>
-                <button class="search-bar-stats btn btn-sm" type="button">
-                    <a href="#" class="show-new-actors">
-                        <span>New this week </span>
-                        <span class="badge badge-warning">{{getActorsThisWeek}}</span>
-                    </a>
-                </button>
+
+                <div class="col-md-5" style="margin-top: 10px;">
+					<div id="connectSearch" class="noUi-target noUi-ltr noUi-horizontal noUi-background"></div>
+					{{makeSearchRangeSlider}}
+                    <span class="col-md-12" style="font-size: x-small; text-align: center;">
+                        <label class="control-label" for="Age Range">Age Range: </label>
+                        <label id="search-min" class="control-label">0</label>
+                        <span> to </span>
+                        <label class="control-label" id="search-max">100</label>
+                    </span>
+				</div>
+
+                <div class="col-md-6">
+                    <button class="search-bar-stats btn btn-sm" type="button">
+                        <span>Total Actors </span>
+                        <span class="badge badge-warning">{{getActorCount}}</span>
+                    </button>
+                    <button class="search-bar-stats btn btn-sm" type="button">
+                        <a href="#" class="show-new-actors">
+                            <span>New this week </span>
+                            <span class="badge badge-warning">{{getActorsThisWeek}}</span>
+                        </a>
+                    </button>
+                </div>
+
             </div>
         </div>
     </div>

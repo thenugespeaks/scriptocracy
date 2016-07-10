@@ -121,6 +121,8 @@ Template.actorsFilterBar.events({
 		Session.set('searchEquityParms', '');
 		Session.set('searchGenderParms', '');
 		Session.set('searchTagsParms', '');
+		Session.set('searchAgeMin', '');
+		Session.set('searchAgeMax', '');
 
 		$('#search').val('');
 

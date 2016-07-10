@@ -85,6 +85,81 @@ Template.actorsIndex.helpers({
 		Session.set('selectedScriptId','-1');
 		return false;
 	  }
+  },
+  makeSearchRangeSlider: function(){
+
+      Meteor.defer(function() {
+          var connectSlider = document.getElementById('connectSearch');
+
+          var ageMin = Session.get('searchAgeMin');
+          var ageMax = Session.get('searchAgeMax');
+
+          if (ageMin == null || ageMin == '') {
+              ageMin = 5;
+          }
+          if (ageMax == null || ageMax == ''){
+              ageMax = 95;
+          }
+
+          noUiSlider.create(connectSlider, {
+              start: [ageMin, ageMax],
+              connect: true,
+              step: 5,
+              format: wNumb({
+                  decimals: 0
+              }),
+              range: {
+                  'min': 0,
+                  'max': 100
+              }
+          });
+
+          var connectBar = document.createElement('div'),
+              connectBase = connectSlider.querySelector('.noUi-base');
+
+          // Give the bar a class for styling and add it to the slider.
+          connectBar.className += 'connectSearch';
+          connectBase.appendChild(connectBar);
+
+          connectSlider.noUiSlider.on('update', function( values, handle, a, b, handlePositions ) {
+
+              var offset = handlePositions[handle];
+
+              // Right offset is 100% - left offset
+              if ( handle === 1 ) {
+                  offset = 100 - offset;
+              }
+
+              // Pick left for the first handle, right for the second.
+              connectBar.style[handle ? 'right' : 'left'] = offset + '%';
+          });
+
+          var valueMin = document.getElementById('search-min');
+          var valueMax = document.getElementById('search-max');
+
+          // When the slider value changes, update the input and span
+          connectSlider.noUiSlider.on('update', function( values, handle ) {
+              if ( handle ) {
+                  valueMax.innerHTML = values[handle];
+              } else {
+                  valueMin.innerHTML = values[handle];
+              }
+          });
+
+          connectSlider.noUiSlider.on('set', function(){
+        	Session.set('searchAgeMin', document.getElementById('search-min').innerHTML);
+            Session.set('searchAgeMax', document.getElementById('search-max').innerHTML);
+            Router.current().searchMega();
+        });
+
+        var setButton = document.getElementById('chkClear');
+
+        setButton.addEventListener('click', function(){
+        	connectSlider.noUiSlider.set([5,95]);
+        });
+
+      });
+
   }
 
 
