@@ -52,16 +52,27 @@ genderDDItems = function(){
 }
 
 ethnicityDDItems = function(){
-    var strEthnicityMS = '<option value="Caucasian">Caucasian</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="African American">African American</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Hispanic">Hispanic</option>';
+    var strEthnicityMS = '<optgroup label="Asian" class="group-1">';
         strEthnicityMS = strEthnicityMS + '<option value="East Asian">East Asian</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Filipino">Filipino</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Chinese">--> Chinese</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Korean">--> Korean</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Japanese">--> Japanese</option>';
         strEthnicityMS = strEthnicityMS + '<option value="South Asian">South Asian</option>';
         strEthnicityMS = strEthnicityMS + '<option value="SouthEast Asian / Pacific Islander">SouthEast Asian / Pacific Islander</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Filipino">--> Filipino</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Hapa">--> Hapa</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Hawaiian">--> Hawaiian</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Vietnamese">--> Vietnamese</option>';
+        strEthnicityMS = strEthnicityMS + '</optgroup>';
+
+        strEthnicityMS = strEthnicityMS + '<optgroup label="Other Ethnicities" class="group-2"></optgroup>';
+        strEthnicityMS = strEthnicityMS + '<option value="African American">African American</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="African Descent">African Descent</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Caucasian">Caucasian</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Hispanic">Hispanic</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Native American">Native American</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Middle Eastern">Middle Eastern</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="African Descent">African Descent</option>';
+        strEthnicityMS = strEthnicityMS + '<option value=">Ethnically Ambiguous / Mixed Race">Ethnically Ambiguous / Mixed Race</option>';
         return strEthnicityMS;
 
 }

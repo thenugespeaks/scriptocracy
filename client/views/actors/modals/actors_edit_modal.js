@@ -140,7 +140,72 @@ Template.actorsEditModal.helpers({
         }
 
 
-	}
+	},
+    makeRangeSlider: function(ageMin, ageMax){
+
+        Meteor.defer(function() {
+            var connectSlider = document.getElementById('connect');
+
+            if (ageMin == null) {
+                ageMin = 20;
+            }
+            if (ageMax == null){
+                ageMax = 80;
+            }
+
+            noUiSlider.create(connectSlider, {
+                start: [ageMin, ageMax],
+                connect: true,
+                step: 5,
+                format: wNumb({
+                    decimals: 0
+                }),
+                range: {
+                    'min': 0,
+                    'max': 100
+                },
+                pips: { // Show a scale with the slider
+                    mode: 'values',
+                    values: [0,10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+                    density: 5
+                }
+            });
+
+            var connectBar = document.createElement('div'),
+                connectBase = connectSlider.querySelector('.noUi-base');
+
+            // Give the bar a class for styling and add it to the slider.
+            connectBar.className += 'connect';
+            connectBase.appendChild(connectBar);
+
+            connectSlider.noUiSlider.on('update', function( values, handle, a, b, handlePositions ) {
+
+                var offset = handlePositions[handle];
+
+                // Right offset is 100% - left offset
+                if ( handle === 1 ) {
+                    offset = 100 - offset;
+                }
+
+                // Pick left for the first handle, right for the second.
+                connectBar.style[handle ? 'right' : 'left'] = offset + '%';
+            });
+
+            var valueMin = document.getElementById('value-min');
+            var valueMax = document.getElementById('value-max');
+
+            // When the slider value changes, update the input and span
+            connectSlider.noUiSlider.on('update', function( values, handle ) {
+                if ( handle ) {
+                    valueMax.innerHTML = values[handle];
+                } else {
+                    valueMin.innerHTML = values[handle];
+                }
+            });
+
+        });
+
+    }
 
 });
 
@@ -153,6 +218,8 @@ Template.actorsEditModal.events({
 		var actorId = Session.get('actorDetailId');
         var checkedSAGAFTRA = "";
         var checkedEquity = "";
+        var ageMin =  $('#value-min').text();
+        var ageMax =  $('#value-max').text();
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 
@@ -174,6 +241,8 @@ Template.actorsEditModal.events({
             EthnicRegion: $('#ethnicity-multiselect-edit').val(),
             isSAGAFTRA: checkedSAGAFTRA,
             isEquity: checkedEquity,
+            AgeRangeMin: ageMin,
+            AgeRangeMax: ageMax,
             Notes: $(e.target).find('[name=message]').val(),
             dateUpdated: new Date(),
 			tags: checkedTags

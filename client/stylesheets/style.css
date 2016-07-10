@@ -1212,3 +1212,27 @@ vertical-align: middle;
     border: 1px solid transparent;
     border-radius: 4px;
 }
+
+/* ------ slider css ------- */
+/* For this slider, disable the 'origin' size. */
+#connect .noUi-origin {
+	right: auto;
+	width: 0;
+}
+
+/* Position the bar and color it. */
+#connect .connect {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	background: #1481CA;
+	box-shadow: inset 0 0 3px rgba(51,51,51,0.45);
+}
+
+/* When the slider is moved by tap,
+   transition the connect bar like the handle. */
+#connect.noUi-state-tap .connect {
+-webkit-transition: left 300ms, right 300ms;
+	transition: left 300ms, right 300ms;
+}
+/*! nouislider - 8.5.1 - 2016-04-24 16:00:30 */
