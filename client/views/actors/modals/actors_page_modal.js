@@ -10,9 +10,27 @@ Template.actorsPageModal.helpers({
 	},
 	getSimilarActors: function(){
 
+		var ageMin = this.AgeRangeMin.toString();
+		var ageMax = this.AgeRangeMax.toString();
+
+		// var colActors = Actors.find({
+		// 	Gender: this.Gender,
+		// 	EthnicRegion: {$in: this.EthnicRegion},
+		// 	_id: {$ne: this._id}
+		// },
+		// {$and: [
+		// 	{AgeRangeMin: {$gte: ageMin}},
+		// 	{AgeRangeMax: {$lte: ageMax}}
+        //                 ]},
+		// {
+		// 	limit: 5
+		// });
+
 		var colActors = Actors.find({
-			Gender: this.Gender,
-			EthnicRegion: this.EthnicRegion,
+			Gender: {$in: this.Gender},
+			EthnicRegion: {$in: this.EthnicRegion},
+			AgeRangeMin: {$gte: this.AgeRangeMin},
+			AgeRangeMax: {$lte: this.AgeRangeMax},
 			_id: {$ne: this._id}
 		},
 		{

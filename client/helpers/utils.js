@@ -72,7 +72,7 @@ ethnicityDDItems = function(){
         strEthnicityMS = strEthnicityMS + '<option value="Hispanic">Hispanic</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Native American">Native American</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Middle Eastern">Middle Eastern</option>';
-        strEthnicityMS = strEthnicityMS + '<option value=">Ethnically Ambiguous / Mixed Race">Ethnically Ambiguous / Mixed Race</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Ethnically Ambiguous / Mixed Race">Ethnically Ambiguous / Mixed Race</option>';
         return strEthnicityMS;
 
 }

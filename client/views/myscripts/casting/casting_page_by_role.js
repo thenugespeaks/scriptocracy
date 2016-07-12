@@ -18,6 +18,11 @@ Template.myscriptCastingByRolesPage.rendered = function() {
 }
 
 Template.myscriptCastingByRolesPage.helpers({
+	initToolTips: function(){
+		Meteor.defer(function() {
+			$('[data-toggle="tooltip"]').tooltip();
+		});
+	},
 	getScriptTtile: function(scriptID){
 
 		var scriptTitle =  MyScripts.findOne({userId: Meteor.userId(), _id: scriptID});
@@ -50,7 +55,7 @@ Template.myscriptCastingByRolesPage.helpers({
 
 		var colActors = Actors.findOne({_id: actorID});
 		var strActorProfilePic = colActors.profile.image;
-		var strActors = '<div class="img-wrap"><button class="close" id="'+scriptID+'~'+actorID+'~'+roleID+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+actorID+'" role="button"><img id="profile-picture" data-id="'+scriptID+'~'+actorID+'~'+roleID+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
+		var strActors = '<div class="img-wrap"><button class="close" id="'+scriptID+'~'+actorID+'~'+roleID+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+actorID+'" role="button"><img id="profile-picture" data-toggle="tooltip" data-placement="right" title="'+colActors.FirstName + ' ' + colActors.LastName + '" data-id="'+scriptID+'~'+actorID+'~'+roleID+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
 
 		return strActors;
 	},
@@ -86,7 +91,7 @@ Template.myscriptCastingByRolesPage.helpers({
 							'roleID': obj.roles[i]._id
 						}
 					)
-					
+
 					var currRoleId = obj.roles[i]._id;
 					//get all assigned actors
 					var arrAssignedActors = MyScripts.find({_id: obj._id},{actors: 1}).fetch();

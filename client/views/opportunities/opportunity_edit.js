@@ -45,18 +45,25 @@ Template.opportunityEdit.helpers({
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
 	loadTinyMCE: function(){
-
-		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
-		  .done(function( script, textStatus ) {
-		  	tinymce.init({
-				    selector: "textarea",
-						plugins: "link"
-				 });
-		  	console.log("getscript done");
-		    console.log( textStatus );
-		  })
-		  .fail(function( jqxhr, settings, exception ) {
-		    console.log("getscript failed");
+		
+		Meteor.defer(function() {
+			$.getScript( "/client/views/includes/tinymce.min.js" )
+			  .done(function( script, textStatus ) {
+				tinymce.init({
+						selector: "textarea",
+						 toolbar: false,
+						 statusbar: false,
+						 height: 300,
+							plugins: "link",
+							relative_urls: false,
+							remove_script_host: false
+					 });
+				//tinymce.activeEditor.setContent(actorNote);
+				console.log( textStatus );
+			  })
+			  .fail(function( jqxhr, settings, exception ) {
+				console.log("getscript failed");
+			});
 		});
 
 	}

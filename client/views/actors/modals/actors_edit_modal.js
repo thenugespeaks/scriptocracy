@@ -122,94 +122,89 @@ Template.actorsEditModal.helpers({
 	},
 	loadTinyMCE: function(actorNote){
         if (Session.get('uploadProfilePicInitiated') != true){
-            $.getScript( "//cdn.tinymce.com/4/tinymce.min.js" )
-    		  .done(function( script, textStatus ) {
-    		  	tinymce.init({
-    				    selector: "textarea",
-    					plugins: "link",
-                        statusbar: false,
-                        height: 300,
-                        content_css: [
-                            '//fonts.googleapis.com/css?family=Lato:300,300i,400,400i',
-                            '//cdnjs.cloudflare.com/ajax/libs/prism/0.0.1/prism.css',
-                            '//www.tinymce.com/css/codepen.min.css'
-                          ]
-    				 });
-
+            Meteor.defer(function() {
+                tinymce.init({
+                        selector: "textarea",
+                         toolbar: false,
+                         statusbar: false,
+                         height: 300,
+                            plugins: "link",
+                            relative_urls: false,
+                            remove_script_host: false
+                     });
                 tinymce.activeEditor.setContent(actorNote);
-    		  	console.log("getscript done");
-    		    console.log( textStatus );
-    		  })
-    		  .fail(function( jqxhr, settings, exception ) {
-    		    console.log("getscript failed");
-    		});
+        		// $.getScript("/client/assets/tinymce.min.js" )
+        		//   .done(function( script, textStatus ) {
+        		//
+        		//     console.log( textStatus );
+        		//   })
+        		//   .fail(function( jqxhr, settings, exception ) {
+        		//     console.log("getscript failed");
+        		// });
+            });
         }
-
 
 	},
     makeRangeSlider: function(ageMin, ageMax){
 
-        Meteor.defer(function() {
-            var connectSlider = document.getElementById('connect');
+            Meteor.defer(function() {
+                var connectSlider = document.getElementById('connect');
 
-            if (ageMin == null) {
-                ageMin = 20;
-            }
-            if (ageMax == null){
-                ageMax = 80;
-            }
-
-            noUiSlider.create(connectSlider, {
-                start: [ageMin, ageMax],
-                connect: true,
-                step: 5,
-                format: wNumb({
-                    decimals: 0
-                }),
-                range: {
-                    'min': 0,
-                    'max': 100
-                },
-                pips: { // Show a scale with the slider
-                    mode: 'values',
-                    values: [0,10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-                    density: 5
+                if (ageMin == null) {
+                    ageMin = 20;
                 }
-            });
-
-            var connectBar = document.createElement('div'),
-                connectBase = connectSlider.querySelector('.noUi-base');
-
-            // Give the bar a class for styling and add it to the slider.
-            connectBar.className += 'connect';
-            connectBase.appendChild(connectBar);
-
-            connectSlider.noUiSlider.on('update', function( values, handle, a, b, handlePositions ) {
-
-                var offset = handlePositions[handle];
-
-                // Right offset is 100% - left offset
-                if ( handle === 1 ) {
-                    offset = 100 - offset;
+                if (ageMax == null){
+                    ageMax = 80;
                 }
 
-                // Pick left for the first handle, right for the second.
-                connectBar.style[handle ? 'right' : 'left'] = offset + '%';
+                noUiSlider.create(connectSlider, {
+                    start: [ageMin, ageMax],
+                    connect: true,
+                    step: 5,
+                    format: wNumb({
+                        decimals: 0
+                    }),
+                    range: {
+                        'min': 0,
+                        'max': 100
+                    }
+                });
+
+                var connectBar = document.createElement('div'),
+                    connectBase = connectSlider.querySelector('.noUi-base');
+
+                // Give the bar a class for styling and add it to the slider.
+                connectBar.className += 'connect';
+                connectBase.appendChild(connectBar);
+
+                connectSlider.noUiSlider.on('update', function( values, handle, a, b, handlePositions ) {
+
+                    var offset = handlePositions[handle];
+
+                    // Right offset is 100% - left offset
+                    if ( handle === 1 ) {
+                        offset = 100 - offset;
+                    }
+
+                    // Pick left for the first handle, right for the second.
+                    connectBar.style[handle ? 'right' : 'left'] = offset + '%';
+                });
+
+                var valueMin = document.getElementById('value-min-edit');
+                var valueMax = document.getElementById('value-max-edit');
+
+                // When the slider value changes, update the input and span
+                connectSlider.noUiSlider.on('update', function( values, handle ) {
+                    if ( handle ) {
+                        valueMax.innerHTML = values[handle];
+                    } else {
+                        valueMin.innerHTML = values[handle];
+                    }
+                });
+
+                Session.set('rangeSliderEditInitiated', true);
+
             });
-
-            var valueMin = document.getElementById('value-min');
-            var valueMax = document.getElementById('value-max');
-
-            // When the slider value changes, update the input and span
-            connectSlider.noUiSlider.on('update', function( values, handle ) {
-                if ( handle ) {
-                    valueMax.innerHTML = values[handle];
-                } else {
-                    valueMin.innerHTML = values[handle];
-                }
-            });
-
-        });
 
     }
 
@@ -220,12 +215,11 @@ Template.actorsEditModal.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
-		debugger;
 		var actorId = Session.get('actorDetailId');
         var checkedSAGAFTRA = "";
         var checkedEquity = "";
-        var ageMin =  $('#value-min').text();
-        var ageMax =  $('#value-max').text();
+        var ageMin =  $('#value-min-edit').text();
+        var ageMax =  $('#value-max-edit').text();
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 

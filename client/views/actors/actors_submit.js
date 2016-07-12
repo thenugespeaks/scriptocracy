@@ -56,24 +56,29 @@ Template.actorsSubmit.helpers({
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
 	loadTinyMCE: function(){
-
-		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
-		  .done(function( script, textStatus ) {
-		  	tinymce.init({
-				    selector: "textarea",
-						plugins: "link",
-						relative_urls: false,
-						remove_script_host: false
-				 });
-		  	console.log("getscript done");
-		    console.log( textStatus );
-		  })
-		  .fail(function( jqxhr, settings, exception ) {
-		    console.log("getscript failed");
-		});
+        Meteor.defer(function() {
+            tinymce.init({
+                    selector: "textarea",
+                     toolbar: false,
+                     statusbar: false,
+                     height: 300,
+                        plugins: "link",
+                        relative_urls: false,
+                        remove_script_host: false
+                 });
+    		// $.getScript("/client/assets/tinymce.min.js")
+    		//   .done(function( script, textStatus ) {
+    		//
+    		//   	console.log("getscript done");
+    		//     console.log( textStatus );
+    		//   })
+    		//   .fail(function( jqxhr, settings, exception ) {
+    		//     console.log("getscript failed");
+    		// });
+        });
 
 	},
-    makeRangeSlider: function(){
+    makeRangeSliderSubmit: function(){
 
         Meteor.defer(function() {
             var connectSlider = document.getElementById('connect');
@@ -88,14 +93,9 @@ Template.actorsSubmit.helpers({
                 range: {
                     'min': 0,
                     'max': 100
-                },
-                pips: { // Show a scale with the slider
-                    mode: 'values',
-                    values: [0,10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-                    density: 5
                 }
             });
-
+            
             var connectBar = document.createElement('div'),
                 connectBase = connectSlider.querySelector('.noUi-base');
 

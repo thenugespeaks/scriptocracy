@@ -1,7 +1,7 @@
 <template name="header">
 	{{#if isLoggedIn}}
 	<div style="background-color: #428bca; height: 3px;"></div>
-	<header class="navbar" style="margin-bottom: 10px;">
+	<header class="navbar" style="margin-bottom: 10px; font-size: 14px !important;">
 
 
 		<nav class="navbar navbar-default" style="margin-bottom: 1px !important;">
@@ -27,7 +27,7 @@
 						</li>
 						{{/if}}
 						{{#if hasWriting}}
-						<li class="dropdown">
+						<li class="{{activeRouteClass 'oppsIndex'}} dropdown">
 							<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Opportunities <span class="caret"></span></a>
 							<ul class="dropdown-menu" role="menu">
 								<li class="{{activeRouteClass 'opportunity' 'newOpportunities'}}">
