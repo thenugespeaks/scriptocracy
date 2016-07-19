@@ -1,68 +1,78 @@
 <template name="opportunityItem">
 
-	<div class="post">
+	<div class="{{getSize}}">
 		<div class="post-content">
 			<div>
 				<div class="header">
-
-						<h4>
+					<h5>
+						<span>
 							{{#if ownOpp}}
-								<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
-							{{else}}
-								<span class="glyphicon glyphicon-globe"></span>
+							<a data-toggle="modal" href="#modal-opp-edit" class="opp-edit-link-index-pg"> <span data-toggle="tooltip" title="click to edit this opportunity" class="glyphicon glyphicon-edit"> </span></a>
 							{{/if}}
-						<!--	<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>-->
-							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
-							<span>
-								{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
-							</span>
-						</h4>
+						</span>
+						<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
 
+						{{#if isLoggedIn}}
+							{{#if notOppsPage}}
+								<span style="pull-right">
+									<a href="#" data-toggle="tooltip" title="click to hide this opportunity" class="blacklist-close">
+											<span class="glyphicon glyphicon-remove"> </span>
+									</a>
+								</span>
+							{{/if}}
+						{{/if}}
+					</h5>
 				</div><!-- .header-->
-
-
 
 					<div class="container">
 						<main class="content">
-							<span class="deadline-medium">{{location}}</span><br>
-							<span><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
-							<span><b>Category:</b> {{category}}</span><br>
+							<span class="opp-content-medium"><b>{{location}}</b></span><br>
+							<span class="opp-content-medium"><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
+							<span class="opp-content-small">Category: {{category}}</span><br>
+							<span class="opp-content-small">Posted: {{formatDate submitted}}</span><br>
+							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
+							{{#if ownOpp}}
+								<span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
+							{{else}}
+								<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-medium"></span>
+							{{/if}}
+							</a><br>
 							{{#if additionalInfo}}
-							<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
+							<span class="opp-content-medium"><b>Additional Information:</b> {{additionalInfo}}</span><br>
 							{{/if}}
-							{{#if tags}}
-							<div class="tag-box">{{{makeTagLinks tags}}}</div>
-							{{/if}}
+
 						</main><!-- .content -->
 					</div><!-- .container-->
 
 					<aside class="left-sidebar">
-
-						<div class="badge badge-success opp-deadline-badge">
-							<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
-							<div class="opp-deadline-number">{{getDay deadline}}</div>
-							<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
-						</div>
+						<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
+							<div class="badge badge-success opp-deadline-badge">
+								<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
+								<div class="opp-deadline-number">{{getDay deadline}}</div>
+								<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
+							</div>
+						</a>
 
 					</aside><!-- .left-sidebar -->
 
+				<footer class="opp-footer">
+					{{#if tags}}
+					<div class="tag-box">{{{makeTagLinks tags}}}</div>
+					{{/if}}
+				<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #9fa2a6">
 
+					{{#if isLoggedIn}}
+							<a href="#" class="watchable watch {{watchClassLink}}">
+								<span class="{{watchClass}}"> {{watches}}
+									<span class="glyphicon glyphicon-eye-open"> </span>
 
-				<footer class="footer">
+								</span>
+							</a>
 
-						{{#if isLoggedIn}}
+					{{/if}}
 
-								<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
-									<span class="{{watchClass}}"> {{watches}}
-										<span class="glyphicon glyphicon-eye-open"> </span>
-
-									</span>
-								</a>
-
-						{{/if}}
-
-						<a href="{{pathFor 'opportunityPage'}}" class="watch">
-							<span class="badge badge-warning"> {{commentsCount}}
+						<a href="{{pathFor 'opportunityPage'}}" data-toggle="tooltip" title="number of comments" class="watch">
+							<span class="badge badge-watch-unwatch"> {{commentsCount}}
 								<span class="glyphicon glyphicon-comment">  </span>
 
 								</span>
@@ -71,14 +81,14 @@
 							{{#if alreadyWatching}}
 								{{#if hasScripts}}
 								<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
-									<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
+									<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file" style="margin-bottom: 10px;"></span>
 								</a>
 								{{#if hasAssignedScripts}}
 									<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 									Assigned To:
 								{{/if}}
 								{{#each getAssignedScripts}}
-									<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+									<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning script-badge-small-gray">{{title}}</span></a>
 								{{/each}}
 
 								{{/if}}
@@ -87,16 +97,7 @@
 				</footer><!-- .footer -->
 
 
-			{{#if isLoggedIn}}
-				{{#if notOppsPage}}
-					<div style="position: absolute; right: 0; top: 0; padding: 4px;">
-						<a href="#" data-toggle="tooltip" title="click to hide this opportunity" class="blacklist">
-								<span class="glyphicon glyphicon-remove"> </span>
-						</a>
-					</div>
-				{{/if}}
 
-			{{/if}}
 
 		</div>
 

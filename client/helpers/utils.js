@@ -42,6 +42,69 @@ getPicSuggestions = function(q, className){
 
 }
 
+sortSelect = function (select, attr, order) {
+
+    if(attr === 'text'){
+        if(order === 'asc'){
+            $(select).html($(select).children('option').sort(function (x, y) {
+                return $(x).text().toUpperCase() < $(y).text().toUpperCase() ? -1 : 1;
+            }));
+            $(select).get(0).selectedIndex = 0;
+
+        }// end asc
+        if(order === 'desc'){
+            $(select).html($(select).children('option').sort(function (y, x) {
+                return $(x).text().toUpperCase() < $(y).text().toUpperCase() ? -1 : 1;
+            }));
+            $(select).get(0).selectedIndex = 0;
+
+        }// end desc
+    }
+
+};
+
+oppTagsDDItems = function(){
+
+    var strOppTagsMS = "";
+
+    var strOppTagsMS = '<option value="African American">African American</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Asian American">Asian American</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Comedy">Comedy</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Conferences & Festivals">Conferences & Festivals</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Devised">Devised</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Disabilities">Disabilities</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Drama">Drama</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Electronic Submissions">Electronic Submissions</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Fee">Fee</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Fellowship">Fellowship</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Full Length">Full Length</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Grants">Grants</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="International">International</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="LGBT">LGBT</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Men">Men</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Musicals">Musicals</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Native Voices">Native Voices</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="No Fee">No Fee</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="One Act">One Act</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Prize">Prize</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Reading Series">Reading Series</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Residency">Residency</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Retreat">Retreat</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Schools and Training">Schools and Training</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Screenplay">Screenplay</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Studios & Production Co">Studios & Production Co</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Television">Television</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Ten Minute Plays">Ten Minute Plays</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Theatres & Venues">Theatres & Venues</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Women">Women</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Workshop">Workshop</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Writers Group">Writers Group</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Writers of Color">Writers of Color</option>';
+
+    return strOppTagsMS;
+
+}
+
 genderDDItems = function(){
     var strGenderMS = '<option value="M">Male</option>';
         strGenderMS = strGenderMS + '<option value="F">Female</option>';
@@ -54,15 +117,15 @@ genderDDItems = function(){
 ethnicityDDItems = function(){
     var strEthnicityMS = '<optgroup label="Asian" class="group-1">';
         strEthnicityMS = strEthnicityMS + '<option value="East Asian">East Asian</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Chinese">--> Chinese</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Korean">--> Korean</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Japanese">--> Japanese</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Chinese">- Chinese</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Korean">- Korean</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Japanese">- Japanese</option>';
         strEthnicityMS = strEthnicityMS + '<option value="South Asian">South Asian</option>';
         strEthnicityMS = strEthnicityMS + '<option value="SouthEast Asian / Pacific Islander">SouthEast Asian / Pacific Islander</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Filipino">--> Filipino</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Hapa">--> Hapa</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Hawaiian">--> Hawaiian</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Vietnamese">--> Vietnamese</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Filipino">- Filipino</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Hapa">- Hapa</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Hawaiian">- Hawaiian</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Vietnamese">- Vietnamese</option>';
         strEthnicityMS = strEthnicityMS + '</optgroup>';
 
         strEthnicityMS = strEthnicityMS + '<optgroup label="Other Ethnicities" class="group-2"></optgroup>';
@@ -152,6 +215,88 @@ locationDDItems = function(){
 
 }
 
+actorTagsDDItems = function(){
+    var strActorTagsMS;
+    strActorTagsMS = strActorTagsMS + '<option value="Drivers License">Drivers License</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="New Play Readings">New Play Readings</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="On Camera">On Camera</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="Sings">Sings</option>';
+
+    strActorTagsMS = strActorTagsMS + '<optgroup label="DIALECTS" class="group-1">';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Australian">Australian</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Boston">Boston</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Canadian">Canadian</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Cockney">Cockney</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: French">French</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: German">German</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Irish">Irish</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Minnesota">Minnesota</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Scottish">Scottish</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Southern">Southern</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="DIALECTS: Standard British">Standard British</option>';
+    strActorTagsMS = strActorTagsMS + '</optgroup>';
+
+    strActorTagsMS = strActorTagsMS + '<optgroup label="INSTRUMENTS" class="group-2">';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Cello">Cello</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Guitar">Guitar</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Harmonica">Harmonica</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Percussion">Percussion</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Piano">Piano</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Trombone">Trombone</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="INSTRUMENTS: Ukelele">Ukelele</option>';
+    strActorTagsMS = strActorTagsMS + '</optgroup>';
+
+    strActorTagsMS = strActorTagsMS + '<optgroup label="LANGUAGES" class="group-3">';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: ASL">ASL</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: Chinese">Chinese</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: French">French</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: German">German</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: Korean">Korean</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: Mandarin">Mandarin</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: Spanish">Spanish</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="LANGUAGES: Tagalog">Tagalog</option>';
+    strActorTagsMS = strActorTagsMS + '</optgroup>';
+
+    strActorTagsMS = strActorTagsMS + '<optgroup label="PHYSICAL" class="group-4">';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Acrobatics">Acrobatics</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Aerial">Aerial</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Ballroom Dance">Ballroom Dance</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Fencing">Fencing</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Gun handling">Gun handling</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Gymnastics">Gymnastics</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Horseback Riding">Horseback Riding</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Jazz Dance">Jazz Dance</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Kickboxing">Kickboxing</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Parkour">Parkour</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Stage Combat">Stage Combat</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Stuntwork">Stuntwork</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Swing Dance">Swing Dance</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Tap">Tap</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="PHYSICAL: Yoga">Yoga</option>';
+    strActorTagsMS = strActorTagsMS + '</optgroup>';
+
+    strActorTagsMS = strActorTagsMS + '<optgroup label="TRAINING" class="group-4">';
+    strActorTagsMS = strActorTagsMS + '<option value="TRAINING: Commercial">Commercial</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="TRAINING: Improv">Improv</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="TRAINING: Shakespeare">Shakespeare</option>';
+    strActorTagsMS = strActorTagsMS + '</optgroup>';
+
+    strActorTagsMS = strActorTagsMS + '<optgroup label="VOCAL RANGE" class="group-4">';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Alto">Alto</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Baritone">Baritone</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Bass">Bass</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Belter">Belter</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Contralto">Contralto</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Countertenor">Countertenor</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Mezzo-Soprano">Mezzo-Soprano</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Soprano">Soprano</option>';
+    strActorTagsMS = strActorTagsMS + '<option value="VOCAL RANGE: Tenor">Tenor</option>';
+    strActorTagsMS = strActorTagsMS + '</optgroup>';
+
+    return strActorTagsMS;
+
+}
+
 resetMultiSelect = function(msName){
 
     $('option', $(msName)).each(function(element) {
@@ -162,6 +307,9 @@ resetMultiSelect = function(msName){
     $(':checkbox').each(function() {
         this.checked = false;
     });
+
+    // $(msName).multiselect('refresh');
+    // $(msName).multiselect('destroy');
 
 }
 

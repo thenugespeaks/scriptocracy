@@ -1,9 +1,43 @@
+Template.oppsIndex.rendered = function() {
+    $('#showWatchlist').hide();
+    $('#showTrending').hide();
+};
+
 Template.oppsIndex.helpers({
   oppListOppWatchList: function(){
     //alert("userid = " + Meteor.userId());
     //return Opportunities.find({watchers: {userId: Meteor.userId()}},{sort: ["deadline", "desc"]});
     return Opportunities.find({'watchers.userId' : Meteor.userId()},{title: 1, deadline: 1}, {sort: {deadline: 1}});
 
+  },
+  getOppNameHeader: function(){
+     var opp = Opportunities.findOne({_id: Session.get('oppEditId')});
+     if (opp){
+        return opp.title;
+     }
+  },
+  getOppsCount: function(){
+      var oppsCount = Session.get('oppsCount');
+      if (oppsCount != null){
+          return oppsCount;
+      } else {
+          oppsCount = Opportunities.find().count();
+          Session.set('oppsCount', oppsCount);
+          return oppsCount;
+      }
+
+  },
+  getOppsThisWeek: function(){
+      //7 days ago
+      var d = new Date();
+      d.setDate(d.getDate()-7);
+
+      return Opportunities.find({submitted: {$gte: d}}).count();
+  },
+  initToolTips: function(){
+      Meteor.defer(function() {
+          $('[data-toggle="tooltip"]').tooltip();
+      });
   },
   hasMoreOportunities: function() {
     this.opportunities.rewind();
@@ -40,6 +74,22 @@ Template.oppsIndex.events = {
   		return true;
 
   	},
+    'click .show-new-opps': function(e) {
+  		e.preventDefault();
+        Session.set('searchNewOpps', true);
+        Session.set('searchOppCategoryParms', '');
+		Session.set('searchOppTagParms', '');
+		Session.set('searchOppLocationMSParms', '');
+
+        $('#search').val('');
+
+		//deselect MultiSelects
+		resetMultiSelect('#opp-location-multiselect');
+		resetMultiSelect('#opp-category-multiselect');
+		resetMultiSelect('#opp-tags-multiselect');
+        
+		Router.current().searchNewOpps();
+  	},
     /* sorting by parameter */
     'click #btnSortTitle': function(e) {
         MeteorisGridView.sort('title');
@@ -71,6 +121,113 @@ Template.oppsIndex.events = {
 
       return true;
     },
+    'click .toggleOppWatchlist': function(e) {
+  	  console.log("toggling Watchlist display");
+
+  	  var currTabElem = document.getElementById('opp-results');
+  	  var btnWatchlistText = $('#toggleOppWatchlist').text();
+      var btnTrendingText = $('#toggleOppTrending').text();
+
+  	  if (btnTrendingText == 'Hide Trending' && btnWatchlistText == 'Hide Watchlist') {
+  		  $('#opp-watchlist').hide();
+  		  $('#toggleOppWatchlist').text('Show Watchlist');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-10");
+     	    currTabElem.setAttribute("className", "col-md-10");
+  	  }
+      else if (btnTrendingText == 'Hide Trending' && btnWatchlistText == 'Show Watchlist') {
+  		  $('#opp-watchlist').show();
+  		  $('#toggleOppWatchlist').text('Hide Watchlist');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-8");
+     	    currTabElem.setAttribute("className", "col-md-8");
+  	  }
+      else if (btnTrendingText == 'Show Trending' && btnWatchlistText == 'Show Watchlist') {
+  		  $('#opp-watchlist').show();
+  		  $('#toggleOppWatchlist').text('Hide Watchlist');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-10");
+     	    currTabElem.setAttribute("className", "col-md-10");
+  	  }
+      else if (btnTrendingText == 'Show Trending' && btnWatchlistText == 'Hide Watchlist') {
+  		  $('#opp-watchlist').hide();
+  		  $('#toggleOppWatchlist').text('Show Watchlist');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-12");
+     	    currTabElem.setAttribute("className", "col-md-12");
+  	  }
+
+      else {
+  		  $('#opp-watchlist').show();
+  		  $('#toggleOppWatchlist').text('Hide Watchlist');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-9");
+     	    currTabElem.setAttribute("className", "col-md-9");
+  	  }
+
+  	  return true;
+    },
+    'click .toggleOppTrending': function(e) {
+  	  console.log("toggling trending display");
+
+  	  var currTabElem = document.getElementById('opp-results');
+  	  var btnWatchlistText = $('#toggleOppWatchlist').text();
+      var btnTrendingText = $('#toggleOppTrending').text();
+
+  	  if (btnTrendingText == 'Hide Trending' && btnWatchlistText == 'Hide Watchlist') {
+  		  $('#opp-trending').hide();
+  		  $('#toggleOppTrending').text('Show Trending');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-10");
+     	    currTabElem.setAttribute("className", "col-md-10");
+  	  }
+      else if (btnTrendingText == 'Hide Trending' && btnWatchlistText == 'Show Watchlist') {
+  		  $('#opp-trending').hide();
+  		  $('#toggleOppTrending').text('Show Trending');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-12");
+     	    currTabElem.setAttribute("className", "col-md-12");
+  	  }
+      else if (btnTrendingText == 'Show Trending' && btnWatchlistText == 'Show Watchlist') {
+  		  $('#opp-trending').show();
+  		  $('#toggleOppTrending').text('Hide Trending');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-10");
+     	    currTabElem.setAttribute("className", "col-md-10");
+  	  }
+      else if (btnTrendingText == 'Show Trending' && btnWatchlistText == 'Hide Watchlist') {
+  		  $('#opp-trending').show();
+  		  $('#toggleOppTrending').text('Hide Trending');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-8");
+     	    currTabElem.setAttribute("className", "col-md-8");
+  	  }
+
+      else {
+  		  $('#opp-watchlist').show();
+  		  $('#toggleOppWatchlist').text('Hide Watchlist');
+  		  //resize reactive table
+     	    currTabElem.setAttribute("class", "col-md-9");
+     	    currTabElem.setAttribute("className", "col-md-9");
+  	  }
+
+  	  return true;
+    },
+    // 'click .showWatchlist': function(e) {
+    //
+ //  	  var currTabElem = document.getElementById('opp-results');
+    //
+ //  	  $('#watchlist-container').show();
+ //  	  $('#toggleDisplayWatchlist').text("Hide Watchlist");
+ //  	  $('#showWatchlist').hide();
+ //  	  $('#hideWatchlist').show();
+ //  	  //resize reactive table
+ //  	   currTabElem.setAttribute("class", "col-md-6");
+ //  	   currTabElem.setAttribute("className", "col-md-6");
+    //
+ //  	  return true;
+    // },
+
     opportunitiesWithRank: function(category){
       this.opportunities.rewind();
       console.log("category = " + category);

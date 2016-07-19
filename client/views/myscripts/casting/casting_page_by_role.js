@@ -29,15 +29,15 @@ Template.myscriptCastingByRolesPage.helpers({
 		return scriptTitle.title;
 
 	},
-	getActorNameHeader: function(){
+	getActorDetailNameHeader: function(){
 		 var actor = Actors.findOne({_id: Session.get('actorDetailId')});
 		 var strActor = '';
 
 		 if (Session.get('actorDetailId') != undefined){
-			strActor = actor.FirstName + ' ' + actor.LastName + ' (' + actor.Gender + ')';
+			strActor = actor.FirstName + ' ' + actor.LastName + ' ';
 
 			if(actor.ownerId == Meteor.userId()){
-   			 strActor = strActor + '<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>';
+   			 strActor = strActor + '<a data-toggle="modal" href="#modal-actor-edit" class="actor-edit-link-index-pg"> <span class="glyphicon glyphicon-edit"> </span></a>';
    		 }
 		}
 			return strActor;
@@ -407,6 +407,9 @@ Template.myscriptCastingByRolesPage.events({
 		$('#modal-delete-opportunity').modal("hide");
 
 		return true;
+	},
+	'click .actor-edit-link-index-pg': function(e) {
+		$('#modal-actor-detail').modal("hide");
 	},
 	'click .actor-edit-link': function(e) {
 		e.preventDefault();

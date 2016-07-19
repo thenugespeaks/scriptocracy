@@ -4,6 +4,9 @@ Template.opportunityPageModal.helpers({
 		$('.modal-footer').css({'border-top':'0px'});
 
 	},
+	ownOppModal: function() {
+		return this.userId == Meteor.userId();
+	},
 	oppDetails: function() {
 		return Opportunities.find({_id: Session.get('oppDetailId')});
 	},
@@ -13,7 +16,7 @@ Template.opportunityPageModal.helpers({
 		return a.hostname;
 	},
 	getOppNameHeader: function(title){
-		
+
 		 //var oppName = Opportunities.findOne({_id: Session.get('oppDetailId')});
 		 var strOppHeader = '';
 

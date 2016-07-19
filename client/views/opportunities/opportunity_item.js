@@ -15,6 +15,18 @@ Template.opportunityItem.helpers({
 				return true;
 			}
 	},
+	getSize: function() {
+
+		var strPath = Router.current().route.path();
+
+		console.log('strPath = ' + strPath);
+
+		if (strPath == '/opportunities/opportunity_page_view') {
+			return 'grid-inline well';
+		} else {
+			return 'grid-inline grid-1-6 opp-item-width well';
+		}
+	},
 	makeTagLinks: function(tags) {
 
 		var strLink = "";
@@ -30,7 +42,7 @@ Template.opportunityItem.helpers({
 
 					//console.log("makeTagLinks: " + tags);
 
-				  strLink = strLink + "<a href='#' class='search-tags'>" + arrTags[i] + "</a>, ";
+				  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
 				}
 				//console.log("Tags: " + strLink.substring(0, strLink.length-2));
 				return strLink.substring(0, strLink.length-2);
@@ -148,23 +160,13 @@ Template.opportunityItem.events({
 		Meteor.call('watchOpp', this._id, mode);
 		return true;
 	},
-	'click .blacklist': function(e) {
+	'click .blacklist-close': function(e) {
 		e.preventDefault();
 
 		var mode = $(e.target).attr("class");
 		console.log("blacklist click: " + mode);
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);
 		return true;
-	},
-	'click .search-tags': function(e) {
-		e.preventDefault();
-
-		var searchText = $(e.target).text();
-
-		console.log("search-tags click!" + searchText);
-
-		//Router.go('searchBarOpportunities', {_id: "Tags: " + searchText});
-		Router.current().searchTags(searchText);
 	},
 	'click .assign-script-link': function(e) {
 		e.preventDefault();
@@ -177,6 +179,13 @@ Template.opportunityItem.events({
 	'click .opp-detail-link': function(e) {
 		e.preventDefault();
 		Session.set('oppDetailId', this._id);
+		//$('input[id=hdnActorID]').val(this._id);
+		return true;
+
+	},
+	'click .opp-edit-link-index-pg': function(e) {
+		e.preventDefault();
+		Session.set('oppEditId', this._id);
 		//$('input[id=hdnActorID]').val(this._id);
 		return true;
 

@@ -12,6 +12,11 @@ Template.myscriptsList.rendered = function() {
 }
 
 Template.myscriptsList.helpers({
+	initToolTips: function(){
+        Meteor.defer(function() {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    },
 	myCollection: function () {
 
 			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
@@ -147,7 +152,7 @@ Template.myscriptsList.helpers({
 									} },
 							    { key: 'oppNote', label: 'Notes', fn: function(oppID, obj) {
 										if (obj.oppNote.length > 0){
-											return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+											return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-toggle="tooltip" title="'+obj.oppNote+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
 										} else {
 											return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
 

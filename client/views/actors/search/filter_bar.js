@@ -2,13 +2,7 @@ Template.actorsFilterBar.helpers({
 	makeTagsMultiSelect: function(){
 		var actorTags = ActorTags.find({},{sort: ["tagName", "asc"]}).fetch();
 		var strTagsMS = '<select id="tags-multiselect" class="tags-multiselect" multiple="multiple" placeholder="Search Skills/Attributes">';
-
-		for (i = 0; i < actorTags.length; i++)
-		{
-			strTagsMS = strTagsMS + '<option value="'+actorTags[i].tagName+'">'+actorTags[i].tagName+'</option>';
-		}
-
-		strTagsMS = strTagsMS + '</select>';
+		strTagsMS = strTagsMS + actorTagsDDItems + '</select>';
 		return new Handlebars.SafeString(strTagsMS);
 
 	},
@@ -56,56 +50,56 @@ Template.actorsFilterBar.helpers({
 	//
 	// 		});
 	// },
-	preCheckSearchTags: function(){
-
-        Meteor.defer(function() {
-			var searchTagParms = Session.get('searchTagParms');
-			var searchCategoryParms = Session.get('searchCategoryParms');
-			var arrTags;
-			var arrCategory;
-
-			if (searchTagParms != '' && searchTagParms != null && searchTagParms != 'undefined'){
-				arrTags = Session.get('searchTagParms').split(",");
-			}
-			if (searchCategoryParms != '' && searchCategoryParms != null && searchCategoryParms != 'undefined'){
-				arrCategory = Session.get('searchCategoryParms').split(",");
-			}
-
-			$(':checkbox').each(function() {
-				if (this.className == 'chkSearchTags'){
-					if (arrTags != null)
-		            {
-		                if (arrTags.length > 0)
-		                {
-		                    for (var i in arrTags) {
-								if (this.value == arrTags[i]){
-									this.checked = true;
-									//$('#' + tagId['_id']).prop('checked', true);
-								}
-		                    }
-		                }
-		            }
-				}
-				if (this.className == 'chkSearchCategory'){
-					if (arrCategory != null)
-		            {
-		                if (arrCategory.length > 0)
-		                {
-		                    for (var i in arrCategory) {
-								if (this.value == arrCategory[i]){
-									this.checked = true;
-									//$('#' + tagId['_id']).prop('checked', true);
-								}
-		                    }
-		                }
-		            }
-				}
-
-			});
-
-        });
-
-    }
+	// preCheckSearchTags: function(){
+	//
+    //     Meteor.defer(function() {
+	// 		var searchTagParms = Session.get('searchTagParms');
+	// 		var searchCategoryParms = Session.get('searchCategoryParms');
+	// 		var arrTags;
+	// 		var arrCategory;
+	//
+	// 		if (searchTagParms != '' && searchTagParms != null && searchTagParms != 'undefined'){
+	// 			arrTags = Session.get('searchTagParms').split(",");
+	// 		}
+	// 		if (searchCategoryParms != '' && searchCategoryParms != null && searchCategoryParms != 'undefined'){
+	// 			arrCategory = Session.get('searchCategoryParms').split(",");
+	// 		}
+	//
+	// 		$(':checkbox').each(function() {
+	// 			if (this.className == 'chkSearchTags'){
+	// 				if (arrTags != null)
+	// 	            {
+	// 	                if (arrTags.length > 0)
+	// 	                {
+	// 	                    for (var i in arrTags) {
+	// 							if (this.value == arrTags[i]){
+	// 								this.checked = true;
+	// 								//$('#' + tagId['_id']).prop('checked', true);
+	// 							}
+	// 	                    }
+	// 	                }
+	// 	            }
+	// 			}
+	// 			if (this.className == 'chkSearchCategory'){
+	// 				if (arrCategory != null)
+	// 	            {
+	// 	                if (arrCategory.length > 0)
+	// 	                {
+	// 	                    for (var i in arrCategory) {
+	// 							if (this.value == arrCategory[i]){
+	// 								this.checked = true;
+	// 								//$('#' + tagId['_id']).prop('checked', true);
+	// 							}
+	// 	                    }
+	// 	                }
+	// 	            }
+	// 			}
+	//
+	// 		});
+	//
+    //     });
+	//
+    // }
 
 });
 

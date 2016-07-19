@@ -45,7 +45,13 @@ Meteor.publish('notifications', function() {
 });
 
 Meteor.publish('opportunities', function(options) {
-	return Opportunities.find({}, options);
+	return Opportunities.find({
+		$or: [
+        {userId: this.userId},
+        {createdByAdmin: '1'}
+        ]
+
+	}, options);
 });
 
 Meteor.publish('singleOpportunity', function(id) {
@@ -152,4 +158,11 @@ Meteor.publish('reportslog', function(options) {
 
 Meteor.publish('Images', function(options) {
 	return Images.find({}, options);
+});
+
+Meteor.publish("twitterSearches", function(){
+	if (this.userId != null){
+		return TwitterSearches.find({userId: this.userId});
+	}
+
 });

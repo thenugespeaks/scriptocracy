@@ -81,6 +81,16 @@
                 </div>
               {{/each}}
             </div>
+            <div style="float: left;">
+              <h4 class="dashboard-label-h4">Imported From Twitter</h4>
+              {{#each importTwitterPwOpps}}
+                <div class="dashboard-sub-item">
+                  <a href="{{pathFor 'opportunityPage'}}">
+                    <span class="badge badge-warning">{{title}}</span>&nbsp;&nbsp;{{oppTitle}}
+                  </a>
+                </div>
+              {{/each}}
+            </div>
 
 
           </div>

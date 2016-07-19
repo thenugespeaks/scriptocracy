@@ -27,13 +27,12 @@ Template.actorsIndex.helpers({
   getActorNameHeader: function(){
 
      var actor = Actors.findOne({_id: Session.get('actorDetailId')});
-     var strActor = actor.FirstName + ' ' + actor.LastName;
-		 /*
-     if(actor.ownerId == Meteor.userId()){
-       strActor = strActor + '<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>';
+
+     if(actor) {
+         var strActor = actor.FirstName + ' ' + actor.LastName;		
+          return strActor;
      }
-		 */
-      return strActor;
+
   },
   getActorCount: function(){
       var actorCount = Session.get('actorCount');

@@ -1,4 +1,9 @@
 Template.myscriptsIndex.helpers({
+    initToolTips: function(){
+        Meteor.defer(function() {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    },
   oppListOppWatchList: function(){
     //alert("userid = " + Meteor.userId());
     //return Opportunities.find({watchers: {userId: Meteor.userId()}},{sort: ["deadline", "desc"]});
