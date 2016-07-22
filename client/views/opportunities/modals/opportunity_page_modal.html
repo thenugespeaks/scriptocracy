@@ -7,7 +7,7 @@
 
 		<h4 class="modal-title" id="myModalLabel">
 			{{#if ownOppModal}}
-				<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span>
+				<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
 			{{else}}
 				<span class="glyphicon glyphicon-globe"></span>
 			{{/if}}
@@ -30,9 +30,6 @@
 										<span class="deadline-medium">{{location}}</span><br>
 										<span><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
 										<span><b>Category:</b> {{category}}</span><br>
-										{{#if additionalInfo}}
-										<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
-										{{/if}}
 										<span><b>Posted on:</b> {{formatDate submitted}}</span>
 									</main><!-- .content -->
 								</div>
@@ -57,36 +54,44 @@
 
 
 						<footer class="footer">
+							{{#if additionalInfo}}
+							<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
+							{{/if}}
 
-								{{#if isLoggedIn}}
+							{{#if isLoggedIn}}
+								<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
+									<span class="{{watchClass}}"> {{watches}}
+										<span class="glyphicon glyphicon-eye-open"> </span>
 
-										<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
-											<span class="{{watchClass}}"> {{watches}}
-												<span class="glyphicon glyphicon-eye-open"> </span>
-
-											</span>
-										</a>
-
-								{{/if}}
-
-									<span class="badge badge-warning watch"> {{commentsCount}}
-											<span class="glyphicon glyphicon-comment">  </span>
 									</span>
+								</a>
+
+							{{/if}}
+
+							<span class="badge badge-warning watch"> {{commentsCount}}
+									<span class="glyphicon glyphicon-comment">  </span>
+							</span>
+							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
+							{{#if ownOppModal}}
+								<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
+							{{else}}
+								<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-large"></span>
+							{{/if}}
+							</a>
 
 
-									{{#if alreadyWatching}}
+							{{#if alreadyWatching}}
 
+								{{#if hasAssignedScripts}}
+								<br>
+									<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+									Assigned To:
+								{{/if}}
+								{{#each getAssignedScripts}}
+									<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
+								{{/each}}
 
-										{{#if hasAssignedScripts}}
-										<br>
-											<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
-											Assigned To:
-										{{/if}}
-										{{#each getAssignedScripts}}
-											<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning">{{title}}</span></a>
-										{{/each}}
-
-									{{/if}}
+							{{/if}}
 
 						</footer><!-- .footer -->
 

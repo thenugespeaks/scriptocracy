@@ -1,47 +1,82 @@
 Meteor.methods({
 
     initTwitterSearch: function(){
-        var twit = Meteor.npmRequire('twit');
 
-        twitter = new twit({
-            consumer_key: 'xIzXh2khYXaXezrlMNhbRcrIH',
-            consumer_secret: 'uY68rYyStnSoLrvdPjLEKUO52A30eXNMwDZNir4fzESL00LaAH',
-            access_token: '15161026-A1yqgGzk9DXPnUFywA176PlreCB5oaDk0byCctzXW',
-            access_token_secret: '82q1ARhh2KMqXuorEf5eL9M9X5kdLSLnstWuLBvD4466n'
-        });
+        console.log('insided initTwitterSearch');
 
+        var userId = Meteor.userId();
 
-            twitter.get('search/tweets', {q: '#pwopp'}, function(error, tweets, response) {
+        var tweetResults = Meteor.wrapAsync(getTweets);
 
-               console.log(tweets);
+        try{
+            console.log('getting tweetResults for user:' + userId);
+            var data = tweetResults(userId);
+            console.log('inserting tweetResults' + data);
 
-               var twitterProperties = {
-       			twitterResults: tweets
-       		   }
+            var rowCount = TwitterSearches.find({userId: userId}).count();
+            if (rowCount > 0){
+                console.log('rowCount = ' + rowCount + ' - calling updateTweets');
+                updateTweets(userId,data);
 
+            } else {
+                console.log('rowCount = ' + rowCount + ' - calling addTweets');
+                addTweets(userId,data);
+            }
 
-
-      //  		Meteor.call('twitterInsert', twitterProperties,
-      //  			Meteor.bindEnvironment(function(error, id) {
-      //  				if (error) {
-      //  					//display error to user
-      //  					throwError(error.reason);
-            //
-      //  					if (error.error === 302)
-      //  						console.error(error.details);
-      //  				}
-      //  				else {
-            //
-      //  					console.log('inserted/updated twitter feed');
-      //  				}
-      //  			}
-            // ));
-
-
-           });
-
-
+          }
+          catch(error){
+            console.log("Error Getting Tweet for user" + userId, error);
+          }
 
 	}
 
 });
+
+    var getTweets = function(account, callback){
+
+        //Tweet-Grab Code Goes Here.
+          var twit = Meteor.npmRequire('twit');
+
+          twitter = new twit({
+              consumer_key: 'xIzXh2khYXaXezrlMNhbRcrIH',
+              consumer_secret: 'uY68rYyStnSoLrvdPjLEKUO52A30eXNMwDZNir4fzESL00LaAH',
+              access_token: '15161026-A1yqgGzk9DXPnUFywA176PlreCB5oaDk0byCctzXW',
+              access_token_secret: '82q1ARhh2KMqXuorEf5eL9M9X5kdLSLnstWuLBvD4466n'
+          });
+
+          twitter.get('search/tweets',
+            {q: '#pwopp'},
+            function(error, tweets, response) {
+
+             console.log(tweets);
+             console.log('fetching twitter results');
+             callback(error, tweets, response);
+
+           });
+    };
+
+    var addTweets = function(userId, response){
+        console.log('inside addTweets');
+
+        TwitterSearches.insert({
+        userId: userId,
+        message: response,
+        dateCreated: new Date(),
+        dateUpdated: new Date()
+        });
+    };
+
+    var updateTweets = function(userId, response){
+        console.log('inside updateTweets');
+
+        TwitterSearches.update(
+        {
+            userId: userId
+        },
+        {
+            $set: {
+                message: response,
+                dateUpdated: new Date()
+            }
+        });
+    };

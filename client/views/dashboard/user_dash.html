@@ -35,18 +35,18 @@
         <div class="well">
           <div class="badge badge-success dashboard-badge">
             <a href="{{pathFor 'myScripts'}}">
-              <div class="dashboard-badge" style="float: left;">
+              <div class="badge dashboard-badge dashboard-badge-outline" style="float: left;">
                   <div class="dashboard-number">{{getScriptCount}}</div><div class="dashboard-badge-label">Active Scripts</div>
               </div>
             </a>
             <a href="{{pathFor 'myScripts'}}">
-              <div class="dashboard-badge" style="float: left;">
+              <div class="badge dashboard-badge dashboard-badge-outline" style="float: left;">
                   <div class="dashboard-number">{{getSentScriptsCount}}</div><div class="dashboard-badge-label">Sent Scripts</div>
               </div>
             </a>
 
             <a href="{{pathFor 'oppsIndex'}}">
-              <div class="badge dashboard-badge" style="float: left;"><div class="dashboard-number">
+              <div class="badge dashboard-badge dashboard-badge-outline" style="float: left;"><div class="dashboard-number">
               </div><div class="dashboard-number">{{getDeadlinesThisMonth}}</div><div class="dashboard-badge-label">Deadlines this month</div></div>
             </a>
             <br>
@@ -60,7 +60,7 @@
                 </div>
               {{/each}}
             </div>
-            <div style="float: left;">
+            <div style="float: left; white-space: normal;">
               <h4 class="dashboard-label-h4">Script Activity</h4>
               {{#each getScripts}}
                 <div class="dashboard-sub-item">
@@ -71,25 +71,20 @@
               {{/each}}
             </div>
             <br>
-            <div style="float: left;">
+            <div style="float: left; white-space: normal;">
               <h4 class="dashboard-label-h4">Sent Scripts</h4>
               {{#each getSentScripts}}
                 <div class="dashboard-sub-item">
                   <a href="{{pathFor 'opportunityPage'}}">
-                    <span class="badge badge-warning">{{title}}</span>&nbsp;&nbsp;{{oppTitle}}
+                    <span class="badge badge-warning script-badge-small-gray">{{title}}</span><br>{{oppTitle}}
                   </a>
                 </div>
               {{/each}}
             </div>
-            <div style="float: left;">
+            <div style="float: left;" class="col-md-3">
               <h4 class="dashboard-label-h4">Imported From Twitter</h4>
-              {{#each importTwitterPwOpps}}
-                <div class="dashboard-sub-item">
-                  <a href="{{pathFor 'opportunityPage'}}">
-                    <span class="badge badge-warning">{{title}}</span>&nbsp;&nbsp;{{oppTitle}}
-                  </a>
-                </div>
-              {{/each}}
+              <div id="twitterDiv" style="color: black;"> {{{importTwitterPwOpps}}}</div>
+
             </div>
 
 

@@ -1,3 +1,10 @@
+Template.UserDashboard.onCreated(function() {
+  //this.result = new ReactiveVar();
+
+
+ });
+
+
 Template.UserDashboard.helpers({
 	comments: function() {
 		return Comments.find({postId: this._id});
@@ -24,68 +31,29 @@ Template.UserDashboard.helpers({
 	},
 	importTwitterPwOpps: function(){
 
-		debugger;
-		
+		var tweetItems = "";
+
 		Meteor.call('initTwitterSearch', function callback(error, tweets) {
 
-	        if (error) {
-	            console.log("error: " + error);
+	  	     if (error) {
+	  	         console.log("error: " + error);
 
-	        } else {
-	            //console.log(results.content);
-				debugger;
-
-				var statuses = tweets.statuses;
-				for (var i = 0; i < statuses.length; i++){
-					var tweet = statuses[i];
-					tweets = tweets + tweet.text + '<br>' + tweet.user.screen_name + '<br>' + tweet.user.url;
-				}
-
-            	return tweets;
-
-	        }
-
-	    });
-
-
-
-
-
-
-		//
-		// $.ajax({
-		// 	url: "https://api.twitter.com/1.1/search/tweets.json",
-		// 	type: "GET",
-		// 	cache: false,
-		// 	data: { q: '#pwopp',
-		// 			lang: 'en',
-		// 			result_type: 'recentl'
-		// 		},
-		// 	dataType: 'json',
-		// 	success: function(response) {
-		// 		alert('success!');
-		//
-		// 		try {
-		// 			var statuses = response.statuses;
-		// 			for (var i = 0; i < statuses.length; i++){
-		// 				var tweet = statuses[i];
-		// 				tweets = tweets + tweet.text + '<br>' + tweet.user.screen_name + '<br>' + tweet.user.url;
-		// 			}
-		//
-		// 		} catch(ex){
-		// 			console.error(ex);
-		// 		}
-		//
-		// 	},
-		// 	error: function(html) {
-		// 		alert(html);
-		// 	}
-		// 	// beforeSend: function (xhr) {
-		//     //     xhr.setRequestHeader('Authorization',  'OAuth', 'oauth_consumer_key="DC0sePOBbQ8bYdC8r4Smg",oauth_signature_method="HMAC-SHA1",oauth_timestamp="1468555860",oauth_nonce="2556611594",oauth_version="1.0",oauth_token="15161026-NG4BgrwoASoml9BeUyd0VFRgmVKWcQNUN0RJOXoEG",oauth_signature="0767TIlXkoOHoZXvo0oY9VT5HH8%3D"');
-		// 	// 	}
-		// });
-
-
+	  	     } else {
+	  	         //console.log(results.content);
+	  	 		var statuses = TwitterSearches.find({userId: Meteor.userId()}).fetch();
+	  			var tweetSize = statuses[0].message.statuses.length;
+	  			if (statuses.length > 0){
+	  				for (var i = 0; i < tweetSize; i++){
+	  		 			var tweet = statuses[0].message.statuses[i];
+	  		 			tweetItems = tweetItems + '<div class="tweet-panel">tweet text: ' + tweet.text;
+						tweetItems = tweetItems + '<br>screen name: ' + tweet.user.screen_name;
+						tweetItems = tweetItems + '<br> user url: ' + tweet.user.url + '<br> date: ' + tweet.user.created_at;
+						tweetItems = tweetItems + '<hr></div>';
+	  		 		}
+	  			}
+	  	     }
+			 $('#twitterDiv').html(tweetItems);
+	  	 });
 	},
 	getScriptCount: function() {
 		return MyScripts.find({ userId: Meteor.userId()}).count();

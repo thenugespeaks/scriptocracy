@@ -27,20 +27,9 @@
 					<div class="container">
 						<main class="content">
 							<span class="opp-content-medium"><b>{{location}}</b></span><br>
-							<span class="opp-content-medium"><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
-							<span class="opp-content-small">Category: {{category}}</span><br>
-							<span class="opp-content-small">Posted: {{formatDate submitted}}</span><br>
-							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
-							{{#if ownOpp}}
-								<span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
-							{{else}}
-								<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-medium"></span>
-							{{/if}}
-							</a><br>
-							{{#if additionalInfo}}
-							<span class="opp-content-medium"><b>Additional Information:</b> {{additionalInfo}}</span><br>
-							{{/if}}
-
+							<span class="opp-content-small"><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
+							<span class="opp-content-small"><b>Category:</b> {{category}}</span><br>
+							<span class="opp-content-small"><b>Posted:</b> {{formatDate submitted}}</span><br>
 						</main><!-- .content -->
 					</div><!-- .container-->
 
@@ -56,6 +45,9 @@
 					</aside><!-- .left-sidebar -->
 
 				<footer class="opp-footer">
+					{{#if additionalInfo}}
+					<span class="opp-content-small"><b>Additional Information:</b> {{additionalInfo}}</span><br>
+					{{/if}}
 					{{#if tags}}
 					<div class="tag-box">{{{makeTagLinks tags}}}</div>
 					{{/if}}
@@ -76,6 +68,13 @@
 								<span class="glyphicon glyphicon-comment">  </span>
 
 								</span>
+							</a>
+							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
+							{{#if ownOpp}}
+								<span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
+							{{else}}
+								<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-medium"></span>
+							{{/if}}
 							</a>
 
 							{{#if alreadyWatching}}

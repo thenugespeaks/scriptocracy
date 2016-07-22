@@ -1,31 +1,40 @@
 TwitterSearches = new Meteor.Collection('twitterSearches');
 
 Meteor.methods({
-    twitterInsert: function(twitterAttributes) {
+    twitterInsert: function() {
+        var twit = Meteor.npmRequire('twit');
 		var user = Meteor.user();
 
         console.log('inside twitter insert');
 
-		twitterData = _.extend(_.pick(twitterAttributes), {
-			userId: user._id,
-			twitterResults: twitterAttributes.results,
-            dateCreated: new Date()
-		});
+        twitter = new twit({
+            consumer_key: 'xIzXh2khYXaXezrlMNhbRcrIH',
+            consumer_secret: 'uY68rYyStnSoLrvdPjLEKUO52A30eXNMwDZNir4fzESL00LaAH',
+            access_token: '15161026-A1yqgGzk9DXPnUFywA176PlreCB5oaDk0byCctzXW',
+            access_token_secret: '82q1ARhh2KMqXuorEf5eL9M9X5kdLSLnstWuLBvD4466n'
+        });
 
-        var recCount = TwitterSearches.find({userId: user._id}).count();
-        console.log('recCount = ' + recCount);
+        twitter.get('search/tweets', {q: '#pwopp'}, function(error, tweets, response) {
+           console.log(tweets);
+           return tweets;
 
-        if (recCount > 0){
-            //record exists, do udpate
-            console.log('record exists, do udpate');
-            TwitterSearches.update( { userId: user._id }, { $set: { twitterResults: twitterAttributes.results, dateCreated: twitterAttributes.dateCreated }} );
+        //    var recCount = TwitterSearches.find({userId: user._id}).count();
+        //    console.log('recCount = ' + recCount);
+           //
+        //    if (recCount > 0){
+        //        //record exists, do udpate
+        //        console.log('record exists, do udpate');
+        //        TwitterSearches.update( { userId: user._id }, { $set: { twitterResults: twitterAttributes.results, dateCreated: twitterAttributes.dateCreated }} );
+           //
+        //    } else {
+        //        //record doesn't exist, add new
+        //        console.log('record doesnt exist, add new');
+        //        var twitterId = TwitterSearches.insert(tweets);
+        //        return twitterId;
+        //    }
 
-        } else {
-            //record doesn't exist, add new
-            console.log('record doesnt exist, add new');
-            var twitterId = TwitterSearches.insert(twitterData);
-            return twitterId;
-        }
+
+         });
 
 	}
 

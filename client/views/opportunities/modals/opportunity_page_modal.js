@@ -21,7 +21,7 @@ Template.opportunityPageModal.helpers({
 		 var strOppHeader = '';
 
 		 if(oppName.userId == Meteor.userId()){
-			 strOppHeader = strOppHeader + '<span style="color: #B41111; border: solid 1px; padding: 2px;">P</span><a href="#opp-edit-link" class="opp-edit-link">'+title+' | Edit</a>';
+			 strOppHeader = strOppHeader + '<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span><a href="#opp-edit-link" class="opp-edit-link">'+title+' | Edit</a>';
 		 } else {
 			 strOppHeader = strOppHeader + '<span class="glyphicon glyphicon-globe" style="padding: 2px;"></span><a data-toggle="modal" href="#modal-opp-detail">' + title + '</a>';
 		 }
