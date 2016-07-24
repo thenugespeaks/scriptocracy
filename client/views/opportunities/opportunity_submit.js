@@ -24,7 +24,14 @@ Template.opportunitySubmit.events({
 		e.preventDefault();
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
-		console.log("tags = " + checkedTags);
+		var chkTweetOpp = $('input:checkbox[name=tweetOpp]:checked').map(function() { return this.value; }).get();
+
+		var isUserAdmin = false;
+		var userEmail = Meteor.user().emails[0].address;
+
+		if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
+			isUserAdmin = true;
+		}
 
 		//format deadline date
 		var deadline = $(e.target).find('[name=deadline]').val();
@@ -55,10 +62,51 @@ Template.opportunitySubmit.events({
 						Router.go('opportunityPage', {_id: error.details})
 				}
 				else {
+					if (isUserAdmin && chkTweetOpp[0] == 'true'){
+						//tweet this if tweet is checked and use is admin
+						var bitlyToken = 'c2de806153752ed95d062f3567f5b95d11f06f43';
+				        var apiUrl = 'https://api-ssl.bitly.com/v3/shorten?access_token=' + bitlyToken;
+				        apiUrl = apiUrl + '&longUrl=http://scriptocracy.net/opportunities/page/opportunity_page/' + id;
+
+				        console.log('shorten this url: ' + apiUrl);
+
+				        HTTP.call( 'GET', apiUrl, {}, function( error, response ) {
+							  if ( error ) {
+							    console.log( error );
+							  } else {
+							    console.log( response );
+
+								var shortUrl = response.data.data.url;
+
+								var tweetStatus = $(e.target).find('[name=title]').val();
+								tweetStatus = tweetStatus + ' due ' + moment(deadline).format('MM/DD/YYYY') + ' ' + shortUrl + ' #scriptocracy';
+
+								Meteor.call('newTweet', tweetStatus, function callback(error, tweets) {
+
+							  	     if (error) {
+							  	         console.log("error: " + error);
+
+							  	     } else {
+							  	         console.log('successful tweet!');
+							  	     }
+
+							  	 });
+							  }
+							});
+
+					}
+
+
 					Router.go('opportunityPage', {_id: id});
 				}
 			});
-			Router.go('oppsIndex');
+
+			//tweet new opp
+
+
+
+
+			//Router.go('oppsIndex');
 		//post._id = Posts.insert(post);
 		//Router.go('postPage', post);
 	},
@@ -96,6 +144,7 @@ Template.opportunitySubmit.events({
 		e.preventDefault();
 		var url = $('input:text[name=url]').val();
 		console.log('url=' + url);
+	
 		Meteor.call('scrapeWebsite', url, function(error, results){
 
 			if (error) {

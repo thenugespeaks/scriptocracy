@@ -72,8 +72,7 @@ Template.oppEditModal.events({
 		e.preventDefault();
 
 		var currentOppId = Session.get('oppEditId');
-		debugger;
-
+	
 		//format deadline date
 		var deadline = $(e.target).find('[name=deadline]').val();
 		deadline = new Date(deadline);

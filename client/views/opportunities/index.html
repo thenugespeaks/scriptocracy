@@ -5,7 +5,11 @@
             <div class="col-md-2">
                 <span><button id="toggleOppTrending" class="toggleOppTrending search-hide-button btn-landing btn-primary-landing outline pull-left">Hide Trending</button></span>
                 <span><button id="showTrending" class="showTrending search-hide-button btn-landing btn-primary-landing outline  pull-left">Show Trending</button></span>
+                <!-- <br><br><span>
+                    <a data-toggle="modal" href="#modal-twitter-import" class="twitter-import-button btn-landing btn-primary-landing outline pull-left">Twitter Import</a>
+                </span> -->
             </div>
+
             <div class="col-md-8">
               <div class="input-group">
                 <input type="text" id="search" class="form-control" placeholder="Type Here to Search">
@@ -159,6 +163,26 @@
 </div>
 </div>
 </div>
+
+<!--modal for twitter import  page -->
+<!-- <div class="modal fade" id="modal-twitter-import" style="display:none">
+  <div class="modal-dialog modal-lg full-screen">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
+          <h4 class="modal-title" id="myModalLabel">Import Opportunities</h4>
+        </div>
+      <div class="modal-body">
+            {{>opportunityImportModal}}
+      </div>
+      <div class="modal-footer">
+          <br><br>
+        <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeOppModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeOppModalbttn2" data-dismiss="modal">Close</button>
+      </div>
+
+</div>
+</div>
+</div> -->
 
 {{initToolTips}}
 </template>

@@ -1,3 +1,4 @@
+
 getPicSuggestions = function(q, className){
 
     var url = "https://dialog.filepicker.io/api/path/Imagesearch%2F"+q+"?_cachebust=1467080358&format=info&js_session=%7B%22apikey%22:%22l5uQ3k7FQ5GoYCHyTdZV%22,%22mimetypes%22:%5B%22image%2F*%22%5D,%22persist%22:false,%22version%22:%22v2%22,%22storeLocation%22:null,%22storePath%22:null,%22storeContainer%22:null,%22storeAccess%22:%22private%22,%22storeRegion%22:null%7D";
@@ -36,6 +37,25 @@ getPicSuggestions = function(q, className){
                 $(className).html("<h3>Suggestions</h3>" + imageHTML);
             }
 
+        }
+
+    });
+
+}
+
+getTwitterContent = function(url){
+
+    console.log('inside getTwitterContent');
+    console.log('getting url: ' + url);
+
+    Meteor.call('scrapeWebsite', url, function(error, results){
+
+        if (error) {
+            console.log("error: " + error);
+
+        } else if (results.statusCode == 200){
+            console.log(results.content);
+            return results;
         }
 
     });

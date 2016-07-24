@@ -29,32 +29,6 @@ Template.UserDashboard.helpers({
 		else return false;
 
 	},
-	importTwitterPwOpps: function(){
-
-		var tweetItems = "";
-
-		Meteor.call('initTwitterSearch', function callback(error, tweets) {
-
-	  	     if (error) {
-	  	         console.log("error: " + error);
-
-	  	     } else {
-	  	         //console.log(results.content);
-	  	 		var statuses = TwitterSearches.find({userId: Meteor.userId()}).fetch();
-	  			var tweetSize = statuses[0].message.statuses.length;
-	  			if (statuses.length > 0){
-	  				for (var i = 0; i < tweetSize; i++){
-	  		 			var tweet = statuses[0].message.statuses[i];
-	  		 			tweetItems = tweetItems + '<div class="tweet-panel">tweet text: ' + tweet.text;
-						tweetItems = tweetItems + '<br>screen name: ' + tweet.user.screen_name;
-						tweetItems = tweetItems + '<br> user url: ' + tweet.user.url + '<br> date: ' + tweet.user.created_at;
-						tweetItems = tweetItems + '<hr></div>';
-	  		 		}
-	  			}
-	  	     }
-			 $('#twitterDiv').html(tweetItems);
-	  	 });
-	},
 	getScriptCount: function() {
 		return MyScripts.find({ userId: Meteor.userId()}).count();
 	},
@@ -370,3 +344,7 @@ Template.UserDashboard.topGenresChart = function() {
         }]
     };
 };
+
+Template.UserDashboard.events({
+
+});

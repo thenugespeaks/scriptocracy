@@ -1216,6 +1216,15 @@ vertical-align: middle;
     left: 0;
 }
 
+.twitter-import-button {
+	height: 34px !important;
+	width: 172px !important;
+	line-height: 10px !important;
+	font-size: 12px !important;
+	padding-left: 15px !important;
+	margin-top: 10px;
+}
+
 .search-reset-button {
 	height: 34px !important;
 	width: 75px !important;
@@ -1231,7 +1240,6 @@ vertical-align: middle;
 	font-size: 12px !important;
 	padding-left: 15px !important;
 }
-
 .search-bar-stats  {
 	height: 34px !important;
 	width: 170px !important;
