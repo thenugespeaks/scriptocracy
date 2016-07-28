@@ -27,19 +27,25 @@
 <!-- ................ MAIN FORM ............ -->
 
 			<div class="col-md-4">
-
+				{{#if isUserAdmin}}
 				<div class="control-group">
 					<label class="control-label" for="url">Tweet</label>
 					<div class="controls">
-						<input id="3fZpHJMEBaryTRyhb" type="checkbox" name="tweetOpp" value="true">
+						<input id="3fZpHJMEBaryTRyhb" type="checkbox" class="checkbox-medium" name="tweetOpp" value="true">
 					</div><br>
 				</div>
+				{{/if}}
+
+				<div class="control-group">
+					<label class="control-label" for="privateOpp">Private</label>
+						<input id="" type="checkbox" class="checkbox-medium" name="privateOpp" value="true">
+				</div><br>
 
 				<div class="control-group">
 					<label class="control-label" for="url">URL</label>
 					<div class="controls">
 						<input name="url" id="url" type="text" value="" class="form-control input-sm" placeholder="Your URL" />
-					</div><br>
+					</div>
 				</div>
 
 				<div class="control-group">
@@ -60,7 +66,7 @@
 				<div class="control-group">
 					<label class="control-label" for="opp-category">Category</label>
 						<div class="controls">
-							<select name="opp-category" id="opp-category" class="label label-primary">
+							<select name="opp-category" id="opp-category" class="label label-primary select-medium">
 								<option value="Playwriting">Playwriting </option>
 								<option value="Screenwriting">Screenwriting</option>
 								<option value="Television">Television</option>

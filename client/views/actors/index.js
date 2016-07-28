@@ -12,6 +12,7 @@ var getCurrentRolesHelper = function() {
 
 };
 */
+
 Template.actorItem.rendered = function(){
     //Session.set('searchCategoryParms', '');
     //Session.set('searchActorTextParms','');
@@ -29,7 +30,7 @@ Template.actorsIndex.helpers({
      var actor = Actors.findOne({_id: Session.get('actorDetailId')});
 
      if(actor) {
-         var strActor = actor.FirstName + ' ' + actor.LastName;		
+         var strActor = actor.FirstName + ' ' + actor.LastName;
           return strActor;
      }
 
@@ -85,19 +86,26 @@ Template.actorsIndex.helpers({
 		return false;
 	  }
   },
-  makeSearchRangeSlider: function(){
+  makeSearchRangeSliderNoui: function(){
 
       Meteor.defer(function() {
+
+          import noUiSlider from 'nouislider';
+          import wNumb from 'wnumb';
+
+          //var noUiSlider = require('nouislider');
+          //var wNumb = require('wnumb');
+
           var connectSlider = document.getElementById('connectSearch');
 
           var ageMin = Session.get('searchAgeMin');
           var ageMax = Session.get('searchAgeMax');
 
           if (ageMin == null || ageMin == '') {
-              ageMin = 5;
+              ageMin = 15;
           }
           if (ageMax == null || ageMax == ''){
-              ageMax = 95;
+              ageMax = 55;
           }
 
           noUiSlider.create(connectSlider, {

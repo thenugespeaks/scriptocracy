@@ -1319,6 +1319,21 @@ vertical-align: middle;
     border: 1px solid transparent;
     border-radius: 4px;
 }
+.tweet-panel {
+	white-space: normal;
+	color: gray;
+}
+
+.checkbox-medium {
+	height: 10px;
+	margin-left: 5px !important;
+	transform: scale(1.5);
+	-webkit-transform: scale(1.5);
+}
+
+.select-medium {
+	font-size: 105%;
+}
 
 /* ------ slider css ------- */
 /* For this slider, disable the 'origin' size. */
@@ -1366,7 +1381,6 @@ vertical-align: middle;
 }
 /*! nouislider - 8.5.1 - 2016-04-24 16:00:30 */
 
-.tweet-panel {
-	white-space: normal;
-	color: gray;
+#ageRangeSlider .slider-selection {
+	background: #aeb2b5;
 }

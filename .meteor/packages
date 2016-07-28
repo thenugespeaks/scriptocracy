@@ -8,29 +8,29 @@ insecure
 accounts-password
 sacha:spin@2.0.4
 mrt:moment@2.8.1
-cron-tick
 cunneen:mailgun@0.9.1
 email
 iron:router
-bootstrap-3
-accounts-ui-bootstrap-3
 cfs:standard-packages
 cfs:gridfs
-filepicker-plus
 meteorhacks:subs-manager
 aldeed:simple-schema
 aldeed:collection2
 dburles:collection-helpers
 reywood:publish-composite
 http
-meteorhacks:npm
 
 
-npm-container
 mswartz:embedly
 aslagle:reactive-table
 service-configuration
 chart:chart
 msavin:mongol
 meteorhacks:kadira
-rcy:nouislider
+standard-minifier-css
+standard-minifier-js
+twbs:bootstrap
+ecmascript
+percolate:synced-cron
+natestrauser:filepicker-plus
+ian:accounts-ui-bootstrap-3

@@ -148,6 +148,12 @@ Template.actorsEditModal.helpers({
     makeRangeSlider: function(ageMin, ageMax){
 
             Meteor.defer(function() {
+
+                // var noUiSlider = require('nouislider');
+                // var wNumb = require('wnumb');
+                import noUiSlider from 'nouislider';
+                import wNumb from 'wnumb';
+
                 var connectSlider = document.getElementById('connect');
 
                 if (ageMin == null) {

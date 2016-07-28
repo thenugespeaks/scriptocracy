@@ -81,6 +81,12 @@ Template.actorsSubmit.helpers({
     makeRangeSliderSubmit: function(){
 
         Meteor.defer(function() {
+
+            // var noUiSlider = require('nouislider');
+            // var wNumb = require('wnumb');
+            import noUiSlider from 'nouislider';
+            import wNumb from 'wnumb';
+
             var connectSlider = document.getElementById('connect');
 
             noUiSlider.create(connectSlider, {
@@ -95,7 +101,7 @@ Template.actorsSubmit.helpers({
                     'max': 100
                 }
             });
-            
+
             var connectBar = document.createElement('div'),
                 connectBase = connectSlider.querySelector('.noUi-base');
 

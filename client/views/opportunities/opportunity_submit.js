@@ -25,12 +25,20 @@ Template.opportunitySubmit.events({
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		var chkTweetOpp = $('input:checkbox[name=tweetOpp]:checked').map(function() { return this.value; }).get();
+		var chkPrivateOpp = $('input:checkbox[name=privateOpp]:checked').map(function() { return this.value; }).get();
+		var createdByAdmin = '0';
 
 		var isUserAdmin = false;
 		var userEmail = Meteor.user().emails[0].address;
 
 		if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
 			isUserAdmin = true;
+		}
+
+		if (chkPrivateOpp){
+			createdByAdmin = '1';
+		} else {
+			createdByAdmin = '0';
 		}
 
 		//format deadline date
@@ -43,6 +51,7 @@ Template.opportunitySubmit.events({
 			message: $(e.target).find('[name=message]').val(),
 			//message: $('#message').html(),
 			deadline: deadline,
+			createdByAdmin: createdByAdmin,
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
 			additionalInfo: $(e.target).find('[name=additional-info]').val(),
@@ -129,8 +138,6 @@ Template.opportunitySubmit.events({
 
 		},
 	'click .label-tags': function(e) {
-
-
 		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log('checked tags: ' + checkedTags);
 
@@ -144,7 +151,7 @@ Template.opportunitySubmit.events({
 		e.preventDefault();
 		var url = $('input:text[name=url]').val();
 		console.log('url=' + url);
-	
+
 		Meteor.call('scrapeWebsite', url, function(error, results){
 
 			if (error) {

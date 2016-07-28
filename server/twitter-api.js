@@ -1,3 +1,4 @@
+
 Meteor.methods({
     shortenUrl: function(url){
         var bitlyToken = 'c2de806153752ed95d062f3567f5b95d11f06f43';
@@ -11,7 +12,13 @@ Meteor.methods({
 
     },
     newTweet: function(status){
-        var twit = Meteor.npmRequire('twit');
+
+        //var twit = Meteor.npmRequire('twit');
+        //import twit from 'twit';
+        console.log('calling require twit');
+        import twit from 'twit';
+
+        //var twit = require('twit');
 
         twitter = new twit({
             consumer_key: 'v3h7ptVlRLLeJBKLvQRqT2iYm',
@@ -22,8 +29,8 @@ Meteor.methods({
 
         twitter.post('statuses/update', { status: status }, function(err, data, response) {
             console.log('tweeting: ' + status);
-          console.log(response);
-          console.log(data);
+          //console.log(response);
+          //console.log(data);
         })
 
     },

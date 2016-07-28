@@ -1,0 +1,27 @@
+{
+  "name": "scriptocracy",
+  "version": "1.0.0",
+  "description": "writing and actor webapp",
+  "main": "main.js",
+  "dependencies": {
+    "jquery": "^2.2.4",
+    "meteor-node-stubs": "^0.2.3",
+    "nouislider": "^8.5.1",
+    "twit": "^2.2.4",
+    "wnumb": "^1.0.4"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thenugespeaks/scriptocracy.git"
+  },
+  "author": "Don Nguyen",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/thenugespeaks/scriptocracy/issues"
+  },
+  "homepage": "https://github.com/thenugespeaks/scriptocracy#readme"
+}
