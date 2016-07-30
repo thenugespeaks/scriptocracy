@@ -6,6 +6,11 @@ Template.rolesSubmit.helpers({
     //console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
 	return MyScripts.find({userId: Meteor.userId()}, {title: 1},{ sort: ['title','asc']});
   },
+  initToolTips: function(){
+	  Meteor.defer(function() {
+		  $('[data-toggle="tooltip"]').tooltip();
+	  });
+  },
 	getCurrentRoles: function(){
 
 		var scriptId = Session.get('selectedScriptId');
@@ -31,6 +36,11 @@ Template.rolesSubmit.events({
 		var scriptId = $( "#script-project" ).val();
 		Session.set('selectedScriptId', scriptId);
 
+	},
+	'click .delete-role': function(e) {
+		var scriptRoleID = e.currentTarget.id;
+		Meteor.call('deleteScriptRole', scriptRoleID);
+		return true;
 	},
 	'submit form': function(e) {
 		e.preventDefault();

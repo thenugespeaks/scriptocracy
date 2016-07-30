@@ -29,16 +29,21 @@
 			<div class="col-md-4">
 				{{#if isUserAdmin}}
 				<div class="control-group">
-					<label class="control-label" for="url">Tweet</label>
-					<div class="controls">
-						<input id="3fZpHJMEBaryTRyhb" type="checkbox" class="checkbox-medium" name="tweetOpp" value="true">
-					</div><br>
+					<label class="control-label" for="url">
+						<i class="fa fa-twitter" data-toggle="tooltip" title="tweet this opportunity" id="tweetBox" style="font-size:24px"></i>
+					</label>
+					<input id="tweetOpp" type="checkbox" class="checkbox-medium" name="tweetOpp" value="true">&nbsp;&nbsp;
+					<span for="divTweetMsg" id="lbl-tweet-count"></span>
+					<br>
+				</div>
+				<div id="divTweetMsg" style="display:none;">
+					<textarea name="ta-tweetMsg" id="divTweetTextArea" rows="4" cols="50"></textarea>
 				</div>
 				{{/if}}
 
 				<div class="control-group">
 					<label class="control-label" for="privateOpp">Private</label>
-						<input id="" type="checkbox" class="checkbox-medium" name="privateOpp" value="true">
+						<input id="privateOpp" type="checkbox" class="checkbox-medium" name="privateOpp" value="true">
 				</div><br>
 
 				<div class="control-group">

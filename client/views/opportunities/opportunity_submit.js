@@ -7,7 +7,7 @@ Template.opportunitySubmit.helpers({
 
             Meteor.defer(function() {
                 tinymce.init({
-                        selector: "textarea",
+                        selector: "#message",
                          toolbar: false,
                          statusbar: false,
                          height: 300,
@@ -24,8 +24,8 @@ Template.opportunitySubmit.events({
 		e.preventDefault();
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
-		var chkTweetOpp = $('input:checkbox[name=tweetOpp]:checked').map(function() { return this.value; }).get();
-		var chkPrivateOpp = $('input:checkbox[name=privateOpp]:checked').map(function() { return this.value; }).get();
+		var chkTweetOpp = $('#tweetOpp').is(':checked');
+		var chkPrivateOpp = $('#privateOpp').is(':checked');
 		var createdByAdmin = '0';
 
 		var isUserAdmin = false;
@@ -36,14 +36,16 @@ Template.opportunitySubmit.events({
 		}
 
 		if (chkPrivateOpp){
-			createdByAdmin = '1';
-		} else {
 			createdByAdmin = '0';
+		} else {
+			createdByAdmin = '1';
 		}
 
 		//format deadline date
 		var deadline = $(e.target).find('[name=deadline]').val();
 		deadline = new Date(deadline);
+
+		var tweetStatus = $(e.target).find('[name=ta-tweetMsg]').val();
 
 		var opportunity = {
 			url: $(e.target).find('[name=url]').val(),
@@ -58,8 +60,6 @@ Template.opportunitySubmit.events({
 			tags: checkedTags
 		}
 
-		//console.log("opp message = " + message);
-
 		//function call to collections/opportunities.js
 		Meteor.call('opportunity', opportunity,
 			function(error, id) {
@@ -71,24 +71,19 @@ Template.opportunitySubmit.events({
 						Router.go('opportunityPage', {_id: error.details})
 				}
 				else {
-					if (isUserAdmin && chkTweetOpp[0] == 'true'){
+					if (chkTweetOpp == true){
 						//tweet this if tweet is checked and use is admin
 						var bitlyToken = 'c2de806153752ed95d062f3567f5b95d11f06f43';
 				        var apiUrl = 'https://api-ssl.bitly.com/v3/shorten?access_token=' + bitlyToken;
 				        apiUrl = apiUrl + '&longUrl=http://scriptocracy.net/opportunities/page/opportunity_page/' + id;
 
-				        console.log('shorten this url: ' + apiUrl);
-
 				        HTTP.call( 'GET', apiUrl, {}, function( error, response ) {
 							  if ( error ) {
 							    console.log( error );
 							  } else {
-							    console.log( response );
 
 								var shortUrl = response.data.data.url;
-
-								var tweetStatus = $(e.target).find('[name=title]').val();
-								tweetStatus = tweetStatus + ' due ' + moment(deadline).format('MM/DD/YYYY') + ' ' + shortUrl + ' #scriptocracy';
+								tweetStatus = tweetStatus.replace('[URL]', shortUrl);
 
 								Meteor.call('newTweet', tweetStatus, function callback(error, tweets) {
 
@@ -102,22 +97,10 @@ Template.opportunitySubmit.events({
 							  	 });
 							  }
 							});
-
 					}
-
-
 					Router.go('opportunityPage', {_id: id});
 				}
 			});
-
-			//tweet new opp
-
-
-
-
-			//Router.go('oppsIndex');
-		//post._id = Posts.insert(post);
-		//Router.go('postPage', post);
 	},
 	'click .message': function(e) {
 		//var noteIDs = e.currentTarget.id;
@@ -137,6 +120,23 @@ Template.opportunitySubmit.events({
 
 
 		},
+	'click #tweetOpp': function(e){
+		var isVisible = $('#divTweetMsg').is(':visible');
+
+		if (isVisible){
+			$('#divTweetMsg').hide();
+			$('#lbl-tweet-count').hide();
+		} else {
+			var tweetStatus = $("input[name=title]").val();
+			var deadline = $("input[name=deadline]").val();
+			tweetStatus = tweetStatus + ' due ' + moment(deadline).format('MM/DD/YYYY') + ' [URL] ' + ' #scriptocracy';
+			$('#divTweetTextArea').val(tweetStatus);
+			$('#lbl-tweet-count').text((131-tweetStatus.length));
+			$('#divTweetMsg').show();
+			$('#lbl-tweet-count').show();
+		}
+
+	},
 	'click .label-tags': function(e) {
 		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 		console.log('checked tags: ' + checkedTags);
@@ -146,6 +146,10 @@ Template.opportunitySubmit.events({
        var sThisVal = (this.checked ? $(this).val() : "");
 
   		});
+	},
+	'keypress #divTweetTextArea': function(e){
+		var tweetLength = $('#divTweetTextArea').val().length;
+		$('#lbl-tweet-count').text((131-tweetLength));
 	},
 	'change #url': function(e) {
 		e.preventDefault();

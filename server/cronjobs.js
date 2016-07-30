@@ -4,7 +4,6 @@ Meteor.startup(function () {
         process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
 
         SyncedCron.start();
-
         //Meteor.call('weeklyUserReport');
         //Meteor.call('dailyUserReport');
 
@@ -29,37 +28,6 @@ Meteor.startup(function () {
 
 
 //var MyWeeklyCron = new Cron(); //defaults to 1 minute
-
-SyncedCron.add({
-  name: 'My Weekly Cron',
-  schedule: function(parser) {
-    // parser is a later.parse object
-    return parser.text('at 9:00 am on Mon');
-  },
-  job: function() {
-      var d = new Date();
-      console.log('********* WAKING UP AND CALLING WEEKLY REPORTS ' + d + ' ****************');
-      process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
-      Meteor.call('weeklyUserReport');
-
-    var reportsLogAttributes = {
-          dateSent: d,
-          userId: "server admin",
-          userEmail: "admin@scriptocracy.net",
-          type: "cron: MyWeeklyCron",
-          htmlBody: "********* WAKING UP AND CALLING WEEKLY REPORTS " + d + " ****************"
-      }
-
-      Meteor.call('reportsLog', reportsLogAttributes,
-        function(error, id) {
-          if (error) {
-            //display error to user
-            console.log(error.reason);
-          }
-        });
-    return true;
-  }
-});
 
 //link to documention for SyncedCron here: http://bunkat.github.io/later/parsers.html#overview
 
@@ -98,7 +66,7 @@ SyncedCron.add({
   name: 'My Daily Cron',
   schedule: function(parser) {
     // parser is a later.parse object
-    return parser.text('at 8:00 am except on Sat and Sun');
+    return parser.text('at 8:00 am');
   },
   job: function() {
       var d = new Date();

@@ -1,29 +1,12 @@
 <template name="rolesSubmit">
 	<div class="row-fluid">
-		<div class="col-md-8">
-
-
-			<h3>Add Roles to: {{getScriptTitle}}</h3>
-
-			<div>
-				{{#each getCurrentRoles}}
-				<div class="control-group">
-					<span class="col-md-3"><a href="">Edit</a> | {{character}}</span>
-					<span class="col-md-2">{{gender}} - {{ageRange}}</span>
-					<span class="col-md-6">{{description}}</span>
-				</div>
-				<br><br>
-				{{/each}}
-			</div>
-		</div>
-
 		<div class="col-md-4">
 		<form class="main">
 
 			<div class="control-group">
 				<label class="control-label" for="script-type">Script/Project</label>
 					<div class="controls">
-						<select name="script-project" id="script-project" class="label label-primary small">
+						<select name="script-project" id="script-project" class="label label-primary select-medium">
 							<option value="-1">Select an item</option>
 							{{#each getScriptList}}
 								<option value="{{_id}}">{{title}}</option>
@@ -44,7 +27,7 @@
 			<div class="control-group">
 				<label class="control-label" for="Gender">Gender</label>
 					<div class="controls">
-						<select name="Gender" id="Gender" class="label label-primary">
+						<select name="Gender" id="Gender" class="label label-primary select-medium">
 							<option value="M">Male </option>
 							<option value="F">Female</option>
 							<option value="T">Transgender</option>
@@ -74,8 +57,23 @@
 
 		</form>
 		</div>
-
-
+		<div class="col-md-8">
+			<h3>Add Roles to: {{getScriptTitle}}</h3>
+			<div>
+				{{#each getCurrentRoles}}
+				<div class="control-group">
+					<h4>
+						<span class="col-md-3"><a href="#" class="pull-left delete-role" style="line-height: 8px;" id="{{_id}}" data-toggle="tooltip" title="delete role">
+							<button class="close">x &nbsp;&nbsp;</button></a>
+							  {{character}}</span>
+						<span class="col-md-2">{{gender}} - {{ageRange}}</span>
+						<span class="col-md-6">{{description}}</span>
+					</h4>
+				</div>
+				<br><br>
+				{{/each}}
+			</div>
+		</div>
 	</div>
-
+	{{initToolTips}}
 </template>

@@ -4,7 +4,7 @@
 			<h3>Your Script(s)</h3>
 			{{#each getScriptList}}
 			<div>
-				<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-success script-badge-small">{{title}}</span></a>
+				<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning script-badge-small-gray">{{title}}</span></a>
 			</div>
 			{{/each}}
 		</div>
@@ -21,7 +21,7 @@
 			<div class="control-group">
 				<label class="control-label" for="script-type">Script Type</label>
 					<div class="controls">
-						<select name="script-type" id="script-type" class="label label-primary small">
+						<select name="script-type" id="script-type" class="label label-primary select-medium">
 							<option value="full-length play">full-length play</option>
 							<option value="one-act play">one-act play</option>
 							<option value="ten minute play">ten minute play</option>

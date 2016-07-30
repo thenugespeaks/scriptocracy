@@ -72,12 +72,19 @@ Template.oppEditModal.events({
 		e.preventDefault();
 
 		var currentOppId = Session.get('oppEditId');
-	
+
 		//format deadline date
 		var deadline = $(e.target).find('[name=deadline]').val();
 		deadline = new Date(deadline);
 		//deadline = Date.parse(deadline);
 		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
+		var chkPrivateOppEdit = $('#privateOppEdit').is(':checked');
+		var createdByAdmin = '0';
+		if (chkPrivateOppEdit){
+			createdByAdmin = '0';
+		} else {
+			createdByAdmin = '1';
+		}
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 
@@ -87,6 +94,7 @@ Template.oppEditModal.events({
 			deadline: deadline,
 			message: $(e.target).find('[name=message]').val(),
 			//message: $('#message').html(),
+			createdByAdmin: createdByAdmin,
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
 			additionalInfo: $(e.target).find('[name=additional-info]').val(),

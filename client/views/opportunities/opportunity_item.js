@@ -2,6 +2,15 @@ Template.opportunityItem.helpers({
 	ownOpp: function() {
 		return this.userId == Meteor.userId();
 	},
+	privateOpp: function() {
+		var privateOpp = false;
+		if (this.createdByAdmin == '1'){
+			privateOpp = false;
+		} else {
+			privateOpp = true;
+		}
+		return privateOpp;
+	},
 	domain: function() {
 		var a = document.createElement('a');
 		a.href = this.url;

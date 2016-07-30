@@ -95,6 +95,10 @@ Meteor.methods({
 	    			});
 
 	},
+	deleteScriptRole: function(roleId){
+		console.log("inside deleteScriptRole: " + roleId);
+	    ScriptRoles.remove(roleId);
+	},
 	changeCastingStatus: function(scriptActorIDs, statusText){
 		var user = Meteor.user();
 
