@@ -38,8 +38,24 @@ Template.inviteUsers.events = {
   'submit form': function(e, t){
     e.preventDefault();
 
+    var chkWritingMod = $('#chkWritingMod').is(':checked');
+    var chkCastingMod = $('#chkCastingMod').is(':checked');
+
+    var hasCasting, hasWriting
+
+    if (chkCastingMod){
+        hasCasting = true;
+    } else {hasCasting = false;}
+
+    if (chkWritingMod){
+        hasWriting = true;
+    } else {hasWriting = false;}
+
+
     var invitationProperties = {
         Email: $(e.target).find('[name=txtInviteUsers]').val(),
+        hasCasting: hasCasting,
+        hasWriting: hasWriting,
         invitationHost: Meteor.userId()
     }
 

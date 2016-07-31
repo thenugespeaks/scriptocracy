@@ -7,6 +7,9 @@
     {{#if isOrg}}
       <div><a href="{{pathFor 'inviteUsers'}}">Invite Users</a></div>
     {{/if}}
+    {{#if isUserAdmin}}
+      <div><a href="{{pathFor 'inviteUsers'}}">Invite Users</a></div>
+    {{/if}}
     <div><a href="{{pathFor 'help'}}">Help and Support</a></div>
   </div>
 </template>

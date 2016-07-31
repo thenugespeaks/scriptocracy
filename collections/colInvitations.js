@@ -8,6 +8,17 @@ Meteor.methods({
 	sendInvitations: function(invitationAttributes) {
 		var user = Meteor.user();
         var userName = Meteor.user().username;
+		var isAdmin = false;
+
+		if (Meteor.user())
+		{
+			var userEmail = user.emails[0].address;
+
+			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
+				isAdmin = true;
+			} else isAdmin = false;
+
+		}
 		//var quote = WritingQuotes.findOne(commentAttributes.writingQuoteId);
 		var indexNum = Actors.find().count();
 
@@ -28,11 +39,12 @@ Meteor.methods({
         for (i=0; i< arrEmails.length; i++){
             thisEmail = arrEmails[i];
 
-
             invitationId = Invitations.insert({
                 email: thisEmail,
                 status: "sent",
                 invitationHost: invitationAttributes.invitationHost,
+				hasCasting: invitationAttributes.hasCasting,
+				hasWriting: invitationAttributes.hasWriting,
                 dateInvited: new Date()
             });
 
@@ -44,17 +56,30 @@ Meteor.methods({
 	         var txtEmailFooter = "<br><div style='padding:0px 15px 15px 15px;font-family:Helvetica Neue,Arial,sans-serif;text-align:left;color:#999999;font-size:12px;line-height:16px;text-decoration:none;border-bottom:1px #e0e7f0 solid;'>" +
 	            "You are receiving this e-mail because you are using or someone you know is using the Scriptocracy service.</div>";
 
-			var invitationBody = "<div>" + userName + " has invited you to join its organization page on Scriptocracy. Please click on the following link to accept:<br>" +
-	         "<a href='"+ hostName + "usersettings/acceptInvitation/"+invitationId + "' target='_blank'>Accept invitation</a></div>";
+			if (isAdmin){
+				var invitationBody = "<div>You have been invited to join Scriptocracy, a web application for dramatists. Please click on the following link to accept:<br>";
+
+			} else {
+				var invitationBody = "<div>" + userName + " has invited you to join its organization page on Scriptocracy. Please click on the following link to accept:<br>";
+			}
+
+	        invitationBody = invitationBody + "<a href='"+ hostName + "usersettings/acceptInvitation/"+invitationId + "' target='_blank'>Accept invitation</a></div>";
 
 	        htmlBody = htmlBody + txtInvitationHeader + invitationBody + txtEmailFooter;
 
             console.log("Invitation htmlBody sent to " + thisEmail + ": " + htmlBody);
+			var strSubj = "";
+
+			if (isAdmin){
+				strSubj = "You've been invited to join Scriptocracy";
+			} else{
+				strSubj = userName + ' has invited you to its organization on Scriptocracy';
+			}
 
             Email.send({
                   to: thisEmail,
               from: 'postmaster@scriptocracy.net',
-              subject: userName + ' has invited you to its organization',
+              subject: strSubj,
               text: '',
         html: htmlBody
               });

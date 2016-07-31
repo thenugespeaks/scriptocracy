@@ -6,20 +6,6 @@
     <div class="col-md-2">
       {{>userSettingSideMenu}}
     </div>
-    <div class="col-md-6">
-      <div class="well">
-        {{#each getInvitations}}
-            <div>
-                {{getStatus status}}
-                <span class="col-md-6">{{email}}</span>
-                <span class="col-md-3 label label-invitation-date">Invited: {{timeAgo dateInvited}}</span>
-                <span class="col-md-1 label label-danger"><a href="#" class="deleteInvite">delete</a></span>
-            </div>
-            <br>
-        {{/each}}
-
-      </div>
-    </div>
 
     <div class="col-md-4">
       <div class="well">
@@ -31,6 +17,16 @@
             <br>
             <h4>Enter email address (mulitple addresses seperated with a ","):</h4>
             <form>
+                {{#if isUserAdmin}}
+                <div class="control-group">
+                    <input id="chkCastingMod" type="checkbox" class="checkbox-medium" name="chkCastingMod" value="true">
+                    <label class="control-label" for="chkCastingMod">&nbsp;Casting Module</label>
+                </div><br>
+                <div class="control-group">
+                    <input id="chkWritingMod" type="checkbox" class="checkbox-medium" name="chkWritingMod" value="true">
+                    <label class="control-label" for="chkWritingMod">&nbsp;Writing Module</label>
+                </div><br>
+                {{/if}}
                 <div class="control-group">
         			<label class="control-label" for="Email">Email</label>
         			<div class="controls">
@@ -51,7 +47,20 @@
       </div>
     </div>
 
+    <div class="col-md-6">
+      <div class="well">
+        {{#each getInvitations}}
+            <div>
+                {{getStatus status}}
+                <span class="col-md-6">{{email}}</span>
+                <span class="col-md-3 label label-invitation-date">Invited: {{timeAgo dateInvited}}</span>
+                <span class="col-md-1 label label-danger"><a href="#" class="deleteInvite">delete</a></span>
+            </div>
+            <br>
+        {{/each}}
 
+      </div>
+    </div>
 
   </div>
 

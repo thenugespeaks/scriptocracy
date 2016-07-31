@@ -40,6 +40,16 @@ Template.acceptInvitation.events = {
       var $email = $(e.target).find('[name=email]').val();
       var $password = $(e.target).find('[name=password]').val();
       var inviteId = $(e.target).find('[name=hdnInviteId]').val();
+      var hasWriting = $(e.target).find('[name=hdnHasWriting]').val();
+      var hasCasting = $(e.target).find('[name=hdnHasCasting]').val();
+
+      if (hasWriting == 'true'){
+          hasWriting = true;
+      } else { hasWriting = false;}
+
+      if (hasCasting == 'true'){
+          hasCasting = true;
+      } else { hasCasting = false;}
 
       Meteor.call('updateInvitationStatus', inviteId.trim(),
       function(error, id) {
@@ -64,10 +74,16 @@ Template.acceptInvitation.events = {
                 Meteor.users.update({
                     _id: Meteor.userId()
                 },
-                {$set: {'profile.hasCasting': 'true'}});
+                {$set: {'profile.hasCasting': hasCasting, 'profile.hasWriting': hasWriting}});
 
               MeteorisFlash.set('success', 'login success');
-              Router.go('actorsIndex');
+
+              if (hasWriting){
+                  Router.go('oppsIndex');
+              } else {
+                  Router.go('actorsIndex');
+              }
+
             }
           });
 
@@ -89,7 +105,8 @@ Template.acceptInvitation.events = {
               name: $username,
               createdAt: new Date(),
               updatedAt: new Date(),
-              hasCasting: "true"
+              hasCasting: hasCasting,
+              hasWriting: hasWriting
             }
           };
 
@@ -100,7 +117,12 @@ Template.acceptInvitation.events = {
               throw new Meteor.Error(err);
             } else {
               MeteorisFlash.set('success', 'register success');
-              Router.go('actorsIndex');
+              if (hasWriting){
+                  Router.go('oppsIndex');
+              } else {
+                  Router.go('actorsIndex');
+              }
+              
             }
           });
 
