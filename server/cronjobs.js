@@ -6,6 +6,7 @@ Meteor.startup(function () {
         SyncedCron.start();
         //Meteor.call('weeklyUserReport');
         //Meteor.call('dailyUserReport');
+        Meteor.call('weeklyActorReport');
 
         var d = new Date();
 
@@ -42,6 +43,7 @@ SyncedCron.add({
       console.log('********* WAKING UP AND CALLING WEEKLY REPORTS ' + d + ' ****************');
       process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
       Meteor.call('weeklyUserReport');
+      Meteor.call('weeklyActorReport');
 
     var reportsLogAttributes = {
           dateSent: d,

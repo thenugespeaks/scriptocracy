@@ -3,7 +3,6 @@ Meteor.publish('posts', function(sort, limit) {
 	return Posts.find({}, {sort: sort, limit: limit});
 });
 */
-console.log("process.env.NODE_ENV = " + process.env.NODE_ENV);
 
 	//for production - modulus
 	if (process.env.ROOT_URL == 'http://localhost:3000/') {

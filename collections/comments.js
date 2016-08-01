@@ -53,7 +53,7 @@ Meteor.methods({
 			}
 
 			if (actorImg != ''){
-				htmlBody = htmlBody + '<div class="modal-title"><img id="profile-picture" class="cover-sm" style="line-height: 10px;" src="'+actorImg+'"/></div><br><br>';
+				htmlBody = htmlBody + '<div class="modal-title"><img id="profile-picture" class="cover-sm" style="line-height: 10px; object-fit: cover;width: 150px;height: 150px;" src="'+actorImg+'"/></div><br><br>';
 			}
 
 			var txtEmailFooter = "<br><div style='padding:0px 15px 15px 15px;font-family:Helvetica Neue,Arial,sans-serif;text-align:left;color:#999999;font-size:12px;line-height:16px;text-decoration:none;border-bottom:1px #e0e7f0 solid;'>" +
