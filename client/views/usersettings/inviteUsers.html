@@ -3,64 +3,74 @@
 
   <div class="row-fluid">
 
-    <div class="col-md-2">
+    <div class="col-md-3">
       {{>userSettingSideMenu}}
     </div>
 
-    <div class="col-md-4">
-      <div class="well">
+    <div class="col-md-9">
+      <div class="">
         <div class="posts">
-          <h2>Send Invitations to Users</h2>
+            <h2>Send Invitations to Users</h2>
+            <div class="row-fluid">
+                <!--email address submit-->
+                {{#if isLoggedIn}}
+                  <form>
+                      <div class="col-md-6">
+                          <h4>Enter email address (mulitple addresses seperated with a ","):</h4>
+                          {{#if isUserAdmin}}
+                          <div class="control-group">
+                              <input id="chkCastingMod" type="checkbox" class="checkbox-medium" name="chkCastingMod" value="true">
+                              <label class="control-label" for="chkCastingMod">&nbsp;Casting Module</label>
+                          </div><br>
+                          <div class="control-group">
+                              <input id="chkWritingMod" type="checkbox" class="checkbox-medium" name="chkWritingMod" value="true">
+                              <label class="control-label" for="chkWritingMod">&nbsp;Writing Module</label>
+                          </div><br>
+                          {{/if}}
+                      </div>
+                      <div class="col-md-6">
+                          <div class="control-group">
+                  			<label class="control-label" for="Email">Email</label>
+                  			<div class="controls">
+                  				<textarea id="txtInviteUsers" name="txtInviteUsers" cols="57" rows="8"></textarea>
+                  			</div>
+                  		</div>
+                          <div class="control-group">
+                  			<div class="controls">
+                  				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" style="margin-top: 10px;" />
+                  			</div>
+                  		</div>
+                      </div>
+                  </form>
+                {{else}}
+                  <p>You need to log in to update your email settings</p>
 
-          {{#if isLoggedIn}}
-
-            <br>
-            <h4>Enter email address (mulitple addresses seperated with a ","):</h4>
-            <form>
-                {{#if isUserAdmin}}
-                <div class="control-group">
-                    <input id="chkCastingMod" type="checkbox" class="checkbox-medium" name="chkCastingMod" value="true">
-                    <label class="control-label" for="chkCastingMod">&nbsp;Casting Module</label>
-                </div><br>
-                <div class="control-group">
-                    <input id="chkWritingMod" type="checkbox" class="checkbox-medium" name="chkWritingMod" value="true">
-                    <label class="control-label" for="chkWritingMod">&nbsp;Writing Module</label>
-                </div><br>
                 {{/if}}
-                <div class="control-group">
-        			<label class="control-label" for="Email">Email</label>
-        			<div class="controls">
-        				<textarea id="txtInviteUsers" name="txtInviteUsers" cols="46" rows="8"></textarea>
-        			</div>
-        		</div>
-                <div class="control-group">
-        			<div class="controls">
-        				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
-        			</div>
-        		</div>
-            </form>
-          {{else}}
-            <p>You need to log in to update your email settings</p>
 
-          {{/if}}
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6">
-      <div class="well">
-        {{#each getInvitations}}
-            <div>
-                {{getStatus status}}
-                <span class="col-md-6">{{email}}</span>
-                <span class="col-md-3 label label-invitation-date">Invited: {{timeAgo dateInvited}}</span>
-                <span class="col-md-1 label label-danger"><a href="#" class="deleteInvite">delete</a></span>
             </div>
-            <br>
-        {{/each}}
+            <div class="row-fluid">
+                <!--invite users list-->
+                  <div class="well col-md-12" style="margin-top: 10px;">
+                    {{#each getInvitations}}
+                        <div>
+                            {{getStatus status}}
+                            <span class="col-md-6">{{email}}{{{getUserName email}}}</span>
+                            <span class="col-md-3 label label-invitation-date">Invited: {{timeAgo dateInvited}}</span>
+                            <span class="col-md-1 label label-danger"><a href="#" class="deleteInvite">delete</a></span>
+                        </div>
+                        <br>
+                    {{/each}}
+                  </div>
 
-      </div>
+            </div>
+
+
+
+        </div><!--posts-->
+    </div><!--well-->
     </div>
+
+
 
   </div>
 

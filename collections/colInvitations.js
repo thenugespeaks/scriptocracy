@@ -63,7 +63,7 @@ Meteor.methods({
 				var invitationBody = "<div>" + userName + " has invited you to join its organization page on Scriptocracy. Please click on the following link to accept:<br>";
 			}
 
-	        invitationBody = invitationBody + "<button style='margin-top: 10px; height: 40px !important; width: 200px; line-height: 10px !important;font-size: 14px !important;border: 2px solid #0099cc;background-color: white;font-weight: 700;letter-spacing: 1px;text-transform: uppercase;'><a href='"+ hostName + "usersettings/acceptInvitation/"+invitationId + " style='color: #0099cc;text-decoration:none;' target='_blank'>Accept invitation</a></button></div>";
+	        invitationBody = invitationBody + "<button style='margin-top: 10px; height: 40px !important; width: 200px; line-height: 10px !important;font-size: 14px !important;border: 2px solid #0099cc;background-color: white;font-weight: 700;letter-spacing: 1px;text-transform: uppercase;'><a href='"+ hostName + "usersettings/acceptInvitation/"+invitationId + "' style='color: #0099cc;text-decoration:none;' target='_blank'>Accept invitation</a></button></div>";
 
 	        htmlBody = htmlBody + txtInvitationHeader + invitationBody + txtEmailFooter;
 

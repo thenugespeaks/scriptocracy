@@ -1,0 +1,73 @@
+<template name="userAdmin">
+
+  <div class="row-fluid">
+
+    <!-- <div class="col-md-3">
+      {{>userSettingSideMenu}}
+    </div> -->
+
+    <div class="col-md-12">
+      <div class="">
+        <div class="posts">
+
+            <div class="row-fluid">
+                <!--email address submit-->
+                {{#if isLoggedIn}}
+                  <form>
+                      <div class="well col-md-12">
+                          <div class="row-fluid">
+                                  <div id="userAdmin-reactive-table-container" class="col-md-12">
+                                          {{> reactiveTable collection=myCollection settings=settings rowsPerPage=50 showNavigation=auto}}
+                                  </div>
+
+                          </div>
+                      </div>
+                  </form>
+                {{else}}
+                  <p>You need to log in to update your email settings</p>
+
+                {{/if}}
+
+            </div>
+            <div class="row-fluid">
+                <h2>Send Invitations to Users</h2>
+                <!--invite users list-->
+                  <div class="well col-md-12" style="margin-top: 10px; font-size: 14px;">
+                    {{#each getInvitations}}
+                        <div>
+                            {{getStatus status}}
+                            <span class="col-md-6">{{email}}{{{getUserName email}}}</span>
+                            <span class="col-md-3 label label-invitation-date">Invited: {{timeAgo dateInvited}}</span>
+                            <span class="col-md-1 label label-danger"><a href="#" class="deleteInvite">delete</a></span>
+                        </div>
+                        <br>
+                    {{/each}}
+                  </div>
+
+            </div>
+
+        </div><!--posts-->
+    </div><!--well-->
+    </div>
+  </div>
+
+  <!--modal for opp detail page -->
+  <div class="modal fade" id="modal-user-detail" style="display:none">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-body">
+              {{>userDetailModal}}
+        </div>
+
+        <div class="modal-footer">
+          <!--
+          <button class="btn btn-primary btn-lg closeOppDetailbttn" type="button" id="closeOppDetailbttn" data-dismiss="modal">Close</button>
+          -->
+        </div>
+
+  </div>
+</div>
+</div>
+
+</template>

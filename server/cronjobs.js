@@ -6,7 +6,7 @@ Meteor.startup(function () {
         SyncedCron.start();
         //Meteor.call('weeklyUserReport');
         //Meteor.call('dailyUserReport');
-        Meteor.call('weeklyActorReport');
+        //Meteor.call('weeklyActorReport');
 
         var d = new Date();
 

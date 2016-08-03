@@ -1,0 +1,107 @@
+<template name="userDetailModal">
+	{{resizeModal}}
+{{#each userDetails}}
+	<div class="modal-header">
+		<button class="close" aria-hidden="true" type="button" data-dismiss="modal">X</button>
+		<h4 class="modal-title" id="myModalLabel">
+			<a href="#">{{username}}</a>
+		</h4>
+	</div>
+	<div class="row-fluid">
+		<div class="col-md-6" style="margin-top: 20px;">
+			<div class="container">
+				<label for="">Created:&nbsp;</label><span>{{createdAt}}</span><br>
+				<label for="">Last Login &nbsp;</label><span>{{profile.lastlogin}}</span><br>
+				<label for="">Has Writing &nbsp;</label>
+					<div class="row-fluid">
+					{{isChecked}}
+					  <div class="onoffswitch">
+						  <input type="checkbox" name="onoff-has-writing" class="onoffswitch-checkbox onoff-has-writing" id="onoff-has-writing">
+						<label class="onoffswitch-label" for="onoff-has-writing">
+							<span class="onoffswitch-inner"></span>
+							<span class="onoffswitch-switch"></span>
+						</label>
+					  </div>
+				  </div>
+
+				<label for="">Has Casting &nbsp;</label>
+				<div class="row-fluid">
+				{{isChecked}}
+				  <div class="onoffswitch">
+					  <input type="checkbox" name="onoff-has-casting" class="onoffswitch-checkbox onoff-has-casting" id="onoff-has-casting">
+					<label class="onoffswitch-label" for="onoff-has-casting">
+						<span class="onoffswitch-inner"></span>
+						<span class="onoffswitch-switch"></span>
+					</label>
+				  </div>
+			  </div>
+			</div><!-- .container-->
+		</div>
+		<div class="col-md-6">
+			<div class="well">
+	            <h2>Manage your email subscriptions</h2>
+
+	            {{#if isLoggedIn}}
+	                  <br>
+	                  <h4>Send me email reminders and reports:</h4>
+	                  <div class="row-fluid">
+	                  {{isChecked}}
+	                    <div class="onoffswitch">
+	                        <input type="checkbox" name="onoffemail" class="onoffswitch-checkbox onoffemail" id="myonoffswitch">
+	                      <label class="onoffswitch-label" for="myonoffswitch">
+	                          <span class="onoffswitch-inner"></span>
+	                          <span class="onoffswitch-switch"></span>
+	                      </label>
+	                    </div>
+	                </div>
+	                <div class="row-fluid" style="margin-left: 35px;">
+
+	                {{#if profile.hasWriting}}
+	                    <br>
+	                    <h4>Send me weekly reports for my opportunities and submissions:</h4>
+	                    {{isChecked}}
+	                      <div class="onoffswitch">
+	                          <input type="checkbox" name="onoff-weekly-opp-email" class="onoffswitch-checkbox onoff-weekly-opp-email" id="onoff-weekly-opp-email">
+	                        <label class="onoffswitch-label" for="onoff-weekly-opp-email">
+	                            <span class="onoffswitch-inner"></span>
+	                            <span class="onoffswitch-switch"></span>
+	                        </label>
+	                      </div>
+	                      <br>
+	                      <h4>Send me final notices for upcoming submission deadlines:</h4>
+	                      {{isChecked}}
+	                        <div class="onoffswitch">
+	                            <input type="checkbox" name="onoff-daily-opp-email" class="onoffswitch-checkbox onoff-daily-opp-email" id="onoff-daily-opp-email">
+	                          <label class="onoffswitch-label" for="onoff-daily-opp-email">
+	                              <span class="onoffswitch-inner"></span>
+	                              <span class="onoffswitch-switch"></span>
+	                          </label>
+	                        </div>
+	                  {{/if}}
+
+	                  {{#if profile.hasCasting}}
+	                      <br>
+	                      <h4>Send me weekly actor reports:</h4>
+	                      {{isChecked}}
+	                        <div class="onoffswitch">
+	                            <input type="checkbox" name="onoff-weekly-actor-email" class="onoffswitch-checkbox onoff-weekly-actor-email" id="onoff-weekly-actor-email">
+	                          <label class="onoffswitch-label" for="onoff-weekly-actor-email">
+	                              <span class="onoffswitch-inner"></span>
+	                              <span class="onoffswitch-switch"></span>
+	                          </label>
+	                        </div>
+	                  {{/if}}
+	              </div>
+
+
+	            {{else}}
+	              <p>You need to log in to update your email settings</p>
+
+	            {{/if}}
+
+	        </div>
+
+		</div>
+	</div>
+ {{/each}}
+</template>

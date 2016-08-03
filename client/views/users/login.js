@@ -12,8 +12,10 @@ Template.usersLogin.events = {
       } else {
         MeteorisFlash.set('success', 'login success');
 
-        if (Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting) {
+        //update lastlogin
+        Meteor.users.update({_id: Meteor.userId()}, {$set: {'profile.lastlogin': new Date()}});
 
+        if (Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting) {
             //Router.go('dashboard');
           Router.go('oppsIndex');
 

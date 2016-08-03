@@ -42,14 +42,26 @@ Template.acceptInvitation.events = {
       var inviteId = $(e.target).find('[name=hdnInviteId]').val();
       var hasWriting = $(e.target).find('[name=hdnHasWriting]').val();
       var hasCasting = $(e.target).find('[name=hdnHasCasting]').val();
+      var weeklyOppsReport, dailyOppsReport, weeklyActorReport;
 
+      debugger;
       if (hasWriting == 'true'){
           hasWriting = true;
-      } else { hasWriting = false;}
+          weeklyOppsReport = true;
+          dailyOppsReport = true;
+      } else {
+          hasWriting = false;
+          weeklyOppsReport = false;
+          dailyOppsReport = false;
+      }
 
       if (hasCasting == 'true'){
           hasCasting = true;
-      } else { hasCasting = false;}
+          weeklyActorReport = true;
+      } else {
+          hasCasting = false;
+          weeklyActorReport = false;
+      }
 
       Meteor.call('updateInvitationStatus', inviteId.trim(),
       function(error, id) {
@@ -74,7 +86,13 @@ Template.acceptInvitation.events = {
                 Meteor.users.update({
                     _id: Meteor.userId()
                 },
-                {$set: {'profile.hasCasting': hasCasting, 'profile.hasWriting': hasWriting}});
+                {$set: {
+                    'profile.hasCasting': hasCasting,
+                    'profile.hasWriting': hasWriting,
+                    'profile.weeklyOppsReport': weeklyOppsReport,
+                    'profile.dailyOppsReport': dailyOppsReport,
+                    'profile.weeklyActorReport': weeklyActorReport
+                }});
 
               MeteorisFlash.set('success', 'login success');
 
@@ -106,7 +124,10 @@ Template.acceptInvitation.events = {
               createdAt: new Date(),
               updatedAt: new Date(),
               hasCasting: hasCasting,
-              hasWriting: hasWriting
+              hasWriting: hasWriting,
+              weeklyOppsReport: weeklyOppsReport,
+              dailyOppsReport: dailyOppsReport,
+              weeklyActorReport: weeklyActorReport,
             }
           };
 
@@ -122,7 +143,7 @@ Template.acceptInvitation.events = {
               } else {
                   Router.go('actorsIndex');
               }
-              
+
             }
           });
 

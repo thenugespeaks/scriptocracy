@@ -20,6 +20,20 @@ Meteor.methods({
 
       return true;
 
-    }
+  },
+  toggleHasWriting: function(userId, mode){
+        Meteor.users.update({
+            _id: userId
+          },
+          {$set: {'profile.hasWriting': mode}});
+
+  },
+  toggleHasCasting: function(userId, mode){
+        Meteor.users.update({
+            _id: userId
+          },
+          {$set: {'profile.hasCasting': mode}});
+
+  },
 
   });

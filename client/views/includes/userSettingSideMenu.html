@@ -2,14 +2,17 @@
 
   <div class="well">
     <div><h3>User Admin</h3></div>
-    <div><a href="{{pathFor 'usersettings'}}">User Settings</a></div>
-    <div><a href="{{pathFor 'emailsubscription'}}">Email Subscriptions</a></div>
-    {{#if isOrg}}
-      <div><a href="{{pathFor 'inviteUsers'}}">Invite Users</a></div>
-    {{/if}}
-    {{#if isUserAdmin}}
-      <div><a href="{{pathFor 'inviteUsers'}}">Invite Users</a></div>
-    {{/if}}
-    <div><a href="{{pathFor 'help'}}">Help and Support</a></div>
+    <div style="margin-left: 10px;">
+        <div><h4><a href="{{pathFor 'usersettings'}}">User Settings</a></h4></div>
+        <div><h4><a href="{{pathFor 'emailsubscription'}}">Email Subscriptions</a></h4></div>
+        {{#if isOrg}}
+          <div><h4><a href="{{pathFor 'inviteUsers'}}">Invite Users</a></h4></div>
+        {{/if}}
+        {{#if isUserAdmin}}
+          <div><h4><a href="{{pathFor 'inviteUsers'}}">Invite Users</a></h4></div>
+           <div><h4><a href="{{pathFor 'userAdmin'}}">User Admin</a></h4></div>
+        {{/if}}
+        <div><h4><a href="{{pathFor 'help'}}">Help and Support</a></h4></div>
+    </div>
   </div>
 </template>

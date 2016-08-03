@@ -19,6 +19,10 @@ Template.inviteUsers.helpers({
 
       return Invitations.find({invitationHost: Meteor.userId()});
   },
+  getUserName: function(email){
+      var strUserName = ' <b>(' + Meteor.users.findOne({'emails.0.address': email}).profile.name + ')</b>';
+      return strUserName;
+  },
   getStatus: function(status){
       if (status == 'sent'){
           return new Handlebars.SafeString('<span class="col-md-2 label label-invitation-status label-warning">'+status+'</span>');
