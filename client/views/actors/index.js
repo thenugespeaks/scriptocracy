@@ -50,11 +50,8 @@ Template.actorsIndex.helpers({
       //7 days ago
       var d = new Date();
       d.setDate(d.getDate()-7);
-      //today
-      var d2 = new Date();
-      d2.setDate(d2.getDate());
 
-      return Actors.find({dateCreated: {$gte: d}, dateCreated: {$lte: d2}}).count();
+      return Actors.find({dateCreated: {$gte: d}}).count();
   },
   hasMoreOportunities: function() {
     this.opportunities.rewind();

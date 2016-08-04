@@ -22,14 +22,14 @@ Template.emailsubscription.helpers({
 
     //docChecked.forEach(function (docChecked) {
       Meteor.defer(function() {
-        if (docChecked.emailSubscription) {
-          $('.onoffemail').prop('checked', true);
-        }else if (docChecked.emailSubscription == false) {
-          $('.onoffemail').prop('checked', false);
-        }else if (docChecked.emailSubscription == undefined)
-          {//default user setting on
-            $('.onoffemail').prop('checked', false);
-          }
+        // if (docChecked.emailSubscription) {
+        //   $('.onoffemail').prop('checked', true);
+        // }else if (docChecked.emailSubscription == false) {
+        //   $('.onoffemail').prop('checked', false);
+        // }else if (docChecked.emailSubscription == undefined)
+        //   {//default user setting on
+        //     $('.onoffemail').prop('checked', false);
+        //   }
 
           if (docChecked.profile.weeklyOppsReport) {
             $('.onoff-weekly-opp-email').prop('checked', true);
@@ -65,12 +65,12 @@ Template.emailsubscription.helpers({
 
 
 Template.emailsubscription.events({
-  'click .onoffemail': function(e) {
-    //e.preventDefault();
-    var mode = $(e.target).is(':checked');
-    Meteor.call('toggleEmailSubscription', Meteor.userId(), mode);
-    return true;
-    },
+  // 'click .onoffemail': function(e) {
+  //   //e.preventDefault();
+  //   var mode = $(e.target).is(':checked');
+  //   Meteor.call('toggleEmailSubscription', Meteor.userId(), mode);
+  //   return true;
+  //   },
     'click .onoff-weekly-opp-email': function(e) {
       //e.preventDefault();
       var mode = $(e.target).is(':checked');
