@@ -134,6 +134,7 @@ Meteor.publish('actors', function(err) {
 
 
 });
+
 Meteor.publish('actortags', function() {
 	return ActorTags.find({});
 });

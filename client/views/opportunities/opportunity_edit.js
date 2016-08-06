@@ -43,29 +43,6 @@ Template.opportunityEdit.helpers({
 	},
 	getTags: function(){
 		return Tags.find({},{sort: ["tagName", "asc"]});
-	},
-	loadTinyMCE: function(){
-		
-		Meteor.defer(function() {
-			$.getScript( "/client/views/includes/tinymce.min.js" )
-			  .done(function( script, textStatus ) {
-				tinymce.init({
-						selector: "textarea",
-						 toolbar: false,
-						 statusbar: false,
-						 height: 300,
-							plugins: "link",
-							relative_urls: false,
-							remove_script_host: false
-					 });
-				//tinymce.activeEditor.setContent(actorNote);
-				console.log( textStatus );
-			  })
-			  .fail(function( jqxhr, settings, exception ) {
-				console.log("getscript failed");
-			});
-		});
-
 	}
 
 });
@@ -141,35 +118,12 @@ Template.opportunityEdit.events({
 				console.log("error: " + error);
 
 			} else if (results.statusCode == 200){
-				//console.log(results.content);
 
-				tinyMCE.activeEditor.settings.document_base_url = url;
-				tinyMCE.activeEditor.baseURI = url;
-
-				//var cleanHTML = CleanHTML(url, results.content);
 				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
-
+				$('#message-submit').html(cleanHTML);
 				//don't set title on edit
-				/*
-				var xmlString = cleanHTML;
-				parser = new DOMParser();
-				doc = parser.parseFromString(xmlString, "text/html");
-				var title = doc.getElementsByTagName('title');
-
-				if (title.length > 0) {
-
-					$('input[name=title]').val(title[0].innerText.trim());
-
-				}
-				*/
-
 			}
-
-			//var content = JSON.parse(results.data);
-
 		});
-
 	},
 	'click .label-tags': function(e) {
 

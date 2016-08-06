@@ -1,7 +1,6 @@
 <template name="opportunitySubmit">
 
 	<form>
-
 	<div class="row-fluid">
 <!-- ................ TAGS ............ -->
 			<div class="col-md-3">
@@ -42,7 +41,7 @@
 				{{/if}}
 
 				<div class="control-group">
-					<label class="control-label" for="privateOpp">Private</label>
+					<label class="control-label" for="privateOpp">Private</label>&nbsp;(only visible to you)&nbsp;
 						<input id="privateOpp" type="checkbox" class="checkbox-medium" name="privateOpp" value="true">
 				</div><br>
 
@@ -60,13 +59,21 @@
 						</div>
 				</div>
 				<br>
+				<div class="control-group">
+					<label class="control-label" for="start-date">Start Date</label>
+					<div class="input-group dt-start-date" width="150px;">
+						<input class="set-due-date form-control" type="text" data-format="dd/MM/yyyy hh:mm:ss" id="start-date" name="start-date" value =""/>
+					    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+					  </div>
+				</div>
 
 				<div class="control-group">
 					<label class="control-label" for="deadline">Deadline</label>
-					<div class="controls">
-					{{>datePicker}}
+					<div class="input-group dt-deadline" width="150px;">
+						<input class="set-due-date form-control" type="text" data-format="dd/MM/yyyy hh:mm:ss" id="deadline" name="deadline" value =""/>
+					    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+					  </div>
 				</div>
-			</div>
 			<br>
 				<div class="control-group">
 					<label class="control-label" for="opp-category">Category</label>
@@ -108,33 +115,10 @@
 	<!-- ................ DESCRIPTION  ............ -->
 			<div class="col-md-5">
 				<div class="control-group">
-				<label class="control-label" for="message">Description</label>
-
-					<div class="controls">
-						{{loadTinyMCE}}
-						{{>tinyMCE}}
-					</div>
-
-
-					<!--
-					<input type="hidden" name="hdnMessage" id="hdnMessage"/>
-
-					<div id="message" class="controls" data-type="wysihtml5" data-pk="1">Click here to add description</div>
-					<script>
-					$.fn.editable.defaults.mode = 'inline';
-					$(function(){
-					    $('#message').editable({
-					        url: '/post',
-					        title: 'Enter comments'
-					    });
-					});
-					</script>
-				-->
+					<label class="control-label" for="message">Description</label>
+				    <div class="editable message-submit" name="message-submit" contenteditable="true" id="message-submit">{{message}}</div>
+				</div>
 			</div>
-
-
-			</div>
-
 
 		</div>
 	</form>

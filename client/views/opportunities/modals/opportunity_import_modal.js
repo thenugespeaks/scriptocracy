@@ -30,20 +30,6 @@ Template.opportunityImportModal.helpers({
 	  	     }
 			 $('#twitterDiv').html(tweetItems);
 	  	 });
-	},
-	loadTinyMCE: function(){
-
-		tinymce.init({
-				selector: "textarea",
-				 toolbar: false,
-				 statusbar: false,
-				 height: 300,
-					plugins: "link",
-					relative_urls: false,
-					remove_script_host: false
-			 });
-
-
 	}
 });
 
@@ -92,7 +78,7 @@ Template.opportunityImportModal.events({
 	},
 	'click .tweet-add': function(e) {
 		e.preventDefault();
-	
+
 		var params = e.currentTarget.id.split('~');
 		var tweetId = params[0];
 		var tweetUrl = params[1];
@@ -110,15 +96,15 @@ Template.opportunityImportModal.events({
 			} else if (results.statusCode == 200){
 				//console.log(results.content);
 
-				tinyMCE.activeEditor.settings.document_base_url = tweetUrl;
-				tinyMCE.activeEditor.baseURI = tweetUrl;
+				// tinyMCE.activeEditor.settings.document_base_url = tweetUrl;
+				// tinyMCE.activeEditor.baseURI = tweetUrl;
 
 				//populate url textfield
 				 $('input:text[name=url]').val(tweetUrl);
 
 				//var cleanHTML = CleanHTML(url, results.content);
 				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
+				// tinyMCE.activeEditor.setContent(cleanHTML);
 
 				//set title
 				var xmlString = cleanHTML;

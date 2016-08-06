@@ -1,21 +1,15 @@
+Template.opportunitySubmit.rendered = function() {
+    this.$('.dt-deadline').datetimepicker();
+	this.$('.dt-start-date').datetimepicker();
+};
+
 Template.opportunitySubmit.helpers({
 
 	getTags: function(){
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
-	loadTinyMCE: function(){
-
-            Meteor.defer(function() {
-                tinymce.init({
-                        selector: "#message",
-                         toolbar: false,
-                         statusbar: false,
-                         height: 300,
-                            plugins: "link",
-                            relative_urls: false,
-                            remove_script_host: false
-                     });
-            });
+	getDate: function(){
+			return new Date();
 	}
 });
 
@@ -40,8 +34,12 @@ Template.opportunitySubmit.events({
 		} else {
 			createdByAdmin = '1';
 		}
+		console.log('createdByAdmin: ' + createdByAdmin);
 
-		//format deadline date
+		//format dates
+		var startdate = $(e.target).find('[name=start-date]').val();
+		startdate = new Date(startdate);
+
 		var deadline = $(e.target).find('[name=deadline]').val();
 		deadline = new Date(deadline);
 
@@ -50,9 +48,9 @@ Template.opportunitySubmit.events({
 		var opportunity = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
-			message: $(e.target).find('[name=message]').val(),
-			//message: $('#message').html(),
+			message: $(e.target).find('[name=message-submit]').html(),
 			deadline: deadline,
+			startdate: startdate,
 			createdByAdmin: createdByAdmin,
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
@@ -65,6 +63,7 @@ Template.opportunitySubmit.events({
 			function(error, id) {
 				if (error) {
 					//display error to user
+					MeteorisFlash.set('danger', error.message);
 					throwError(error.reason);
 
 					if (error.error === 302)
@@ -98,6 +97,7 @@ Template.opportunitySubmit.events({
 							  }
 							});
 					}
+					MeteorisFlash.set('success', 'Opportunity added');
 					Router.go('opportunityPage', {_id: id});
 				}
 			});
@@ -162,14 +162,9 @@ Template.opportunitySubmit.events({
 				console.log("error: " + error);
 
 			} else if (results.statusCode == 200){
-				//console.log(results.content);
 
-				tinyMCE.activeEditor.settings.document_base_url = url;
-				tinyMCE.activeEditor.baseURI = url;
-
-				//var cleanHTML = CleanHTML(url, results.content);
 				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
+                $('#message-submit').html(cleanHTML);
 
 				//set title
 				var xmlString = cleanHTML;
@@ -178,15 +173,9 @@ Template.opportunitySubmit.events({
 				var title = doc.getElementsByTagName('title');
 
 				if (title.length > 0) {
-
 					$('input[name=title]').val(title[0].innerText.trim());
-
 				}
-
 			}
-
-			//var content = JSON.parse(results.data);
-
 		});
 
 	}

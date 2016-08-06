@@ -6,6 +6,7 @@
   "dependencies": {
     "jquery": "^2.2.4",
     "meteor-node-stubs": "^0.2.3",
+    "moment": "^2.14.1",
     "nouislider": "^8.5.1",
     "twit": "^2.2.4",
     "wnumb": "^1.0.4"

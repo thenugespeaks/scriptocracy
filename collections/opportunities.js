@@ -12,12 +12,10 @@ Opportunities.deny({
 	}
 });
 
-
 Meteor.methods({
 	opportunity: function(oppAttributes) {
 
-		var user = Meteor.user(),
-		oppWithSameLink = Opportunities.findOne({url: oppAttributes.url});
+		var user = Meteor.user();
 
 		//ensure user is logged in
 		if (!user)
@@ -25,32 +23,19 @@ Meteor.methods({
 
 		//ensure the post has a title
 		if (!oppAttributes.title)
-			throw new Meteor.Error(422, "Please fill in a headline");
-
-
-		var createdByAdmin = '0';
-
-		if (Meteor.user())
-		{
-
-			var userEmail = Meteor.user().emails[0].address;
-
-			if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
-				createdByAdmin = '1';
-			} else createdByAdmin = '0';
-
-		}
+			throw new Meteor.Error(422, "Please fill in a title");
 
 		//pick out the whitelisted keys
-		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
+		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
 			title: oppAttributes.title,
 			userId: user._id,
-			createdByAdmin : createdByAdmin,
-			author: user.emails[0].address,
+			createdByAdmin : oppAttributes.createdByAdmin,
+			author: user.profile.name,
 			category: oppAttributes.category,
 			location: oppAttributes.location,
 			additionalInfo: oppAttributes.additionalInfo,
 			deadline: new Date(oppAttributes.deadline),
+			start: new Date(oppAttributes.startdate),
 			message: oppAttributes.message,
 			submitted: new Date(),
 			commentsCount: 0,
@@ -61,18 +46,43 @@ Meteor.methods({
 			watches: 0
 		});
 
-		//wait for 5 seconds
-		/*if (! this.isSimulation) {
-			var Future = Npm.require('fibers/future');
-			var future = new Future();
-			Meteor.setTimeout(function() {
-				future.return();
-			}, 5 * 1000);
-			future.wait();
-		}
-		*/
-
 		var oppId = Opportunities.insert(opportunity);
+		return oppId;
+	},
+	opportunityUpdate: function(oppId, oppAttributes) {
+
+		var user = Meteor.user()
+
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to upate opportunities");
+
+		//ensure the post has a title
+		if (!oppAttributes.title)
+			throw new Meteor.Error(422, "Please fill in a title");
+
+		//pick out the whitelisted keys
+		var oppProperties = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
+			title: oppAttributes.title,
+			userId: user._id,
+			createdByAdmin : oppAttributes.createdByAdmin,
+			author: user.profile.name,
+			category: oppAttributes.category,
+			location: oppAttributes.location,
+			additionalInfo: oppAttributes.additionalInfo,
+			deadline: new Date(oppAttributes.deadline),
+			start: new Date(oppAttributes.startdate),
+			message: oppAttributes.message,
+			submitted: new Date(),
+			commentsCount: 0,
+			tags: oppAttributes.tags,
+			upvoters: [],
+			votes: 0,
+			watchers: [],
+			watches: 0
+		});
+
+		var oppId = Opportunities.update(oppId, {$set: oppProperties});
 		return oppId;
 	},
 

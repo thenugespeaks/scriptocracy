@@ -36,14 +36,15 @@ Template.actorsIndex.helpers({
 
   },
   getActorCount: function(){
-      var actorCount = Session.get('actorCount');
-      if (actorCount != null){
-          return actorCount;
-      } else {
-          actorCount = Actors.find().count();
-          Session.set('actorCount', actorCount);
-          return actorCount;
-      }
+    Meteor.call("actorCount", function(error, result){
+        if(error){
+            console.log("error", error);
+        }
+        if(result){
+            $('#actorCount')[0].innerHTML = result;
+             return true;
+        }
+    });
 
   },
   getActorsThisWeek: function(){

@@ -7,6 +7,15 @@ Template.opportunityPageModal.helpers({
 	ownOppModal: function() {
 		return this.userId == Meteor.userId();
 	},
+	privateOpp: function(createdByAdmin) {
+		var privateOpp = false;
+		if (createdByAdmin == '1'){
+			privateOpp = false;
+		} else {
+			privateOpp = true;
+		}
+		return privateOpp;
+	},
 	oppDetails: function() {
 		return Opportunities.find({_id: Session.get('oppDetailId')});
 	},
@@ -14,6 +23,18 @@ Template.opportunityPageModal.helpers({
 		var a = document.createElement('a');
 		a.href = this.url;
 		return a.hostname;
+	},
+	getAuthorPic: function(userId) {
+
+		if (Meteor.user()){
+			var pic = Meteor.users.findOne({_id: userId}).profile.image;
+			if (pic) {
+				return pic;
+			} else return '/images/noimage.png';
+		}
+	},
+	getWatcherName: function(userId){
+		return Meteor.users.findOne({_id: userId}).profile.name;
 	},
 	getOppNameHeader: function(title){
 
@@ -57,9 +78,7 @@ Template.opportunityPageModal.helpers({
 
 				for (var i in arrTags) {
 
-					//console.log("makeTagLinks: " + tags);
-
-				  strLink = strLink + "<a href='#' class='search-tags badge badge-default search-tag-badge'>" + arrTags[i] + "</a> ";
+				  strLink = strLink + "<span class='search-tags badge badge-default search-tag-badge'>" + arrTags[i] + "</span> ";
 				}
 				//console.log("Tags: " + strLink.substring(0, strLink.length-2));
 				return strLink.substring(0, strLink.length-2);

@@ -1,3 +1,8 @@
+Template.oppEditModal.rendered = function() {
+	this.$('.startdateedit').datetimepicker();
+    this.$('.deadlineedit').datetimepicker();
+};
+
 Template.oppEditModal.helpers({
 	OppToEdit: function(){
 			var oppId = Session.get('oppEditId');
@@ -19,6 +24,17 @@ Template.oppEditModal.helpers({
 			console.log("preselectOppLocation: " + $("#opp-location option").length);
 
 			});
+	},
+	preCheckPrivate: function(isCreatedByAdmin){
+
+		Meteor.defer(function() {
+			if (isCreatedByAdmin == '0'){
+				$('#privateOppEdit').prop('checked', true);
+			}
+
+		});
+
+
 	},
 	preCheckTags: function(tags){
 
@@ -46,22 +62,6 @@ Template.oppEditModal.helpers({
 	},
 	getTags: function(){
 		return Tags.find({},{sort: ["tagName", "asc"]});
-	},
-	loadTinyMCE: function(oppNote){
-
-            Meteor.defer(function() {
-                tinymce.init({
-                        selector: "textarea",
-                         toolbar: false,
-                         statusbar: false,
-                         height: 300,
-                            plugins: "link",
-                            relative_urls: false,
-                            remove_script_host: false
-                     });
-                tinymce.activeEditor.setContent(oppNote);
-
-            });
 	}
 
 });
@@ -74,7 +74,10 @@ Template.oppEditModal.events({
 		var currentOppId = Session.get('oppEditId');
 
 		//format deadline date
-		var deadline = $(e.target).find('[name=deadline]').val();
+		var startdate = $(e.target).find('[name=start-date-edit]').val();
+		startdate = new Date(startdate);
+
+		var deadline = $(e.target).find('[name=deadline-edit]').val();
 		deadline = new Date(deadline);
 		//deadline = Date.parse(deadline);
 		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
@@ -85,6 +88,7 @@ Template.oppEditModal.events({
 		} else {
 			createdByAdmin = '1';
 		}
+		debugger;
 
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
 
@@ -92,7 +96,8 @@ Template.oppEditModal.events({
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			deadline: deadline,
-			message: $(e.target).find('[name=message]').val(),
+			startdate: startdate,
+			message: $(e.target).find('[name=message]').html(),
 			//message: $('#message').html(),
 			createdByAdmin: createdByAdmin,
 			category: $(e.target).find('[name=opp-category]').val(),
@@ -102,17 +107,19 @@ Template.oppEditModal.events({
 
 		}
 
+		Meteor.call('opportunityUpdate', currentOppId, oppProperties,
+			function(error, id) {
+				if (error) {
+					//display error to user
+					MeteorisFlash.set('danger', error.message);
+					throwError(error.reason);
+				}
+				else {
+					$('#modal-opp-edit').modal("hide");
+					MeteorisFlash.set('success', 'Record updated');
+				}
+			});
 
-		//console.log("message = " + $(e.target).find('[name=message]').val());
-
-		Opportunities.update(currentOppId, {$set: oppProperties}, function(error) {
-			if (error) {
-				//display the error to the user
-				throw Error(error.reason);
-			} else {
-				$('#modal-opp-edit').modal("hide");
-			}
-		});
 	},
 
 	'click .delete': function(e) {
@@ -145,33 +152,12 @@ Template.oppEditModal.events({
 				console.log("error: " + error);
 
 			} else if (results.statusCode == 200){
-				//console.log(results.content);
-
-				tinyMCE.activeEditor.settings.document_base_url = url;
-				tinyMCE.activeEditor.baseURI = url;
 
 				//var cleanHTML = CleanHTML(url, results.content);
 				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
-
-				//don't set title on edit
-				/*
-				var xmlString = cleanHTML;
-				parser = new DOMParser();
-				doc = parser.parseFromString(xmlString, "text/html");
-				var title = doc.getElementsByTagName('title');
-
-				if (title.length > 0) {
-
-					$('input[name=title]').val(title[0].innerText.trim());
-
-				}
-				*/
+				$('#message').html(cleanHTML);
 
 			}
-
-			//var content = JSON.parse(results.data);
-
 		});
 
 	},

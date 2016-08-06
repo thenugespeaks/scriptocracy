@@ -10,8 +10,9 @@
 							<a data-toggle="modal" href="#modal-opp-edit" class="opp-edit-link-index-pg"> <span data-toggle="tooltip" title="click to edit this opportunity" class="glyphicon glyphicon-edit"> </span></a>
 							{{/if}}
 						</span>
-						<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
-
+						<span style="width: 90%">
+							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
+						</span>
 						{{#if isLoggedIn}}
 							{{#if notOppsPage}}
 								<span style="pull-right">
@@ -26,10 +27,24 @@
 
 					<div class="container">
 						<main class="content">
-							<span class="opp-content-medium"><b>{{location}}</b></span><br>
-							<span class="opp-content-small"><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
-							<span class="opp-content-small"><b>Category:</b> {{category}}</span><br>
-							<span class="opp-content-small"><b>Posted:</b> {{formatDate submitted}}</span><br>
+							<div class="opp-content-medium"><b>{{location}}</b></div>
+							<div class="opp-content-small opp-item-width"><a href="{{url}}" target="_blank">{{domain}}</a></div>
+							<div class="opp-content-small opp-item-width"><b>Category:</b> {{category}}</div>
+							<div class="opp-content-small opp-item-width"><b>Start Date:</b> {{formatDate startdate}}</div>
+							<div style="display: inline-block;">
+							    <div class="opp-content-small">
+							      <b>Posted on:</b>
+							    </div>
+							    <div class="opp-content-small">
+							    	{{formatDate submitted}}
+							    </div>
+							</div>
+							<div style="display: inline-block;">
+							   <img id="profile-picture-header" class="circular-header cover-header item-image-nudge" data-toggle="tooltip" title="posted by: {{author}}" src="{{getAuthorPic userId}}">
+							</div>
+
+
+
 						</main><!-- .content -->
 					</div><!-- .container-->
 
@@ -70,7 +85,7 @@
 								</span>
 							</a>
 							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
-							{{#if privateOpp}}
+							{{#if privateOpp createdByAdmin}}
 								<span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
 							{{else}}
 								<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-medium"></span>

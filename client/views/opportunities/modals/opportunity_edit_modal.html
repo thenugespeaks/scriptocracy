@@ -29,8 +29,9 @@
 
 			<div class="col-md-4">
 				<div class="control-group">
-					<label class="control-label" for="privateOppEdit">Private</label>
+					<label class="control-label" for="privateOppEdit">Private</label>&nbsp; (visible only to you)
 						<input id="privateOppEdit" type="checkbox" class="checkbox-medium" name="privateOppEdit" value="true">
+						{{preCheckPrivate createdByAdmin}}
 				</div><br>
 
 				<div class="control-group">
@@ -50,10 +51,19 @@
 
 		<br>
 		<div class="control-group">
-			<label class="control-label" for="url">Deadline</label>
-			<div class="controls">
-				{{>datePickerEditing}}
-			</div>
+			<label class="control-label" for="startdateedit">Start Date</label>
+			<div class="input-group startdateedit" width="150px;">
+				<input class="set-due-date form-control" type="text" id="start-date-edit" data-format="dd/MM/yyyy hh:mm:ss" name="start-date-edit" value ="{{formatDateTime startdate}}"/>
+				<span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+			  </div>
+		</div>
+
+		<div class="control-group">
+			<label class="control-label" for="deadline-edit">Deadline</label>
+			<div class="input-group deadlineedit" width="150px;">
+				<input class="set-due-date form-control" type="text" data-format="dd/MM/yyyy hh:mm:ss" id="deadline-edit" name="deadline-edit" value ="{{formatDateTime deadline}}"/>
+				<span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+			  </div>
 		</div>
 
 		<div class="control-group">
@@ -98,19 +108,12 @@
 		</div>
 
 	</div>
-
-
-		<div class="col-md-5">
-			<div class="control-group">
-				<label class="control-label" for="message">Description</label>
-					<div class="controls">
-						{{loadTinyMCE message}}
-						{{>tinyMCE}}
-					</div>
-			</div>
-
-
+	<div class="col-md-5">
+		<div class="control-group">
+			<label class="control-label" for="message">Description</label>
+		    <div class="editable" name="message" contenteditable="true" id="message">{{{message}}}</div>
 		</div>
+	</div>
 	</div>
 	{{/each}}
 	</form>

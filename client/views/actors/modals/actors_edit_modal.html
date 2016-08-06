@@ -178,29 +178,9 @@
 
 					<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 
-<!--
-				<div class="control-group">
-					<label class="control-label" for="Location">Union Status</label>
-						<div class="controls">
-							<select id="sel-union-status" name="sel-union-status" class="sel-union-status" placeholder="Union Status">';
-								<option value="">Select Union Status</option>
-								<option value="Nonunion">Nonunion</option>
-								<option value="SAG-AFTRA">SAG-AFTRA</option>
-								<option value="Equity">Equity</option>
-								</select>
-							{{preselectUnionStatus UnionStatus}}
-						</div>
-				</div>
-					<br>
--->
-
-
 			<div class="control-group">
 				<label class="control-label" for="message">Notes</label>
-					<div class="controls">
-						{{loadTinyMCE Notes}}
-						{{>tinyMCE}}
-					</div>
+			    <div class="editable actor-editable" name="actor-editable" contenteditable="true" id="actor-editable">{{{Notes}}}</div>
 			</div>
 
 

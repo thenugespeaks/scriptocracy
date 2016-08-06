@@ -6,7 +6,7 @@
 		<button class="close" aria-hidden="true" type="button" data-dismiss="modal">X</button>
 
 		<h4 class="modal-title" id="myModalLabel">
-			{{#if ownOppModal}}
+			{{#if privateOpp}}
 				<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
 			{{else}}
 				<span class="glyphicon glyphicon-globe"></span>
@@ -25,20 +25,30 @@
 				<div class="post-content">
 					<div>
 							<div class="container">
-								<div class="col-md-5">
+								<div class="col-md-12">
 									<main class="content">
-										<span class="deadline-medium">{{location}}</span><br>
-										<span><a href="{{url}}" target="_blank">{{domain}}</a></span><br>
-										<span><b>Category:</b> {{category}}</span><br>
-										<span><b>Posted on:</b> {{formatDate submitted}}</span>
+										<div id="name">
+											<div style="display: inline-block; padding-right: 30px;">
+												<div class="opp-content-medium"><b>{{location}}</b></div>
+												<div class="opp-content-medium opp-item-width"><a href="{{url}}" target="_blank">{{domain}}</a></div>
+												<div class="opp-content-medium opp-item-width"><b>Category:</b> {{category}}</div>
+											</div>
+											<div style="display: inline-block; vertical-align: top;">
+												<div class="opp-content-medium"><b>Start Date:</b> {{formatDate startdate}}</div>
+												<div class="opp-content-medium">
+											      <b>Posted on:</b>&nbsp;{{formatDate submitted}}
+											    </div>
+											    <div class="opp-content-medium">Posted by: &nbsp;
+											    	<img id="profile-picture-header" class="circular-header cover-header" src="{{getAuthorPic userId}}">
+													&nbsp;{{author}}
+											    </div>
+
+											</div>
+										</div>
+
 									</main><!-- .content -->
 								</div>
-								{{#if tags}}
-								<div class="col-md-7" style="padding: 7px;">
-									<div class="deadline-medium">Tags</div>
-									<div class="tag-box">{{{makeTagLinks tags}}}</div>
-								</div>
-								{{/if}}
+
 							</div><!-- .container-->
 
 							<aside class="left-sidebar">
@@ -54,30 +64,33 @@
 
 
 						<footer class="footer">
+							{{#if tags}}
+							<div class="col-md-12" style="padding: 7px;">
+								<div class="deadline-medium">Tags</div>
+								<div class="tag-box">{{{makeTagLinks tags}}}</div>
+							</div>
+							{{/if}}
 							{{#if additionalInfo}}
-							<span><b>Additional Information:</b> {{additionalInfo}}</span><br>
+							<span style="margin-left: 10px;"><b>Additional Information:</b> {{additionalInfo}}</span><br>
 							{{/if}}
 
 							{{#if isLoggedIn}}
+							<div id="name" style="margin-top: 10px;">
 								<a href="#" data-toggle="tooltip" title="click to watch this opportunity" class="watchable watch {{watchClassLink}}">
-									<span class="{{watchClass}}"> {{watches}}
+									<span style="margin-left: 10px;" class="{{watchClass}}"> {{watches}}
 										<span class="glyphicon glyphicon-eye-open"> </span>
-
 									</span>
 								</a>
-
+								{{#each watchers}}
+									<span><img id="profile-picture-header" class="circular-header cover-header" data-toggle="tooltip" title="{{getWatcherName userId}}" src="{{getAuthorPic userId}}"></span>
+								{{/each}}
+							</div>
 							{{/if}}
 
-							<span class="badge badge-warning watch"> {{commentsCount}}
+							<!-- <span class="badge badge-warning watch"> {{commentsCount}}
 									<span class="glyphicon glyphicon-comment">  </span>
-							</span>
-							<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
-							{{#if ownOppModal}}
-								<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
-							{{else}}
-								<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-large"></span>
-							{{/if}}
-							</a>
+							</span> -->
+
 
 
 							{{#if alreadyWatching}}
@@ -118,8 +131,8 @@
 
 
 			<h4>Description</h4>
-			<div class="col-md-12">
-				{{{message}}}
+			<div class="col-md-8" id="messageHTML">
+				{{{message}}}	
 			</div>
 
 

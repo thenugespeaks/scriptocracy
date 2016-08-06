@@ -524,7 +524,7 @@ background: url(/images/noimage.png) no-repeat;
 	padding: 3px 20px;
 	clear: both;
 	line-height: 20px;
-	color: white;
+	color: #0099cc;
 	white-space: nowrap;
 }
 .load-more {
@@ -1079,7 +1079,13 @@ vertical-align: middle;
 }
 
 .opp-item-width {
-	max-width: 249px;
+	max-width: 253px;
+	min-width: 120px;
+}
+
+.item-image-nudge {
+	margin-bottom: 22px;
+	margin-left: 5px;
 }
 
 .opp-deadline-badge {
@@ -1382,4 +1388,12 @@ vertical-align: middle;
 
 #ageRangeSlider .slider-selection {
 	background: #aeb2b5;
+}
+
+div.editable {
+    width: 460px;
+    height: 500px;
+    border: 1px solid #ccc;
+    padding: 5px;
+	overflow-y: scroll;
 }

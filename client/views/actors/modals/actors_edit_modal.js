@@ -120,31 +120,6 @@ Template.actorsEditModal.helpers({
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
-	loadTinyMCE: function(actorNote){
-        if (Session.get('uploadProfilePicInitiated') != true){
-            Meteor.defer(function() {
-                tinymce.init({
-                        selector: "textarea",
-                         toolbar: false,
-                         statusbar: false,
-                         height: 300,
-                            plugins: "link",
-                            relative_urls: false,
-                            remove_script_host: false
-                     });
-                tinymce.activeEditor.setContent(actorNote);
-        		// $.getScript("/client/assets/tinymce.min.js" )
-        		//   .done(function( script, textStatus ) {
-        		//
-        		//     console.log( textStatus );
-        		//   })
-        		//   .fail(function( jqxhr, settings, exception ) {
-        		//     console.log("getscript failed");
-        		// });
-            });
-        }
-
-	},
     makeRangeSlider: function(ageMin, ageMax){
 
             Meteor.defer(function() {
@@ -249,18 +224,21 @@ Template.actorsEditModal.events({
             isEquity: checkedEquity,
             AgeRangeMin: ageMin,
             AgeRangeMax: ageMax,
-            Notes: $(e.target).find('[name=message]').val(),
+            Notes: $(e.target).find('[name=actor-editable]').html(),
             dateUpdated: new Date(),
 			tags: checkedTags
 
 		}
 
-		Actors.update(actorId, {$set: actorProperties}, function(error) {
+        Meteor.call('actorUpdate', actorId, actorProperties,
+		 function(error) {
 			if (error) {
 				//display the error to the user
+                MeteorisFlash.set('danger', error.message);
 				throw Error(error.reason);
 			} else {
 				//Router.go('actorsPage', {_id: actorId});
+                MeteorisFlash.set('success', 'Actor updated');
                 Session.set('uploadProfilePicInitiated', null);
                 $('#modal-actor-edit').modal("hide");
 			}
@@ -289,46 +267,6 @@ Template.actorsEditModal.events({
 		tagName: tagName,
 		isAdmin: 1
 	});
-
-	},
-	'change #url': function(e) {
-		e.preventDefault();
-		var url = $('input:text[name=url]').val();
-		console.log('url=' + url);
-		Meteor.call('scrapeWebsite', url, function(error, results){
-
-			if (error) {
-				console.log("error: " + error);
-
-			} else if (results.statusCode == 200){
-				//console.log(results.content);
-
-				tinyMCE.activeEditor.settings.document_base_url = url;
-				tinyMCE.activeEditor.baseURI = url;
-
-				//var cleanHTML = CleanHTML(url, results.content);
-				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
-
-				//don't set title on edit
-				/*
-				var xmlString = cleanHTML;
-				parser = new DOMParser();
-				doc = parser.parseFromString(xmlString, "text/html");
-				var title = doc.getElementsByTagName('title');
-
-				if (title.length > 0) {
-
-					$('input[name=title]').val(title[0].innerText.trim());
-
-				}
-				*/
-
-			}
-
-			//var content = JSON.parse(results.data);
-
-		});
 
 	},
 	'click .label-tags': function(e) {

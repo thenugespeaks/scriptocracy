@@ -1,3 +1,4 @@
+
 UI.registerHelper('pluralize', function(n, thing) {
   // fairly stupid pluralizer
   if (n === 1) {
@@ -11,6 +12,15 @@ UI.registerHelper('pluralize', function(n, thing) {
 UI.registerHelper('formatDate', function(datetime) {
   if (moment) {
 			return moment(datetime).format('MM/DD/YYYY');
+		}
+		else {
+			return datetime;
+		}
+});
+
+UI.registerHelper('formatDateTime', function(datetime) {
+  if (moment) {
+			return moment(datetime).format('MM/DD/YYYY hh:mm:ss');
 		}
 		else {
 			return datetime;
@@ -109,6 +119,10 @@ UI.registerHelper('isLoggedIn', function() {
         else return true;
 
 });
+
+
+
+
 /*
 UI.registerHelper('hasCasting', function() {
 

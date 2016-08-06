@@ -1,3 +1,4 @@
+
 Template.actorsSubmit.created = function(){
   loadFilePicker('Aa9kl5bRmRhu4n9uTysMsz');
   //can leave out key if its in settings
@@ -54,29 +55,6 @@ Template.actorsSubmit.helpers({
   },
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
-	},
-	loadTinyMCE: function(){
-        Meteor.defer(function() {
-            tinymce.init({
-                    selector: "textarea",
-                     toolbar: false,
-                     statusbar: false,
-                     height: 300,
-                        plugins: "link",
-                        relative_urls: false,
-                        remove_script_host: false
-                 });
-    		// $.getScript("/client/assets/tinymce.min.js")
-    		//   .done(function( script, textStatus ) {
-    		//
-    		//   	console.log("getscript done");
-    		//     console.log( textStatus );
-    		//   })
-    		//   .fail(function( jqxhr, settings, exception ) {
-    		//     console.log("getscript failed");
-    		// });
-        });
-
 	},
     makeRangeSliderSubmit: function(){
 
@@ -187,7 +165,7 @@ Template.actorsSubmit.events({
     			Phone: $(e.target).find('[name=Phone]').val(),
     			Location: $('#location-multiselect-submit').val(),
                 EthnicRegion: $('#ethnicity-multiselect-submit').val(),
-    			Notes: $(e.target).find('[name=message]').val(),
+    			Notes: $(e.target).find('[name=actor-submit]').html(),
     			tags: checkedTags,
                 isSAGAFTRA: checkedSAGAFTRA,
                 isEquity: checkedEquity,
@@ -203,6 +181,7 @@ Template.actorsSubmit.events({
     			function(error, id) {
     				if (error) {
     					//display error to user
+                        MeteorisFlash.set('danger', error.message);
     					throwError(error.reason);
 
     					if (error.error === 302)
@@ -210,6 +189,7 @@ Template.actorsSubmit.events({
     				}
     				else {
     					Session.set("actorProfilePicUrl", null);
+                        MeteorisFlash.set('success', 'Actor added');
     					Router.go('actorsPage', {_id: id});
     				}
     			});
@@ -259,44 +239,6 @@ Template.actorsSubmit.events({
         var imgSrc = $(e.target).context.src;
         var imgId = $(e.target).context.parentNode.id;
         $('#profile-picture').attr("src", imgSrc);
-	},
-	'change #url': function(e) {
-		e.preventDefault();
-		var url = $('input:text[name=url]').val();
-		console.log('url=' + url);
-		Meteor.call('scrapeWebsite', url, function(error, results){
-
-			if (error) {
-				console.log("error: " + error);
-
-			} else if (results.statusCode == 200){
-				//console.log(results.content);
-
-				tinyMCE.activeEditor.settings.document_base_url = url;
-				tinyMCE.activeEditor.baseURI = url;
-
-				//var cleanHTML = CleanHTML(url, results.content);
-				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
-
-				//set title
-				var xmlString = cleanHTML;
-				parser = new DOMParser();
-				doc = parser.parseFromString(xmlString, "text/html");
-				var title = doc.getElementsByTagName('title');
-
-				if (title.length > 0) {
-
-					$('input[name=title]').val(title[0].innerText.trim());
-
-				}
-
-			}
-
-			//var content = JSON.parse(results.data);
-
-		});
-
 	},
 	'click #upload': function () {
 

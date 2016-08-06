@@ -1,16 +1,24 @@
 Actors = new Meteor.Collection('actors');
 
 Meteor.methods({
+	actorCount: function () {
+		var aCount = Actors.find().count();
+		console.log('actorCount: ' + aCount);
+		return aCount;
+	},
 	actors: function(actorAttributes) {
 		var user = Meteor.user();
-		//var quote = WritingQuotes.findOne(commentAttributes.writingQuoteId);
-		var indexNum = Actors.find().count();
-
 
 		//ensure the user is logged in
 		//test comment nitrous
 		if (!user)
 			throw new Meteor.Error(401, "You need to login to submit an actor");
+
+		//validate form
+		if (!actorAttributes.FirstName)
+			throw new Meteor.Error(422, "Please enter a first name");
+		if (!actorAttributes.LastName)
+			throw new Meteor.Error(422, "Please enter a last name");
 
 		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','tags'), {
 
@@ -38,6 +46,48 @@ Meteor.methods({
 		var actorId = Actors.insert(actors);
 
 		Actors.update( { _id: actorId }, { $set: { 'profile.image': actorAttributes.profileImage, 'profile.updatedAt': new Date() }} );
+
+		return actorId;
+
+	},
+	actorUpdate: function(actorId, actorAttributes) {
+		var user = Meteor.user();
+
+		//ensure the user is logged in
+		//test comment nitrous
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to submit an actor");
+
+		//validate form
+		if (!actorAttributes.FirstName)
+			throw new Meteor.Error(422, "Please enter a first name");
+		if (!actorAttributes.LastName)
+			throw new Meteor.Error(422, "Please enter a last name");
+
+		actorProperties = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','tags'), {
+
+      Gender: actorAttributes.Gender,
+    	FirstName: actorAttributes.FirstName,
+    	LastName: actorAttributes.LastName,
+    	Email: actorAttributes.Email,
+    	Phone: actorAttributes.Phone,
+    	Website: actorAttributes.Website,
+    	EthnicRegion: actorAttributes.EthnicRegion,
+		isSAGAFTRA: actorAttributes.isSAGAFTRA,
+		isEquity: actorAttributes.isEquity,
+    	AgeRangeMin: actorAttributes.AgeRangeMin,
+		AgeRangeMax: actorAttributes.AgeRangeMax,
+    	Location: actorAttributes.Location,
+    	Notes: actorAttributes.Notes,
+		tags: actorAttributes.tags,
+		'profile.updatedAt': new Date(),
+		dateCreated: new Date(),
+		dateUpdated: new Date(),
+			ownerId: Meteor.userId()
+
+		});
+
+		var actorId = Actors.update(actorId, {$set: actorProperties});
 
 		return actorId;
 

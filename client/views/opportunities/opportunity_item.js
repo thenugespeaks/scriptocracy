@@ -2,9 +2,9 @@ Template.opportunityItem.helpers({
 	ownOpp: function() {
 		return this.userId == Meteor.userId();
 	},
-	privateOpp: function() {
+	privateOpp: function(createdByAdmin) {
 		var privateOpp = false;
-		if (this.createdByAdmin == '1'){
+		if (createdByAdmin == '1'){
 			privateOpp = false;
 		} else {
 			privateOpp = true;
@@ -15,6 +15,15 @@ Template.opportunityItem.helpers({
 		var a = document.createElement('a');
 		a.href = this.url;
 		return a.hostname;
+	},
+	getAuthorPic: function(userId) {
+
+		if (Meteor.user()){
+			var pic = Meteor.users.findOne({_id: userId}).profile.image;
+			if (pic) {
+				return pic;
+			} else return '/images/noimage.png';
+		}
 	},
 	notOppsPage: function() {
 			var routeName = Router.current().route.getName();

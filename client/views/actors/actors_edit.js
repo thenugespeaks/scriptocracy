@@ -10,7 +10,7 @@ Template.actorsEdit.helpers({
 		Session.set('actorId', this._id);
 		var colActors = Actors.find({_id: this._id});
         var pic = colActors.fetch();
-        
+
         //get actor pic suggestions
         //var suggestionString = pic[0].FirstName + '+' + pic[0].LastName + '+actor+headshots';
         //Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
@@ -101,25 +101,6 @@ Template.actorsEdit.helpers({
 	},
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
-	},
-	loadTinyMCE: function(actorNote){
-
-		$.getScript( "//tinymce.cachefly.net/4.1/tinymce.min.js" )
-		  .done(function( script, textStatus ) {
-		  	tinymce.init({
-				    selector: "textarea",
-						plugins: "link",
-                        statusbar: false
-				 });
-
-            tinymce.activeEditor.setContent(actorNote);
-		  	console.log("getscript done");
-		    console.log( textStatus );
-		  })
-		  .fail(function( jqxhr, settings, exception ) {
-		    console.log("getscript failed");
-		});
-
 	}
 
 });
@@ -201,12 +182,9 @@ Template.actorsEdit.events({
 			} else if (results.statusCode == 200){
 				//console.log(results.content);
 
-				tinyMCE.activeEditor.settings.document_base_url = url;
-				tinyMCE.activeEditor.baseURI = url;
-
 				//var cleanHTML = CleanHTML(url, results.content);
 				var cleanHTML = results.content;
-				tinyMCE.activeEditor.setContent(cleanHTML);
+
 
 				//don't set title on edit
 				/*
