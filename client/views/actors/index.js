@@ -1,17 +1,3 @@
-/*
-var getCurrentRolesHelper = function() {
-		var scriptId = Session.get('selectedScriptId');
-    if (scriptId){
-      if (scriptId != -1) {
-        return ScriptRoles.find({scriptID: scriptId});
-      }
-    } else {
-      Session.set('selectedScriptId','-1');
-      return false;
-    }
-
-};
-*/
 
 Template.actorItem.rendered = function(){
     //Session.set('searchCategoryParms', '');

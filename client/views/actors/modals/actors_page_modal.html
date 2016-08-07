@@ -39,32 +39,9 @@
 													</a>
 
 											{{/if}}
-
-
-												<span class="badge badge-warning"> {{commentsCount}}
-													<span class="glyphicon glyphicon-comment">  </span>
-													</span>
-
-											<!--
-												{{#if alreadyWatching}}
-
-													{{#if hasAssignedScripts}}
-														<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
-														Assigned To:
-													{{/if}}
-
-
-													{{{getAssignedScripts}}}
-
-													{{#each getAssignedScripts}}
-														<a href="{{pathFor 'myscriptCastingByRolesPage'}}"><span class="badge badge-warning">{{title}}</span></a>
-													{{/each}}
-
-												{{/if}}
-
-											-->
-
-
+											{{#each watchers}}
+												<span><img id="profile-picture-header" class="circular-header cover-header" data-toggle="tooltip" title="{{getWatcherName userId}}" src="{{getWatcherPic userId}}"></span>
+											{{/each}}
 
 									</footer>
 							</div>
@@ -137,5 +114,5 @@
 
 {{/each}}
 
-
+{{initToolTips}}
 </template>

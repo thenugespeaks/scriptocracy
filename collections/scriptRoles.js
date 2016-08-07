@@ -95,6 +95,20 @@ Meteor.methods({
 	    			});
 
 	},
+	updateRoleDetails: function(roleId, roleDetails){
+		var user = Meteor.user();
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to update this role");
+
+	    ScriptRoles.update({_id: roleId},{
+	    	$set: {
+				character: roleDetails.character,
+				description: roleDetails.description
+			}
+		});
+
+	},
 	deleteScriptRole: function(roleId){
 		console.log("inside deleteScriptRole: " + roleId);
 	    ScriptRoles.remove(roleId);

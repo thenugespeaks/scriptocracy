@@ -59,15 +59,25 @@
 		</div>
 		<div class="col-md-8">
 			<h3>Add Roles to: {{getScriptTitle}}</h3>
+			{{#if hasRoles}}
+			<div id="name">
+				(Click on each field to edit)
+			</div>
+			{{/if}}
 			<div>
+
 				{{#each getCurrentRoles}}
 				<div class="control-group">
 					<h4>
-						<span class="col-md-3"><a href="#" class="pull-left delete-role" style="line-height: 8px;" id="{{_id}}" data-toggle="tooltip" title="delete role">
-							<button class="close">x &nbsp;&nbsp;</button></a>
-							  {{character}}</span>
-						<span class="col-md-2">{{gender}} - {{ageRange}}</span>
-						<span class="col-md-6">{{description}}</span>
+						<span>
+							<a href="#" class="pull-left delete-role" style="line-height: 8px;" id="{{_id}}" data-toggle="tooltip" title="delete role">
+								<button class="close">x &nbsp;&nbsp;</button></a>
+						</span>
+						<span style="line-height: 24px;" class="col-md-3 edit-role" id="character-{{_id}}" name="character" contenteditable="true">
+							  {{character}}
+						  </span>
+						<span style="line-height: 24px;" class="col-md-2">{{gender}} - {{ageRange}}</span>
+						<span style="line-height: 24px;" class="col-md-6 edit-role" id="desc-{{_id}}" name="description" contenteditable="true">{{description}}</span>
 					</h4>
 				</div>
 				<br><br>
