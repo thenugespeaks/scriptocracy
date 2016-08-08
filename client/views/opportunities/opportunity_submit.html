@@ -13,11 +13,24 @@
 					</span>
 					{{/if}}
 					<div class="controls">
-						<fieldset>
+						<!-- <fieldset>
 							{{#each getTags}}
 							{{>tags}}
 							{{/each}}
-						</fieldset>
+						</fieldset> -->
+						<span>
+				            {{makeOppTagsMultiSelect}}
+				            <script>
+				                $(document).ready(function() {
+				                    $('#opp-tags-multiselect').multiselect({
+										enableCaseInsensitiveFiltering: true,
+				                        nonSelectedText: 'Tags',
+				                        buttonWidth: '248px'
+				                    });
+
+				                });
+				            </script>
+				         </span>
 					</div>
 				</div>
 			</div>

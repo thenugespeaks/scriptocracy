@@ -1,6 +1,7 @@
 Template.opportunitySubmit.rendered = function() {
     this.$('.dt-deadline').datetimepicker();
 	this.$('.dt-start-date').datetimepicker();
+    Session.set('submitOppTagParms', null);
 };
 
 Template.opportunitySubmit.helpers({
@@ -10,6 +11,13 @@ Template.opportunitySubmit.helpers({
 	},
 	getDate: function(){
 			return new Date();
+	},
+    makeOppTagsMultiSelect: function(){
+
+		var strTags = '<select id="opp-tags-multiselect" class="opp-tags-multiselect" multiple="multiple">';
+			//calling util function to return dd items
+			strTags = strTags + oppTagsDDItems + '</select>';
+			return new Handlebars.SafeString(strTags);
 	}
 });
 
@@ -17,7 +25,7 @@ Template.opportunitySubmit.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
-		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		var checkedTags = Session.get('submitOppTagParms');
 		var chkTweetOpp = $('#tweetOpp').is(':checked');
 		var chkPrivateOpp = $('#privateOpp').is(':checked');
 		var createdByAdmin = '0';
@@ -137,48 +145,42 @@ Template.opportunitySubmit.events({
 		}
 
 	},
-	'click .label-tags': function(e) {
-		checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
-		console.log('checked tags: ' + checkedTags);
-
-
-		 $(e.target).find('[name=tags]').each(function () {
-       var sThisVal = (this.checked ? $(this).val() : "");
-
-  		});
+    'change #opp-tags-multiselect': function (e) {
+		var selOppTags = $('#opp-tags-multiselect').val();
+		Session.set('submitOppTagParms', selOppTags);
 	},
 	'keypress #divTweetTextArea': function(e){
 		var tweetLength = $('#divTweetTextArea').val().length;
 		$('#lbl-tweet-count').text((131-tweetLength));
-	},
-	'change #url': function(e) {
-		e.preventDefault();
-		var url = $('input:text[name=url]').val();
-		console.log('url=' + url);
-
-		Meteor.call('scrapeWebsite', url, function(error, results){
-
-			if (error) {
-				console.log("error: " + error);
-
-			} else if (results.statusCode == 200){
-
-				var cleanHTML = results.content;
-                $('#message-submit').html(cleanHTML);
-
-				//set title
-				var xmlString = cleanHTML;
-				parser = new DOMParser();
-				doc = parser.parseFromString(xmlString, "text/html");
-				var title = doc.getElementsByTagName('title');
-
-				if (title.length > 0) {
-					$('input[name=title]').val(title[0].innerText.trim());
-				}
-			}
-		});
-
 	}
+	// 'change #url': function(e) {
+	// 	e.preventDefault();
+	// 	var url = $('input:text[name=url]').val();
+	// 	console.log('url=' + url);
+    //
+	// 	Meteor.call('scrapeWebsite', url, function(error, results){
+    //
+	// 		if (error) {
+	// 			console.log("error: " + error);
+    //             MeteorisFlash.set('danger', error.message);
+    //
+	// 		} else if (results.statusCode == 200){
+    //
+	// 			var cleanHTML = results.content;
+    //             $('#message-submit').html(cleanHTML);
+    //
+	// 			//set title
+	// 			var xmlString = cleanHTML;
+	// 			parser = new DOMParser();
+	// 			doc = parser.parseFromString(xmlString, "text/html");
+	// 			var title = doc.getElementsByTagName('title');
+    //
+	// 			if (title.length > 0) {
+	// 				$('input[name=title]').val(title[0].innerText.trim());
+	// 			}
+	// 		}
+	// 	});
+	// }
 
 
 });
