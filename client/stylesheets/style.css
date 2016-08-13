@@ -1088,6 +1088,15 @@ vertical-align: middle;
 	margin-left: 5px;
 }
 
+.opp-open-ended-badge {
+	font-weight: normal;
+	background-color: #428bca;
+	padding: 10px;
+	text-align: center;
+	margin-top: 10px;
+	width: 90px;
+}
+
 .opp-deadline-badge {
 
 	font-weight: normal;

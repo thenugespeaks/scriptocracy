@@ -59,11 +59,7 @@ Template.actorsSubmit.helpers({
     makeRangeSliderSubmit: function(){
 
         Meteor.defer(function() {
-
-            // var noUiSlider = require('nouislider');
-            // var wNumb = require('wnumb');
-            import noUiSlider from 'nouislider';
-            import wNumb from 'wnumb';
+            import noUiSlider from '../includes/nouislider.js';
 
             var connectSlider = document.getElementById('connect');
 
@@ -71,9 +67,6 @@ Template.actorsSubmit.helpers({
                 start: [20, 80],
                 connect: true,
                 step: 5,
-                format: wNumb({
-                    decimals: 0
-                }),
                 range: {
                     'min': 0,
                     'max': 100
@@ -106,9 +99,9 @@ Template.actorsSubmit.helpers({
             // When the slider value changes, update the input and span
             connectSlider.noUiSlider.on('update', function( values, handle ) {
                 if ( handle ) {
-                    valueMax.innerHTML = values[handle];
+                    valueMax.innerHTML = parseInt(values[handle]);
                 } else {
-                    valueMin.innerHTML = values[handle];
+                    valueMin.innerHTML = parseInt(values[handle]);
                 }
             });
 

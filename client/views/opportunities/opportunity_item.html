@@ -50,11 +50,18 @@
 
 					<aside class="left-sidebar">
 						<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">
+							{{#if isOpenEnded}}
+							<div class="badge badge-success opp-deadline-badge btn btn-primary btn-sm btn-landing btn-primary-landing outline">
+								<div>Open</div>
+								<div>Ended</div>
+							</div>
+							{{else}}
 							<div class="badge badge-success opp-deadline-badge">
 								<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
 								<div class="opp-deadline-number">{{getDay deadline}}</div>
 								<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
 							</div>
+							{{/if}}
 						</a>
 
 					</aside><!-- .left-sidebar -->

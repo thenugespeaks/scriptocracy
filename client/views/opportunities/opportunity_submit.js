@@ -28,6 +28,8 @@ Template.opportunitySubmit.events({
 		var checkedTags = Session.get('submitOppTagParms');
 		var chkTweetOpp = $('#tweetOpp').is(':checked');
 		var chkPrivateOpp = $('#privateOpp').is(':checked');
+        var chkOpenEnded = $('#openEndedOpp').is(':checked');
+        var chkRecurringOpp = $('#recurringOpp').is(':checked');
 		var createdByAdmin = '0';
 
 		var isUserAdmin = false;
@@ -42,14 +44,20 @@ Template.opportunitySubmit.events({
 		} else {
 			createdByAdmin = '1';
 		}
+
 		console.log('createdByAdmin: ' + createdByAdmin);
 
 		//format dates
 		var startdate = $(e.target).find('[name=start-date]').val();
 		startdate = new Date(startdate);
 
-		var deadline = $(e.target).find('[name=deadline]').val();
-		deadline = new Date(deadline);
+        var deadline = null;
+
+        if (chkOpenEnded){
+    		deadline = new Date("2050-01-01 12:00:00.000Z");
+        } else {
+            deadline = new Date($(e.target).find('[name=deadline]').val());
+        }
 
 		var tweetStatus = $(e.target).find('[name=ta-tweetMsg]').val();
 
@@ -60,6 +68,8 @@ Template.opportunitySubmit.events({
 			deadline: deadline,
 			startdate: startdate,
 			createdByAdmin: createdByAdmin,
+            isRecurring: chkRecurringOpp,
+            isOpenEnded: chkOpenEnded,
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
 			additionalInfo: $(e.target).find('[name=additional-info]').val(),
@@ -115,19 +125,29 @@ Template.opportunitySubmit.events({
 		 $('input[name=hdnMessage]').val(e.currentTarget.id);
 		alert("e.currentTarget.id = " + e.currentTarget.id);
 
-		},
-		'click .add-tag': function(e) {
-			e.preventDefault();
-			var tagName = $('input:text[name=add-tag]').val();
-			console.log('tagName to add = ' + tagName);
+	},
+	'click .add-tag': function(e) {
+		e.preventDefault();
+		var tagName = $('input:text[name=add-tag]').val();
+		console.log('tagName to add = ' + tagName);
 
-			Tags.insert({
-			tagName: tagName,
-			isAdmin: 1
-		});
+		Tags.insert({
+		tagName: tagName,
+		isAdmin: 1
+	   });
+	},
+    'click #openEndedOpp': function(e) {
+
+        var chkOpenEnded = $('#openEndedOpp').is(':checked');
+
+        if (chkOpenEnded){
+            $('#divOppDeadline').hide();
+        } else {
+            $('#divOppDeadline').show();
+        }
 
 
-		},
+	},
 	'click #tweetOpp': function(e){
 		var isVisible = $('#divTweetMsg').is(':visible');
 

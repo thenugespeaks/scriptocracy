@@ -1,12 +1,21 @@
 Template.oppEditModal.rendered = function() {
 	this.$('.startdateedit').datetimepicker();
     this.$('.deadlineedit').datetimepicker();
+
+
 };
 
 Template.oppEditModal.helpers({
 	OppToEdit: function(){
 			var oppId = Session.get('oppEditId');
 			return Opportunities.find({_id: oppId});
+	},
+	makeOppTagsEditMultiSelect: function(){
+
+		var strTags = '<select id="opp-tags-edit-multiselect" name="opp-tags-edit-multiselect" class="opp-tags-edit-multiselect" multiple="multiple">';
+			//calling util function to return dd items
+			strTags = strTags + oppTagsDDItems + '</select>';
+			return new Handlebars.SafeString(strTags);
 	},
 	preselectOppCategory: function(category){
 		//preselect dropdowns
@@ -25,6 +34,13 @@ Template.oppEditModal.helpers({
 
 			});
 	},
+	preselectTags: function(tags){
+        //preselect dropdowns
+		Meteor.defer(function() {
+            $('#opp-tags-edit-multiselect').multiselect('select', tags);
+		});
+
+    },
 	preCheckPrivate: function(isCreatedByAdmin){
 
 		Meteor.defer(function() {
@@ -35,6 +51,31 @@ Template.oppEditModal.helpers({
 		});
 
 
+	},
+	preCheckOpenEnded: function(isOpenEnded){
+
+		Meteor.defer(function() {
+
+			if (isOpenEnded){
+				$('#openEndedOpp').prop('checked', true);
+				$('#divOppDeadline').hide();
+			} else {
+				$('#openEndedOpp').prop('checked', false);
+				$('#divOppDeadline').show();
+			}
+
+		});
+	},
+	preCheckRecurring: function(isRecurring){
+
+		Meteor.defer(function() {
+
+			if (isRecurring){
+				$('#recurringOpp').prop('checked', true);
+			} else {
+				$('#openEndedOpp').prop('checked', false);
+			}
+		});
 	},
 	preCheckTags: function(tags){
 
@@ -77,10 +118,19 @@ Template.oppEditModal.events({
 		var startdate = $(e.target).find('[name=start-date-edit]').val();
 		startdate = new Date(startdate);
 
-		var deadline = $(e.target).find('[name=deadline-edit]').val();
-		deadline = new Date(deadline);
+		var deadline = null;
+
+		var chkOpenEnded = $('#openEndedOpp').is(':checked');
+        var chkRecurringOpp = $('#recurringOpp').is(':checked');
+
+        if (chkOpenEnded){
+    		deadline = new Date("2050-01-01 12:00:00.000Z");
+        } else {
+            deadline = new Date($(e.target).find('[name=deadline-edit]').val());
+        }
 		//deadline = Date.parse(deadline);
 		//deadline = moment(deadline).format('YYYY-MM-DD HH:mm Z');
+
 		var chkPrivateOppEdit = $('#privateOppEdit').is(':checked');
 		var createdByAdmin = '0';
 		if (chkPrivateOppEdit){
@@ -88,17 +138,17 @@ Template.oppEditModal.events({
 		} else {
 			createdByAdmin = '1';
 		}
-		debugger;
 
-		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
+		var checkedTags = Session.get('editOppTagParms');
 
 		var oppProperties = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			deadline: deadline,
 			startdate: startdate,
+			isRecurring: chkRecurringOpp,
+            isOpenEnded: chkOpenEnded,
 			message: $(e.target).find('[name=message]').html(),
-			//message: $('#message').html(),
 			createdByAdmin: createdByAdmin,
 			category: $(e.target).find('[name=opp-category]').val(),
 			location: $(e.target).find('[name=opp-location]').val(),
@@ -121,7 +171,18 @@ Template.oppEditModal.events({
 			});
 
 	},
+    'click #openEndedOpp': function(e) {
 
+        var chkOpenEnded = $('#openEndedOpp').is(':checked');
+
+        if (chkOpenEnded){
+            $('#divOppDeadline').hide();
+        } else {
+            $('#divOppDeadline').show();
+        }
+
+
+	},
 	'click .delete': function(e) {
 		e.preventDefault();
 
@@ -160,6 +221,10 @@ Template.oppEditModal.events({
 			}
 		});
 
+	},
+	'change #opp-tags-edit-multiselect': function (e) {
+		var selOppEditTags = $('#opp-tags-edit-multiselect').val();
+		Session.set('editOppTagParms', selOppEditTags);
 	},
 	'click .label-tags': function(e) {
 

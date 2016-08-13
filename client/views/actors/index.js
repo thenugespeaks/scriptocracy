@@ -1,9 +1,4 @@
 
-Template.actorItem.rendered = function(){
-    //Session.set('searchCategoryParms', '');
-    //Session.set('searchActorTextParms','');
-    //Session.set('searchTagParms','');
-};
 Template.actorsIndex.helpers({
   oppListOppWatchList: function(){
     //alert("userid = " + Meteor.userId());
@@ -74,13 +69,11 @@ Template.actorsIndex.helpers({
 
       Meteor.defer(function() {
 
-          import noUiSlider from 'nouislider';
-          import wNumb from 'wnumb';
-
-          //var noUiSlider = require('nouislider');
-          //var wNumb = require('wnumb');
+          import noUiSlider from '../includes/nouislider.js';
 
           var connectSlider = document.getElementById('connectSearch');
+
+          console.log('connectSlider ok');
 
           var ageMin = Session.get('searchAgeMin');
           var ageMax = Session.get('searchAgeMax');
@@ -92,21 +85,24 @@ Template.actorsIndex.helpers({
               ageMax = 55;
           }
 
+          console.log('init ageMin/ageMax: ' + ageMin + '-' + ageMax);
+
           noUiSlider.create(connectSlider, {
               start: [ageMin, ageMax],
               connect: true,
               step: 5,
-              format: wNumb({
-                  decimals: 0
-              }),
               range: {
                   'min': 0,
                   'max': 100
               }
           });
 
+          console.log('noUiSlider.create ok');
+
           var connectBar = document.createElement('div'),
               connectBase = connectSlider.querySelector('.noUi-base');
+
+            console.log('created noUi-base ok');
 
           // Give the bar a class for styling and add it to the slider.
           connectBar.className += 'connectSearch';
@@ -130,10 +126,12 @@ Template.actorsIndex.helpers({
 
           // When the slider value changes, update the input and span
           connectSlider.noUiSlider.on('update', function( values, handle ) {
+
               if ( handle ) {
-                  valueMax.innerHTML = values[handle];
+
+                  valueMax.innerHTML = parseInt(values[handle]);
               } else {
-                  valueMin.innerHTML = values[handle];
+                  valueMin.innerHTML = parseInt(values[handle]);
               }
           });
 

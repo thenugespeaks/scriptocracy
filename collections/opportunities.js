@@ -26,7 +26,7 @@ Meteor.methods({
 			throw new Meteor.Error(422, "Please fill in a title");
 
 		//pick out the whitelisted keys
-		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
+		var opportunity = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'isRecurring', 'isOpenEnded', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
 			title: oppAttributes.title,
 			userId: user._id,
 			createdByAdmin : oppAttributes.createdByAdmin,
@@ -34,8 +34,10 @@ Meteor.methods({
 			category: oppAttributes.category,
 			location: oppAttributes.location,
 			additionalInfo: oppAttributes.additionalInfo,
-			deadline: new Date(oppAttributes.deadline),
+			isRecurring: oppAttributes.isRecurring,
+			isOpenEnded: oppAttributes.isOpenEnded,
 			start: new Date(oppAttributes.startdate),
+			deadline: oppAttributes.deadline,
 			message: oppAttributes.message,
 			submitted: new Date(),
 			commentsCount: 0,
@@ -61,8 +63,12 @@ Meteor.methods({
 		if (!oppAttributes.title)
 			throw new Meteor.Error(422, "Please fill in a title");
 
+		//ensure the opp has a start date
+		if (!oppAttributes.startdate)
+			throw new Meteor.Error(422, "Please enter a start date");
+
 		//pick out the whitelisted keys
-		var oppProperties = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
+		var oppProperties = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'isRecurring', 'isOpenEnded', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
 			title: oppAttributes.title,
 			userId: user._id,
 			createdByAdmin : oppAttributes.createdByAdmin,
@@ -70,8 +76,10 @@ Meteor.methods({
 			category: oppAttributes.category,
 			location: oppAttributes.location,
 			additionalInfo: oppAttributes.additionalInfo,
-			deadline: new Date(oppAttributes.deadline),
-			start: new Date(oppAttributes.startdate),
+			isRecurring: oppAttributes.isRecurring,
+			isOpenEnded: oppAttributes.isOpenEnded,
+			startdate: new Date(oppAttributes.startdate),
+			deadline: oppAttributes.deadline,
 			message: oppAttributes.message,
 			submitted: new Date(),
 			commentsCount: 0,

@@ -9,6 +9,37 @@ UI.registerHelper('pluralize', function(n, thing) {
   return true;
 });
 
+UI.registerHelper("groupElements", function(divName, itemName){
+    var groups = {};
+    $('.'+divName).each(function () {
+        var className = this.className.match(/(itemName\d+)/)[1],
+            $group = groups[className];
+        if (!$group) {
+            $group = $('<div />', {
+                'class': 'group'
+            }).insertAfter(this);
+            groups[className] = $group;
+        }
+        $group.append(this);
+    })
+
+});
+
+UI.registerHelper('initToolTips', function() {
+    Meteor.defer(function() {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+});
+
+UI.registerHelper('getToday', function() {
+  if (moment) {
+			return moment(new Date()).format('MM/DD/YYYY');
+		}
+		else {
+			return new Date();
+		}
+});
+
 UI.registerHelper('formatDate', function(datetime) {
   if (moment) {
 			return moment(datetime).format('MM/DD/YYYY');

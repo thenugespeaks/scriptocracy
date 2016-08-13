@@ -1,3 +1,4 @@
+
 Template.actorsEditModal.created = function(){
   loadFilePicker('Aa9kl5bRmRhu4n9uTysMsz');
   //can leave out key if its in settings
@@ -124,10 +125,7 @@ Template.actorsEditModal.helpers({
 
             Meteor.defer(function() {
 
-                // var noUiSlider = require('nouislider');
-                // var wNumb = require('wnumb');
-                import noUiSlider from 'nouislider';
-                import wNumb from 'wnumb';
+                import noUiSlider from '../../includes/nouislider.js';
 
                 var connectSlider = document.getElementById('connect');
 
@@ -142,9 +140,6 @@ Template.actorsEditModal.helpers({
                     start: [ageMin, ageMax],
                     connect: true,
                     step: 5,
-                    format: wNumb({
-                        decimals: 0
-                    }),
                     range: {
                         'min': 0,
                         'max': 100
@@ -177,9 +172,9 @@ Template.actorsEditModal.helpers({
                 // When the slider value changes, update the input and span
                 connectSlider.noUiSlider.on('update', function( values, handle ) {
                     if ( handle ) {
-                        valueMax.innerHTML = values[handle];
+                        valueMax.innerHTML = parseInt(values[handle]);
                     } else {
-                        valueMin.innerHTML = values[handle];
+                        valueMin.innerHTML = parseInt(values[handle]);
                     }
                 });
 

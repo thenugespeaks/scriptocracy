@@ -1,9 +1,3 @@
-Template.UserDashboard.onCreated(function() {
-  //this.result = new ReactiveVar();
-
-
- });
-
 
 Template.UserDashboard.helpers({
 	comments: function() {
@@ -106,7 +100,6 @@ Template.UserDashboard.helpers({
 	});
 
 	Session.set("dash-sent-scripts-count", MySentScript.find().count());
-
 		return MySentScript.find();
 
 	},

@@ -1,5 +1,4 @@
 <template name="opportunityPage">
-    {{title}}
 {{#each oppDetails}}
 	<div class="modal-header">
 
@@ -13,8 +12,12 @@
 			<a href="#">{{title}}</a>
 			<span>
 				{{#if ownOpp}}<a href="{{pathFor 'opportunityEdit'}}"> | Edit</a>{{/if}}
-			</span><span> : : </span>
+			</span>
+            {{#if isOpenEnded}}
+            {{else}}
+            <span> : : </span>
 			<span style="color: red;"><b>Deadline:</b> {{ formatVerboseDate deadline}}</span>
+            {{/if}}
 		</h4>
 	</div>
 	<div class="row-fluid">
@@ -44,11 +47,18 @@
 
 							<aside class="left-sidebar">
 
-								<div class="badge badge-success opp-deadline-badge">
-									<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
-									<div class="opp-deadline-number">{{getDay deadline}}</div>
-									<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
-								</div>
+                                {{#if isOpenEnded}}
+    							<div class="badge badge-success opp-deadline-badge btn btn-primary btn-sm btn-landing btn-primary-landing outline">
+    								<div>Open</div>
+    								<div>Ended</div>
+    							</div>
+    							{{else}}
+    							<div class="badge badge-success opp-deadline-badge">
+    								<div class="opp-deadline-badge-label">{{getMonth deadline}}</div>
+    								<div class="opp-deadline-number">{{getDay deadline}}</div>
+    								<div class="opp-deadline-badge-label">{{getYear deadline}}</div>
+    							</div>
+    							{{/if}}
 
 							</aside><!-- .left-sidebar -->
 

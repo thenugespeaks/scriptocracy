@@ -53,11 +53,14 @@
             <div style="float: left;">
               <h4 class="dashboard-label-h4">Upcoming Deadlines</h4>
               {{#each getUpcomingOpps}}
+                  {{#if isOpenEnded}}
+                  {{else}}
                 <div class="dashboard-sub-item">
                   <a href="{{pathFor 'opportunityPage'}}">
                     <span class="badge badge-warning">{{ formatDate deadline}}</span>&nbsp;&nbsp;{{title}}
                   </a>
                 </div>
+                {{/if}}
               {{/each}}
             </div>
             <div style="float: left; white-space: normal;">
@@ -74,12 +77,16 @@
             <div style="float: left; white-space: normal;">
               <h4 class="dashboard-label-h4">Sent Scripts</h4>
               {{#each getSentScripts}}
-                <div class="dashboard-sub-item">
+                <div class="dashboard-sub-item scriptTitle script-{{scriptID}}">
                   <a href="{{pathFor 'opportunityPage'}}">
-                    <span class="badge badge-warning script-badge-small-gray">{{title}}</span><br>{{oppTitle}}
+                    <div class="badge badge-warning script-badge-small-gray">{{title}}</div>
+                    <div id="name" style="margin-left: 15px;">
+                        {{oppTitle}}
+                    </div>
                   </a>
                 </div>
               {{/each}}
+              <!-- {{groupElements 'scriptTitle' 'script-'}} -->
             </div>
 
           </div>

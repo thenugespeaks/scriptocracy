@@ -3,7 +3,6 @@ Actors = new Meteor.Collection('actors');
 Meteor.methods({
 	actorCount: function () {
 		var aCount = Actors.find().count();
-		console.log('actorCount: ' + aCount);
 		return aCount;
 	},
 	actors: function(actorAttributes) {
