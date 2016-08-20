@@ -1,100 +1,111 @@
 <template name="UserDashboard">
+<div class="row-fluid">
+    <div class="">
+        <div class="quoteBody col-md-4">
+          {{#each getRandomQuote}}
+          <span>
+            <span class="quoteText">"{{quotes}}"</span><br>
+            <span class="quoteSource"> - {{quoteSource}}</span>
+          </span>
+          {{/each}}
+        </div>
+    </div>
+    <div class="">
+        <a href="{{pathFor 'myScripts'}}">
+          <div class="badge dashboard-badge dashboard-badge-outline" style="float: left; padding: 5px;">
+              <div class="dashboard-number">{{getScriptCount}}</div><div class="dashboard-badge-label">Active Scripts</div>
+          </div>
+        </a>
+        <a href="{{pathFor 'myScripts'}}">
+          <div class="badge dashboard-badge dashboard-badge-outline" style="float: left; padding: 5px;">
+              <div class="dashboard-number">{{getSentScriptsCount}}</div><div class="dashboard-badge-label">Sent Scripts</div>
+          </div>
+        </a>
+        <a href="{{pathFor 'oppsIndex'}}">
+          <div class="badge dashboard-badge dashboard-badge-outline" style="float: left; padding: 5px;"><div class="dashboard-number">
+          </div><div class="dashboard-number">{{getDeadlinesThisMonth}}</div><div class="dashboard-badge-label">Deadlines this month</div></div>
+        </a>
+        <!-- <a href="{{pathFor 'oppsIndex'}}">
+          <div class="badge dashboard-badge dashboard-badge-outline" style="float: left; padding: 5px;"><div class="dashboard-number">
+          </div><div class="dashboard-number">{{getDeadlinesThisMonth}}</div><div class="dashboard-badge-label">Deadlines this month</div></div>
+        </a> -->
+    </div>
+
+</div>
+
 
 <div class="row-fluid">
+      <div class="badge badge-success dashboard-badge col-md-12">
+          <div class="row-fluid">
+              <div style="float: left; padding: 5px;" class="col-md-4">
+                <h4 class="dashboard-label-h4">Upcoming Deadlines</h4>
+                {{#each getUpcomingOpps}}
+                    {{#if isOpenEnded}}
+                    {{else}}
+                  <div class="dashboard-sub-item">
+                    <a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link" id="{{_id}}">
+                      <span class="badge badge-warning">{{ formatDate deadline}}</span>&nbsp;&nbsp;{{title}}
+                    </a>
+                  </div>
+                  {{/if}}
+                {{/each}}
 
-    <div class="col-md-12">
-      <div class="col-md-3">
-        <div class="well" style="background-color: rgb(215, 215, 215); padding: 10px; margin-top: 30px;">
-          <div class="quoteBody">
-            {{#each getRandomQuote}}
-            <span class="quoteBody">
-              <span class="quoteText">"{{quotes}}"</span><br>
-              <span class="quoteSource"> - {{quoteSource}}</span>
-            </span>
-            {{/each}}
+                <h4 class="dashboard-label-h4">Accepted Scripts</h4>
+                {{#each getAcceptedScripts}}
+                  <div class="dashboard-sub-item scriptTitle script-{{scriptID}}">
+                    <a href="{{pathFor 'myscriptPage' _id}}">
+                      <div class="dashboard-script-title">{{title}}</div>
+                    </a>
+                      {{#each getAcceptedOpp _id}}
+                          <div id="name" class="dashboard-sent-scripts-opp-title">
+                              <a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link" id="{{oppID}}">{{oppTitle}}</a> <span class="dash-opp-sent-date">(sent {{formatDate dateSent}})</span>
+                          </div>
+                      {{/each}}
+
+                  </div>
+                {{/each}}
+              </div>
+              <div style="float: left; white-space: normal; padding: 5px;" class="col-md-4">
+                <h4 class="dashboard-label-h4">Script Activity</h4>
+                {{#each getScripts}}
+                  <div class="dashboard-sub-item">
+                    <a href="{{pathFor 'myscriptPage'}}">
+                      <span class="badge badge-warning">{{getOppsCountByScriptID this._id}} Opps</span>&nbsp;&nbsp;{{title}}
+                    </a>
+                  </div>
+                {{/each}}
+              </div>
+              <br>
+              <div style="float: left; white-space: normal; padding: 5px;" class="col-md-4">
+                <h4 class="dashboard-label-h4">Sent Scripts</h4>
+                {{#each getSentScripts}}
+                  <div class="dashboard-sub-item scriptTitle script-{{scriptID}}">
+                    <a href="{{pathFor 'myscriptPage' _id}}">
+                      <div class="dashboard-script-title">{{title}}</div>
+                    </a>
+                      {{#each getSentOpp _id}}
+                          <div id="name" class="dashboard-sent-scripts-opp-title">
+                              <a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link" id="{{oppID}}">{{oppTitle}}</a> <span class="dash-opp-sent-date">(sent {{formatDate dateSent}})</span>
+                          </div>
+                      {{/each}}
+
+                  </div>
+                {{/each}}
+                <!-- {{groupElements 'scriptTitle' 'script-'}} -->
+              </div>
+
+              <div style="float: left; white-space: normal; padding: 5px;" class="col-md-4">
+
+                <!-- {{groupElements 'scriptTitle' 'script-'}} -->
+              </div>
           </div>
-        </div>
-        <div class="well">
-          <span>
-            <h4><span class="glyphicon glyphicon-signal"></span>&nbsp;&nbsp;Trending</h4>
-            <!--
-               <span class="badge badge-success">Watching</span>
-                  <span class="badge badge-warning">Comments</span>
-            -->
 
-              </span>
-
-          {{#each getTrendingOpps}}
-            {{>trendingOppsList}}
-          {{/each}}
-
-        </div>
       </div>
-
-      <div class="row-fluid">
-        <div class="well">
-          <div class="badge badge-success dashboard-badge">
-            <a href="{{pathFor 'myScripts'}}">
-              <div class="badge dashboard-badge dashboard-badge-outline" style="float: left;">
-                  <div class="dashboard-number">{{getScriptCount}}</div><div class="dashboard-badge-label">Active Scripts</div>
-              </div>
-            </a>
-            <a href="{{pathFor 'myScripts'}}">
-              <div class="badge dashboard-badge dashboard-badge-outline" style="float: left;">
-                  <div class="dashboard-number">{{getSentScriptsCount}}</div><div class="dashboard-badge-label">Sent Scripts</div>
-              </div>
-            </a>
-
-            <a href="{{pathFor 'oppsIndex'}}">
-              <div class="badge dashboard-badge dashboard-badge-outline" style="float: left;"><div class="dashboard-number">
-              </div><div class="dashboard-number">{{getDeadlinesThisMonth}}</div><div class="dashboard-badge-label">Deadlines this month</div></div>
-            </a>
-            <br>
-            <div style="float: left;">
-              <h4 class="dashboard-label-h4">Upcoming Deadlines</h4>
-              {{#each getUpcomingOpps}}
-                  {{#if isOpenEnded}}
-                  {{else}}
-                <div class="dashboard-sub-item">
-                  <a href="{{pathFor 'opportunityPage'}}">
-                    <span class="badge badge-warning">{{ formatDate deadline}}</span>&nbsp;&nbsp;{{title}}
-                  </a>
-                </div>
-                {{/if}}
-              {{/each}}
-            </div>
-            <div style="float: left; white-space: normal;">
-              <h4 class="dashboard-label-h4">Script Activity</h4>
-              {{#each getScripts}}
-                <div class="dashboard-sub-item">
-                  <a href="{{pathFor 'myscriptPage'}}">
-                    <span class="badge badge-warning">{{getOppsCountByScriptID this._id}}</span>&nbsp;&nbsp;{{title}}
-                  </a>
-                </div>
-              {{/each}}
-            </div>
-            <br>
-            <div style="float: left; white-space: normal;">
-              <h4 class="dashboard-label-h4">Sent Scripts</h4>
-              {{#each getSentScripts}}
-                <div class="dashboard-sub-item scriptTitle script-{{scriptID}}">
-                  <a href="{{pathFor 'opportunityPage'}}">
-                    <div class="badge badge-warning script-badge-small-gray">{{title}}</div>
-                    <div id="name" style="margin-left: 15px;">
-                        {{oppTitle}}
-                    </div>
-                  </a>
-                </div>
-              {{/each}}
-              <!-- {{groupElements 'scriptTitle' 'script-'}} -->
-            </div>
-
-          </div>
           <!--new row -->
 
-        </div><!--end of row -->
 
-      </div>
+
+
 
 
       <!--
@@ -117,8 +128,27 @@
         </div>
       </div>
     -->
-    </div>
 
+
+</div>
+
+<!--modal for opp detail page -->
+<div class="modal fade" id="modal-opp-detail" style="display:none">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-body">
+            {{>opportunityPageModal}}
+      </div>
+
+      <div class="modal-footer">
+        <!--
+        <button class="btn btn-primary btn-lg closeOppDetailbttn" type="button" id="closeOppDetailbttn" data-dismiss="modal">Close</button>
+        -->
+      </div>
+
+</div>
+</div>
 </div>
 
 

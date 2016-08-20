@@ -77,7 +77,7 @@
 
 					{{#if isLoggedIn}}
 							<a href="#" class="watchable watch {{watchClassLink}}">
-								<span class="{{watchClass}}"> {{watches}}
+								<span class="{{watchClass}}" data-toggle="tooltip" title="click to watch this opportunity"> {{watches}}
 									<span class="glyphicon glyphicon-eye-open"> </span>
 
 								</span>
@@ -104,14 +104,13 @@
 								<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
 									<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file" style="margin-bottom: 10px;"></span>
 								</a>
-								{{#if hasAssignedScripts}}
-									<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
-									Assigned To:
-								{{/if}}
-								{{#each getAssignedScripts}}
-									<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning script-badge-small-gray">{{title}}</span></a>
-								{{/each}}
-
+									{{#if hasAssignedScripts}}
+										<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+										Assigned To:
+									{{/if}}
+									{{#each getAssignedScripts}}
+										<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning script-badge-small-gray">{{title}}</span></a>
+									{{/each}}
 								{{/if}}
 							{{/if}}
 

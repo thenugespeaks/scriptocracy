@@ -52,7 +52,9 @@ Template.oppsIndex.helpers({
   getScriptList: function(){
     console.log("getScriptList for user " + Meteor.userId());
     console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
-    return MyScripts.find({userId: Meteor.userId()});
+    var hddnOppId = $('input[id=hdnOppID]').val(this._id);
+    debugger;
+    return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
   },
   getTrendingOpps: function() {
     //return Opportunities.find({deadline: {"$gt": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]]});
@@ -75,13 +77,27 @@ Template.oppsIndex.events = {
   		return true;
 
   	},
-    'click .opp-detail-link': function(e) {
-  		e.preventDefault();
-  		Session.set('oppDetailId', this._id);
-  		//$('input[id=hdnActorID]').val(this._id);
-  		return true;
+    'hide.bs.modal #modal-assign-script': function(e){
+        $('#script-list-container').empty();
+    },
+    'shown.bs.modal #modal-assign-script': function(e){
+        var hddnOppId = $('input[id=hdnOppID]').val();
+        var scriptList = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
 
-  	},
+        var innerHtml = "";
+
+        if (scriptList.count() == 0) {
+            innerHtml = "<p>All scripts have been assigned to this opportunity</p>"
+        } else {
+            scriptList.forEach(function(obj){
+                innerHtml = innerHtml + '<input type="checkbox" style="margin: 8px;" name="chkSelScript" id="'+obj._id+'" value="'+obj._id+'"/>';
+                innerHtml = innerHtml + '<label for="'+obj._id+'">'+obj.title+' </label><br />';
+            });
+        }
+        
+        $('#script-list-container').append(innerHtml);
+
+    },
     'click .show-new-opps': function(e) {
   		e.preventDefault();
         Session.set('searchNewOpps', true);
@@ -120,14 +136,23 @@ Template.oppsIndex.events = {
     },
     'click .savebttn': function(e) {
       e.preventDefault();
-      var selScriptId = $('#script-list-multi option:selected').val();
-      var oppID = $('input[id=hdnOppID]').attr('value');
+      var selScriptId = $('input:checkbox[name=chkSelScript]:checked').map(function() { return this.value; }).get();
 
-      Meteor.call('assignOpportunity', selScriptId, oppID);
-      //now close the dialog box
-      $('#modal-assign-script').modal("hide");
+      if (selScriptId.length == 0){
+          MeteorisFlash.set('danger', 'You must select at least one script to assign to an opportunity');
+          return false;
+      } else {
+          var oppID = $('input[id=hdnOppID]').attr('value');
+          Meteor.call('assignOpportunity', selScriptId, oppID);
+        //   //uncheck selections
+        //   $('input:checkbox[name=chkSelScript]').attr('checked', false);
+          $('#script-list-container').empty();
+          //now close the dialog box
+          $('#modal-assign-script').modal("hide");
 
-      return true;
+          return true;
+      }
+
     },
     'click .toggleOppWatchlist': function(e) {
   	  console.log("toggling Watchlist display");

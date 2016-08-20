@@ -8,7 +8,7 @@ Template.filterBarOpps.helpers({
 
 		var strLocationMS = '<select name="opp-location-multiselect" id="opp-location-multiselect" class="opp-location-multiselect" multiple="multiple" placeholder="Search Location">';
 			//calling util function to return dd items
-			strLocationMS = strLocationMS + locationDDItems + '</select>';
+		 	strLocationMS = strLocationMS + locationDDItems + '</select>';
 			return new Handlebars.SafeString(strLocationMS);
 	},
 	makeOppCategoryMS: function(){

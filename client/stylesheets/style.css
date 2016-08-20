@@ -412,6 +412,12 @@ background: url(/images/noimage.png) no-repeat;
     border:0;
 }
 
+.script-status-item {
+	color: white !important;
+	font-size: 14px;
+	font-weight: normal;
+}
+
 #script-status {
 
 	line-height: 15px;
@@ -597,91 +603,6 @@ background: url(/images/noimage.png) no-repeat;
 
 .searchLocationDropdown option {border: 1px solid #000; background: #010;}
 
-.quoteBody {
-
-	background-color: rgb(215, 215, 215);
-
-}
-
-.quoteSource
-{
-	font-weight: bold;
-	font-size: 14px;
-	color: rgb(90, 83, 83);
-	/*font-style: italic;*/
-}
-
-.quoteText
-{
-	text-align: left;
-	font-size: 14px;
-}
-
-.dashboard-number {
-
-	font-size: 72px;
-	font-color: #428bca;
-	color: #428bca;
-
-}
-
-.dashboard-sub-item {
-	text-align: left;
-	backgroud-color: white;
-	margin: 8px;
-}
-
-.dashboard-label-h4 {
-
-	font-size: 32px;
-	color: #777;
-	text-align: left;
-
-}
-
-.dashboard-badge {
-
-	font-weight: normal;
-	background-color: white;
-	padding: 10px;
-	border: 1px;
-	border-color: white;
-	border-style: solid;
-	margin: 10px;
-
-}
-
-.dashboard-badge-outline {
-	border: 1px;
-	border-color: #428bca;;
-	border-style: solid;
-}
-
-.dashboard-badge-label {
-
-  display: table-cell;
-	vertical-align: middle;
-	text-align: center;
-	padding: 10px;
-	color: #428bca;
-
-}
-
-.dashboard-posted-date
-{
-	/*font-family:'Helvetica Neue',Arial,sans-serif;*/
-	font-size: 12px;
-	color: grey;
-}
-
-.dashboard-sent-scripts
-{
-	margin-left: 15px;
-}
-
-.dashboard-trending-title {
-	font-size: 16px;
-}
 
 .due-date
 {

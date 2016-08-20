@@ -20,16 +20,16 @@
               <div style="margin-top: 10px;">
                 {{>filterBarOpps}}
                 <span style="margin-top: 10px;">
-                    <!-- <button class="search-bar-opps-stats btn btn-sm" type="button">
-                        <span>Total Opportunities </span>
-                        <span class="badge badge-warning">{{getOppCount}}</span>
-                    </button> -->
                     <button class="search-bar-opps-stats btn btn-sm" type="button">
                         <a href="#" class="show-new-opps">
                             <span>Recently Added</span>
                             <span class="badge badge-warning"> &nbsp;{{getOppsThisWeek}}</span>
                         </a>
                     </button>
+                </span>
+                <span>
+                    <input type="checkbox" style="margin: 8px;" name="chkOnlyDeadlines" id="chkOnlyDeadlines" value="true"/>
+                    <label for="chkOnlyDeadlines"> Deadlines<br>Only</label>
                 </span>
             </div>
           </div>
@@ -86,34 +86,25 @@
         </div>
     </div>
 
+<!--modal for assign scripts page -->
     <div class="modal fade" id="modal-assign-script" style="display:none">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
             <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
-            <h4 class="modal-title" id="myModalLabel">Assign to script(s)...
-
-
-            </h4>
-
+            <h4 class="modal-title" id="myModalLabel">Assign to script(s)...</h4>
           </div>
           <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
             <div class="modal-body">
-
-
               <div class="span4">
-
-                <select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate select-medium" tabindex="-1">
-                  {{#each getScriptList}}
-                  <option value="{{this._id}}">{{title}}</option>
-                  {{/each}}
-
-                </select>
-
+                  <div id="script-list-container" style="border:2px solid #ccc; width:100%; height: 75%; font-size: 14px; overflow-y: scroll;">
+                      <!-- {{#each getScriptList}}
+                          <input type="checkbox" style="margin: 8px;" name="chkSelScript" id={{this._id}} value="{{this._id}}"/>
+                          <label for="{{this._id}}">{{title}} </label><br />
+                      {{/each}} -->
+                    </div>
           <input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
           </div>
-
-
         </div>
         <div class="modal-footer">
           <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>

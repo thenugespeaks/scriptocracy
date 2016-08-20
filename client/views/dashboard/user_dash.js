@@ -62,13 +62,76 @@ Template.UserDashboard.helpers({
 		return Opportunities.find({ $and: [{ submitted: {$gte: d}, deadline: {$gte: d2}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] });
 
 	},
-	getSentScriptsCount: function(){
-		return Session.get("dash-sent-scripts-count");
+	getAcceptedScripts: function () {
+		return MyScripts.find(
+		{
+			userId: Meteor.userId(),
+			'opportunities.oppStatus': 'Accepted'
+		});
 	},
-	getSentScripts: function() {
+	getAcceptedOpp: function (scriptId) {
+		sentOpps = new Mongo.Collection(null);
+
+		MyScripts.find({ _id: scriptId}).forEach(function(obj){
+
+				for (i=0; i< obj.opportunities.length; i++)
+				{
+
+					var currOpp = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
+						if (obj.opportunities[i].oppStatus == 'Accepted'){
+							sentOpps.insert(
+								{
+									'title': obj.title,
+									'type': obj.type,
+									'userId': obj.userId,
+									'scriptID': obj._id,
+									'oppTitle': currOpp[0].title,
+									'oppID': currOpp[0]._id,
+									'dateSent': obj.opportunities[i].dateSent
+								}
+							)
+						}
+			}
+		});
+
+		return sentOpps.find();
+	},
+	getSentScripts: function () {
+		return MyScripts.find(
+		{
+			userId: Meteor.userId(),
+			'opportunities.oppStatus': 'Sent'
+		});
+	},
+	getSentOpp: function (scriptId) {
+		sentOpps = new Mongo.Collection(null);
+
+		MyScripts.find({ _id: scriptId}).forEach(function(obj){
+
+				for (i=0; i< obj.opportunities.length; i++)
+				{
+
+					var currOpp = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
+						if (obj.opportunities[i].oppStatus == 'Sent'){
+							sentOpps.insert(
+								{
+									'title': obj.title,
+									'type': obj.type,
+									'userId': obj.userId,
+									'scriptID': obj._id,
+									'oppTitle': currOpp[0].title,
+									'oppID': currOpp[0]._id,
+									'dateSent': obj.opportunities[i].dateSent
+								}
+							)
+						}
+			}
+		});
+
+		return sentOpps.find();
+	},
+	getSentScriptsCount: function() {
 		//var myScr = MyScripts.find({_id: Meteor.userId()}).fetch();
-
-
 		MySentScript = new Mongo.Collection(null);
 
 		MyScripts.find(
@@ -99,8 +162,8 @@ Template.UserDashboard.helpers({
 			}
 	});
 
-	Session.set("dash-sent-scripts-count", MySentScript.find().count());
-		return MySentScript.find();
+	//Session.set("dash-sent-scripts-count", MySentScript.find().count());
+	return MySentScript.find().count();
 
 	},
 	getActiveOppsCount: function() {
@@ -339,5 +402,10 @@ Template.UserDashboard.topGenresChart = function() {
 };
 
 Template.UserDashboard.events({
+	'click .opp-detail-link': function(e) {
+  		e.preventDefault();
+  		Session.set('oppDetailId', $(e.target).attr('id'));
+  		return true;
+  	}
 
 });

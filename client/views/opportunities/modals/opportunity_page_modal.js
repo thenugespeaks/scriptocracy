@@ -1,3 +1,4 @@
+
 Template.opportunityPageModal.helpers({
 	resizeModal: function() {
 		$('.modal-lg').width('95%');
@@ -193,14 +194,66 @@ Template.opportunityPageModal.events = {
 
 		return true;
 	},
+	'click .saveAssignScripts': function(e) {
+		//from inline assign scripts dialog in opps detail modal
+		e.preventDefault();
+
+		var selScriptId = $('input:checkbox[name=chkSelScript]:checked').map(function() { return this.value; }).get();
+
+        if (selScriptId.length == 0){
+            MeteorisFlash.set('danger', 'You must select at least one script to assign to an opportunity');
+            return false;
+        } else {
+            var oppID = $('input[id=hdnOppID]').attr('value');
+            Meteor.call('assignOpportunity', selScriptId, oppID);
+            $('#script-list-modal-container').empty();
+            //now close the dialog box
+			$('#divAssignScript').hide();
+			 MeteorisFlash.set('success', 'Script(s) successfully assigned');
+            return true;
+        }
+	},
 	'click .assign-script-link': function(e) {
 		e.preventDefault();
-		console.log("assign-script-link click id" + this._id);
-
 		$('input[id=hdnOppID]').val(this._id);
 		return true;
 
 	},
+	'click .link-from-modal': function (e) {
+		//remove modal backdrop when user clicks assigned script link
+		$('.modal-backdrop').remove();
+	},
+	'click .toggleAssignScript': function(e) {
+
+  	  var isHidden = $('#divAssignScript').is(':hidden');
+
+  	  if (isHidden == true ) {
+  		  $('#divAssignScript').show();
+		  $('input[id=hdnOppID]').val(this._id);
+		  var hddnOppId = this._id;
+          var scriptList = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
+
+          var innerHtml = "";
+
+		  if (scriptList.count() == 0) {
+			  innerHtml = "<p>All scripts have been assigned to this opportunity</p>"
+		  } else {
+			  scriptList.forEach(function(obj){
+	              innerHtml = innerHtml + '<input type="checkbox" style="margin: 8px;" name="chkSelScript" id="modal-'+obj._id+'" value="'+obj._id+'"/>';
+	              innerHtml = innerHtml + '<label for="modal-'+obj._id+'">'+obj.title+' </label><br />';
+	          });
+		  }
+
+          $('#script-list-modal-container').append(innerHtml);
+  	  }
+      else  {
+  		  $('#divAssignScript').hide();
+		  $('input[id=hdnOppID]').val('');
+		  $('#script-list-modal-container').empty();
+		  //uncheck any checked selections
+  	  }
+  	  return true;
+    },
 	'click .watchable': function(e) {
 		e.preventDefault();
 		var mode = $(e.target).attr("class");

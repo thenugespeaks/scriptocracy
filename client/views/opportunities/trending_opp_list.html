@@ -1,10 +1,14 @@
 <template name="trendingOppsList">
-        <a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
+        <a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link" id="{{_id}}">{{title}}</a>
         <!--<a href="{{pathFor 'opportunityPage'}}" class="dashboard-trending-title">{{title}} </a> <br>-->
         <br>
         <span class="badge badge-success">{{watches}} <span class="glyphicon glyphicon-eye-open">  </span></span>
         <span class="badge badge-warning">{{commentsCount}} <span class="glyphicon glyphicon-comment">  </span></span>
         <br>
-        <span class="due-date"> Due {{timeAgo deadline}}</span>
+        {{#if isOpenEnded}}
+            <span class="due-date">No due date</span>
+        {{else}}
+            <span class="due-date"> Due {{timeAgo deadline}}</span>
+        {{/if}}
         <hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #9fa2a6">
 </template>

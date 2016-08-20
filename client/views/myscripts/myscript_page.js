@@ -60,6 +60,7 @@ Template.myscriptPage.helpers({
 							'oppCategory': myOpps[0].category,
 							'oppDateStarted': obj.opportunities[i].dateStarted,
 							'oppDateSent': obj.opportunities[i].dateSent,
+							'isOpenEnded': myOpps[0].isOpenEnded,
 							'oppDateRejected': obj.opportunities[i].dateRejected,
 							'oppDateAccepted': obj.opportunities[i].dateAccepted,
 							'scriptID': obj._id
@@ -143,13 +144,17 @@ Template.myscriptPage.helpers({
 										strDateState = 'rejected '
 										strStatusDate = obj.oppDateRejected;
 									}
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span class="deadline-small"> ' + strDateState + moment(strStatusDate).startOf('day').fromNow() +'</span>');
+									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span> ' + strDateState + moment(strStatusDate).startOf('day').fromNow() + '</span>');
 									//return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
 
 										//return oppTitle
 								} },
-						    { key: 'oppDeadline', label: 'Deadline', fn: function(oppDeadline) {
-										return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="deadline-small">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
+						    { key: 'oppDeadline', label: 'Deadline', fn: function(oppDeadline, obj) {
+								if (obj.isOpenEnded){
+									return new Handlebars.SafeString('<span>Open Ended</span>');
+								} else {
+									return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="deadline-small">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
+								}
 
 								} },
 								{ key: 'oppNote', label: 'Notes', fn: function(oppID, obj) {

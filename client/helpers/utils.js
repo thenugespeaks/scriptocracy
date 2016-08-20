@@ -89,7 +89,10 @@ oppTagsDDItems = function(){
 
     var strOppTagsMS = '<option value="African American">African American</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Asian American">Asian American</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Agent Submissions">Agent Submissions</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Blackburn Prize Nominators">Blackburn Prize Nominators</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Comedy">Comedy</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Commissions">Commissions</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Conferences & Festivals">Conferences & Festivals</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Devised">Devised</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Disabilities">Disabilities</option>';
@@ -108,6 +111,7 @@ oppTagsDDItems = function(){
     strOppTagsMS = strOppTagsMS + '<option value="No Fee">No Fee</option>';
     strOppTagsMS = strOppTagsMS + '<option value="One Act">One Act</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Prize">Prize</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="Publishing">Publishing</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Reading Series">Reading Series</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Residency">Residency</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Retreat">Retreat</option>';
@@ -117,6 +121,7 @@ oppTagsDDItems = function(){
     strOppTagsMS = strOppTagsMS + '<option value="Television">Television</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Ten Minute Plays">Ten Minute Plays</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Theatres & Venues">Theatres & Venues</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="University Programs">University Programs</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Women">Women</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Workshop">Workshop</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Writers Group">Writers Group</option>';
@@ -133,6 +138,14 @@ genderDDItems = function(){
 
         return strGenderMS;
 
+}
+
+getLocationCount = function (locCount) {
+    if (locCount > 0) {
+        return ' ('+locCount+')';
+    } else {
+        return '';
+    }
 }
 
 ethnicityDDItems = function(){
@@ -406,15 +419,15 @@ StyleStatus = function(obj) {
 
   var btnOptionsHTML =  "<ul class='dropdown-menu'>" +
     "<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" +
-      "<span class='label label-default'>Watching</span></a></li>" +
+      "<span class='label label-default script-status-item'>Watching</span></a></li>" +
     "<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" +
-      "<span class='label label-success'>Accepted</span></a></li>" +
+      "<span class='label label-success script-status-item'>Accepted</span></a></li>" +
     "<li><a href='#' id='"+statusID+"-Sent' class='statusID' name='statusID'>" +
-      "<span class='label label-info'>Sent</span></a></li>" +
+      "<span class='label label-info script-status-item'>Sent</span></a></li>" +
     "<li><a href='#' id='"+statusID+"-Rejected' class='statusID' name='statusID'>" +
-      "<span class='label label-danger'>Rejected</span></a></li>" +
+      "<span class='label label-danger script-status-item'>Rejected</span></a></li>" +
     "<li><a href='#' id='"+statusID+"-Ongoing' class='statusID' name='statusID'>" +
-      "<span class='label label-warning'>Ongoing</a></span></li></ul></div>";
+      "<span class='label label-warning script-status-item'>Ongoing</a></span></li></ul></div>";
 
   if (oppStatus == "Watching"){
     statusText = "<button class='label label-default btn-flat' id='script-status'>" + oppStatus + "</button>";

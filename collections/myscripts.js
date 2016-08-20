@@ -104,17 +104,24 @@ Meteor.methods({
 		if (!user)
 			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
 
+		if (myScriptId.length == 0){
+			throw new Meteor.Error(401, "You must select at least one script to assign to an opportunity");
+		} else {
+			for (var i = 0; i < myScriptId.length; i++) {
+				console.log('assigning script ' + myScriptId[i]);
+				MyScripts.update({_id: myScriptId[i] },{
+			    	$addToSet: {opportunities:
+			    					{ oppID: oppId,
+			    					  oppStatus: 'Watching',
+			    					  dateStarted: new Date(),
+			    					  notes: ''
+			    					}
+			    				}
+			    			});
+			}
 
-	    //MyScripts.update({_id: myScriptId},{$addToSet: {opportunities: { oppID: oppId}}});
-	    MyScripts.update({_id: myScriptId},{
-	    	$addToSet: {opportunities:
-	    					{ oppID: oppId,
-	    					  oppStatus: 'Watching',
-	    					  dateStarted: new Date(),
-	    					  notes: ''
-	    					}
-	    				}
-	    			});
+
+		}
 
 	},
 	deleteOpportunityFromScript: function(hddnOppScriptID){
