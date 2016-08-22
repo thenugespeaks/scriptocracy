@@ -3,6 +3,12 @@ Template.UserDashboard.helpers({
 	comments: function() {
 		return Comments.find({postId: this._id});
 	},
+	getOppNameHeader: function(){
+       var opp = Opportunities.findOne({_id: Session.get('oppEditId')});
+       if (opp){
+          return opp.title;
+       }
+    },
 	getOppDescription: function() {
 		return Opportunities.find({_id: this._id}, {message: 1});
 	},
@@ -22,6 +28,17 @@ Template.UserDashboard.helpers({
 		}
 		else return false;
 
+	},
+	getOppsQ: function() {
+		return Opportunities.find({ userId: Meteor.userId(), isDraft: true});
+	},
+	hasOppsInQ: function () {
+		var oppsQCount = Opportunities.find({ userId: Meteor.userId(), isDraft: true}).count();
+		if (oppsQCount > 0 ){
+			return true;
+		} else {
+			return false;
+		}
 	},
 	getScriptCount: function() {
 		return MyScripts.find({ userId: Meteor.userId()}).count();
@@ -162,7 +179,7 @@ Template.UserDashboard.helpers({
 			}
 	});
 
-	//Session.set("dash-sent-scripts-count", MySentScript.find().count());
+	Session.set("dash-sent-scripts-count", MySentScript.find().count());
 	return MySentScript.find().count();
 
 	},
@@ -406,6 +423,11 @@ Template.UserDashboard.events({
   		e.preventDefault();
   		Session.set('oppDetailId', $(e.target).attr('id'));
   		return true;
-  	}
+  	},
+	'click .opp-edit-draft-link': function(e) {
+		e.preventDefault();
+		Session.set('oppEditId', this._id);
+		return true;
+	}
 
 });

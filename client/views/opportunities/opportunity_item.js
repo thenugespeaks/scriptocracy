@@ -206,6 +206,5 @@ Template.opportunityItem.events({
 		Session.set('oppEditId', this._id);
 		//$('input[id=hdnActorID]').val(this._id);
 		return true;
-
 	}
 });

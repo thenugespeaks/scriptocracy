@@ -231,12 +231,18 @@ Template.opportunityPageModal.events = {
   		  $('#divAssignScript').show();
 		  $('input[id=hdnOppID]').val(this._id);
 		  var hddnOppId = this._id;
+		  var hasScripts = MyScripts.find({userId: Meteor.userId()});
           var scriptList = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
 
           var innerHtml = "";
 
-		  if (scriptList.count() == 0) {
-			  innerHtml = "<p>All scripts have been assigned to this opportunity</p>"
+		  if (hasScripts.count() == 0){
+              innerHtml = "<p>You don't have any scripts to assign.";
+              innerHtml = innerHtml + "&nbsp;<a class='add-script-modal-link' href='/myscript/submit'>Add a new script now</a></p>";
+          }
+		  else if (scriptList.count() == 0) {
+			  innerHtml = "<p>All scripts have been assigned to this opportunity</p>";
+			  innerHtml = innerHtml + "<p><a class='add-script-modal-link' href='/myscript/submit'>Add a new script</a></p>";
 		  } else {
 			  scriptList.forEach(function(obj){
 	              innerHtml = innerHtml + '<input type="checkbox" style="margin: 8px;" name="chkSelScript" id="modal-'+obj._id+'" value="'+obj._id+'"/>';
@@ -253,6 +259,9 @@ Template.opportunityPageModal.events = {
 		  //uncheck any checked selections
   	  }
   	  return true;
+    },
+	'click .add-script-modal-link': function (e) {
+        $('.modal-backdrop').remove();
     },
 	'click .watchable': function(e) {
 		e.preventDefault();

@@ -111,7 +111,7 @@ Template.oppEditModal.helpers({
 Template.oppEditModal.events({
 	'submit form': function(e) {
 		e.preventDefault();
-
+		debugger;
 		var currentOppId = Session.get('oppEditId');
 
 		//format deadline date
@@ -140,6 +140,9 @@ Template.oppEditModal.events({
 		}
 
 		var checkedTags = Session.get('editOppTagParms');
+		if (checkedTags == undefined){
+			checkedTags = null;
+		}
 
 		var oppProperties = {
 			url: $(e.target).find('[name=url]').val(),

@@ -123,6 +123,18 @@ Template.userDetailModal.events = {
         Meteor.call('toggleWeeklyActor', Session.get('userDetailId'), mode);
         return true;
       },
+	  'click #push-report-daily-opp': function (e) {
+		  Meteor.call('dailyOppsReport', Session.get('userDetailId'));
+          return true;
+	  },
+	  'click #push-report-weekly-opp': function (e) {
+		  Meteor.call('weeklyOppsReport', Session.get('userDetailId'));
+          return true;
+	  },
+	  'click #push-report-weekly-actor': function (e) {
+		  Meteor.call('weeklyActorReport', Session.get('userDetailId'));
+          return true;
+	  }
 
 
 };

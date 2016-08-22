@@ -96,3 +96,9 @@
 .dash-opp-sent-date {
     color: grey;
 }
+
+.dashboard-border {
+	border: 1px;
+	border-color: red;
+	border-style: solid;
+}

@@ -4,9 +4,9 @@ Meteor.startup(function () {
         process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
 
         SyncedCron.start();
-        //Meteor.call('weeklyOppsReport');
-        //Meteor.call('dailyOppsReport');
-        //Meteor.call('weeklyActorReport');
+        //Meteor.call('weeklyOppsReport', null);
+        //Meteor.call('dailyOppsReport', null);
+        //Meteor.call('weeklyActorReport', null);
 
         var d = new Date();
 
@@ -42,8 +42,8 @@ SyncedCron.add({
       var d = new Date();
       console.log('********* WAKING UP AND CALLING WEEKLY REPORTS ' + d + ' ****************');
       process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
-      Meteor.call('weeklyOppsReport');
-      Meteor.call('weeklyActorReport');
+      Meteor.call('weeklyOppsReport', null);
+      Meteor.call('weeklyActorReport', null);
 
     var reportsLogAttributes = {
           dateSent: d,
@@ -74,7 +74,7 @@ SyncedCron.add({
       var d = new Date();
       console.log('********* WAKING UP AND CALLING DAILY REPORTS ' + d + ' ****************');
       process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
-      Meteor.call('dailyOppsReport');
+      Meteor.call('dailyOppsReport',  null);
 
     var reportsLogAttributes = {
           dateSent: d,

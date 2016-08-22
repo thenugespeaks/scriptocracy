@@ -109,7 +109,7 @@
 
 							{{#if alreadyWatching}}
 
-								{{#if hasAssignedScripts}}
+								<!-- {{#if hasAssignedScripts}} -->
 								<a href="#" class="toggleAssignScript btn" style="line-height: 10px; margin-left: -70px;" id="{{this._id}}" role="button">
 									<span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file" style="margin-bottom: 10px;"></span>
 								</a>
@@ -141,12 +141,12 @@
 								<br>
 									<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 									Assigned To:
-								{{/if}}
+								<!-- {{/if}} -->
 								{{#each getAssignedScripts}}
 									<a href="{{pathFor 'myscriptPage'}}" class="link-from-modal" id="{{_id}}"><span class="badge badge-warning script-badge-small-gray">{{title}}</span></a>
 								{{/each}}
 
-							{{/if}}
+							{{/if}} <!-- already watching -->
 
 						</footer><!-- .footer -->
 

@@ -36,6 +36,28 @@
 				  </div>
 			  </div>
 			</div><!-- .container-->
+			<div class="container">
+				<hr>
+				<h4>Report Generation</h4>
+				<div class="container">
+					{{#if profile.hasWriting}}
+						<button id="push-report-daily-opp" style="margin-bottom: 10px;" class="btn btn-primary btn-sm btn-landing btn-primary-landing outline chkClear">
+							Daily Opp Report
+						</button><br>
+						<button id="push-report-weekly-opp" style="margin-bottom: 10px;" class="btn btn-primary btn-sm btn-landing btn-primary-landing outline chkClear">
+							Weekly Opp Report
+						</button><br>
+					{{/if}}
+				</div>
+				<div class="container">
+					{{#if profile.hasCasting}}
+						<button id="push-report-weekly-actor" style="margin-bottom: 10px;" class="btn btn-primary btn-sm btn-landing btn-primary-landing outline chkClear">
+							Weekly Actor Report
+						</button>
+					{{/if}}
+				</div>
+
+			</div>
 		</div>
 		<div class="col-md-6">
 			<div class="well">

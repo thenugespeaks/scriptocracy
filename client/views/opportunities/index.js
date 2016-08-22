@@ -82,21 +82,30 @@ Template.oppsIndex.events = {
     },
     'shown.bs.modal #modal-assign-script': function(e){
         var hddnOppId = $('input[id=hdnOppID]').val();
+        var hasScripts = MyScripts.find({userId: Meteor.userId()});
         var scriptList = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
 
         var innerHtml = "";
 
-        if (scriptList.count() == 0) {
-            innerHtml = "<p>All scripts have been assigned to this opportunity</p>"
+        if (hasScripts.count() == 0){
+            innerHtml = "<p>You don't have any scripts to assign.";
+            innerHtml = innerHtml + "&nbsp;<a class='add-script-modal-link' href='/myscript/submit'>Add a new script now</a></p>";
+        }
+        else if (scriptList.count() == 0) {
+            innerHtml = "<p>All scripts have been assigned to this opportunity</p>";
+            innerHtml = innerHtml + "<p><a class='add-script-modal-link' href='/myscript/submit'>Add a new script</a></p>";
         } else {
             scriptList.forEach(function(obj){
                 innerHtml = innerHtml + '<input type="checkbox" style="margin: 8px;" name="chkSelScript" id="'+obj._id+'" value="'+obj._id+'"/>';
                 innerHtml = innerHtml + '<label for="'+obj._id+'">'+obj.title+' </label><br />';
             });
         }
-        
+
         $('#script-list-container').append(innerHtml);
 
+    },
+    'click .add-script-modal-link': function (e) {
+        $('.modal-backdrop').remove();
     },
     'click .show-new-opps': function(e) {
   		e.preventDefault();

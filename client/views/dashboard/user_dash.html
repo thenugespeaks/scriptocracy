@@ -66,6 +66,24 @@
                 {{/each}}
               </div>
               <div style="float: left; white-space: normal; padding: 5px;" class="col-md-4">
+                  <h4 class="dashboard-label-h4">Opps in Queue</h4>
+                {{#if hasOppsInQ}}
+                  <div class="dashboard-border">
+                      {{#each getOppsQ}}
+                        <div class="dashboard-sub-item">
+                            <a data-toggle="modal" href="#modal-opp-edit" class="opp-edit-draft-link" id="{{oppID}}">
+                                {{title}} <span style="color: red;">&nbsp;- draft</span>
+                            </a><br>
+                                <span class="dash-opp-sent-date">(created {{formatDate submitted}})</span>
+                        </div>
+                      {{/each}}
+                  </div>
+                  {{else}}
+                  <div class="dashboard-sub-item">
+                      <span style="color: #777">Your queue is empty</span>
+                  </div>
+                  {{/if}}
+
                 <h4 class="dashboard-label-h4">Script Activity</h4>
                 {{#each getScripts}}
                   <div class="dashboard-sub-item">
@@ -146,10 +164,29 @@
         <button class="btn btn-primary btn-lg closeOppDetailbttn" type="button" id="closeOppDetailbttn" data-dismiss="modal">Close</button>
         -->
       </div>
+    </div>
+    </div>
+</div>
 
-</div>
-</div>
-</div>
 
+<!--modal for opp edit page -->
+<div class="modal fade" id="modal-opp-edit" style="display:none">
+  <div class="modal-dialog modal-lg full-screen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
+        <h4 class="modal-title" id="myModalLabel">{{getOppNameHeader}}
+                      </h4>
+      </div>
+      <div class="modal-body">
+        {{>oppEditModal}}
+      </div>
+      <div class="modal-footer">
+          <br><br>
+        <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeOppModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeOppModalbttn2" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+    </div>
+</div>
 
 </template>
