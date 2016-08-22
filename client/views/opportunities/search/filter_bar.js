@@ -36,7 +36,7 @@ Template.filterBarOpps.events({
 		Session.set('searchOppCategoryParms', '');
 		Session.set('searchOppTagParms', '');
 		Session.set('searchOppLocationMSParms', '');
-
+ 		Session.set('searchOppDeadlineOnlyParms', '');
 
 		$('#search').val('');
 

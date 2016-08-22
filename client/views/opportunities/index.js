@@ -107,6 +107,12 @@ Template.oppsIndex.events = {
     'click .add-script-modal-link': function (e) {
         $('.modal-backdrop').remove();
     },
+    'change #chkOnlyDeadlines':function (e) {
+        debugger;
+        var isDeadlineOnly = $('#chkOnlyDeadlines').is(':checked');
+        Session.set('searchOppDeadlineOnlyParms', isDeadlineOnly);
+		Router.current().searchMega(isDeadlineOnly);
+    },
     'click .show-new-opps': function(e) {
   		e.preventDefault();
         Session.set('searchNewOpps', true);
