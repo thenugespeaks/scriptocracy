@@ -419,32 +419,37 @@ StyleStatus = function(obj) {
 
   var btnOptionsHTML =  "<ul class='dropdown-menu'>" +
     "<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" +
-      "<span class='label label-default script-status-item'>Watching</span></a></li>" +
-    "<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" +
-      "<span class='label label-success script-status-item'>Accepted</span></a></li>" +
+        "<span class='label label-default script-status-item'>Watching</span></a></li>" +
     "<li><a href='#' id='"+statusID+"-Sent' class='statusID' name='statusID'>" +
-      "<span class='label label-info script-status-item'>Sent</span></a></li>" +
+        "<span class='label label-info script-status-item'>Sent</span></a></li>" +
+    "<li><a href='#' id='"+statusID+"-SemiFinalist' class='statusID' name='statusID'>" +
+        "<span class='label status-semi-finalist script-status-item'>Semi-Finalist</a></span></li>" +
+    "<li><a href='#' id='"+statusID+"-Finalist' class='statusID' name='statusID'>" +
+      "<span class='label label-warning script-status-item'>Finalist</a></span></li>" +
+      "<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" +
+        "<span class='label label-success script-status-item'>Accepted</span></a></li>" +
     "<li><a href='#' id='"+statusID+"-Rejected' class='statusID' name='statusID'>" +
-      "<span class='label label-danger script-status-item'>Rejected</span></a></li>" +
-    "<li><a href='#' id='"+statusID+"-Ongoing' class='statusID' name='statusID'>" +
-      "<span class='label label-warning script-status-item'>Ongoing</a></span></li></ul></div>";
+        "<span class='label label-danger script-status-item'>Rejected</span></a></li>" +
+
+      "</ul></div>";
 
   if (oppStatus == "Watching"){
     statusText = "<button class='label label-default btn-flat' id='script-status'>" + oppStatus + "</button>";
-    //statusText = "<button data-toggle='dropdown' class='btn btn-default dropdown-toggle'>" + oppStatus + " <span class='caret'></span></button>";
-
-  }
-  if (oppStatus == "Accepted"){
-    statusText = "<button class='label label-success btn-flat' id='script-status'>" + oppStatus + "</button>";
   }
   if (oppStatus == "Sent"){
     statusText = "<button class='label label-info btn-flat' id='script-status'>" + oppStatus + "</button>";
   }
+  if (oppStatus == "Semi-Finalist"){
+    statusText = "<button class='label status-semi-finalist btn-flat' id='script-status'>" + oppStatus + "</button>";
+  }
+  if (oppStatus == "Finalist"){
+    statusText = "<button class='label label-warning btn-flat' id='script-status'>" + oppStatus + "</button>";
+  }
+  if (oppStatus == "Accepted"){
+    statusText = "<button class='label label-success btn-flat' id='script-status'>" + oppStatus + "</button>";
+  }
   if (oppStatus == "Rejected"){
     statusText = "<button class='label label-danger btn-flat' id='script-status'>" + oppStatus + "</button>";
-  }
-  if (oppStatus == "Ongoing"){
-    statusText = "<button class='label label-warning btn-flat' id='script-status'>" + oppStatus + "</button>";
   }
 
   //console.log("styleStatus() " + statusText);

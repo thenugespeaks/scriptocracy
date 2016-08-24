@@ -37,7 +37,7 @@ Template.myscriptCastingByRolesPage.helpers({
 			strActor = actor.FirstName + ' ' + actor.LastName + ' ';
 
 			if(actor.ownerId == Meteor.userId()){
-   			 strActor = strActor + '<a data-toggle="modal" href="#modal-actor-edit" class="actor-edit-link-index-pg"> <span class="glyphicon glyphicon-edit"> </span></a>';
+   			 strActor = strActor + '<a data-toggle="modal" href="#modal-actor-edit" class="actor-edit-link-index-pg"> <span class="glyphicon glyphicon-edit" style="color: grey;"> </span></a>';
    		 }
 		}
 			return strActor;

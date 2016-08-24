@@ -3,11 +3,7 @@
 	<div class="row-fluid">
 
 		<div class="col-md-3">
-			<div class="well">
-				<div>HELP TOPICS</div>
-				<div>FAQ</div>
-				<div>Support</div>
-			</div>
+			{{>userSettingSideMenu}}
 		</div>
 		<div class="col-md-8">
 			<div class="well">
@@ -19,16 +15,33 @@
 				<h3>Opportunities</h3>
 				<p>There are two types of opportunities.  Global opportunities
 					<span class="glyphicon glyphicon-globe"></span>
-				 and <span style="color: #B41111; border: solid 1px; padding: 2px;">Private</span> opportunities.</p>
+				 and <span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span> Private opportunities.</p>
 				<h4>Global Opportunities <span class="glyphicon glyphicon-globe"></span></h4>
 				<p>These are seen by everyone and curated by Scriptocracy.  If there is an opportunity that does not appear on the website, you can create your own private opportunity by navigating to Opportunities >> Submit Opp</p>
 				<h4>Private Opportunities
-				<span style="color: #B41111; border: solid 1px; padding: 2px;">Private</span></h4>
+				<span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span></h4>
 
 				<p>These are seen only by you.  Any opportunity you create will remain private.</p>
 
 				<h4>Watching Opportunities</h4>
 				<p>This is where the fun begins!  Once you start watching opportunities, Scriptocracy will do it's best to suggest similar opportunities to you via your dashboard.  You can also assign a watched opportunity to a script in order to track your submissions.  Scriptocracy will also remind you of any upcoming deadlines pertaining to your watched opportunities via your dashboard and daily email report.</p>
+
+				<h4>Emailing Opportunities</h4>
+				<p>Sometimes you'll discover an opportunity via email, social media or other means and you may not have the time <tbody>
+					enter it into Scriptocracy. Perhaps you're on the go.  Luckily, you can email your opportunity to doozer@scriptocracy.net
+					and the system will automatically insert the opportunity into the database and link it to your account so you can
+					edit it later.  You can email an opportunity by doing the following:
+					<ol>
+						<li>From your computer or mobile device, forward your opportunity to this email address: doozer@scriptocracy.net</li>
+						<li>Anything in the body of the email will be included in the opportunity description field</li>
+						<li>If you want to automatically set a deadline, include the following hashtag and date format at the end of your email's subject line: #deadline mm/dd/yyyy </li>
+						<li>An opportunity will be marked as private so it will not initially appear in the public database.  This gives you time to edit the opportunity before publishing it.</li>
+						<li>You will automatically watch this opportunity which means it will be included in the daily and weekly
+							reminder emails sent to your inbox.</li>
+						<li>Opportunities you've emailed to Scriptocracy are accessible in the "Opps in Queue" on the <a href="{{pathFor 'dashboard'}}">dashboard page</a></li>
+					</ol>
+				</tbody></p>
+
 
 				<h3>My Scripts</h3>
 				<p>This feature allows you to track your script submissions.  To do that, you must add a script.  Then you assign any "watched" opportunity to your script.  You can assign a "watched" opportunity to more than one script.</p>

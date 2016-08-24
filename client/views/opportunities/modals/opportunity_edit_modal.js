@@ -206,25 +206,25 @@ Template.oppEditModal.events({
 	});
 
 	},
-	'change #url': function(e) {
-		e.preventDefault();
-		var url = $('input:text[name=url]').val();
-		console.log('url=' + url);
-		Meteor.call('scrapeWebsite', url, function(error, results){
-
-			if (error) {
-				console.log("error: " + error);
-
-			} else if (results.statusCode == 200){
-
-				//var cleanHTML = CleanHTML(url, results.content);
-				var cleanHTML = results.content;
-				$('#message').html(cleanHTML);
-
-			}
-		});
-
-	},
+	// 'change #url': function(e) {
+	// 	e.preventDefault();
+	// 	var url = $('input:text[name=url]').val();
+	// 	console.log('url=' + url);
+	// 	Meteor.call('scrapeWebsite', url, function(error, results){
+	//
+	// 		if (error) {
+	// 			console.log("error: " + error);
+	//
+	// 		} else if (results.statusCode == 200){
+	//
+	// 			//var cleanHTML = CleanHTML(url, results.content);
+	// 			var cleanHTML = results.content;
+	// 			$('#message').html(cleanHTML);
+	//
+	// 		}
+	// 	});
+	//
+	// },
 	'change #opp-tags-edit-multiselect': function (e) {
 		var selOppEditTags = $('#opp-tags-edit-multiselect').val();
 		Session.set('editOppTagParms', selOppEditTags);

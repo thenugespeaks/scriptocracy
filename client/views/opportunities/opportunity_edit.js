@@ -108,23 +108,23 @@ Template.opportunityEdit.events({
 	});
 
 	},
-	'change #url': function(e) {
-		e.preventDefault();
-		var url = $('input:text[name=url]').val();
-		console.log('url=' + url);
-		Meteor.call('scrapeWebsite', url, function(error, results){
-
-			if (error) {
-				console.log("error: " + error);
-
-			} else if (results.statusCode == 200){
-
-				var cleanHTML = results.content;
-				$('#message-submit').html(cleanHTML);
-				//don't set title on edit
-			}
-		});
-	},
+	// 'change #url': function(e) {
+	// 	e.preventDefault();
+	// 	var url = $('input:text[name=url]').val();
+	// 	console.log('url=' + url);
+	// 	Meteor.call('scrapeWebsite', url, function(error, results){
+	//
+	// 		if (error) {
+	// 			console.log("error: " + error);
+	//
+	// 		} else if (results.statusCode == 200){
+	//
+	// 			var cleanHTML = results.content;
+	// 			$('#message-submit').html(cleanHTML);
+	// 			//don't set title on edit
+	// 		}
+	// 	});
+	// },
 	'click .label-tags': function(e) {
 
 

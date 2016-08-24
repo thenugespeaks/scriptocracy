@@ -174,7 +174,7 @@ select {
 }
 
 .btn-group {
-    width: 130px;
+    width: 150px;
 }
 
 /**************************
@@ -421,7 +421,7 @@ background: url(/images/noimage.png) no-repeat;
 #script-status {
 
 	line-height: 15px;
-	width: 90px;
+	width: 110px;
 	text-align: center;
 	font-size: small;
 }
@@ -1327,4 +1327,8 @@ div.editable {
     padding: 5px;
 	overflow-y: scroll;
 	overflow-x: scroll;
+}
+
+.status-semi-finalist {
+	background-color: #769dc0;
 }

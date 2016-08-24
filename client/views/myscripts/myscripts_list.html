@@ -4,21 +4,8 @@
 
   <div class="row-fluid">
           <div id="myScript-reactive-table-container" class="col-md-9">
-              <!--
-              <a href="{{pathFor 'myScriptSubmit'}}">
-                  <span class="glyphicon glyphicon-plus"> Add Script</span></a>
-              -->
-
-                  <!--
-                  {{#with myScript this._id}}
-                      {{> myScriptItem}}
-                  {{/with}}
-                -->
-
                   {{> reactiveTable collection=myCollection settings=settings rowsPerPage=50 showNavigation=auto}}
-
           </div>
-          <!-- <button onclick="$('#watchlist-container').hide()">Hide</button>       -->
           <button id="hideWatchlist" class="hideWatchlist btn-landing btn-primary-landing outline">Hide Watchlist</button>
               <div name="watchlist-container" id="watchlist-container">
                   <div class="col-md-3"><h3>Your Watchlist</h3>

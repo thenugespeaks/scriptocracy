@@ -31,6 +31,7 @@
 	text-align: left;
 	backgroud-color: white;
 	margin: 8px;
+	white-space: normal;
 }
 
 .dashboard-label-h4 {

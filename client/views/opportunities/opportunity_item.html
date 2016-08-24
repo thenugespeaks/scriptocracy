@@ -7,7 +7,7 @@
 					<h5>
 						<span>
 							{{#if ownOpp}}
-							<a data-toggle="modal" href="#modal-opp-edit" class="opp-edit-link-index-pg"> <span data-toggle="tooltip" title="click to edit this opportunity" class="glyphicon glyphicon-edit"> </span></a>
+							<a data-toggle="modal" href="#modal-opp-edit" class="opp-edit-link-index-pg"> <span data-toggle="tooltip" title="click to edit this opportunity" class="glyphicon glyphicon-edit" style="color: grey;"> </span></a>
 							{{/if}}
 						</span>
 						<span style="width: 90%">
@@ -77,7 +77,7 @@
 
 					{{#if isLoggedIn}}
 							<a href="#" class="watchable watch {{watchClassLink}}">
-								<span class="{{watchClass}}" data-toggle="tooltip" title="click to watch this opportunity"> {{watches}}
+								<span class="{{watchClass}}" data-toggle="tooltip" data-placement="left" title="click to watch this opportunity"> {{watches}}
 									<span class="glyphicon glyphicon-eye-open"> </span>
 
 								</span>
