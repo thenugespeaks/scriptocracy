@@ -395,6 +395,28 @@ background: url(/images/noimage.png) no-repeat;
 	color: red;
 }
 
+.deadline-past {
+	font-size: 11px;
+	color: red;
+}
+
+.deadline-future {
+	font-size: 11px;
+	color: #3fa70e;
+}
+
+.rt-deadline {
+	min-width: 100px;
+}
+
+.rt-status {
+	max-width: 125px;
+}
+
+.rt-notes {
+	max-width: 15px;
+}
+
 .navbar .navbar-inner {
 	border-radius: 0px 0px 3px 3px;
 }
@@ -1327,6 +1349,7 @@ div.editable {
     padding: 5px;
 	overflow-y: scroll;
 	overflow-x: scroll;
+	background-color: white;
 }
 
 .status-semi-finalist {

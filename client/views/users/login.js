@@ -12,8 +12,27 @@ Template.usersLogin.events = {
       } else {
         MeteorisFlash.set('success', 'login success');
 
-        //update lastlogin
-        Meteor.users.update({_id: Meteor.userId()}, {$set: {'profile.lastlogin': new Date()}});
+        //capture user agent info and update lastlogin
+        var userAgentInfo = {
+            device: getDevice(),
+            browser: getBrowserType(),
+            codeName: navigator.appCodeName,
+            appName: navigator.appName,
+            appVersion: navigator.appVersion,
+            screenWidth: screen.width,
+            screenHeight: screen.height,
+            cookieEnabled: navigator.cookieEnabled,
+            language: navigator.language,
+            platform: navigator.platform
+        };
+
+        Meteor.users.update({_id: Meteor.userId()},
+            {
+                $set: {
+                    'profile.lastlogin': new Date(),
+                    'profile.userAgentInfo': userAgentInfo
+                }
+            });
 
         if (Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting) {
             //Router.go('dashboard');

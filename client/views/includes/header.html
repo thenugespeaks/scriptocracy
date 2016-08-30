@@ -91,6 +91,21 @@
 							{{/if}}
 						{{/if}}
 
+						{{#if isLoggedIn}}
+							{{#if hasWritingTools}}
+							<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" role="button" href="#">Writing Tools <span class="caret"></span></a>
+								<ul class="dropdown-menu">
+									<li class="{{activeRouteClass 'writingSnippets'}}">
+										<a href="{{pathFor 'writingSnippets'}}">My Snippets</a>
+									</li>
+									<li class="{{activeRouteClass 'writingChecklist'}}">
+										<a href="{{pathFor 'writingChecklist'}}">Writing Checklist</a>
+									</li>
+								</ul>
+							</li>
+							{{/if}}
+						{{/if}}
+
 
 
 						<li>

@@ -1,8 +1,6 @@
 Template.oppEditModal.rendered = function() {
-	this.$('.startdateedit').datetimepicker();
-    this.$('.deadlineedit').datetimepicker();
-
-
+	this.$('.start-date-edit').datetimepicker();
+    this.$('.deadline-edit').datetimepicker();
 };
 
 Template.oppEditModal.helpers({
@@ -55,7 +53,6 @@ Template.oppEditModal.helpers({
 	preCheckOpenEnded: function(isOpenEnded){
 
 		Meteor.defer(function() {
-
 			if (isOpenEnded){
 				$('#openEndedOpp').prop('checked', true);
 				$('#divOppDeadline').hide();

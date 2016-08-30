@@ -11,30 +11,62 @@
 		<div class="col-md-6" style="margin-top: 20px;">
 			<div class="container">
 				<label for="">Created:&nbsp;</label><span>{{createdAt}}</span><br>
-				<label for="">Last Login &nbsp;</label><span>{{profile.lastlogin}}</span><br>
-				<label for="">Has Writing &nbsp;</label>
-					<div class="row-fluid">
-					{{isChecked}}
-					  <div class="onoffswitch">
-						  <input type="checkbox" name="onoff-has-writing" class="onoffswitch-checkbox onoff-has-writing" id="onoff-has-writing">
-						<label class="onoffswitch-label" for="onoff-has-writing">
-							<span class="onoffswitch-inner"></span>
-							<span class="onoffswitch-switch"></span>
-						</label>
-					  </div>
-				  </div>
+				<label for="">Last Login &nbsp;</label><span>{{profile.lastlogin}}</span><br><br>
 
-				<label for="">Has Casting &nbsp;</label>
 				<div class="row-fluid">
-				{{isChecked}}
-				  <div class="onoffswitch">
-					  <input type="checkbox" name="onoff-has-casting" class="onoffswitch-checkbox onoff-has-casting" id="onoff-has-casting">
-					<label class="onoffswitch-label" for="onoff-has-casting">
-						<span class="onoffswitch-inner"></span>
-						<span class="onoffswitch-switch"></span>
-					</label>
-				  </div>
-			  </div>
+					<div class="col-md-6">
+						<label for="">Has Writing Opps &nbsp;</label>
+							<div class="row-fluid">
+							{{isChecked}}
+							  <div class="onoffswitch">
+								  <input type="checkbox" name="onoff-has-writing" class="onoffswitch-checkbox onoff-has-writing" id="onoff-has-writing">
+								<label class="onoffswitch-label" for="onoff-has-writing">
+									<span class="onoffswitch-inner"></span>
+									<span class="onoffswitch-switch"></span>
+								</label>
+							  </div>
+						  </div>
+
+						  <label for="">Has Writing Tools &nbsp;</label>
+		  					<div class="row-fluid">
+		  					{{isChecked}}
+		  					  <div class="onoffswitch">
+		  						  <input type="checkbox" name="onoff-has-writing-tools" class="onoffswitch-checkbox onoff-has-writing-tools" id="onoff-has-writing-tools">
+		  						<label class="onoffswitch-label" for="onoff-has-writing-tools">
+		  							<span class="onoffswitch-inner"></span>
+		  							<span class="onoffswitch-switch"></span>
+		  						</label>
+		  					  </div>
+		  				  </div>
+
+						<label for="">Has Casting &nbsp;</label>
+						<div class="row-fluid">
+						{{isChecked}}
+						  <div class="onoffswitch">
+							  <input type="checkbox" name="onoff-has-casting" class="onoffswitch-checkbox onoff-has-casting" id="onoff-has-casting">
+							<label class="onoffswitch-label" for="onoff-has-casting">
+								<span class="onoffswitch-inner"></span>
+								<span class="onoffswitch-switch"></span>
+							</label>
+						  </div>
+					  </div>
+					</div>
+					<div class="col-md-6">
+						<label for="">User Agent Info</label>
+						<div id="name"><b>Device:</b> {{profile.userAgentInfo.device}}</div>
+						<div id="name"><b>Platform:</b> {{profile.userAgentInfo.platform}}</div>
+						<div id="name"><b>Browser:</b> {{profile.userAgentInfo.browser}}</div>
+						<div id="name"><b>Codename:</b> {{profile.userAgentInfo.codeName}}</div>
+						<div id="name"><b>App Name:</b> {{profile.userAgentInfo.appName}}</div>
+						<div id="name"><b>App Version:</b> {{profile.userAgentInfo.appVersion}}</div>
+						<div id="name"><b>Screen Width:</b> {{profile.userAgentInfo.screenWidth}}</div>
+						<div id="name"><b>Screen Height:</b> {{profile.userAgentInfo.screenHeigth}}</div>
+						<div id="name"><b>Cookie Enabled:</b> {{profile.userAgentInfo.cookieEnabled}}</div>
+						<div id="name"><b>Language:</b> {{profile.userAgentInfo.language}}</div>
+					</div>
+
+				</div>
+
 			</div><!-- .container-->
 			<div class="container">
 				<hr>

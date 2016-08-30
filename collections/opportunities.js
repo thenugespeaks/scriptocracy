@@ -71,9 +71,7 @@ Meteor.methods({
 		//pick out the whitelisted keys
 		var oppProperties = _.extend(_.pick(oppAttributes, 'url', 'title', 'message', 'deadline', 'startdate', 'isRecurring', 'isOpenEnded', 'category', 'location', 'additionalInfo','tags','createdByAdmin'), {
 			title: oppAttributes.title,
-			userId: user._id,
 			createdByAdmin : oppAttributes.createdByAdmin,
-			author: user.profile.name,
 			category: oppAttributes.category,
 			location: oppAttributes.location,
 			additionalInfo: oppAttributes.additionalInfo,
@@ -82,14 +80,8 @@ Meteor.methods({
 			startdate: new Date(oppAttributes.startdate),
 			deadline: oppAttributes.deadline,
 			message: oppAttributes.message,
-			submitted: new Date(),
-			commentsCount: 0,
 			isDraft: false,
-			tags: oppAttributes.tags,
-			upvoters: [],
-			votes: 0,
-			watchers: [],
-			watches: 0
+			tags: oppAttributes.tags
 		});
 
 		var oppId = Opportunities.update(oppId, {$set: oppProperties});

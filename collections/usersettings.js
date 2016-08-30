@@ -22,18 +22,22 @@ Meteor.methods({
 
   },
   toggleHasWriting: function(userId, mode){
-        Meteor.users.update({
-            _id: userId
-          },
-          {$set: {'profile.hasWriting': mode}});
-
+    Meteor.users.update({
+        _id: userId
+      },
+      {$set: {'profile.hasWriting': mode}});
+  },
+  toggleHasWritingTools: function(userId, mode){
+    Meteor.users.update({
+        _id: userId
+      },
+      {$set: {'profile.hasWritingTools': mode}});
   },
   toggleHasCasting: function(userId, mode){
-        Meteor.users.update({
-            _id: userId
-          },
-          {$set: {'profile.hasCasting': mode}});
-
+    Meteor.users.update({
+        _id: userId
+      },
+      {$set: {'profile.hasCasting': mode}});
   },
 
   });

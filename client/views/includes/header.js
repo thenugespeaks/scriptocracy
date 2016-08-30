@@ -55,6 +55,11 @@ Template.header.helpers({
 			return Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWriting;
 		} else { return false;}
 	},
+	hasWritingTools: function() {
+		if (Meteor.user()){
+			return Meteor.users.findOne({_id: Meteor.userId()}).profile.hasWritingTools;
+		} else { return false;}
+	},
 	hasCasting: function() {
 		if (Meteor.user()){
 			return Meteor.users.findOne({_id: Meteor.userId()}).profile.hasCasting;

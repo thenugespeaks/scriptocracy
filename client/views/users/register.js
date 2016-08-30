@@ -27,6 +27,28 @@ Template.register.events = {
         //throwError(err);
         throw new Meteor.Error(err);
       } else {
+
+          //capture user agent info and update lastlogin
+          var userAgentInfo = {
+              device: getDevice(),
+              browser: getBrowserType(),
+              codeName: navigator.appCodeName,
+              appName: navigator.appName,
+              appVersion: navigator.appVersion,
+              screenWidth: screen.width,
+              screenHeight: screen.height,
+              cookieEnabled: navigator.cookieEnabled,
+              language: navigator.language,
+              platform: navigator.platform
+          };
+
+          Meteor.users.update({_id: Meteor.userId()},
+              {
+                  $set: {
+                      'profile.lastlogin': new Date(),
+                      'profile.userAgentInfo': userAgentInfo
+                  }
+              });
         MeteorisFlash.set('success', 'register success');
         Router.go('dashboard');
       }

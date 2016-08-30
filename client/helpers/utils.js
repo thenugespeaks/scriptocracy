@@ -62,6 +62,55 @@ getTwitterContent = function(url){
 
 }
 
+getDevice = function () {
+
+ var strDevice = '';
+
+ if (navigator.userAgent.match(/Android/i)){
+     strDevice = 'Android';
+ } else if (navigator.userAgent.match(/BlackBerry/i)){
+     strDevice = 'Blackberry';
+ } else if (navigator.userAgent.match(/Opera Mini/i)){
+     strDevice = 'Opera';
+ } else if (navigator.userAgent.match(/iPhone|iPad|iPod/i)){
+     strDevice = 'iOS';
+ } else if (navigator.userAgent.match(/IEMobile/i)){
+     strDevice = 'Windows Mobile';
+ } else {
+     strDevice = 'Desktop';
+ }
+    return strDevice;
+}
+
+getBrowserType = function () {
+    var strBrowser = '';
+    if((navigator.userAgent.indexOf("Opera") || navigator.userAgent.indexOf('OPR')) != -1 )
+    {
+        strBrowser = 'Opera';
+    }
+    else if(navigator.userAgent.indexOf("Chrome") != -1 )
+    {
+        strBrowser = 'Chrome';
+    }
+    else if(navigator.userAgent.indexOf("Safari") != -1)
+    {
+        strBrowser = 'Safari';
+    }
+    else if(navigator.userAgent.indexOf("Firefox") != -1 )
+    {
+         strBrowser = 'Firefox';
+    }
+    else if((navigator.userAgent.indexOf("MSIE") != -1 ) || (!!document.documentMode == true )) //IF IE > 10
+    {
+      strBrowser = 'IE';
+    }
+    else
+    {
+       strBrowser = 'unknown';
+    }
+    return strBrowser;
+}
+
 sortSelect = function (select, attr, order) {
 
     if(attr === 'text'){
@@ -405,6 +454,40 @@ hasWriting = function() {
     if (hasWriting == true) {
         return true;
     } else { return false;}
+}
+
+getScriptStatusDateText = function (obj) {
+
+    var strDateState = 'statused ';
+
+    if (obj.oppStatus == 'Watching') {
+        strDateState = 'watched '
+        strStatusDate = obj.oppDateStarted;
+    }
+    else if (obj.oppStatus == 'Sent') {
+        strDateState = 'sent '
+        strStatusDate = obj.oppDateSent;
+    }
+    else if (obj.oppStatus == 'Accepted') {
+        strDateState = 'accepted '
+        strStatusDate = obj.oppDateAccepted;
+    }
+    else if (obj.oppStatus == 'Rejected') {
+        strDateState = 'rejected '
+        strStatusDate = obj.oppDateRejected;
+    }
+    return strDateState + ' ' + moment(strStatusDate).fromNow() + ' (' + moment(strStatusDate).format('MM/DD/YYYY') + ')';
+}
+
+getDeadlineClass = function (deadline) {
+    var now = new Date();
+    var strClass = '';
+    if (deadline >= now ){
+        strClass = 'deadline-future';
+    } else if (deadline < now ){
+        strClass = 'deadline-past';
+    }
+    return strClass;
 }
 
 StyleStatus = function(obj) {

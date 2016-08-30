@@ -103,70 +103,45 @@ Template.myscriptPage.helpers({
 	},*/
 	settings: function () {
 
-
-        //return { fields: ['title', 'type', 'details'] };
-
         return {
 					showFilter: true,
         		fields: [
-							  { key: '_id', label: 'X', sortable: false, fn: function(oppID, obj) {
+						  { key: '_id', label: 'X', sortable: false, fn: function(oppID, obj) {
 
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link"\
-									 style="line-height: 8px;" \
-										id="'+obj.oppID+'-'+obj.scriptID+'"><button class="close">&times;</button></a>');
-									}
-								},
-						    { key: 'oppStatus', label: 'Status', cellClass: 'col-md-4', fn: function(val, obj) {
+								return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link"\
+								 style="line-height: 8px;" \
+									id="'+obj.oppID+'-'+obj.scriptID+'"><button class="close">&times;</button></a>');
+								}
+							},
+						    { key: 'oppStatus', label: 'Status', cellClass: 'rt-status', fn: function(val, obj) {
 
 									//var strStatus = Meteor.call('StyleStatus' obj);
 									var strStatus = StyleStatus(obj);
 									return new Handlebars.SafeString(strStatus);
 								}},
-						   /* { key: 'title', label: 'Title', fn: function (title, userId) {
-						    		return new Handlebars.SafeString('<a href="'+userId+'">'+title+'</a>'); }
-						    },*/
-								{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
-									var strDateState = 'submitted '
-									var strStatusDate = "";
-									if (obj.oppStatus == 'Watching') {
-										strDateState = 'watched '
-										strStatusDate = obj.oppDateStarted;
-									}
-									else if (obj.oppStatus == 'Sent') {
-										strDateState = 'sent '
-										strStatusDate = obj.oppDateSent;
-									}
-									else if (obj.oppStatus == 'Accepted') {
-										strDateState = 'accepted '
-										strStatusDate = obj.oppDateAccepted;
-									}
-									else if (obj.oppStatus == 'Rejected') {
-										strDateState = 'rejected '
-										strStatusDate = obj.oppDateRejected;
-									}
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span> ' + strDateState + moment(strStatusDate).startOf('day').fromNow() + '</span>');
-									//return new Handlebars.SafeString(obj.oppTitle + '<br><span class="deadline-small">submitted '+moment(obj.oppDateStarted).startOf('day').fromNow() +'</span>');
+							{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
 
-										//return oppTitle
-								} },
-						    { key: 'oppDeadline', label: 'Deadline', fn: function(oppDeadline, obj) {
+								var strStatusDate = getScriptStatusDateText(obj);
+								return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span> ' + strStatusDate + '</span>');
+
+							} },
+						    { key: 'oppDeadline', label: 'Deadline', cellClass: 'rt-deadline', fn: function(oppDeadline, obj) {
 								if (obj.isOpenEnded){
-									return new Handlebars.SafeString('<span>Open Ended</span>');
+									return new Handlebars.SafeString('<span style="color: white; background-color: #7dbefa;padding: 5px;">Open Ended</span>');
 								} else {
-									return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="deadline-small">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
+									return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="'+getDeadlineClass(oppDeadline)+'">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
 								}
 
-								} },
-								{ key: 'oppNote', label: 'Notes', fn: function(oppID, obj) {
-									if (obj.oppNote.length > 0){
-										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-toggle="tooltip" title="'+obj.oppNote+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
-									} else {
-										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+							} },
+							{ key: 'oppNote', label: 'Notes', cellClass: 'rt-notes', fn: function(oppID, obj) {
+								if (obj.oppNote.length > 0){
+									return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-toggle="tooltip" title="'+obj.oppNote+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+								} else {
+									return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
 
-									}
+								}
 
-
-								} }
+							} }
 						]
 			};
 

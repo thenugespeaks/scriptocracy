@@ -21,6 +21,7 @@ Template.userDetailModal.helpers({
                               'profile.dailyOppsReport': 1,
                               'profile.weeklyActorReport': 1,
 							  'profile.hasWriting': 1,
+							  'profile.hasWritingTools': 1,
 							  'profile.hasCasting': 1
 
                           });
@@ -35,6 +36,15 @@ Template.userDetailModal.helpers({
 			}else if (docChecked.profile.hasWriting == undefined)
 			  {//default user setting on
 				$('.onoff-has-writing').prop('checked', false);
+			  }
+
+		  if (docChecked.profile.hasWritingTools) {
+			  $('.onoff-has-writing-tools').prop('checked', true);
+		  }else if (docChecked.profile.hasWritingTools == false) {
+			  $('.onoff-has-writing-tools').prop('checked', false);
+		  }else if (docChecked.profile.hasWritingTools == undefined)
+			  {//default user setting on
+				$('.onoff-has-writing-tools').prop('checked', false);
 			  }
 
 			  if (docChecked.profile.hasCasting) {
@@ -93,8 +103,13 @@ Template.userDetailModal.events = {
       var mode = $(e.target).is(':checked');
 	  Meteor.call('toggleHasWriting', Session.get('userDetailId'), mode);
       return true;
-      },
-	  'click .onoff-has-casting': function(e) {
+     },
+	'click .onoff-has-writing-tools': function(e) {
+	    var mode = $(e.target).is(':checked');
+		  Meteor.call('toggleHasWritingTools', Session.get('userDetailId'), mode);
+	    return true;
+	},
+	 'click .onoff-has-casting': function(e) {
         var mode = $(e.target).is(':checked');
   	  	Meteor.call('toggleHasCasting', Session.get('userDetailId'), mode);
         return true;

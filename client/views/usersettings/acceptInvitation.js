@@ -71,6 +71,32 @@ Template.acceptInvitation.events = {
           throwError(error.reason);
           }
           else {
+              //capture user agent info and update lastlogin
+              var userAgentInfo = {
+                  device: getDevice(),
+                  browser: getBrowserType(),
+                  codeName: navigator.appCodeName,
+                  appName: navigator.appName,
+                  appVersion: navigator.appVersion,
+                  screenWidth: screen.width,
+                  screenHeight: screen.height,
+                  cookieEnabled: navigator.cookieEnabled,
+                  language: navigator.language,
+                  platform: navigator.platform
+              };
+              //update user's profile
+              Meteor.users.update({
+                  _id: Meteor.userId()
+              },
+              {$set: {
+                  'profile.hasCasting': hasCasting,
+                  'profile.hasWriting': hasWriting,
+                  'profile.weeklyOppsReport': weeklyOppsReport,
+                  'profile.dailyOppsReport': dailyOppsReport,
+                  'profile.weeklyActorReport': weeklyActorReport,
+                  'profile.userAgentInfo': userAgentInfo
+              }});
+
             MeteorisFlash.set('success', 'Your invitation was successfully accepted.');
           }
         });
@@ -82,6 +108,19 @@ Template.acceptInvitation.events = {
             if (err) {
               MeteorisFlash.set('danger', err.message);
             } else {
+                //capture user agent info and update lastlogin
+                var userAgentInfo = {
+                    device: getDevice(),
+                    browser: getBrowserType(),
+                    codeName: navigator.appCodeName,
+                    appName: navigator.appName,
+                    appVersion: navigator.appVersion,
+                    screenWidth: screen.width,
+                    screenHeight: screen.height,
+                    cookieEnabled: navigator.cookieEnabled,
+                    language: navigator.language,
+                    platform: navigator.platform
+                };
                 //update user's profile
                 Meteor.users.update({
                     _id: Meteor.userId()
@@ -91,7 +130,8 @@ Template.acceptInvitation.events = {
                     'profile.hasWriting': hasWriting,
                     'profile.weeklyOppsReport': weeklyOppsReport,
                     'profile.dailyOppsReport': dailyOppsReport,
-                    'profile.weeklyActorReport': weeklyActorReport
+                    'profile.weeklyActorReport': weeklyActorReport,
+                    'profile.userAgentInfo': userAgentInfo
                 }});
 
               MeteorisFlash.set('success', 'login success');
@@ -137,6 +177,32 @@ Template.acceptInvitation.events = {
               //throwError(err);
               throw new Meteor.Error(err);
             } else {
+
+                //capture user agent info and update lastlogin
+                var userAgentInfo = {
+                    device: getDevice(),
+                    browser: getBrowserType(),
+                    codeName: navigator.appCodeName,
+                    appName: navigator.appName,
+                    appVersion: navigator.appVersion,
+                    screenWidth: screen.width,
+                    screenHeight: screen.height,
+                    cookieEnabled: navigator.cookieEnabled,
+                    language: navigator.language,
+                    platform: navigator.platform
+                };
+                //update user's profile
+                Meteor.users.update({
+                    _id: Meteor.userId()
+                },
+                {$set: {
+                    'profile.hasCasting': hasCasting,
+                    'profile.hasWriting': hasWriting,
+                    'profile.weeklyOppsReport': weeklyOppsReport,
+                    'profile.dailyOppsReport': dailyOppsReport,
+                    'profile.weeklyActorReport': weeklyActorReport,
+                    'profile.userAgentInfo': userAgentInfo
+                }});
               MeteorisFlash.set('success', 'register success');
               if (hasWriting){
                   Router.go('oppsIndex');

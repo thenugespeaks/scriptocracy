@@ -429,5 +429,16 @@ Template.UserDashboard.events({
 		Session.set('oppEditId', this._id);
 		return true;
 	}
+	// 'shown.bs.modal #modal-opp-edit': function(e){
+	// 	//reset select item to default
+	// 	if (this.isOpenEnded){
+	// 		$('#openEndedOpp').prop('checked', true);
+	// 		$('#divOppDeadline').hide();
+	// 	} else {
+	// 		$('#openEndedOpp').prop('checked', false);
+	// 		$('#divOppDeadline').show();
+	// 	}
+	//
+	// }
 
 });
