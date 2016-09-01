@@ -1,11 +1,11 @@
-Template.snippetSubmitModal.rendered = function() {
-    this.$('.dt-deadline').datetimepicker();
-	this.$('.dt-start-date').datetimepicker();
-    Session.set('submitOppTagParms', null);
+Template.scrippetViewModal.rendered = function() {
+
 };
 
-Template.snippetSubmitModal.helpers({
-
+Template.scrippetViewModal.helpers({
+    scrippetDetails: function () {
+        return Scrippets.find({_id: Session.get('scrippetDetailId')});
+    },
 	getTags: function(){
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
@@ -18,10 +18,53 @@ Template.snippetSubmitModal.helpers({
 			//calling util function to return dd items
 			strTags = strTags + oppTagsDDItems + '</select>';
 			return new Handlebars.SafeString(strTags);
+	},
+    getAuthorPic: function(userId) {
+
+		if (Meteor.user()){
+			var pic = Meteor.users.findOne({_id: userId}).profile.image;
+			if (pic) {
+				return pic;
+			} else return '/images/noimage.png';
+		}
+	},
+    getOwnerName: function(userId){
+		return Meteor.users.findOne({_id: userId}).profile.name;
+	},
+	getWatcherName: function(userId){
+		return Meteor.users.findOne({_id: userId}).profile.name;
+	},
+    getScrippetDescription: function (_id, url) {
+
+        if (url != null || url != undefined){
+            return '<iframe src="'+url+'" width="100%" height="500px"></iframe>'
+        }
+        else {
+            return this.scrippetText;
+        }
+
+    },
+    makeTagLinks: function(tags) {
+		var strLink = "";
+
+		if (tags != null)
+		{
+			if (tags.length > 0)
+			{
+				var arrTags = tags.toString().split(",");
+				for (var i in arrTags) {
+				  strLink = strLink + "<span class='search-tags badge badge-default search-tag-badge'>" + arrTags[i] + "</span> ";
+				}
+				return strLink.substring(0, strLink.length-2);
+			} else {
+				return strLink;
+			}
+		}
+		return strLink;
 	}
 });
 
-Template.snippetSubmitModal.events({
+Template.scrippetViewModal.events({
 	'submit form': function(e) {
 		e.preventDefault();
 

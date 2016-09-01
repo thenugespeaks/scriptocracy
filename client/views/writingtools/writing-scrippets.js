@@ -1,7 +1,7 @@
 
-Template.writingSnippets.rendered = function() {
+Template.writingScrippets.rendered = function() {
 
-	var divStr = '<a data-toggle="modal" href="#modal-add-snippet" style="position: absolute; left: -100px; \
+	var divStr = '<a data-toggle="modal" href="#modal-add-scrippet" style="position: absolute; left: -100px; \
 	top: 10px;" class="add-snippet-link"><span class="glyphicon glyphicon-plus"></span> Add Snippet</a>' + this.find('.input-group').innerHTML;
 
 	divStr = divStr + '<div><button id="showWatchlist" class="showWatchlist btn-landing btn-primary-landing outline">Show Watchlist</button></div>';
@@ -11,88 +11,14 @@ Template.writingSnippets.rendered = function() {
 
 }
 
-Template.writingSnippets.helpers({
+Template.writingScrippets.helpers({
 	initToolTips: function(){
         Meteor.defer(function() {
             $('[data-toggle="tooltip"]').tooltip();
         });
     },
 	myCollection: function () {
-
-			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
-
-
-			MyScriptOpps = new Mongo.Collection(null);
-
-			MyScripts.find(
-		  {
-				userId: Meteor.userId()
-		  },
-			{
-				'opportunities': 1
-			}
-		).forEach(function(obj){
-
-				console.log(obj.opportunities.length);
-			if(obj.opportunities.length > 0){
-				for (i=0; i< obj.opportunities.length; i++){
-
-					//returns one array element
-					var myOpps = Opportunities.find({_id: obj.opportunities[i].oppID}).fetch();
-
-					if (myOpps.length > 0) {
-						MyScriptOpps.insert(
-							{
-								'title': obj.title,
-								'type': obj.type,
-								'userId': obj.userId,
-								'oppStatus': obj.opportunities[i].oppStatus,
-								'oppID': obj.opportunities[i].oppID,
-								'oppNote': obj.opportunities[i].notes,
-								'oppTitle': myOpps[0].title,
-								'oppDeadline': myOpps[0].deadline,
-								'oppCategory': myOpps[0].category,
-								'oppDateStarted': obj.opportunities[i].dateStarted,
-								'oppDateSent': obj.opportunities[i].dateSent,
-								'oppDateRejected': obj.opportunities[i].dateRejected,
-								'oppDateAccepted': obj.opportunities[i].dateAccepted,
-								'isOpenEnded': myOpps[0].isOpenEnded,
-								'scriptID': obj._id
-
-							}
-						)
-
-					}
-
-				}
-
-			} else {
-				//what to do if scripts have no opps assigned?
-				MyScriptOpps.insert(
-					{
-						'title': obj.title,
-						'type': obj.type,
-						'userId': Meteor.userId(),
-						'oppStatus': obj.userId,
-						'oppID': '',
-						'oppNote': '',
-						'oppTitle': '',
-						'oppDeadline': '',
-						'oppCategory': '',
-						'oppDateStarted': '',
-						'oppDateSent': '',
-						'oppDateRejected': '',
-						'oppDateAccepted': '',
-						'isOpenEnded': '',
-						'scriptID': obj._id
-
-					}
-				)
-			}
-
-		});
-
-		return MyScriptOpps.find({},{sort: ["oppDeadline", "desc"]});
+		return Scrippets.find({},{sort: ["dateCreated", "desc"]});
     },
 		settings: function () {
 
@@ -107,36 +33,51 @@ Template.writingSnippets.helpers({
 										id="'+obj.oppID+'-'+obj.scriptID+'"><button class="close">&times;</button></a>');
 									}
 								},
-								{ key: 'oppStatus', label: 'Status', fn: function(val, obj) {
+								{ key: 'upvotes', label: 'Upvotes', cellClass: 'rt-upvotes', fn: function(val, obj) {
 
-										var strStatus = StyleStatus(obj);
-										return new Handlebars.SafeString(strStatus);
+										//var strStatus = StyleStatus(obj);
+										var arrUpvotes = obj.upvotes;
+										var youVoted = Scrippets.find({_id: obj._id, upvotes: {userId: Meteor.userId()}}).count();
+										var alreadyVoted ='';
+										if (youVoted > 0) {
+											//return 'disabled';
+											alreadyVoted = 'badge badge-primary alreadyWatching';
+										} else {
+											//return 'btn -primary watchable';
+											alreadyVoted = 'badge badge-watch-unwatch';
+										}
+										return new Handlebars.SafeString('<a href="#" class="watchable watch watching">\
+										<span class="'+alreadyVoted+'" data-toggle="tooltip" id="'+obj._id+'"\
+										 data-placement="bottom" title="click to upvote this scrippet"> ' +arrUpvotes.length+'\
+												<span class="glyphicon glyphicon-thumbs-up"> </span></span></a>');
 								}},
 								{
-									key: 'title', label: 'Script', fn: function(val, obj) {
-										return new Handlebars.SafeString('<a href="myscripts/'+ obj.scriptID+'">'+obj.title+'</a><br><span class="script-category-small">'+obj.type+'</span>');
+									key: 'title', label: 'title', cellClass: 'rt-title', fn: function(val, obj) {
+										return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-view-scrippet" class="scrippet-detail-link" id="'+obj._id+'">'+obj.title+'</a><br><span class="script-category-small"></span>');
 									}
 								},
-								{ key: 'oppTitle', label: 'Opportunity', fn: function(val, obj) {
-
-									var strStatusDate = getScriptStatusDateText(obj);
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link2" id="'+obj.oppID+'">'+obj.oppTitle + '</a><br><span> ' + strStatusDate + '</span>');
-
+							    { key: 'dateCreated', label: 'Date Created', cellClass: 'rt-deadline', fn: function(dateCreated, obj) {
+										return new Handlebars.SafeString('<span>'+moment(obj.dateCreated).format('MM/DD/YYYY')+'</span><br><span class="'+getDeadlineClass(dateCreated)+'">'+ moment(obj.dateCreated).startOf('day').fromNow()+'</span>');
 								} },
-							    { key: 'oppDeadline', label: 'Deadline', cellClass: 'rt-deadline', fn: function(oppDeadline, obj) {
-									if (obj.isOpenEnded){
-										return new Handlebars.SafeString('<span style="color: white; background-color: #7dbefa;padding: 5px;">Open Ended</span>');
-									} else {
-										return new Handlebars.SafeString('<span>'+moment(oppDeadline).format('MM/DD/YYYY')+'</span><br><span class="'+getDeadlineClass(oppDeadline)+'">'+ moment(oppDeadline).startOf('day').fromNow()+'</span>');
-									}
-								} },
-							    { key: 'oppNote', label: 'Notes', cellClass: 'rt-notes', fn: function(oppID, obj) {
-									if (obj.oppNote.length > 0){
-										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-toggle="tooltip" title="'+obj.oppNote+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
-									} else {
-										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+							    { key: 'tags', label: 'tags', cellClass: 'rt-notes', fn: function(oppID, obj) {
+									var strLink = "";
+									var tags = obj.tags;
 
+									if (tags != null)
+									{
+										if (tags.length > 0)
+										{
+											var arrTags = tags.toString().split(",");
+
+											for (var i in arrTags) {
+											  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
+											}
+											return new Handlebars.SafeString(strLink.substring(0, strLink.length-2));
+										} else {
+											return new Handlebars.SafeString(strLink);
+										}
 									}
+
 								} }
 							]
 				};
@@ -172,13 +113,21 @@ Template.writingSnippets.helpers({
 
 });
 
-Template.writingSnippets.events({
+Template.writingScrippets.events({
   'click .reactive-table tr': function (event) {
     // set the blog post we'll display details and news for
     var myscript = this;
     //Session.set('post', post);
     //alert('script title = ' + myscript.title);
     return true;
+  },
+  'click .watchable': function(e) {
+	  e.preventDefault();
+	  var mode = $(e.target).attr("class");
+	  var scrippetId = $(e.target).attr("id");
+	  debugger;
+	  Meteor.call('voteScrippet', scrippetId, mode);
+	  return true;
   },
   'click .hideWatchlist': function(e) {
 	  console.log("toggling Watchlist display");
@@ -210,14 +159,9 @@ Template.writingSnippets.events({
 
 	  return true;
   },
-	'click .opp-detail-link2': function(e) {
+	'click .scrippet-detail-link': function(e) {
 		e.preventDefault();
-		Session.set('oppDetailId', e.currentTarget.id);
-		return true;
-	},
-	'click .opp-detail-link': function(e) {
-		e.preventDefault();
-		Session.set('oppDetailId', this._id);
+		Session.set('scrippetDetailId', $(e.target).attr("id"));
 		return true;
 	},
 	'click .savebttn': function(e) {

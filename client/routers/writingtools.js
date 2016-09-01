@@ -89,17 +89,18 @@
 //     }
 //   });
 
-  Router.route('writingSnippets', {
-    path: '/writingSnippets/',
+  Router.route('writingScrippets', {
+    path: '/writingScrippets/',
     waitOn: function() {
 
       return [
         Meteor.subscribe('comments', this.params._id),
-        Meteor.subscribe('myscripts')
+        Meteor.subscribe('myscripts'),
+        Meteor.subscribe('scrippets')
       ];
     },
     data: function() {
-      return MyScripts.find({userId: Meteor.userId()});
+      return Scrippets.find();
     }
   });
 

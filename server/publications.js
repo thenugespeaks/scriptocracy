@@ -73,6 +73,10 @@ Meteor.publish('writingquotes', function() {
 	return WritingQuotes.find({});
 });
 
+Meteor.publish('scrippets', function() {
+	return Scrippets.find({});
+});
+
 Meteor.publish('tags', function() {
 	return Tags.find({});
 });
