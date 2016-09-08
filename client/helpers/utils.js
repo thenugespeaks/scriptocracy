@@ -132,6 +132,28 @@ sortSelect = function (select, attr, order) {
 
 };
 
+scrippetsTagsDDItems = function(){
+
+    var strOppTagsMS = "";
+
+    var strOppTagsMS = '<option value="character">Character</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="dialogue">Dialogue</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="plot">Plot</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="structure">Structure</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="first-draft">First Draft</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="ending">Endings</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="protagonist">Protagonist</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="antoganist">Antagonist</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="theme">Theme</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="rewrite">rewrite</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="writing-exercise">Writing Exercise</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="tips-tricks">Tips and Tricks</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="outlining">Outlining</option>';
+
+    return strOppTagsMS;
+
+}
+
 oppTagsDDItems = function(){
 
     var strOppTagsMS = "";

@@ -1,3 +1,4 @@
+/*
 Template.opportunityImportModal.helpers({
 
 	getTags: function(){
@@ -158,3 +159,4 @@ Template.opportunityImportModal.events({
 	}
 
 });
+*/

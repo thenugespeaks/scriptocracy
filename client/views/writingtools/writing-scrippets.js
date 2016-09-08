@@ -9,6 +9,10 @@ Template.writingScrippets.rendered = function() {
 
 	 $('#showWatchlist').hide();
 
+	 //populate modal title bar
+	 var scrippetTitle = Scrippets.findOne({_id: Session.get('scrippetDetailId')});
+	 $('#scrippet-title-modal').innerHTML = scrippetTitle.title;
+
 }
 
 Template.writingScrippets.helpers({
@@ -53,32 +57,50 @@ Template.writingScrippets.helpers({
 								}},
 								{
 									key: 'title', label: 'title', cellClass: 'rt-title', fn: function(val, obj) {
-										return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-view-scrippet" class="scrippet-detail-link" id="'+obj._id+'">'+obj.title+'</a><br><span class="script-category-small"></span>');
+										var strTitle = '<div><a data-toggle="modal" href="#modal-view-scrippet" class="scrippet-detail-link" id="'+obj._id+'">'+obj.title+'</a><br><span class="script-category-small"></span></div>';
+
+										var strLink = "";
+										var tags = obj.tags;
+
+										if (tags != null)
+										{
+											if (tags.length > 0)
+											{
+												var arrTags = tags.toString().split(",");
+
+												for (var i in arrTags) {
+												  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
+												}
+												return new Handlebars.SafeString(strTitle + '<div style="margin-top: 5px;">'+strLink.substring(0, strLink.length-2)+'</div>');
+											} else {
+												return new Handlebars.SafeString(strTitle + '<div style="margin-top: 5px;">'+strLink+'</div>');
+											}
+										}
 									}
 								},
 							    { key: 'dateCreated', label: 'Date Created', cellClass: 'rt-deadline', fn: function(dateCreated, obj) {
 										return new Handlebars.SafeString('<span>'+moment(obj.dateCreated).format('MM/DD/YYYY')+'</span><br><span class="'+getDeadlineClass(dateCreated)+'">'+ moment(obj.dateCreated).startOf('day').fromNow()+'</span>');
-								} },
-							    { key: 'tags', label: 'tags', cellClass: 'rt-notes', fn: function(oppID, obj) {
-									var strLink = "";
-									var tags = obj.tags;
-
-									if (tags != null)
-									{
-										if (tags.length > 0)
-										{
-											var arrTags = tags.toString().split(",");
-
-											for (var i in arrTags) {
-											  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
-											}
-											return new Handlebars.SafeString(strLink.substring(0, strLink.length-2));
-										} else {
-											return new Handlebars.SafeString(strLink);
-										}
-									}
-
 								} }
+							    // { key: 'tags', label: 'tags', cellClass: 'rt-notes', fn: function(oppID, obj) {
+								// 	var strLink = "";
+								// 	var tags = obj.tags;
+								//
+								// 	if (tags != null)
+								// 	{
+								// 		if (tags.length > 0)
+								// 		{
+								// 			var arrTags = tags.toString().split(",");
+								//
+								// 			for (var i in arrTags) {
+								// 			  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
+								// 			}
+								// 			return new Handlebars.SafeString(strLink.substring(0, strLink.length-2));
+								// 		} else {
+								// 			return new Handlebars.SafeString(strLink);
+								// 		}
+								// 	}
+								//
+								// } }
 							]
 				};
 
@@ -161,7 +183,12 @@ Template.writingScrippets.events({
   },
 	'click .scrippet-detail-link': function(e) {
 		e.preventDefault();
-		Session.set('scrippetDetailId', $(e.target).attr("id"));
+		var scrippetId = $(e.target).attr("id");
+		Session.set('scrippetDetailId', scrippetId);
+		//populate modal title bar
+
+		// var scrippetTitle = Scrippets.findOne({_id: scrippetId});
+		// $('#scrippet-title-modal').innerHTML = scrippetTitle.title;
 		return true;
 	},
 	'click .savebttn': function(e) {

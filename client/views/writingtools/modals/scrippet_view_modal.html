@@ -1,0 +1,55 @@
+<template name="scrippetViewModal">
+	{{resizeModal}}
+{{#each scrippetDetails}}
+	<div class="modal-header">
+		<button class="close" aria-hidden="true" type="button" data-dismiss="modal">X</button>
+		<h4 class="modal-title" id="myModalLabel">
+			{{#if privateOpp}}
+				<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
+			{{else}}
+				<span class="glyphicon glyphicon-globe"></span>
+			{{/if}}
+			<a href="#">{{title}}</a>
+		</h4>
+	</div>
+	<div class="row-fluid" style="padding: 15px;">
+		<span class="opp-content-medium"><b>Url:</b> <a href="{{url}}">{{url}}</a></span>
+		<div id="name">
+			<span class="opp-content-medium"><b>Posted on:</b> {{formatDate dateCreated}}</span>&nbsp;
+			<span class="opp-content-medium">Posted by: &nbsp;
+				<img id="profile-picture-header" class="circular-header cover-header" src="{{getAuthorPic ownerId}}">
+				&nbsp;{{getOwnerName ownerId}}
+			</span>
+
+			{{#if tags}}
+			<div class="col-md-12 opp-content-medium" style="padding: 7px;">
+				<div class="tag-box">{{{makeTagLinks tags}}}</div>
+			</div>
+			{{/if}}
+		</div>
+	</div>
+	<div class="row-fluid">
+		<div class="col-md-8">
+			<h4>Scrippet</h4>
+			<div class="col-md-12" id="messageHTML">
+				{{{getScrippetDescription _id url}}}
+			</div>
+		</div>
+		<div class="col-md-4">
+     		 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
+				{{#each comments}}
+					{{> comment this}}
+				{{/each}}
+
+			{{#if currentUser}}
+				{{> commentSubmit commentType="opportunities" id=_id}}
+			{{else}}
+				<p>Please log in to leave a comment.</p>
+			{{/if}}
+		</div>
+	</div>
+ {{/each}}
+
+{{initToolTips}}
+
+</template>

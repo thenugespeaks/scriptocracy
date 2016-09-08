@@ -12,11 +12,11 @@ Template.scrippetSubmitModal.helpers({
 	getDate: function(){
 			return new Date();
 	},
-    makeOppTagsMultiSelect: function(){
+    makeScrippetsMultiSelect: function(){
 
-		var strTags = '<select id="opp-tags-multiselect" class="opp-tags-multiselect" multiple="multiple">';
+		var strTags = '<select id="scrippets-tags-multiselect" class="scrippets-tags-multiselect" multiple="multiple">';
 			//calling util function to return dd items
-			strTags = strTags + oppTagsDDItems + '</select>';
+			strTags = strTags + scrippetsTagsDDItems + '</select>';
 			return new Handlebars.SafeString(strTags);
 	}
 });
@@ -25,12 +25,9 @@ Template.scrippetSubmitModal.events({
 	'submit form': function(e) {
 		e.preventDefault();
 
-		var checkedTags = Session.get('submitOppTagParms');
+		var checkedTags = Session.get('submitScrippetsTagParms');
 		var chkTweetOpp = $('#tweetOpp').is(':checked');
 		var chkPrivateOpp = $('#privateOpp').is(':checked');
-        var chkOpenEnded = $('#openEndedOpp').is(':checked');
-        var chkRecurringOpp = $('#recurringOpp').is(':checked');
-		var createdByAdmin = '0';
 
 		var isUserAdmin = false;
 		var userEmail = Meteor.user().emails[0].address;
@@ -39,45 +36,19 @@ Template.scrippetSubmitModal.events({
 			isUserAdmin = true;
 		}
 
-		if (chkPrivateOpp){
-			createdByAdmin = '0';
-		} else {
-			createdByAdmin = '1';
-		}
-
-		console.log('createdByAdmin: ' + createdByAdmin);
-
-		//format dates
-		var startdate = $(e.target).find('[name=start-date]').val();
-		startdate = new Date(startdate);
-
-        var deadline = null;
-
-        if (chkOpenEnded){
-    		deadline = new Date("2050-01-01 12:00:00.000Z");
-        } else {
-            deadline = new Date($(e.target).find('[name=deadline]').val());
-        }
-
 		var tweetStatus = $(e.target).find('[name=ta-tweetMsg]').val();
 
-		var opportunity = {
+		var scrippet = {
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
-			message: $(e.target).find('[name=message-submit]').html(),
-			deadline: deadline,
-			startdate: startdate,
-			createdByAdmin: createdByAdmin,
-            isRecurring: chkRecurringOpp,
-            isOpenEnded: chkOpenEnded,
-			category: $(e.target).find('[name=opp-category]').val(),
-			location: $(e.target).find('[name=opp-location]').val(),
-			additionalInfo: $(e.target).find('[name=additional-info]').val(),
+			scrippetText: $(e.target).find('[name=message-submit]').html(),
+			isPrivate: chkPrivateOpp,
+            dateCreated: new Date(),
 			tags: checkedTags
 		}
 
 		//function call to collections/opportunities.js
-		Meteor.call('opportunity', opportunity,
+		Meteor.call('scrippet', scrippet,
 			function(error, id) {
 				if (error) {
 					//display error to user
@@ -85,7 +56,7 @@ Template.scrippetSubmitModal.events({
 					throwError(error.reason);
 
 					if (error.error === 302)
-						Router.go('opportunityPage', {_id: error.details})
+						Router.go('scrippetPage', {_id: error.details})
 				}
 				else {
 					if (chkTweetOpp == true){
@@ -115,8 +86,8 @@ Template.scrippetSubmitModal.events({
 							  }
 							});
 					}
-					MeteorisFlash.set('success', 'Opportunity added');
-					Router.go('opportunityPage', {_id: id});
+                    $('#modal-add-scrippet').modal("hide");
+					MeteorisFlash.set('success', 'Scrippet added');
 				}
 			});
 	},
@@ -136,18 +107,6 @@ Template.scrippetSubmitModal.events({
 		isAdmin: 1
 	   });
 	},
-    'click #openEndedOpp': function(e) {
-
-        var chkOpenEnded = $('#openEndedOpp').is(':checked');
-
-        if (chkOpenEnded){
-            $('#divOppDeadline').hide();
-        } else {
-            $('#divOppDeadline').show();
-        }
-
-
-	},
 	'click #tweetOpp': function(e){
 		var isVisible = $('#divTweetMsg').is(':visible');
 
@@ -156,8 +115,7 @@ Template.scrippetSubmitModal.events({
 			$('#lbl-tweet-count').hide();
 		} else {
 			var tweetStatus = $("input[name=title]").val();
-			var deadline = $("input[name=deadline]").val();
-			tweetStatus = tweetStatus + ' due ' + moment(deadline).format('MM/DD/YYYY') + ' [URL] ' + ' #scriptocracy';
+			tweetStatus = tweetStatus + ' [URL] ' + ' #scrippets';
 			$('#divTweetTextArea').val(tweetStatus);
 			$('#lbl-tweet-count').text((131-tweetStatus.length));
 			$('#divTweetMsg').show();
@@ -165,9 +123,9 @@ Template.scrippetSubmitModal.events({
 		}
 
 	},
-    'change #opp-tags-multiselect': function (e) {
-		var selOppTags = $('#opp-tags-multiselect').val();
-		Session.set('submitOppTagParms', selOppTags);
+    'change #scrippets-tags-multiselect': function (e) {
+		var selOppTags = $('#scrippets-tags-multiselect').val();
+		Session.set('submitScrippetsTagParms', selOppTags);
 	},
 	'keypress #divTweetTextArea': function(e){
 		var tweetLength = $('#divTweetTextArea').val().length;

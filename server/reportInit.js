@@ -7,3 +7,4 @@ SSR.compileTemplate('oppItem', Assets.getText('reportTemplates/oppItem.html'));
 SSR.compileTemplate('oppsInQ', Assets.getText('reportTemplates/oppsInQ.html'));
 SSR.compileTemplate('oppAssignedItem', Assets.getText('reportTemplates/oppAssignedItem.html'));
 SSR.compileTemplate('createdOpp', Assets.getText('reportTemplates/createdOpp.html'));
+SSR.compileTemplate('createdScrippet', Assets.getText('reportTemplates/createdScrippet.html'));

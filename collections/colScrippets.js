@@ -79,51 +79,32 @@ Scrippets.deny({
 });
 
 Meteor.methods({
-	scrippet: function(myScriptAttributes) {
-		var user = Meteor.user(),
-		scriptWithSameTitle = MyScripts.findOne({title: myScriptAttributes.title, userId: Meteor.userId()});
-
+	scrippet: function(scrippetAttr) {
+		var user = Meteor.user();
 
 		//ensure user is logged in
 		if (!user)
 			throw new Meteor.Error(401, "You need to login to post new script");
 
 		//ensure the post has a title
-		if (!myScriptAttributes.title)
+		if (!scrippetAttr.title)
 			throw new Meteor.Error(422, "Please fill in a title");
 
-		//check that there are no previous posts with the same link
-		if (myScriptAttributes.title && scriptWithSameTitle) {
-			throw new Meteor.Error(302,
-				"This script has already been added",
-				scriptWithSameTitle._id);
-		}
 
-		//pick out the whitelisted keys
-		var myscript = _.extend(_.pick(myScriptAttributes, 'title', 'message', 'type'), {
-			title: myScriptAttributes.title ,
-			userId: user._id,
-			author: user.username,
-			type: myScriptAttributes.type,
-			details: myScriptAttributes.details,
-			dateCreated: new Date().getTime(),
-			opportunities: []
-
+        var scrippet = _.extend(_.pick(scrippetAttr, 'title', 'message', 'url', 'isPrivate', 'dateCreated', 'tags'), {
+            ownerId: user._id,
+            url: scrippetAttr.url,
+			title: scrippetAttr.title,
+			scrippetText: scrippetAttr.scrippetText,
+			isPrivate: scrippetAttr.isPrivate,
+            dateCreated: new Date(),
+            upvotes : [{userId: user._id}],
+            downvotes : [],
+			tags: scrippetAttr.tags
 		});
 
-		//wait for 5 seconds
-		/*if (! this.isSimulation) {
-			var Future = Npm.require('fibers/future');
-			var future = new Future();
-			Meteor.setTimeout(function() {
-				future.return();
-			}, 5 * 1000);
-			future.wait();
-		}
-		*/
-
-		var myScriptId = MyScripts.insert(myscript);
-		return myScriptId;
+		var scrippetId = Scrippets.insert(scrippet);
+		return scrippetId;
 	},
     voteScrippet: function(id, mode){
 		var user = Meteor.user();

@@ -50,45 +50,37 @@
 
   <!--modal for scrippet submit -->
   <div class="modal fade" id="modal-add-scrippet" style="display:none">
-    <div class="modal-dialog modal-lg full-screen">
+    <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
           <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
-          <h4 class="modal-title" id="myModalLabel">{{getOppNameHeader}}
-                        </h4>
         </div>
-        <div class="modal-body">
+        <div>
           {{>scrippetSubmitModal}}
         </div>
         <div class="modal-footer">
-            <br><br>
-          <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeOppModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeOppModalbttn2" data-dismiss="modal">Close</button>
+            <!-- <br><br>
+          <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeOppModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeOppModalbttn2" data-dismiss="modal">Close</button> -->
         </div>
 
   </div>
   </div>
   </div>
 
-  <!--modal for scrippet submit -->
+  <!--modal for scrippet view -->
   <div class="modal fade" id="modal-view-scrippet" style="display:none">
-    <div class="modal-dialog modal-lg full-screen">
+    <div class="modal-dialog modal-lg">
       <div class="modal-content">
-        <div class="modal-header">
-          <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
-          <h4 class="modal-title" id="myModalLabel">{{getOppNameHeader}}
-                        </h4>
-        </div>
         <div class="modal-body">
-          {{>scrippetViewModal}}
+              {{>scrippetViewModal}}
         </div>
         <div class="modal-footer">
-            <br><br>
-          <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeOppModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeOppModalbttn2" data-dismiss="modal">Close</button>
+            <button class="btn btn-default toggleAssignScript" type="button">Close</button>
         </div>
+      </div>
+      </div>
+  </div>
 
-  </div>
-  </div>
-  </div>
 
 <!-- modal assign scripts -->
   <div class="modal fade" id="modal-assign-script" style="display:none">
