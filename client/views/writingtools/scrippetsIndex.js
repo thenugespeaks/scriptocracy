@@ -1,12 +1,5 @@
 
-Template.writingScrippets.rendered = function() {
-
-	var divStr = '<a data-toggle="modal" href="#modal-add-scrippet" style="position: absolute; left: -100px; \
-	top: 10px;" class="add-snippet-link"><span class="glyphicon glyphicon-plus"></span> Add Snippet</a>' + this.find('.input-group').innerHTML;
-
-	divStr = divStr + '<div><button id="showWatchlist" class="showWatchlist btn-landing btn-primary-landing outline">Show Watchlist</button></div>';
-	this.find('.input-group').innerHTML = divStr;
-
+Template.scrippetsIndex.rendered = function() {
 	 $('#showWatchlist').hide();
 
 	 //populate modal title bar
@@ -15,19 +8,32 @@ Template.writingScrippets.rendered = function() {
 
 }
 
-Template.writingScrippets.helpers({
+Template.scrippetsIndex.helpers({
 	initToolTips: function(){
         Meteor.defer(function() {
             $('[data-toggle="tooltip"]').tooltip();
         });
     },
 	myCollection: function () {
-		return Scrippets.find({},{sort: ["dateCreated", "desc"]});
+		var scrippetTagsMS = Session.get('searchScrippetTags');
+		var qry = {};
+
+		if (scrippetTagsMS != '' && scrippetTagsMS != null && scrippetTagsMS != 'undefined'){
+            if (Array.isArray(scrippetTagsMS)){
+                //arrScrippetTagsMS = scrippetTagsMS.split(',');
+                qry.tags = {$in: scrippetTagsMS};
+            } else {
+                qry.tags = scrippetTagsMS;
+            }
+        }
+
+		return Scrippets.find(qry,{sort: ["dateCreated", "desc"]});
     },
 		settings: function () {
 
 	        return {
-						showFilter: true,
+						showFilter: false,
+						filters: ['custom-filter'],
 	        		fields: [
 
 							  { key: '_id', label: 'X', sortable: false, fn: function(oppID, obj) {
@@ -55,6 +61,20 @@ Template.writingScrippets.helpers({
 										 data-placement="bottom" title="click to upvote this scrippet"> ' +arrUpvotes.length+'\
 												<span class="glyphicon glyphicon-thumbs-up"> </span></span></a>');
 								}},
+								{ key: 'ownerId', label: 'Owner', fn: function(val, obj) {
+
+										var pic = Meteor.users.findOne({_id: obj.ownerId}).profile.image;
+										var ownerName = Meteor.users.findOne({_id: obj.ownerId}).profile.name;
+										if (!pic) {
+											pic = '/images/noimage.png';
+										}
+
+										var strOwner = '<span data-toggle="tooltip" data-placement="bottom" title="posted by '+ownerName+'">\
+										<img id="profile-picture-header" class="circular-header cover-header" src="'+pic+'"/></span>';
+
+  									return new Handlebars.SafeString(strOwner);
+  									}
+  								},
 								{
 									key: 'title', label: 'title', cellClass: 'rt-title', fn: function(val, obj) {
 										var strTitle = '<div><a data-toggle="modal" href="#modal-view-scrippet" class="scrippet-detail-link" id="'+obj._id+'">'+obj.title+'</a><br><span class="script-category-small"></span></div>';
@@ -69,7 +89,7 @@ Template.writingScrippets.helpers({
 												var arrTags = tags.toString().split(",");
 
 												for (var i in arrTags) {
-												  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
+												  strLink = strLink + "<a href='#' class='scrippet-tag-link' id='"+ arrTags[i] + "'><span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span></a> ";
 												}
 												return new Handlebars.SafeString(strTitle + '<div style="margin-top: 5px;">'+strLink.substring(0, strLink.length-2)+'</div>');
 											} else {
@@ -80,27 +100,27 @@ Template.writingScrippets.helpers({
 								},
 							    { key: 'dateCreated', label: 'Date Created', cellClass: 'rt-deadline', fn: function(dateCreated, obj) {
 										return new Handlebars.SafeString('<span>'+moment(obj.dateCreated).format('MM/DD/YYYY')+'</span><br><span class="'+getDeadlineClass(dateCreated)+'">'+ moment(obj.dateCreated).startOf('day').fromNow()+'</span>');
+								} },
+							    { key: 'tags', label: 'tags', hidden: true, cellClass: 'rt-notes', fn: function(oppID, obj) {
+									var strLink = "";
+									var tags = obj.tags;
+
+									if (tags != null)
+									{
+										if (tags.length > 0)
+										{
+											var arrTags = tags.toString().split(",");
+
+											for (var i in arrTags) {
+											  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
+											}
+											return new Handlebars.SafeString(strLink.substring(0, strLink.length-2));
+										} else {
+											return new Handlebars.SafeString(strLink);
+										}
+									}
+
 								} }
-							    // { key: 'tags', label: 'tags', cellClass: 'rt-notes', fn: function(oppID, obj) {
-								// 	var strLink = "";
-								// 	var tags = obj.tags;
-								//
-								// 	if (tags != null)
-								// 	{
-								// 		if (tags.length > 0)
-								// 		{
-								// 			var arrTags = tags.toString().split(",");
-								//
-								// 			for (var i in arrTags) {
-								// 			  strLink = strLink + "<span class='search-tags badge search-tag-badge'>" + arrTags[i] + "</span> ";
-								// 			}
-								// 			return new Handlebars.SafeString(strLink.substring(0, strLink.length-2));
-								// 		} else {
-								// 			return new Handlebars.SafeString(strLink);
-								// 		}
-								// 	}
-								//
-								// } }
 							]
 				};
 
@@ -135,7 +155,7 @@ Template.writingScrippets.helpers({
 
 });
 
-Template.writingScrippets.events({
+Template.scrippetsIndex.events({
   'click .reactive-table tr': function (event) {
     // set the blog post we'll display details and news for
     var myscript = this;
@@ -190,6 +210,12 @@ Template.writingScrippets.events({
 		// var scrippetTitle = Scrippets.findOne({_id: scrippetId});
 		// $('#scrippet-title-modal').innerHTML = scrippetTitle.title;
 		return true;
+	},
+	'click .scrippet-tag-link': function (e) {
+		e.preventDefault();
+		debugger;
+		var scrippetTag = $(e.target).context.innerHTML;
+		Session.set('searchScrippetTags', scrippetTag);
 	},
 	'click .savebttn': function(e) {
 		e.preventDefault();

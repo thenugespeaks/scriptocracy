@@ -18,3 +18,17 @@ div.editable-scrippet {
 	overflow-x: scroll;
 	background-color: white;
 }
+
+.btn-add-scrippet {
+  color: #fff;
+  background-color: #428bca;
+  border-color: #357ebd;
+  background: none;
+  padding: 6px 10px;
+  height: inherit;
+  border: 2px solid #0099cc;
+  color: #0099cc;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}

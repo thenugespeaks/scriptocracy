@@ -1,9 +1,10 @@
-<template name="writingScrippets">
+<template name="scrippetsIndex">
 
   <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
 
   <div class="row-fluid">
           <div id="myScript-reactive-table-container" class="col-md-9">
+              {{>customFilter}}
                   {{> reactiveTable collection=myCollection settings=settings rowsPerPage=50 showNavigation=auto}}
           </div>
           <button id="hideWatchlist" class="hideWatchlist btn-landing btn-primary-landing outline">Hide Watchlist</button>

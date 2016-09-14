@@ -1,0 +1,37 @@
+<template name="customFilter">
+    <div class="row-fluid">
+        <div class="col-md-12">
+            <a data-toggle="modal" href="#modal-add-scrippet" style="top: 10px; line-height: 1px; margin-right: 20px;" class="add-snippet-link btn-add-scrippet">
+                <span class="glyphicon glyphicon-plus"></span>
+                Add Snippet</a>
+
+                <span>
+                    {{makeScrippetsMultiSelect}}
+                    <script>
+                        $(document).ready(function() {
+                            $('#scrippets-tags-filter-ms').multiselect({
+                                nonSelectedText: 'Tags',
+                                buttonWidth: '248px'
+                            });
+                        });
+                    </script>
+                    <button id="chkScrippetTagClear" name="chkScrippetTagClear" class="search-reset-button btn btn-primary btn-sm btn-landing btn-primary-landing outline chkScrippetTagClear" type="button">
+                             Reset
+                    </button>
+                 </span>
+
+                 <div class="input-group pull-right" style="width: 380px;">
+                   <span class="input-group-addon">
+                     <span>Filter </span>
+                   </span>
+                   <input class="form-control custom-filter-input" id="custom-filter-input" type="text"/>
+               </div>
+        </div>
+        <!-- <div class="col-md-4">
+
+        </div>
+        <div class="col-md-4">
+
+        </div> -->
+    </div>
+</template>
