@@ -1,0 +1,24 @@
+<template name="scrippetsWatchList">
+
+			<div class="post">
+				<a data-toggle="modal" href="#modal-opp-detail" class="opp-detail-link">{{title}}</a>
+				<!--
+				<a href="{{pathFor 'opportunityPage'}}">{{title}}</a>	<span>due {{timeAgo deadline}}</span><br>
+			-->
+				{{#if hasAssignedScripts}}
+					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
+						 <span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
+					</a>
+
+
+					{{#each getAssignedScripts}}
+						<a href="{{pathFor 'myscriptPage'}}"><span class="badge badge-warning script-badge-small-gray">{{title}}</span></a>
+					{{/each}}
+				{{else}}
+					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button"> <span class="glyphicon glyphicon-plus"></span> </a>
+				{{/if}}
+
+
+	</div>
+
+</template>

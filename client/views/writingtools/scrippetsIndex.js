@@ -36,7 +36,7 @@ Template.scrippetsIndex.helpers({
 						filters: ['custom-filter'],
 	        		fields: [
 
-							  { key: '_id', label: 'X', sortable: false, fn: function(oppID, obj) {
+							  { key: '_id', label: '', sortable: false, fn: function(oppID, obj) {
 
 									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link"\
 									 style="line-height: 8px;" \
@@ -132,12 +132,8 @@ Template.scrippetsIndex.helpers({
 		return MyScripts.find({userId: Meteor.userId()});
 
 	},
-	myScriptsOppWatchList: function(){
-			//console.log("userid = " + Meteor.userId());
-
-			console.log("oppwatchlist count = " + Opportunities.find({watchers: {userId: Meteor.userId()}}).count());
-			return Opportunities.find({watchers: {userId: Meteor.userId()}}, {sort: ["deadline", "asc"]});
-
+	myScrippetsWatchList: function(){
+			return Scrippets.find({upvotes: {userId: Meteor.userId()}}, {sort: ["deadline", "asc"]});
 	},
 	getScriptList: function(){
 
@@ -174,7 +170,7 @@ Template.scrippetsIndex.events({
   'click .hideWatchlist': function(e) {
 	  console.log("toggling Watchlist display");
 
-	  var currTabElem = document.getElementById('myScript-reactive-table-container');
+	  var currTabElem = document.getElementById('scrippet-reactive-table-container');
 
 	   $('#watchlist-container').hide();
 	   $('#toggleDisplayWatchlist').text("Show Watchlist");
@@ -189,7 +185,7 @@ Template.scrippetsIndex.events({
   },
   'click .showWatchlist': function(e) {
 
-	  var currTabElem = document.getElementById('myScript-reactive-table-container');
+	  var currTabElem = document.getElementById('scrippet-reactive-table-container');
 
 	  $('#watchlist-container').show();
 	  $('#toggleDisplayWatchlist').text("Hide Watchlist");
