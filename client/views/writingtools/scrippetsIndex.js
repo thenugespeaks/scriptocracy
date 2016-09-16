@@ -77,7 +77,15 @@ Template.scrippetsIndex.helpers({
   								},
 								{
 									key: 'title', label: 'title', cellClass: 'rt-title', fn: function(val, obj) {
-										var strTitle = '<div><a data-toggle="modal" href="#modal-view-scrippet" class="scrippet-detail-link" id="'+obj._id+'">'+obj.title+'</a><br><span class="script-category-small"></span></div>';
+										var strPrivateOrGlobal = "";
+
+										if (obj.isPrivate){
+											strPrivateOrGlobal = '<span class="glyphicon glyphicon-eye-close opp-content-medium" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>';
+										}  else {
+											strPrivateOrGlobal = '<span data-toggle="tooltip" title="visible to everyone" class="glyphicon glyphicon-globe opp-content-medium"></span>';
+										}
+
+										var strTitle = strPrivateOrGlobal + '&nbsp;<span><a data-toggle="modal" href="#modal-view-scrippet" class="scrippet-detail-link" id="'+obj._id+'">'+obj.title+'</a><br><span class="script-category-small"></span></span>';
 
 										var strLink = "";
 										var tags = obj.tags;

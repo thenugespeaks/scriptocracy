@@ -26,8 +26,7 @@ Template.scrippetSubmitModal.events({
 		e.preventDefault();
 
 		var checkedTags = Session.get('submitScrippetsTagParms');
-		var chkTweetOpp = $('#tweetOpp').is(':checked');
-		var chkPrivateOpp = $('#privateOpp').is(':checked');
+		var chkPrivateScrippet = $('#privateScrippet').is(':checked');
 
 		var isUserAdmin = false;
 		var userEmail = Meteor.user().emails[0].address;
@@ -42,7 +41,7 @@ Template.scrippetSubmitModal.events({
 			url: $(e.target).find('[name=url]').val(),
 			title: $(e.target).find('[name=title]').val(),
 			scrippetText: $(e.target).find('[name=message-submit]').html(),
-			isPrivate: chkPrivateOpp,
+			isPrivate: chkPrivateScrippet,
             dateCreated: new Date(),
 			tags: checkedTags
 		}
@@ -59,33 +58,7 @@ Template.scrippetSubmitModal.events({
 						Router.go('scrippetPage', {_id: error.details})
 				}
 				else {
-					if (chkTweetOpp == true){
-						//tweet this if tweet is checked and use is admin
-						var bitlyToken = 'c2de806153752ed95d062f3567f5b95d11f06f43';
-				        var apiUrl = 'https://api-ssl.bitly.com/v3/shorten?access_token=' + bitlyToken;
-				        apiUrl = apiUrl + '&longUrl=http://scriptocracy.net/opportunities/page/opportunity_page/' + id;
 
-				        HTTP.call( 'GET', apiUrl, {}, function( error, response ) {
-							  if ( error ) {
-							    console.log( error );
-							  } else {
-
-								var shortUrl = response.data.data.url;
-								tweetStatus = tweetStatus.replace('[URL]', shortUrl);
-
-								Meteor.call('newTweet', tweetStatus, function callback(error, tweets) {
-
-							  	     if (error) {
-							  	         console.log("error: " + error);
-
-							  	     } else {
-							  	         console.log('successful tweet!');
-							  	     }
-
-							  	 });
-							  }
-							});
-					}
                     $('#modal-add-scrippet').modal("hide");
 					MeteorisFlash.set('success', 'Scrippet added');
 				}

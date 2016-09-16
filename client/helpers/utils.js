@@ -136,19 +136,24 @@ scrippetsTagsDDItems = function(){
 
     var strOppTagsMS = "";
 
-    var strOppTagsMS = '<option value="character">Character</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="dialogue">Dialogue</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="plot">Plot</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="structure">Structure</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="first-draft">First Draft</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="ending">Endings</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="protagonist">Protagonist</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="antoganist">Antagonist</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="theme">Theme</option>';
+    var strOppTagsMS = '<option value="antoganist">antoganist</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="character">Character</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="beginnings">beginnings</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="dialogue">dialogue</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="endings">endings</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="first-draft">first-draft</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="middle">middle</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="outlining">outlining</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="pitch">pitch</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="plot">plot</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="protagonist">protagonist</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="process">process</option>';
     strOppTagsMS = strOppTagsMS + '<option value="rewrite">rewrite</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="writing-exercise">Writing Exercise</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="tips-tricks">Tips and Tricks</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="outlining">Outlining</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="story-ideas">story-ideas</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="structure">structure</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="theme">theme</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="tips-tricks">tips-tricks</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="writing-exercise">writing-exercise</option>';
 
     return strOppTagsMS;
 
