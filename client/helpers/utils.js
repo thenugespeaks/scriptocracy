@@ -137,7 +137,7 @@ scrippetsTagsDDItems = function(){
     var strOppTagsMS = "";
 
     var strOppTagsMS = '<option value="antoganist">antoganist</option>';
-    strOppTagsMS = strOppTagsMS + '<option value="character">Character</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="character">character</option>';
     strOppTagsMS = strOppTagsMS + '<option value="beginnings">beginnings</option>';
     strOppTagsMS = strOppTagsMS + '<option value="dialogue">dialogue</option>';
     strOppTagsMS = strOppTagsMS + '<option value="endings">endings</option>';

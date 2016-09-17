@@ -134,6 +134,31 @@ Meteor.methods({
 			}
 
 	},
+	assignScrippet: function(myScriptId, scrippetId){
+		var user = Meteor.user();
+		console.log("inside assignScrippet: " + myScriptId + "-" + scrippetId);
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to log in to assign this scrippet");
+
+		if (myScriptId.length == 0){
+			throw new Meteor.Error(401, "You must select at least one script to assign to an scrippet");
+		} else {
+			for (var i = 0; i < myScriptId.length; i++) {
+				console.log('assigning script ' + myScriptId[i]);
+				MyScripts.update({_id: myScriptId[i] },{
+			    	$addToSet: {scrippets:
+			    					{ scrippetID: scrippetId,
+			    					  dateStarted: new Date()
+			    					}
+			    				}
+			    			});
+			}
+
+
+		}
+
+	}
     /*
 	changeStatus: function(scriptOppIDs, statusText){
 		var user = Meteor.user();
@@ -165,33 +190,6 @@ Meteor.methods({
 							'opportunities.$.dateRejected': dateRejected
 				 			}
 			    		});
-
-	},
-	assignOpportunity: function(myScriptId, oppId){
-		var user = Meteor.user();
-		console.log("inside assignOpportunity: " + myScriptId + "-" + oppId);
-		//ensure user is logged in
-		if (!user)
-			throw new Meteor.Error(401, "You need to log in to assign this opportunity");
-
-		if (myScriptId.length == 0){
-			throw new Meteor.Error(401, "You must select at least one script to assign to an opportunity");
-		} else {
-			for (var i = 0; i < myScriptId.length; i++) {
-				console.log('assigning script ' + myScriptId[i]);
-				MyScripts.update({_id: myScriptId[i] },{
-			    	$addToSet: {opportunities:
-			    					{ oppID: oppId,
-			    					  oppStatus: 'Watching',
-			    					  dateStarted: new Date(),
-			    					  notes: ''
-			    					}
-			    				}
-			    			});
-			}
-
-
-		}
 
 	},
 	deleteOpportunityFromScript: function(hddnOppScriptID){

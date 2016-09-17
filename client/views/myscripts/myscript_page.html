@@ -1,40 +1,42 @@
 <template name="myscriptPage">
-
 	  <input type="hidden" value="" class="hdnNoteIDs" name="hdnNoteIDs" id="hdnNoteIDs" />
+	<!-- title/show/hide watchlist-->
+  	<div class="row-fluid">
+		<h3 style="color: #337ab7; margin-left: 15px;">{{title}}
+			<span class="script-category-small" style="color: #666666">{{type}}</span>
+			<button id="hideWatchlist" class="hideWatchlist search-hide-button btn-landing btn-primary-landing outline pull-right">Hide Watchlist</button>
+			<button id="showWatchlist" class="showWatchlist search-hide-button btn-landing btn-primary-landing outline pull-right">Show Watchlist</button>
+		</h3>
+  	</div>
+	<!-- custom filter bar-->
+	<div class="row-fluid">
+		<div class="input-group pull-left" style="width: 380px; margin-left: 15px;">
+		  <span class="input-group-addon">
+			<span>Filter </span>
+		  </span>
+		  <input class="form-control script-filter-input" id="script-filter-input" type="text"/>
+	  </div>
+	  <div>
+		  <button id="btnCasting" style="margin-left: 10px;" class="btnCasting search-hide-button btn-landing btn-primary-landing outline">
+ 			 <a href="/myscripts/casting/roles/{{_id}}">Casting</a>
+ 		 </button>
+	  </div>
+	</div>
+	<!-- reactive table-->
+	<div class="row-fluid">
+	    <div id="myScript-reactive-table-container" class="col-md-9">
+			{{> reactiveTable collection=myCollection settings=settings rowsPerPage=50 showNavigation=auto}}
+	    </div>
 
-    <div class="row-fluid">
-            <div id="myScript-reactive-table-container" class="col-md-9">
-                <!-- <a href="{{pathFor 'myScriptSubmit'}}">
-                    <span class="glyphicon glyphicon-plus"> Add Script</span></a>
-										<div class="post">
-											<div class="post-content">
-												<h3><a href="{{pathFor 'myscriptPage'}}">{{title}}</a><span>{{type}}</span>
-												</h3>
-											</div>
-										</div> -->
-
-										<!--
-                    {{#with myScript this._id}}
-                        {{> myScriptItem}}
-                    {{/with}}
-									-->
-
-										{{> reactiveTable collection=myCollection settings=settings rowsPerPage=50 showNavigation=auto}}
-
-            </div>
-
-			<button id="hideWatchlist" class="hideWatchlist btn-landing btn-primary-landing outline">Hide Watchlist</button>
-				<div name="watchlist-container" id="watchlist-container">
-					<div class="col-md-3"><h3>Your Watchlist</h3>
+		<div name="watchlist-container" id="watchlist-container">
+			<div class="col-md-3"><h3>Your Watchlist</h3>
 				<span>Top 25</span>
 				{{#each myScriptsOppWatchList}}
 					{{> opportunityWatchList}}
 				{{/each}}
 			  </div>
-			</div>
-
-
-    </div>
+		</div>
+	</div>
 
 
 		<!--- modal view/edit notes -->

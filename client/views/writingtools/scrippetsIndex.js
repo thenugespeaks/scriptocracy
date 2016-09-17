@@ -171,7 +171,6 @@ Template.scrippetsIndex.events({
 	  e.preventDefault();
 	  var mode = $(e.target).attr("class");
 	  var scrippetId = $(e.target).attr("id");
-	  debugger;
 	  Meteor.call('voteScrippet', scrippetId, mode);
 	  return true;
   },
@@ -217,57 +216,56 @@ Template.scrippetsIndex.events({
 	},
 	'click .scrippet-tag-link': function (e) {
 		e.preventDefault();
-		debugger;
 		var scrippetTag = $(e.target).context.innerHTML;
 		Session.set('searchScrippetTags', scrippetTag);
 	},
-	'click .savebttn': function(e) {
-		e.preventDefault();
-		var selScriptId = $('#script-list-multi option:selected').val();
-		var oppID = $('input[id=hdnOppID]').attr('value');
-		Meteor.call('assignOpportunity', selScriptId, oppID);
-		//now close the dialog box
-		$('#modal-assign-script').modal("hide");
-
-		return true;
-	},
-	'click .savescriptbttn': function(e) {
-		e.preventDefault();
-		var selScriptId = $('#script-list-multi option:selected').val();
-		var oppID = $('input[id=hdnOppID]').attr('value');
-		Meteor.call('assignOpportunity', selScriptId, oppID);
-		//now close the dialog box
-		$('#modal-assign-script').modal("hide");
-		return true;
-	},
-	'click .oppNotes': function(e) {
-		var noteIDs = e.currentTarget.id;
-		var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
-		$('input[name=hdnOppNoteIDs]').val(noteIDs);
-
-		//alert('noteIDs = ' + noteIDs);
-		//alert('oppNote = ' + oppNoteMsg);
-
-		$('#modal-oppNote-msg').val(oppNoteMsg);
-
-		$('#modal-opp-note').modal("show");
-
-		return true;
-	},
-	'click .oppNote-submit': function(e) {
-		//e.preventDefault();
-
-		var oppNote = $('#modal-oppNote-msg').val();
-		var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
-		//alert('noteIDs = ' + noteIDs);
-		//alert('oppNote = ' + oppNote);
-
-		var notesAttributes = noteIDs + "-" + oppNote;
-
-		Meteor.call('submissionNotes', notesAttributes);
-		$('#modal-opp-note').modal("hide");
-		return true;
-	},
+	// 'click .savebttn': function(e) {
+	// 	e.preventDefault();
+	// 	var selScriptId = $('#script-list-multi option:selected').val();
+	// 	var oppID = $('input[id=hdnOppID]').attr('value');
+	// 	Meteor.call('assignOpportunity', selScriptId, oppID);
+	// 	//now close the dialog box
+	// 	$('#modal-assign-script').modal("hide");
+	//
+	// 	return true;
+	// },
+	// 'click .savescriptbttn': function(e) {
+	// 	e.preventDefault();
+	// 	var selScriptId = $('#scrippet-list-multi option:selected').val();
+	// 	var scrippetID = $('input[id=hdnScrippetID]').attr('value');
+	// 	Meteor.call('assignScrippet', selScriptId, scrippetID);
+	// 	//now close the dialog box
+	// 	$('#modal-assign-scrippet').modal("hide");
+	// 	return true;
+	// },
+	// 'click .oppNotes': function(e) {
+	// 	var noteIDs = e.currentTarget.id;
+	// 	var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
+	// 	$('input[name=hdnOppNoteIDs]').val(noteIDs);
+	//
+	// 	//alert('noteIDs = ' + noteIDs);
+	// 	//alert('oppNote = ' + oppNoteMsg);
+	//
+	// 	$('#modal-oppNote-msg').val(oppNoteMsg);
+	//
+	// 	$('#modal-opp-note').modal("show");
+	//
+	// 	return true;
+	// },
+	// 'click .oppNote-submit': function(e) {
+	// 	//e.preventDefault();
+	//
+	// 	var oppNote = $('#modal-oppNote-msg').val();
+	// 	var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
+	// 	//alert('noteIDs = ' + noteIDs);
+	// 	//alert('oppNote = ' + oppNote);
+	//
+	// 	var notesAttributes = noteIDs + "-" + oppNote;
+	//
+	// 	Meteor.call('submissionNotes', notesAttributes);
+	// 	$('#modal-opp-note').modal("hide");
+	// 	return true;
+	// },
 	'click .statusID': function(e) {
 		e.preventDefault();
 		//console.log("statusID click val " + e.currentTarget.text);
@@ -295,6 +293,54 @@ Template.scrippetsIndex.events({
 		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
 		return true;
 
-	}
+	},
+	'hide.bs.modal #modal-assign-scrippet': function(e){
+        $('#scrippet-list-container').empty();
+    },
+    'shown.bs.modal #modal-assign-scrippet': function(e){
+        var hddnScrippetId = $('input[id=hdnScrippetID]').val();
+        var hasScripts = MyScripts.find({userId: Meteor.userId()});
+        var scriptList = MyScripts.find({userId: Meteor.userId(), "scrippets.scrippetID": { $ne: hddnScrippetId} });
+
+        var innerHtml = "";
+
+        if (hasScripts.count() == 0){
+            innerHtml = "<p>You don't have any scripts to assign.";
+            innerHtml = innerHtml + "&nbsp;<a class='add-script-modal-link' href='/myscript/submit'>Add a new script now</a></p>";
+        }
+        else if (scriptList.count() == 0) {
+            innerHtml = "<p>All scripts have been assigned to this opportunity</p>";
+            innerHtml = innerHtml + "<p><a class='add-script-modal-link' href='/myscript/submit'>Add a new script</a></p>";
+        } else {
+            scriptList.forEach(function(obj){
+                innerHtml = innerHtml + '<input type="checkbox" style="margin: 8px;" name="chkSelScrippetScript" id="'+obj._id+'" value="'+obj._id+'"/>';
+                innerHtml = innerHtml + '<label for="'+obj._id+'">'+obj.title+' </label><br />';
+            });
+        }
+        $('#scrippet-list-container').append(innerHtml);
+
+    },
+    'click .add-script-modal-link': function (e) {
+        $('.modal-backdrop').remove();
+    },
+	'click .saveAssignScrippetbttn': function(e) {
+      e.preventDefault();
+      var selScriptId = $('input:checkbox[name=chkSelScrippetScript]:checked').map(function() { return this.value; }).get();
+
+      if (selScriptId.length == 0){
+          MeteorisFlash.set('danger', 'You must select at least one script to assign to a scrippet');
+          return false;
+      } else {
+          var scrippetID = $('input[id=hdnScrippetID]').attr('value');
+          Meteor.call('assignScrippet', selScriptId, scrippetID);
+		  //destroy list box
+          $('#scrippet-list-container').empty();
+          //now close the dialog box
+          $('#modal-assign-scrippet').modal("hide");
+
+          return true;
+      }
+
+    },
 
 });

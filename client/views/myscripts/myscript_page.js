@@ -1,20 +1,10 @@
+Template.myscriptPage.created = function () {
+  this.filter = new ReactiveTable.Filter('script-filter', []);
+};
 
 Template.myscriptPage.rendered = function() {
-
-	var divStr = '<span class="post-content" style="position: absolute; left: -525px; \
-	top: -15px; max-width: 350px;"><h3><a href="">'+this.data.title+'</a>\
-	<span class="script-category-small">'+this.data.type+'</span>\
-	<span><a class="badge badge-primary user-badge-medium" href="/myscripts/casting/roles/'+this.data._id+'">Casting</a></span></h3>\
-	</span>' + this.find('.input-group').innerHTML;
-
-	divStr = divStr + '<div><button id="showWatchlist" class="showWatchlist btn-landing btn-primary-landing outline">Show Watchlist</button></div>';
-	this.find('.input-group').innerHTML = divStr;
-
 	 $('#showWatchlist').hide();
-
 }
-
-
 
 Template.myscriptPage.helpers({
 	initToolTips: function(){
@@ -104,7 +94,8 @@ Template.myscriptPage.helpers({
 	settings: function () {
 
         return {
-					showFilter: true,
+					showFilter: false,
+					filters: ['script-filter'],
         		fields: [
 						  { key: '_id', label: 'X', sortable: false, fn: function(oppID, obj) {
 
@@ -157,13 +148,21 @@ Template.myscriptPage.events({
     //alert('script title = ' + myscript.title);
     return true;
   },
+  'keyup .script-filter-input, input .script-filter-input': function (event, template) {
+	 var input = $(event.target).val();
+	 if (!_.isNaN(input)) {
+	   template.filter.set({'$regex': input, '$options' : 'i'});
+	 } else {
+	   template.filter.set("");
+	 }
+   },
   'click .hideWatchlist': function(e) {
 	  console.log("toggling Watchlist display");
 
 	  var currTabElem = document.getElementById('myScript-reactive-table-container');
 
 	   $('#watchlist-container').hide();
-	   $('#toggleDisplayWatchlist').text("Show Watchlist");
+	   //$('#toggleDisplayWatchlist').text("Show Watchlist");
 	   $('#showWatchlist').show();
 	   $('#hideWatchlist').hide();
 
@@ -178,7 +177,7 @@ Template.myscriptPage.events({
 	  var currTabElem = document.getElementById('myScript-reactive-table-container');
 
 	  $('#watchlist-container').show();
-	  $('#toggleDisplayWatchlist').text("Hide Watchlist");
+	  //$('#toggleDisplayWatchlist').text("Hide Watchlist");
 	  $('#showWatchlist').hide();
 	  $('#hideWatchlist').show();
 	  //resize reactive table

@@ -50,26 +50,31 @@
   </div> -->
 
 
-  <!--modal for scrippet submit -->
-  <div class="modal fade" id="modal-add-scrippet" style="display:none">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-            <h3>Add Scrippet
-              <button class="close closeActorModalbttn" aria-hidden="true" type="button" id="closeActorModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
-            </h3>
-        </div>
-        <div>
-          {{>scrippetSubmitModal}}
-        </div>
-        <div class="modal-footer">
-            <!-- <br><br>
-          <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeOppModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeOppModalbttn2" data-dismiss="modal">Close</button> -->
-        </div>
+  <!--modal for assign scripts page -->
+      <div class="modal fade" id="modal-assign-scrippet" style="display:none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+              <h4 class="modal-title" id="myModalLabel">Assign to script(s)...</h4>
+            </div>
+            <form class="form" style="margin-bottom: 0px;" action="" id="frmAssignScripts" method="post" accept-charset="UTF-8">
+              <div class="modal-body">
+                <div class="span4">
+                    <div id="scrippet-list-container" style="border:2px solid #ccc; width:100%; height: 75%; font-size: 14px; overflow-y: scroll;">
 
-  </div>
-  </div>
-  </div>
+                      </div>
+            <input type="hidden" value="" class="hdnScrippetID" name="hdnScrippetID" id="hdnScrippetID" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
+            <button class="btn btn-primary saveAssignScrippetbttn" type="button" id="saveAssignScrippetbttn" value="">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    </div>
 
   <!--modal for scrippet view -->
   <div class="modal fade" id="modal-view-scrippet" style="display:none">
@@ -79,53 +84,11 @@
               {{>scrippetViewModal}}
         </div>
         <div class="modal-footer">
-            <button class="btn btn-default toggleAssignScript" type="button">Close</button>
+            <button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
         </div>
       </div>
       </div>
   </div>
 
-
-<!-- modal assign scripts -->
-  <div class="modal fade" id="modal-assign-script" style="display:none">
-  	<div class="modal-dialog">
-  		<div class="modal-content">
-  			<div class="modal-header">
-  				<button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
-  				<h4 class="modal-title" id="myModalLabel">Assign to script(s)...</h4>
-  			</div>
-  			<form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
-  				<div class="modal-body">
-
-
-  					<div class="span4">
-
-  						<select multiple="" name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate" tabindex="-1">
-  							{{#each getScriptList}}
-  							<option value="{{this._id}}">{{title}}</option>
-  							{{/each}}
-
-  						</select>
-  						<!--
-  						<script>
-  						$(document).ready(function () { $("#script-list-multi").select2(); });
-  					</script>
-  				-->
-
-  				<!--<input type="hidden" value="7" name="testAjax" id="testAjax" />
-  			-->
-  			<input type="hidden" value="" class="hdnOppID" name="hdnOppID" id="hdnOppID" />
-  			</div>
-
-
-  		</div>
-  		<div class="modal-footer">
-  			<button class="btn btn-default" type="button" data-dismiss="modal">Close</button>
-  			<button class="btn btn-primary savebttn" type="button" id="savebttn" value="">Save changes</button>
-  		</div>
-  	</form>
-  </div>
-  </div>
-  </div>
     {{initToolTips}}
 </template>
