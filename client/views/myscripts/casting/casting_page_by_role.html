@@ -17,13 +17,19 @@
 			<div class="well" style="width: 10px;">1</div>
 			<div class="well" style="width: 10px;">2</div>
 			<div class="well" style="width: 10px;">3</div> -->
-			{{#each getScriptRoles}}
-				<div class="grid-inline grid-1-6 well"><h3>{{character}}</h3><h5> ({{gender}}) {{ageRange}}</h5>
-					{{#each getActorRoles this._id scriptID}}
-					<div>{{{ getActorDiv actorID scriptID this._id }}}</div>
-					{{/each}}
-				</div>
-			{{/each}}
+			{{#if getScriptRolesExist}}
+				{{#each getScriptRoles}}
+					<div class="grid-inline grid-1-6 well"><h3>{{character}}</h3><h5> ({{gender}}) {{ageRange}}</h5>
+						{{#each getActorRoles this._id scriptID}}
+						<div>{{{ getActorDiv actorID scriptID this._id }}}</div>
+						{{/each}}
+					</div>
+				{{/each}}
+			{{else}}
+				<h3>Your script has no roles to assign: &nbsp;
+					<a href="{{pathFor 'rolesSubmit'}}">Add Roles Now</a>
+				</h3>
+			{{/if}}
 <!--
 			{{> reactiveTable collection=myCollection settings=settings rowsPerPage=25}}
 -->

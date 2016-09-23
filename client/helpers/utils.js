@@ -232,6 +232,7 @@ ethnicityDDItems = function(){
         strEthnicityMS = strEthnicityMS + '<option value="Japanese">- Japanese</option>';
         strEthnicityMS = strEthnicityMS + '<option value="South Asian">South Asian</option>';
         strEthnicityMS = strEthnicityMS + '<option value="SouthEast Asian / Pacific Islander">SouthEast Asian / Pacific Islander</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Cambodian">- Cambodian</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Filipino">- Filipino</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Hapa">- Hapa</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Hawaiian">- Hawaiian</option>';

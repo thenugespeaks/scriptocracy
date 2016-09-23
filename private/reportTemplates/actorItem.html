@@ -3,8 +3,9 @@
     <div style="padding: 5px; text-transform: uppercase"><a href="{{hostName}}actors/actors_page/{{id}}">{{FirstName}}&nbsp;{{LastName}}</a></div>
     <div>
         <a href="{{hostName}}actors/actors_page/{{id}}">
-            <img id="profile-picture" style="object-fit: cover;display:block;width:150px;min-height:150px"
-            class="cover-sm" src="{{profileImage}}">
+            <img id="profile-picture" style="-webkit-user-select: none; cursor: zoom-in;"
+            src="https://process.filestackapi.com/resize=width:500,height:500,fit:crop/{{profileImage}}"
+            width="150" height="150">
         </a>
     </div>
     <hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">

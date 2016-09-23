@@ -139,7 +139,8 @@ Template.userDetailModal.events = {
         return true;
       },
 	  'click #push-report-daily-opp': function (e) {
-		  Meteor.call('dailyOppsReport', Session.get('userDetailId'));
+		  Meteor.call('oppsReport', Session.get('userDetailId'), 'daily opps');
+		  Meteor.call('oppsReport', Session.get('userDetailId'), '3 day opps');
           return true;
 	  },
 	  'click #push-report-weekly-opp': function (e) {

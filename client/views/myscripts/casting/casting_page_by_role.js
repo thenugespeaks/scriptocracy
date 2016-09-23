@@ -42,6 +42,14 @@ Template.myscriptCastingByRolesPage.helpers({
 		}
 			return strActor;
 	},
+	getScriptRolesExist: function () {
+		var myScriptRolesCount = ScriptRoles.find({scriptID: this._id}).count();
+		if(myScriptRolesCount > 0){
+			return true;
+		} else {
+			return false;
+		}
+	},
 	getScriptRoles: function () {
 		return myScriptRoles = ScriptRoles.find({scriptID: this._id});
 	},
