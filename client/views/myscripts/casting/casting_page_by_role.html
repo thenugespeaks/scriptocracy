@@ -17,12 +17,50 @@
 			<div class="well" style="width: 10px;">1</div>
 			<div class="well" style="width: 10px;">2</div>
 			<div class="well" style="width: 10px;">3</div> -->
+			<script>
+				function allowDrop(ev) {
+				ev.preventDefault();
+				}
+
+				function drag(ev) {
+				ev.dataTransfer.setData("text", ev.target.id);
+				}
+
+				function drop(ev) {
+				ev.preventDefault();
+				var data = ev.dataTransfer.getData("text");
+				ev.target.appendChild(document.getElementById(data));
+				}
+				</script>
+
+
+<!--
+			<ul id="sortable">
+			  <li class=""><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 1</li>
+			  <li class="ui-state-default"><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 2</li>
+			  <li class="ui-state-default"><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 3</li>
+			  <li class="ui-state-default"><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 4</li>
+			  <li class="ui-state-default"><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 5</li>
+			  <li class="ui-state-default"><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 6</li>
+			  <li class="ui-state-default"><span class="ui-icon ui-icon-arrowthick-2-n-s"></span>Item 7</li>
+			</ul> -->
+
 			{{#if getScriptRolesExist}}
 				{{#each getScriptRoles}}
-					<div class="grid-inline grid-1-6 well"><h3>{{character}}</h3><h5> ({{gender}}) {{ageRange}}</h5>
-						{{#each getActorRoles this._id scriptID}}
-						<div>{{{ getActorDiv actorID scriptID this._id }}}</div>
-						{{/each}}
+					<div draggable="true" ondrop="drop(event)" ondragover="allowDrop(event)" class="grid-inline grid-1-6 well"><h3><span style="font-size: 100%">{{character}}</span></h3><h5> ({{gender}}) {{ageRange}}</h5>
+						<ul id="sortable-{{this._id}}">
+							<script>
+							$( function() {
+							  $( "#sortable-{{this._id}}" ).sortable();
+							  $( "#sortable-{{this._id}}" ).disableSelection();
+							} );
+							</script>
+							{{#each getActorRoles this._id scriptID}}
+							 <li>
+								<div>{{{ getActorDiv actorID scriptID this._id }}}</div>
+							</li>
+							{{/each}}
+						</ul>
 					</div>
 				{{/each}}
 			{{else}}
