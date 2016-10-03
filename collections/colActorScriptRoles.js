@@ -28,7 +28,6 @@ Meteor.methods({
             description: myScriptAttributes.description,
             ageRange: myScriptAttributes.ageRange,
             gender: myScriptAttributes.gender
-
 		};
 
         console.log("succesfully set myscriptRole object");
@@ -59,7 +58,8 @@ Meteor.methods({
 					userID: Meteor.userId(),
 		            scriptID: myScriptId,
 		            roleID: arrRoles[i],
-		            actorID: actorID
+		            actorID: actorID,
+					rank: 0
 				};
 
 				var myActorRoleId = ActorRoles.insert(myActorRole);
@@ -70,6 +70,25 @@ Meteor.methods({
 
 		}
 		return true;
+
+	},
+	SetCastingPositions: function(order) {
+		var user = Meteor.user();
+		//scriptID~ActorID~ActorRoleID
+		//McML3eoSnpSYWX93r~Q9h3mcETFwuWXK2JL~5AFyrEWesHskQMjXY
+		//split by comma then tilda
+		var arrNumRoles = order.split(',');
+
+		for (var i = 0; i < arrNumRoles.length; i++) {
+			var arrOrderItems = arrNumRoles[i].split('~');
+
+			console.log('SetCastingPositions: actorRoleID = ' + arrOrderItems[2] + ' scriptId=' + arrOrderItems[0] + ' castingPosition=' + i);
+			ActorRoles.update({_id: arrOrderItems[2]}, {
+					$set: {
+						rank: i
+					}
+				});
+		}
 
 	},
 	addRoles: function(myScriptId, objRole){

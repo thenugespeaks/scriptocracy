@@ -4,7 +4,7 @@
 
     <div class="row-fluid">
 		<div class="col-md-9">
-			<span><h3>{{getScriptTtile this._id}}</h3></span>
+			<span><h3>{{getScriptTtile this._id}}</h3> <a data-toggle="modal" href="#modal-role-submit" class="actor-detail-link2">Add Role</a></span>
 		</div>
 		<div class="col-md-3">
 			<span><button id="toggleWatchlist" class="toggleWatchlist btn-landing btn-primary-landing outline">Hide Watchlist</button></span>
@@ -51,14 +51,33 @@
 						<ul id="sortable-{{this._id}}">
 							<script>
 							$( function() {
-							  $( "#sortable-{{this._id}}" ).sortable();
+							  $( "#sortable-{{this._id}}" ).sortable({
+							        start: function(event, ui) {
+							            var start_pos = ui.item.index();
+							            ui.item.data('start_pos', start_pos);
+							        },
+							        change: function(event, ui) {
+
+							            var start_pos = ui.item.data('start_pos');
+							            var index = ui.placeholder.index();
+											//alert('start_pos: ' + start_pos + ', end_pos: ' + index);
+							            if (start_pos < index) {
+							                $('#sortable li:nth-child(' + index + ')').addClass('highlights');
+							            } else {
+							                $('#sortable li:eq(' + (index + 1) + ')').addClass('highlights');
+							            }
+							        },
+							        update: function(event, ui) {
+										//var sorted = $( "#sortable" ).sortable( "serialize", { key: "sort" } );
+										var order = $('#sortable-{{this._id}}').sortable('toArray').toString();
+										Meteor.call('SetCastingPositions', order);
+							        }
+							    });
 							  $( "#sortable-{{this._id}}" ).disableSelection();
 							} );
 							</script>
 							{{#each getActorRoles this._id scriptID}}
-							 <li>
-								<div>{{{ getActorDiv actorID scriptID this._id }}}</div>
-							</li>
+							 {{{ getActorDiv actorID scriptID this._id }}}
 							{{/each}}
 						</ul>
 					</div>
@@ -124,7 +143,7 @@
 		</div> -->
 
    <!--- modal dialogue -->
-<div class="modal fade" id="modal-delete-opportunity" style="display:none">
+<!-- <div class="modal fade" id="modal-delete-opportunity" style="display:none">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -148,7 +167,7 @@
                 </form>
         </div>
     </div>
-</div>
+</div> -->
 
 {{>modalAssignScriptRoles}}
 
@@ -188,9 +207,32 @@
 				<button class="btn btn-primary btn-lg closeActorDetailbttn" type="button" id="closeActorDetailbttn" data-dismiss="modal">Close</button>
 			</div>
 
+		</div>
+	</div>
 </div>
+
+
+<!--modal for add role -->
+<div class="modal fade" id="modal-role-submit" style="display:none">
+  <div class="modal-dialog modal-lg full-screen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="close closeRoleModalbttn" aria-hidden="true" type="button" id="closeRoleModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
+        <h4 class="modal-title" id="myModalLabel">{{getActorNameHeader}}
+                      </h4>
+      </div>
+      <div class="modal-body">
+        {{>rolesSubmit}}
+      </div>
+      <div class="modal-footer">
+          <br><br>
+        <button style="margin-top: 20px; margin-right: 15px;" class="btn btn-primary btn-lg closeRoleModalbttn2 btn-landing btn-primary-landing outline" type="button" id="closeRoleModalbttn2" data-dismiss="modal">Close</button>
+      </div>
+
+	</div>
+   </div>
 </div>
-</div>
+
 {{initToolTips}}
 
 </template>

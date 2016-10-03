@@ -64,21 +64,64 @@ Template.actorsPage.helpers({
 		//return Opportunities.find({deadline: {"$gte": new Date()}}, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 		return Opportunities.find({ $and: [{ deadline: {$gte: new Date()}},{ $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}] }, {sort: [["watches", "desc"], ["commentsCount", "desc"]], limit: 5});
 	},
+	getCurrentRoles: function(){
+  	  var scriptId = Session.get('selectedScriptId');
+  	  if (scriptId){
+  		if (scriptId != -1) {
+  		  return ScriptRoles.find({scriptID: scriptId});
+  		}
+  	  } else {
+  		Session.set('selectedScriptId','-1');
+  		return false;
+  	  }
+    }
 });
 
 Template.actorsPage.events = {
-
-	'click .savebttn': function(e) {
-		e.preventDefault();
-		var selScriptId = $('#script-list-multi option:selected').val();
-		var oppID = $('input[id=hdnOppID]').attr('value');
-
-		Meteor.call('assignOpportunity', selScriptId, oppID);
-		//now close the dialog box
-		$('#modal-assign-script').modal("hide");
-
-		return true;
+	'shown.bs.modal #modal-assign-script': function(e){
+		//reset select item to default
+		$("#script-list-multi option:selected").prop("selected", false);
+		$("#script-list-multi option:first").prop("selected", "selected");
+		Session.set('chkRoleIds', null);
+		Session.set('selectedScriptId','-1');
 	},
+	'change select': function(e) {
+  	var scriptId = $( "#script-list-multi" ).val();
+      Session.set('chkRoleIds', '-1');
+
+      if (scriptId) {
+        if (scriptId != -1) {
+          Session.set('selectedScriptId',scriptId);
+          //var temp = getCurrentRolesHelper();
+          return true;
+          }
+        }
+       else {
+        Session.set('selectedScriptId','-1');
+        return false;
+      }
+
+  	},
+	'change #chkRole': function(e) {
+        e.preventDefault();
+        var chkRoleIds = Session.get('chkRoleIds') + ',' + e.target.value;
+        Session.set('chkRoleIds', chkRoleIds);
+    },
+    'click .savebttn': function(e) {
+      e.preventDefault();
+      var selScriptId = $('#script-list-multi option:selected').val();
+      var actorID = $('input[id=hdnActorID]').attr('value');
+      var chkRoleIds = Session.get('chkRoleIds')
+
+      chkRoleIds = chkRoleIds.substr(3, chkRoleIds.length);
+
+      Meteor.call('assignActor', selScriptId, actorID, chkRoleIds);
+      Session.set('chkRoleIds', '-1');
+      Session.set('selectedScriptId','-1');
+      //now close the dialog box
+      $('#modal-assign-script').modal("hide");
+      return true;
+    },
 	'click .assign-script-link': function(e) {
 		e.preventDefault();
 		console.log("assign-script-link click id" + this._id);

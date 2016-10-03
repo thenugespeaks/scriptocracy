@@ -56,7 +56,7 @@ Template.myscriptCastingByRolesPage.helpers({
 	},
 	getActorRoles: function (roleID, scriptID) {
 		Meteor.subscribe('actorRoles');
-		return myActorRoles = ActorRoles.find({roleID: roleID, scriptID: scriptID});
+		return myActorRoles = ActorRoles.find({roleID: roleID, scriptID: scriptID},{sort: { rank: 1}});
 	},
 	getActorDiv: function (actorID, scriptID, roleID) {
 		//get actor
@@ -64,7 +64,7 @@ Template.myscriptCastingByRolesPage.helpers({
 
 		var colActors = Actors.findOne({_id: actorID});
 		var strActorProfilePic = colActors.profile.image;
-		var strActors = '<div class="img-wrap"><button class="close" id="'+scriptID+'~'+actorID+'~'+roleID+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+actorID+'" role="button"><img id="profile-picture" draggable="true" ondragstart="drag(event)" data-toggle="tooltip" data-placement="right" title="'+colActors.FirstName + ' ' + colActors.LastName + '" data-id="'+scriptID+'~'+actorID+'~'+roleID+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
+		var strActors = '<li id="'+scriptID+'~'+actorID+'~'+roleID+'"><div class="img-wrap"><button class="close" id="'+scriptID+'~'+actorID+'~'+roleID+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+actorID+'" role="button"><img id="profile-picture" draggable="true" ondragstart="drag(event)" data-toggle="tooltip" data-placement="right" title="'+colActors.FirstName + ' ' + colActors.LastName + '" data-id="'+scriptID+'~'+actorID+'~'+roleID+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div></li>';
 
 		return strActors;
 	},
