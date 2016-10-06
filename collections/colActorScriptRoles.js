@@ -43,6 +43,7 @@ Meteor.methods({
 		if (!user)
 			throw new Meteor.Error(401, "You need to login to assign an actor to a role");
         console.log("inside assignActor");
+		console.log("myScriptId="+myScriptId);
 		console.log("actorID="+actorID);
 		console.log("roleID="+roleID);
 		//split multi roles

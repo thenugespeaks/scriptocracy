@@ -6,16 +6,6 @@ Template.myscriptCastingByRolesPage.rendered = function() {
 	<span class="script-category-small">'+this.data.type+'</span></h3></span>' + this.find('.input-group').innerHTML;
 
 	this.find('.input-group').innerHTML = divStr;
-
-/*
-	$('.img-wrap .close').on('click', function() {
-    var id = $(this).closest('.img-wrap').find('img').data('id');
-    console.log('remove actor from role: ' + id);
-			Meteor.call('deleteActorFromRole', id);
-
-});
-*/
-
 }
 
 Template.myscriptCastingByRolesPage.helpers({
@@ -323,6 +313,19 @@ Template.myscriptCastingByRolesPage.events({
 	   currTabElem.setAttribute("className", "col-md-9");
 
 	  return true;
+  },
+  'click .btnAutoCast': function(e) {
+	  debugger;
+	  var scriptID = this._id;
+	  ScriptRoles.find({scriptID: scriptID}
+	  ).forEach(function(obj){
+		  	Actors.find({Gender: obj.gender}
+			).forEach(function(actors){
+				Meteor.call('assignActor', scriptID, actors._id, obj._id);
+			});
+
+	  });
+
   },
 	'click .savebttn': function(e) {
 

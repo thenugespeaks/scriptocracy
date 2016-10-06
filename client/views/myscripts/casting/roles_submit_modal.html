@@ -1,0 +1,47 @@
+<template name="rolesSubmitModal">
+	<div class="row-fluid">
+
+		<form class="main">
+			<div class="control-group">
+				<label class="control-label" for="Character">Character</label>
+				<div class="controls">
+					<input name="Character" id="Character" type="text" value="" class="form-control input-sm" placeholder="Character" />
+				</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="Gender">Gender</label>
+					<div class="controls">
+						<select name="Gender" id="Gender" class="label label-primary select-medium">
+							<option value="M">Male </option>
+							<option value="F">Female</option>
+							<option value="T">Transgender</option>
+						</select>
+					</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="Character"> Age Range</label>
+				<div class="controls">
+					<input name="AgeRange" id="AgeRange" type="text" value="" class="form-control input-sm" placeholder="Age Range" />
+				</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="message">Description</label>
+					<div class="controls">
+						<textarea name="message" class="form-control input-sm" type="text" value=""></textarea>
+					</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<div class="controls">
+					<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
+				</div>				
+			</div>
+
+		</form>
+
+	</div>
+	{{initToolTips}}
+</template>
