@@ -34,7 +34,10 @@
 
 			{{#if getScriptRolesExist}}
 				{{#each getScriptRoles}}
-					<div draggable="true" ondrop="drop(event)" ondragover="allowDrop(event)" class="grid-inline grid-1-6 well"><h3><span style="font-size: 100%">{{character}}</span></h3><h5> ({{gender}}) {{ageRange}}</h5>
+					<div draggable="true" ondrop="drop(event)" ondragover="allowDrop(event)" class="grid-inline grid-1-6 well">
+						<h3><span style="font-size: 100%">{{character}}</span></h3>
+						<h5>{{ethnicity}}</h5>
+						<h5> ({{gender}}) {{ageMin}} - {{ageMax}}</h5>
 						<ul id="sortable-{{this._id}}">
 							<script>
 							$( function() {
@@ -71,7 +74,9 @@
 				{{/each}}
 			{{else}}
 				<h3>Your script has no roles to assign: &nbsp;
-					<a href="{{pathFor 'rolesSubmit'}}">Add Roles Now</a>
+					<button id="btnCasting" style="margin-left: 10px;" class="btnCasting search-hide-button btn-landing btn-primary-landing outline">
+	    			 	<a href="#modal-role-submit" data-toggle="modal"><span class="glyphicon glyphicon-plus"></span> Add Role Now</a>
+	    			 </button>
 				</h3>
 			{{/if}}
 <!--

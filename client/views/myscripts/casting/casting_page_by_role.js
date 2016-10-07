@@ -58,108 +58,6 @@ Template.myscriptCastingByRolesPage.helpers({
 
 		return strActors;
 	},
-	createRolesView: function () {
-
-		// 1. get script
-		// 2. get all roles of script
-		// 3. get all actors assigned to roles
-		var divStr = '';
-		var myScrTitle = MyScripts.findOne({_id: this._id}).title;
-		var myScriptRoles = new Mongo.Collection(null);
-
-		myScriptRoles.find(
-		{
-			scriptID: this._id
-
-		}).forEach(function(obj){
-
-				for (i=0; i< obj.length; i++){
-
-					//returns one array element
-					//var myActors = Actors.find({_id: obj.actors[i].actorID}).fetch();
-					divStr = divStr + '<div class="grid-inline grid-1-6 well"><h3>'+obj.roles[i].character+'<h3><h5>('+obj.roles[i].gender+') ' +obj.roles[i].ageRange+'</h5></div>';
-					MyScriptActors.insert(
-						{
-							'title': obj.title,
-							'type': obj.type,
-							'userId': obj.userId,
-							'scriptID': obj._id,
-							'character': obj.roles[i].character,
-							'ageRange': obj.roles[i].ageRange,
-							'gender': obj.roles[i].gender,
-							'roleID': obj.roles[i]._id
-						}
-					)
-
-					var currRoleId = obj.roles[i]._id;
-					//get all assigned actors
-					var arrAssignedActors = MyScripts.find({_id: obj._id},{actors: 1}).fetch();
-					var strActorId = '';
-					var strActorProfilePic = '';
-					var strActors = '';
-
-					//loop through all actor's assigned roles
-					for (i=0; i< arrAssignedActors[0].actors.length; i++){
-						strActorId = arrAssignedActors[0].actors[i].actorID;
-
-						var arrActorRoles = arrAssignedActors[0].actors[i].roles.split(',');
-						for (ii=0; ii< arrActorRoles.length; ii++){
-
-						if (arrActorRoles[ii] == currRoleId){
-							//get actor
-							var colActors = Actors.findOne({_id: strActorId});
-							strActorProfilePic = colActors.profile.image;
-							strActors = strActors + '<div class="img-wrap"><button class="close" id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+ strActorId+'" role="button"><img id="profile-picture" data-id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
-
-						}
-					}
-
-					}
-					divStr + strActors;
-
-				}
-		});
-
-		return new Handlebars.SafeString(divStr);
-		},
-	myCollection: function () {
-
-		var myScr = MyScripts.find({_id: this._id}).fetch();
-
-		MyScriptActors = new Mongo.Collection(null);
-
-		MyScripts.find(
-		{
-			_id: this._id
-		},
-		{
-			'roles': 1
-		}
-	).forEach(function(obj){
-
-			for (i=0; i< obj.roles.length; i++){
-
-				//returns one array element
-				//var myActors = Actors.find({_id: obj.actors[i].actorID}).fetch();
-
-				MyScriptActors.insert(
-					{
-						'title': obj.title,
-						'type': obj.type,
-						'userId': obj.userId,
-						'scriptID': obj._id,
-						'character': obj.roles[i].character,
-						'ageRange': obj.roles[i].ageRange,
-						'gender': obj.roles[i].gender,
-						'roleID': obj.roles[i]._id
-					}
-				)
-			}
-	});
-
-
-	return MyScriptActors.find();
-    },
 	myScript: function(scriptID){
 
 		//console.log("inside myscripts_list.js = " + MyScripts.find({userId: Meteor.userId()}).count());
@@ -184,90 +82,90 @@ Template.myscriptCastingByRolesPage.helpers({
 		Session.set('myScriptID', myScriptID);
 		console.log('saveScriptID = ' + myScriptID);
 	},*/
-	settings: function () {
-
-
-        //return { fields: ['title', 'type', 'details'] };
-
-        return {
-					showFilter: true,
-        		fields: [
-							  { key: '_id', label: 'X', sortable: false, fn: function(actorID, obj) {
-
-									return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link"\
-									 style="line-height: 8px;" \
-										id="'+obj.scriptID+'"><button class="close">&times;</button></a>');
-									}
-								},
-								{ key: 'character', label: 'Role', fn: function(val, obj) {
-									return new Handlebars.SafeString(obj.character);
-								} },
-								{ key: 'gender', label: 'Gender', fn: function(val, obj) {
-									return new Handlebars.SafeString(obj.gender);
-								} },
-								{ key: 'ageRange', label: 'Age Range', fn: function(val, obj) {
-									return new Handlebars.SafeString(obj.ageRange);
-								} },
-								{ key: 'assignedActors', label: 'Assigned Actors', fn: function(val, obj) {
-
-									var currRoleId = obj.roleID;
-									//get all assigned actors
-									var arrAssignedActors = MyScripts.find({_id: 'McML3eoSnpSYWX93r'},{actors: 1}).fetch();
-									var strActorId = '';
-									var strActorProfilePic = '';
-									var strActors = '';
-
-									//loop through all actor's assigned roles
-									for (i=0; i< arrAssignedActors[0].actors.length; i++){
-										strActorId = arrAssignedActors[0].actors[i].actorID;
-
-										var arrActorRoles = arrAssignedActors[0].actors[i].roles.split(',');
-										for (ii=0; ii< arrActorRoles.length; ii++){
-
-										if (arrActorRoles[ii] == currRoleId){
-											//get actor
-											var colActors = Actors.findOne({_id: strActorId});
-											strActorProfilePic = colActors.profile.image;
-											strActors = strActors + '<div class="img-wrap"><button class="close" id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+ strActorId+'" role="button"><img id="profile-picture" data-id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
-
-										}
-									}
-
-									}
-									return new Handlebars.SafeString(strActors);
-								} }
-								/*,
-								{ key: 'actorNote', label: 'Notes', fn: function(actorID, obj) {
-									if (obj.actorNote.length > 0){
-										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+'-'+obj.scriptID+'-hdn" value="'+obj.actorNote+'"/>');
-									} else {
-										return new Handlebars.SafeString('<a href="#" id="oppNotes-'+'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-' +'-'+obj.scriptID+'-hdn" value="'+obj.actorNote+'"/>');
-
-									}
-
-
-								} }*/
-						]
-			};
-
-			//center all images within the grid
-			var imgH = $("#profile-picture").height();
-	    var imgW = $("#profile-picture").width();
-	    if(imgW > imgH) {
-	        $(".container img").css("height", "100%");
-	        var conWidth = $(".container").width();
-	        var imgWidth = $(".container img").width();
-	        var gap = (imgWidth - conWidth)/2;
-	        $(".container img").css("margin-left", -gap);
-	    } else {
-	        $(".container img").css("width", "100%");
-	        var conHeight = $(".container").height();
-	        var imgHeight = $(".container img").height();
-	        var gap = (imgHeight - conHeight)/2;
-	        $(".container img").css("margin-top", -gap);
-				}
-
-    }
+	// settings: function () {
+	//
+	//
+    //     //return { fields: ['title', 'type', 'details'] };
+	//
+    //     return {
+	// 				showFilter: true,
+    //     		fields: [
+	// 						  { key: '_id', label: 'X', sortable: false, fn: function(actorID, obj) {
+	//
+	// 								return new Handlebars.SafeString('<a data-toggle="modal" href="#modal-delete-opportunity" class="delete-opportunity-link"\
+	// 								 style="line-height: 8px;" \
+	// 									id="'+obj.scriptID+'"><button class="close">&times;</button></a>');
+	// 								}
+	// 							},
+	// 							{ key: 'character', label: 'Role', fn: function(val, obj) {
+	// 								return new Handlebars.SafeString(obj.character);
+	// 							} },
+	// 							{ key: 'gender', label: 'Gender', fn: function(val, obj) {
+	// 								return new Handlebars.SafeString(obj.gender);
+	// 							} },
+	// 							{ key: 'ageRange', label: 'Age Range', fn: function(val, obj) {
+	// 								return new Handlebars.SafeString(obj.ageRange);
+	// 							} },
+	// 							{ key: 'assignedActors', label: 'Assigned Actors', fn: function(val, obj) {
+	//
+	// 								var currRoleId = obj.roleID;
+	// 								//get all assigned actors
+	// 								var arrAssignedActors = MyScripts.find({_id: 'McML3eoSnpSYWX93r'},{actors: 1}).fetch();
+	// 								var strActorId = '';
+	// 								var strActorProfilePic = '';
+	// 								var strActors = '';
+	//
+	// 								//loop through all actor's assigned roles
+	// 								for (i=0; i< arrAssignedActors[0].actors.length; i++){
+	// 									strActorId = arrAssignedActors[0].actors[i].actorID;
+	//
+	// 									var arrActorRoles = arrAssignedActors[0].actors[i].roles.split(',');
+	// 									for (ii=0; ii< arrActorRoles.length; ii++){
+	//
+	// 									if (arrActorRoles[ii] == currRoleId){
+	// 										//get actor
+	// 										var colActors = Actors.findOne({_id: strActorId});
+	// 										strActorProfilePic = colActors.profile.image;
+	// 										strActors = strActors + '<div class="img-wrap"><button class="close" id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+ strActorId+'" role="button"><img id="profile-picture" data-id="'+obj.scriptID+'~'+strActorId+'~'+currRoleId+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div>';
+	//
+	// 									}
+	// 								}
+	//
+	// 								}
+	// 								return new Handlebars.SafeString(strActors);
+	// 							} }
+	// 							/*,
+	// 							{ key: 'actorNote', label: 'Notes', fn: function(actorID, obj) {
+	// 								if (obj.actorNote.length > 0){
+	// 									return new Handlebars.SafeString('<a href="#" id="oppNotes-'+'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+'-'+obj.scriptID+'-hdn" value="'+obj.actorNote+'"/>');
+	// 								} else {
+	// 									return new Handlebars.SafeString('<a href="#" id="oppNotes-'+'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-' +'-'+obj.scriptID+'-hdn" value="'+obj.actorNote+'"/>');
+	//
+	// 								}
+	//
+	//
+	// 							} }*/
+	// 					]
+	// 		};
+	//
+	// 		//center all images within the grid
+	// 		var imgH = $("#profile-picture").height();
+	//     var imgW = $("#profile-picture").width();
+	//     if(imgW > imgH) {
+	//         $(".container img").css("height", "100%");
+	//         var conWidth = $(".container").width();
+	//         var imgWidth = $(".container img").width();
+	//         var gap = (imgWidth - conWidth)/2;
+	//         $(".container img").css("margin-left", -gap);
+	//     } else {
+	//         $(".container img").css("width", "100%");
+	//         var conHeight = $(".container").height();
+	//         var imgHeight = $(".container img").height();
+	//         var gap = (imgHeight - conHeight)/2;
+	//         $(".container img").css("margin-top", -gap);
+	// 			}
+	//
+    // }
 
 });
 
@@ -319,7 +217,22 @@ Template.myscriptCastingByRolesPage.events({
 	  var scriptID = this._id;
 	  ScriptRoles.find({scriptID: scriptID}
 	  ).forEach(function(obj){
-		  	Actors.find({Gender: obj.gender}
+		  //dynamically build criteria
+		  var qry = {};
+		  if (obj.gender != '' && obj.gender != null && obj.gender != 'undefined'){
+                  qry.Gender = obj.gender;
+          }
+		  if (obj.ethnicity != '' && obj.ethnicity != null && obj.ethnicity != 'undefined'){
+                  qry.EthnicRegion = {$in: obj.ethnicity};
+          }
+		  if (obj.ageMin != '' && obj.ageMin != null && obj.ageMin != 'undefined'){
+                  qry.AgeRangeMin = {$gte: obj.ageMin};
+          }
+          if (obj.ageMax != '' && obj.ageMax != null && obj.ageMax != 'undefined'){
+                  qry.AgeRangeMax = {$lte: obj.ageMax};
+          }
+
+		  	Actors.find(qry
 			).forEach(function(actors){
 				Meteor.call('assignActor', scriptID, actors._id, obj._id);
 			});

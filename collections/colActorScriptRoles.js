@@ -26,7 +26,9 @@ Meteor.methods({
 			userID: Meteor.userId(),
             character: myScriptAttributes.character,
             description: myScriptAttributes.description,
-            ageRange: myScriptAttributes.ageRange,
+			ageMin: myScriptAttributes.ageMin,
+			ageMax: myScriptAttributes.ageMax,
+			ethnicity: myScriptAttributes.ethnicity,
             gender: myScriptAttributes.gender
 		};
 
