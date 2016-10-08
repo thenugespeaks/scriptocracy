@@ -41,22 +41,53 @@ Meteor.methods({
 			type: myScriptAttributes.type,
 			details: myScriptAttributes.details,
 			dateCreated: new Date().getTime(),
-			opportunities: []
+			opportunities: [],
+			isCampaign: false
 
 		});
 
-		//wait for 5 seconds
-		/*if (! this.isSimulation) {
-			var Future = Npm.require('fibers/future');
-			var future = new Future();
-			Meteor.setTimeout(function() {
-				future.return();
-			}, 5 * 1000);
-			future.wait();
+		var myScriptId = MyScripts.insert(myscript);
+		return myScriptId;
+	},
+	newCampaignScript: function(myScriptAttributes) {
+		var user = Meteor.user(),
+		scriptWithSameTitle = MyScripts.findOne({title: myScriptAttributes.title, userId: Meteor.userId()});
+
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to post new script");
+
+		//ensure the post has a title
+		if (!myScriptAttributes.campaignName)
+			throw new Meteor.Error(422, "Please fill in a title");
+
+		//check that there are no previous posts with the same link
+		if (myScriptAttributes.campaignName && scriptWithSameTitle) {
+			throw new Meteor.Error(302,
+				"Please enter a unique campaign name",
+				scriptWithSameTitle._id);
 		}
-		*/
+
+		var modelScript = MyScripts.find({_id: myScriptAttributes.parentScriptId});
+
+		var myscript = {
+			title: myScriptAttributes.campaignName,
+			userId: user._id,
+			author: user.username,
+			type: modelScript.type,
+			details: modelScript.details,
+			dateCreated: new Date().getTime(),
+			isCampaign: true
+		};
+
+		if (myScriptAttributes.duplicateCampaign == 'true'){
+			myscript.parentScriptId = myScriptAttributes.parentScriptId;
+		} else {
+			myscript.parentScriptId = '';
+		}
 
 		var myScriptId = MyScripts.insert(myscript);
+		console.log("new campaign created: " + myScriptId);
 		return myScriptId;
 	},
 	myscripts: function(){
@@ -108,7 +139,7 @@ Meteor.methods({
 			throw new Meteor.Error(401, "You must select at least one script to assign to an opportunity");
 		} else {
 			for (var i = 0; i < myScriptId.length; i++) {
-				console.log('assigning script ' + myScriptId[i]);
+				//console.log('assigning script ' + myScriptId[i]);
 				MyScripts.update({_id: myScriptId[i] },{
 			    	$addToSet: {opportunities:
 			    					{ oppID: oppId,

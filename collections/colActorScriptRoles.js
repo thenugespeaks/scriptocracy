@@ -38,6 +38,60 @@ Meteor.methods({
         console.log("Insert successful - myScriptRoleId = " + myScriptRoleId);
 		return myScriptRoleId;
 	},
+	newCampaignRoles: function(objCampaign) {
+		var user = Meteor.user();
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to add a new script role");
+
+		//get all roles for parent script, and insert into newly created campaign
+		ScriptRoles.find({scriptID: objCampaign.parentScriptId}).forEach(function(roles){
+
+			var newScriptRoleId = Random.id();
+			var myscriptRole = {
+	            _id: newScriptRoleId,
+	            scriptID: objCampaign.campaignId,
+				userID: Meteor.userId(),
+	            character: roles.character,
+	            description: roles.description,
+				ageMin: roles.ageMin,
+				ageMax: roles.ageMax,
+				ethnicity: roles.ethnicity,
+	            gender: roles.gender
+			};
+			var myScriptRoleId = ScriptRoles.insert(myscriptRole);
+
+	        console.log("Insert successful - myScriptRoleId = " + myScriptRoleId);
+
+			if(objCampaign.duplicateCampaign == 'true'){
+				//copy all assigned actors and insert into new script roles
+				var rank = 0;
+
+				ActorRoles.find({roleID: roles._id}).forEach(function(actorRoles){
+					//for each actor role in roles, insert new record into ActorRoles
+					rank = rank + 1;
+					var myActorRole = {
+			            _id: Random.id(),
+						userID: Meteor.userId(),
+			            scriptID: objCampaign.campaignId,
+			            roleID: newScriptRoleId,
+			            actorID: actorRoles.actorID,
+						rank: rank
+					};
+
+					//reset rank
+					rank = 0;
+
+					var myActorRoleId = ActorRoles.insert(myActorRole);
+			        console.log("Insert successful - myActorRoles id/roleID/scriptID: " + myActorRoleId + " " + newScriptRoleId + " " + objCampaign.campaignId);
+				})
+			}
+		});
+        console.log("succesfully set myscriptRole object");
+
+
+		return true;
+	},
     assignActor: function(myScriptId, actorID, roleID){
 
 		var user = Meteor.user();

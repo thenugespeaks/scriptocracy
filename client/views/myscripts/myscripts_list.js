@@ -19,14 +19,12 @@ Template.myscriptsList.helpers({
     },
 	myCollection: function () {
 
-			var myScr = MyScripts.find({userId: Meteor.userId()}).fetch();
-
-
 			MyScriptOpps = new Mongo.Collection(null);
 
 			MyScripts.find(
 		  {
-				userId: Meteor.userId()
+				userId: Meteor.userId(),
+				isCampaign: false
 		  },
 			{
 				'opportunities': 1

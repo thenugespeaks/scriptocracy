@@ -145,7 +145,6 @@ Meteor.methods({
 			throw new Meteor.Error(401, "You must select at least one script to assign to an scrippet");
 		} else {
 			for (var i = 0; i < myScriptId.length; i++) {
-				console.log('assigning script ' + myScriptId[i]);
 				MyScripts.update({_id: myScriptId[i] },{
 			    	$addToSet: {scrippets:
 			    					{ scrippetID: scrippetId,
