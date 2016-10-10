@@ -36,12 +36,38 @@
 			</div>
 			<br>
 			<div class="control-group">
+                {{makeEthnicityRoleMultiSelect}}
+                <script>
+                    $(document).ready(function() {
+                        $('#ethnicity-role-multiselect').multiselect({
+        					nonSelectedText: 'Ethnicity',
+                           buttonWidth: '130px'
+        				});
+                    });
+                </script>
+			</div>
+			<br>
+			<div class="control-group">
+				<!-- <label class="control-label" for="Character"> Age Range</label>
+				<div class="controls">
+					<input name="AgeRange" id="AgeRange" type="text" value="" class="form-control input-sm" placeholder="Age Range" />
+				</div> -->
+				<label class="control-label" for="Age Range">Age Range: </label>
+				<label id="role-min" class="control-label">0</label>
+				<span> to </span>
+				<label class="control-label" id="role-max">100</label>
+				<div id="connectRoleSubmit" class="noUi-target noUi-ltr noUi-horizontal noUi-background"></div>
+				{{makeRoleRangeSliderNoui}}
+
+			</div>
+			<br>
+			<!-- <div class="control-group">
 				<label class="control-label" for="Character"> Age Range</label>
 				<div class="controls">
 					<input name="AgeRange" id="AgeRange" type="text" value="" class="form-control input-sm" placeholder="Age Range" />
 				</div>
 			</div>
-			<br>
+			<br> -->
 			<div class="control-group">
 				<label class="control-label" for="message">Description</label>
 					<div class="controls">

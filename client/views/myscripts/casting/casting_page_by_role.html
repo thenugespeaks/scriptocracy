@@ -8,21 +8,34 @@
 			  <span style="font-size: 24px; font-weight: strong; color: #337ab7; margin-left: 15px;">{{getScriptTtile this._id}}</span>
 		  </div><br><br>
 		  <div class="pull-left" style="margin-left: 15px; margin-bottom: 10px;">
-			  <select id="sel-campaign-script" name="sel-campaign-script" class="search-hide-button btn-landing btn-primary-landing outline">
-				  <option value="-1">Jump to campaign</option>
-				  	{{#each getCampaignList}}
-				  		<option value="{{_id}}">{{title}}</option>
-					{{/each}}
-			  </select>
-			  <button id="btnCasting" style="margin-left: 10px;" class="btnCasting search-hide-button btn-landing btn-primary-landing outline">
-  			 	<a href="#modal-role-submit" data-toggle="modal"><span class="glyphicon glyphicon-plus"></span> Add Role</a>
-  			 </button>
-			 <button id="btnAutoCast" style="margin-left: 10px;" class="btnAutoCast search-hide-button btn-landing btn-primary-landing outline">
-			  	<span class="glyphicon glyphicon-flash"></span> Auto Cast
-		     </button>
-			 <button id="btnCampaign" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
-			  	<a href="#modal-new-campaign" data-toggle="modal">New Campaign</a>
-		     </button>
+			  {{#if isNoCampaignSelected this._id}}
+			  {{else}}
+				  <select id="sel-campaign-script" name="sel-campaign-script" class="jump-button">
+					<option value="-1">Jump to campaign</option>
+					  {{#each getCampaignList}}
+						  <option value="{{_id}}">{{title}}</option>
+					  {{/each}}
+				</select>
+				<select id="sel-top-actors" name="sel-top-actors" class="display-select">
+	   			   <option value="-1">Show...</option>
+	   			   <option value="0">All</option>
+				   <option value="1">Top 1</option>
+	   			   <option value="3">Top 3</option>
+	   			   <option value="4">Top 4</option>
+	   			   <option value="5">Top 5</option>
+	   			   <option value="10">Top 10</option>
+				   <option value="15">Top 15</option>
+	   		   </select>
+			   <button id="btnAddRole" style="margin-left: 10px;" class="btnAddRole search-hide-button btn-landing btn-primary-landing outline">
+   			 	<span class="glyphicon glyphicon-plus"></span> Add Role
+   			 </button>
+ 			 <button id="btnAutoCast" style="margin-left: 10px;" class="btnAutoCast search-hide-button btn-landing btn-primary-landing outline">
+ 			  	<span class="glyphicon glyphicon-flash"></span> Auto Cast
+ 		     </button>
+ 			 <button id="btnCampaign" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
+ 			  	New Campaign
+ 		     </button>
+			  {{/if}}
 		 </div>
 
 		</div>
@@ -37,53 +50,82 @@
 			<div class="well" style="width: 10px;">1</div>
 			<div class="well" style="width: 10px;">2</div>
 			<div class="well" style="width: 10px;">3</div> -->
-
-			{{#if getScriptRolesExist}}
-				{{#each getScriptRoles}}
-					<div draggable="true" ondrop="drop(event)" ondragover="allowDrop(event)" class="grid-inline grid-1-6 well">
-						<h3><span style="font-size: 100%">{{character}}</span></h3>
-						<h5>{{ethnicity}}</h5>
-						<h5> ({{gender}}) {{ageMin}} - {{ageMax}}</h5>
-						<ul id="sortable-{{this._id}}">
-							<script>
-							$( function() {
-							  $( "#sortable-{{this._id}}" ).sortable({
-							        start: function(event, ui) {
-							            var start_pos = ui.item.index();
-							            ui.item.data('start_pos', start_pos);
-							        },
-							        change: function(event, ui) {
-
-							            var start_pos = ui.item.data('start_pos');
-							            var index = ui.placeholder.index();
-											//alert('start_pos: ' + start_pos + ', end_pos: ' + index);
-							            if (start_pos < index) {
-							                $('#sortable li:nth-child(' + index + ')').addClass('highlights');
-							            } else {
-							                $('#sortable li:eq(' + (index + 1) + ')').addClass('highlights');
-							            }
-							        },
-							        update: function(event, ui) {
-										//var sorted = $( "#sortable" ).sortable( "serialize", { key: "sort" } );
-										var order = $('#sortable-{{this._id}}').sortable('toArray').toString();
-										Meteor.call('SetCastingPositions', order);
-							        }
-							    });
-							  $( "#sortable-{{this._id}}" ).disableSelection();
-							} );
-							</script>
-							{{#each getActorRoles this._id scriptID}}
-							 {{{ getActorDiv actorID scriptID this._id }}}
-							{{/each}}
-						</ul>
-					</div>
-				{{/each}}
+			{{#if isNoCampaignSelected this._id}}
+			<h3>Select a script or campaign: &nbsp;
+				<select id="sel-campaign-script" name="sel-campaign-script" class="jump-button">
+  				  <option value="-1">Jump to campaign</option>
+  				  	{{#each getCampaignList}}
+  				  		<option value="{{_id}}">{{title}}</option>
+  					{{/each}}
+  			  </select>
+			  Or Create a <button id="btnCampaign" data-toggle="modal" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
+  			  	<!-- <a href="#modal-new-campaign" data-toggle="modal">New Campaign</a> -->
+				New Campaign
+  		     </button>
+			</h3>
 			{{else}}
-				<h3>Your script has no roles to assign: &nbsp;
-					<button id="btnCasting" style="margin-left: 10px;" class="btnCasting search-hide-button btn-landing btn-primary-landing outline">
-	    			 	<a href="#modal-role-submit" data-toggle="modal"><span class="glyphicon glyphicon-plus"></span> Add Role Now</a>
-	    			 </button>
-				</h3>
+				{{#if getScriptRolesExist}}
+					{{#each getScriptRoles}}
+						<div draggable="true" ondrop="drop(event)" ondragover="allowDrop(event)" class="grid-inline grid-1-6 well">
+							<div class="pull-left edit-role" data-toggle="tooltip" data-placement="right" title="Edit role">
+								<a data-toggle="modal" href="#modal-role-edit" class="modal-role-edit" id="{{_id}}">
+									<span class="glyphicon glyphicon-edit"> </span></a>
+							</div>
+							<div class="pull-right">
+								<button class="delete-role" aria-hidden="true" type="button" id="{{_id}}" data-toggle="tooltip" data-placement="right" title="Delete Role">
+									<span class="glyphicon glyphicon-remove"> </span></button>
+							</div>
+							<h3><span style="font-size: 100%">{{character}}</span></h3>
+							{{#if isEmpty ethnicity}}
+							{{else}}
+							<div style="white-space: normal; display: inline-block; word-break: break-all;">
+								<a href="#" style="white-space: normal; display: inline-block; word-break: break-all;"
+								data-toggle="tooltip" data-placement="right" title="{{ethnicity}}">Ethnicity</a>
+							</div>
+							{{/if}}
+							<h5> ({{gender}}) {{ageMin}} - {{ageMax}}</h5>
+							<ul id="sortable-{{this._id}}">
+								<script>
+								$( function() {
+								  $( "#sortable-{{this._id}}" ).sortable({
+										start: function(event, ui) {
+											var start_pos = ui.item.index();
+											ui.item.data('start_pos', start_pos);
+										},
+										change: function(event, ui) {
+
+											var start_pos = ui.item.data('start_pos');
+											var index = ui.placeholder.index();
+												//alert('start_pos: ' + start_pos + ', end_pos: ' + index);
+											if (start_pos < index) {
+												$('#sortable li:nth-child(' + index + ')').addClass('highlights');
+											} else {
+												$('#sortable li:eq(' + (index + 1) + ')').addClass('highlights');
+											}
+										},
+										update: function(event, ui) {
+											//var sorted = $( "#sortable" ).sortable( "serialize", { key: "sort" } );
+											var order = $('#sortable-{{this._id}}').sortable('toArray').toString();
+											Meteor.call('SetCastingPositions', order);
+										}
+									});
+								  $( "#sortable-{{this._id}}" ).disableSelection();
+								} );
+								</script>
+								{{#each getActorRoles this._id scriptID}}
+								 {{{ getActorDiv actorID scriptID this._id }}}
+								{{/each}}
+							</ul>
+						</div>
+					{{/each}}
+				{{else}}
+					<h3>Your script has no roles to assign: &nbsp;
+						<button id="btnCasting" style="margin-left: 10px;" class="btnCasting search-hide-button btn-landing btn-primary-landing outline">
+							<a href="#modal-role-submit" data-toggle="modal"><span class="glyphicon glyphicon-plus"></span> Add Role Now</a>
+						 </button>
+					</h3>
+				{{/if}}
+
 			{{/if}}
 <!--
 			{{> reactiveTable collection=myCollection settings=settings rowsPerPage=25}}
@@ -92,7 +134,6 @@
 
         <div name="watchlist-container" id="watchlist-container">
             <div class="col-md-3"><h3>Your Watchlist</h3>
-            <span>Top 25</span>
 			{{#each myScriptsActorWatchList}}
                 {{> actorWatchList}}
             {{/each}}
@@ -148,9 +189,9 @@
   <div class="modal-dialog modal-sm">
     <div class="modal-content">
       <div class="modal-header">
-        <button class="close closeRoleModalbttn" aria-hidden="true" type="button" id="closeRoleModalbttn" data-dismiss="modal"><span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
-        <!-- <h4 class="modal-title" id="myModalLabel">{{getActorNameHeader}}
-                      </h4> -->
+        <button class="close closeRoleModalbttn" aria-hidden="true" type="button" id="closeRoleModalbttn" data-dismiss="modal">
+			<span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
+			 <h4>New Role</h4>
       </div>
       <div class="modal-body">
         {{>rolesSubmitModal}}
@@ -159,8 +200,25 @@
    </div>
 </div>
 
+<!--modal for edit role -->
+<div class="modal fade" id="modal-role-edit" style="display:none">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="close closeRoleModalbttn" aria-hidden="true" type="button" id="closeRoleModalbttn" data-dismiss="modal">
+			<span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
+			 <h4>Edit Role</h4>
+      </div>
+      <div class="modal-body">
+        {{>rolesEditModal}}
+      </div>
+	</div>
+   </div>
+</div>
+
 <!--modal for new campaign -->
 {{>newCampaignModal}}
+
 
 {{initToolTips}}
 

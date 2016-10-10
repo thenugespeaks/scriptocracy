@@ -109,7 +109,7 @@ getBrowserType = function () {
        strBrowser = 'unknown';
     }
     return strBrowser;
-}
+};
 
 sortSelect = function (select, attr, order) {
 

@@ -1,0 +1,68 @@
+<template name="rolesEditModal">
+	<div class="row-fluid">
+	{{#each getRoleToEdit}}
+		<form class="main">
+			<div class="control-group">
+				<label class="control-label" for="Character">Character</label>
+				<div class="controls">
+					<input name="Character" id="Character" type="text" value="{{character}}" class="form-control input-sm" placeholder="Character" />
+				</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="Gender">Gender</label>
+					<div class="controls">
+						<select name="role-gender-edit" id="role-gender-edit" class="label label-primary select-medium">
+							<option value="M">Male </option>
+							<option value="F">Female</option>
+							<option value="T">Transgender</option>
+						</select>
+					</div>
+			</div>
+			{{preselectGender gender}}
+			<br>
+			<div class="control-group">
+                {{makeEthnicityRoleEdit}}
+                <script>
+                    $(document).ready(function() {
+                        $('#ethnicity-role-edit').multiselect({
+        					nonSelectedText: 'Ethnicity',
+                           buttonWidth: '130px'
+        				});
+                    });
+                </script>
+				{{preselectEthnicity ethnicity}}
+			</div>
+			<br>
+			<div class="control-group">
+				<!-- <label class="control-label" for="Character"> Age Range</label>
+				<div class="controls">
+					<input name="AgeRange" id="AgeRange" type="text" value="" class="form-control input-sm" placeholder="Age Range" />
+				</div> -->
+				<label class="control-label" for="Age Range">Age Range: </label>
+				<label id="role-edit-min" class="control-label">0</label>
+				<span> to </span>
+				<label class="control-label" id="role-edit-max">100</label>
+				<div id="connectRoleEdit" class="noUi-target noUi-ltr noUi-horizontal noUi-background"></div>
+				{{makeRoleRangeEdit ageMin ageMax}}
+
+			</div>
+			<br>
+			<div class="control-group">
+				<label class="control-label" for="message">Description</label>
+					<div class="controls">
+						<textarea name="message" class="form-control input-sm" type="text" value="">{{description}}</textarea>
+					</div>
+			</div>
+			<br>
+			<div class="control-group">
+				<div class="controls">
+					<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
+				</div>
+			</div>
+
+		</form>
+	{{/each}}
+	</div>
+	{{initToolTips}}
+</template>

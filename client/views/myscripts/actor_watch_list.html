@@ -1,35 +1,20 @@
 <template name="actorWatchList">
-
-			<div class="post">
-				<div style="float: left;">
-					<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link" id="{{this._id}}" role="button">
-						<img id="profile-picture" class="cover square-actor" style="margin-right: 5px;" name="profile-picture" src="{{profile.image}}">
-					</a>
-				</div>
-				<div style="float: left;">
-					<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link" id="{{this._id}}" role="button">
-					{{FirstName}} {{LastName}}</a>	<span>({{Gender}})</span>
-					<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
-						<span class="glyphicon glyphicon-plus" style="margin-bottom: 5px;"></span>
-					</a>
-					<br>
-					{{#if hasAssignedScripts}}
-					<!--
-						<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
-							 <span class="glyphicon glyphicon-plus"></span><span class="glyphicon glyphicon-file"></span>
-						</a>
-
-						{{#each getAssignedRoles}}
-
-						{{/each}}
-						-->
-						{{{getAssignedScripts}}}
-
-					{{/if}}
-					</div>
-
-
-
+	<div class="post">
+		<div style="float: left;">
+			<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link" id="{{this._id}}" role="button">
+				<img id="profile-picture" class="cover square-actor" style="margin-right: 5px;" name="profile-picture" src="{{profile.image}}">
+			</a>
+		</div>
+		<div style="float: left;">
+			<a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link" id="{{this._id}}" role="button">
+			{{FirstName}} {{LastName}}</a>	<span>({{Gender}})</span>
+			<a data-toggle="modal" href="#modal-assign-script" class="assign-script-link btn" style="line-height: 10px;" id="{{this._id}}" role="button">
+				<span class="glyphicon glyphicon-plus" style="margin-bottom: 5px;"></span>
+			</a>
+			<br>
+			{{#if hasAssignedScripts}}
+				{{{getAssignedScripts2}}}
+			{{/if}}
+		</div>
 	</div>
-
 </template>

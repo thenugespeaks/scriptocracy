@@ -77,19 +77,12 @@
         <div class="modal-content">
           <div class="modal-header">
             <button class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
-            <h4 class="modal-title" id="myModalLabel">Assign to script/project...
-
-
-            </h4>
-
+            <h4 class="modal-title" id="myModalLabel">Assign to script/project...</h4>
           </div>
           <form class="form" style="margin-bottom: 0px;" action="/OpportunityFeed/AssignScripts" id="frmAssignScripts" method="post" accept-charset="UTF-8">
             <div class="modal-body">
-
-
               <div class="span4">
-
-                <select name="script-list-multi" id="script-list-multi" style="width:500px;" class="populate label label-primary select-medium" tabindex="-1">
+                <select name="script-list-multi" id="script-list-multi" style="width:500px;" class="assign-script-select" tabindex="-1">
                   <option value="-1" selected="-1">Select an item</option>
                   {{#each getScriptList}}
                   <option value="{{this._id}}">{{title}}</option>

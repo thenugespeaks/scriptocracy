@@ -83,7 +83,7 @@ Template.oppsIndex.events = {
     'shown.bs.modal #modal-assign-script': function(e){
         var hddnOppId = $('input[id=hdnOppID]').val();
         var hasScripts = MyScripts.find({userId: Meteor.userId()});
-        var scriptList = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
+        var scriptList = MyScripts.find({userId: Meteor.userId(), isCampaign: false, "opportunities.oppID": { $ne: hddnOppId} });
 
         var innerHtml = "";
 

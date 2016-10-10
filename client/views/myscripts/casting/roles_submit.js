@@ -32,7 +32,88 @@ Template.rolesSubmit.helpers({
 			$("#script-project").val(Session.get("selectedScriptId"));
 
 			});
-	}
+	},
+	makeEthnicityRoleMultiSelect: function(){
+		var strEthnicityMS = '<select id="ethnicity-role-multiselect" class="ethnicity-role-multiselect" multiple="multiple" placeholder="Search Ethnicity">';
+			strEthnicityMS = strEthnicityMS + ethnicityDDItems + '</select>';
+			return new Handlebars.SafeString(strEthnicityMS);
+
+	},
+	makeRoleRangeSliderNoui: function(){
+        Meteor.defer(function() {
+            import noUiSlider from '../../includes/nouislider.js';
+            var connectSlider = document.getElementById('connectRoleSubmit');
+            var ageMin = Session.get('roleAgeMin');
+            var ageMax = Session.get('roleAgeMax');
+
+            if (ageMin == null || ageMin == '') {
+                ageMin = 15;
+            }
+            if (ageMax == null || ageMax == ''){
+                ageMax = 55;
+            }
+
+            console.log('init ageMin/ageMax: ' + ageMin + '-' + ageMax);
+
+            noUiSlider.create(connectSlider, {
+                start: [ageMin, ageMax],
+                connect: true,
+                step: 5,
+                range: {
+                    'min': 0,
+                    'max': 100
+                }
+            });
+
+            var connectBar = document.createElement('div'),
+                connectBase = connectSlider.querySelector('.noUi-base');
+
+            // Give the bar a class for styling and add it to the slider.
+            connectBar.className += 'connectRoleSubmit';
+            connectBase.appendChild(connectBar);
+
+            connectSlider.noUiSlider.on('update', function( values, handle, a, b, handlePositions ) {
+
+                var offset = handlePositions[handle];
+
+                // Right offset is 100% - left offset
+                if ( handle === 1 ) {
+                    offset = 100 - offset;
+                }
+
+                // Pick left for the first handle, right for the second.
+                connectBar.style[handle ? 'right' : 'left'] = offset + '%';
+            });
+
+            var valueMin = document.getElementById('role-min');
+            var valueMax = document.getElementById('role-max');
+
+            // When the slider value changes, update the input and span
+            connectSlider.noUiSlider.on('update', function( values, handle ) {
+
+                if ( handle ) {
+
+                    valueMax.innerHTML = parseInt(values[handle]);
+                } else {
+                    valueMin.innerHTML = parseInt(values[handle]);
+                }
+            });
+
+            connectSlider.noUiSlider.on('set', function(){
+          	Session.set('RoleAgeMin', document.getElementById('role-min').innerHTML);
+              Session.set('RoleAgeMax', document.getElementById('role-max').innerHTML);
+              //Router.current().searchMega();
+          });
+
+          var setButton = document.getElementById('chkClear');
+
+          setButton.addEventListener('click', function(){
+          	connectSlider.noUiSlider.set([5,95]);
+          });
+
+        });
+
+    }
 
 });
 
@@ -100,6 +181,9 @@ Template.rolesSubmit.events({
 			character: $(e.target).find('[name=Character]').val(),
 			gender: $(e.target).find('[name=Gender]').val(),
 			ageRange: $(e.target).find('[name=AgeRange]').val(),
+			ageMin: Session.get('RoleAgeMin'),
+			ageMax: Session.get('RoleAgeMax'),
+			ethnicity: Session.get('roleEthnicityParms'),
 			description: $(e.target).find('[name=message]').val()
 		}
 		//Console.log("opp submit id = " + id);

@@ -14,6 +14,14 @@ Template.myscriptCastingByRolesPage.helpers({
 			$('[data-toggle="tooltip"]').tooltip();
 		});
 	},
+	isEmpty: function (str) {
+		return (!str || 0 === str.length);
+	},
+	isNoCampaignSelected: function (id) {
+		if (id == null){
+			return true;
+		} else return false;
+	},
 	getScriptTtile: function(scriptID){
 
 		var scriptTitle =  MyScripts.findOne({userId: Meteor.userId(), _id: scriptID});
@@ -42,18 +50,25 @@ Template.myscriptCastingByRolesPage.helpers({
 		}
 	},
 	getScriptRoles: function () {
-		debugger;
 		return myScriptRoles = ScriptRoles.find({scriptID: this._id});
 	},
 	getActorRoles: function (roleID, scriptID) {
-		Meteor.subscribe('actorRoles');
-		debugger;
-		return myActorRoles = ActorRoles.find({roleID: roleID, scriptID: scriptID},{sort: { rank: 1}});
+		//Meteor.subscribe('actorRoles');
+		var limit = -1;
+
+		if (Session.get('actorLimit') != 'null'){
+			limit = Session.get('actorLimit');
+		} else {
+			limit = $('#sel-top-actors').val();
+		}
+
+		if (parseInt(limit) < 1){
+			return ActorRoles.find({roleID: roleID, scriptID: scriptID},{sort: { rank: 1}});
+		} else {
+			return ActorRoles.find({roleID: roleID, scriptID: scriptID}, {sort: { rank: 1}, limit: parseInt(limit)});
+		}
 	},
 	getActorDiv: function (actorID, scriptID, roleID) {
-		//get actor
-		console.log("inside getActor()");
-
 		var colActors = Actors.findOne({_id: actorID});
 		var strActorProfilePic = colActors.profile.image;
 		var strActors = '<li id="'+scriptID+'~'+actorID+'~'+roleID+'"><div class="img-wrap"><button class="close" id="'+scriptID+'~'+actorID+'~'+roleID+'">&times;</button><a data-toggle="modal" href="#modal-actor-detail" class="actor-detail-link2" id="'+actorID+'" role="button"><img id="profile-picture" draggable="true" ondragstart="drag(event)" data-toggle="tooltip" data-placement="right" title="'+colActors.FirstName + ' ' + colActors.LastName + '" data-id="'+scriptID+'~'+actorID+'~'+roleID+'" class="cover square-actor" name="profile-picture" src="'+strActorProfilePic+'"></a></div></li>';
@@ -64,21 +79,13 @@ Template.myscriptCastingByRolesPage.helpers({
 		return MyScripts.find({userId: Meteor.userId()}, {sort: {title: 1}});
 	},
 	myScript: function(scriptID){
-
-		//console.log("inside myscripts_list.js = " + MyScripts.find({userId: Meteor.userId()}).count());
-
 		return MyScripts.findOne({userId: Meteor.userId(), _id: scriptID});
-
 	},
 	myScriptsActorWatchList: function(){
-			//console.log("userid = " + Meteor.userId());
-
 			console.log("actorswatchlist count = " + Actors.find({watchers: {userId: Meteor.userId()}}).count());
 			return Actors.find({watchers: {userId: Meteor.userId()}});
-
 	},
 	getScriptList: function(){
-
 		return MyScripts.find({userId: Meteor.userId()});
 	}
 });
@@ -127,7 +134,6 @@ Template.myscriptCastingByRolesPage.events({
 	  return true;
   },
   'click .btnAutoCast': function(e) {
-	  debugger;
 	  var scriptID = this._id;
 	  ScriptRoles.find({scriptID: scriptID}
 	  ).forEach(function(obj){
@@ -158,6 +164,9 @@ Template.myscriptCastingByRolesPage.events({
   	var selJumpToCampaign = $('#sel-campaign-script').val();
 	Router.go('myscriptCastingByRolesPage', {_id: selJumpToCampaign});
   },
+  'change #sel-top-actors': function (e) {
+  	Session.set('actorLimit', $('#sel-top-actors').val());
+  },
 	'click .savebttn': function(e) {
 
 		e.preventDefault();
@@ -182,6 +191,33 @@ Template.myscriptCastingByRolesPage.events({
 		//now close the dialog box
 		$('#modal-assign-script').modal("hide");
 		return true;
+	},
+	'click .delete-role': function (e) {
+		e.preventDefault();
+		var roleID = this._id;
+
+		Meteor.call('deleteRole', this._id,
+		 function(error) {
+			if (error) {
+				//display the error to the user
+                MeteorisFlash.set('danger', error.message);
+				throw Error(error.reason);
+			} else {
+                MeteorisFlash.set('success', 'Role deleted');
+			}
+		});
+
+
+	},
+	'click .btnCampaign': function (e) {
+		$('#modal-new-campaign').modal('show')
+	},
+	'click .btnAddRole': function (e) {
+		$('#modal-role-submit').modal('show')
+	},
+	'click .modal-role-edit': function (e) {
+		e.preventDefault();
+		Session.set('selectedRoleID', this._id);
 	},
 	'click .oppNotes': function(e) {
 		var noteIDs = e.currentTarget.id;

@@ -14,7 +14,7 @@ Router.route('myScripts', {
     path: '/myscripts/',
     waitOn: function() {
       //return Meteor.subscribe('myscripts');
-      //actually points to myscriptsList 
+      //actually points to myscriptsList
       return [
         Meteor.subscribe('myscripts'),
         Meteor.subscribe('opportunities')
@@ -62,7 +62,8 @@ Router.route('myScripts', {
         Meteor.subscribe('actors'),
         Meteor.subscribe('comments', this.params._id),
         Meteor.subscribe('myscripts'),
-        Meteor.subscribe('scriptRoles')
+        Meteor.subscribe('scriptRoles'),
+        Meteor.subscribe('actorRoles')
       ];
     },
     data: function() {

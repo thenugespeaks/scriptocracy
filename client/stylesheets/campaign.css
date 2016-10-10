@@ -1,0 +1,74 @@
+.jump-button {
+	height: 34px !important;
+	width: 180px !important;
+	line-height: 10px !important;
+	font-size: 14px !important;
+    font-weight: bold;;
+	padding-left: 15px !important;
+    background: none;
+    padding: 12px 22px;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 2px solid #0099cc;
+    color: #337ab7;
+}
+
+.assign-script-select {
+	height: 34px !important;
+	line-height: 10px !important;
+	font-size: 14px !important;
+    font-weight: bold;;
+	padding-left: 15px !important;
+    background: none;
+    padding: 12px 22px;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 2px solid #0099cc;
+    color: #337ab7;
+}
+
+.display-select {
+	height: 34px !important;
+	width: 80px !important;
+	line-height: 10px !important;
+	font-size: 14px !important;
+    font-weight: bold;;
+	padding-left: 15px !important;
+    background: none;
+    padding: 12px 22px;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 2px solid #0099cc;
+    color: #337ab7;
+}
+
+.delete-role {
+	float: right;
+	font-size: 16px;
+	color: #c8c8c8;
+	font-weight: bold;
+	line-height: 1;
+	text-shadow: 0 1px 0 #fff;
+	border: none;
+    background-color: transparent;
+}
+
+.edit-role {
+	float: right;
+	font-size: 14px;
+	color: #c8c8c8;
+	font-weight: bold;
+	line-height: 1;
+	text-shadow: 0 1px 0 #fff;
+	border: none;
+    background-color: transparent;
+}

@@ -38,6 +38,25 @@ Meteor.methods({
         console.log("Insert successful - myScriptRoleId = " + myScriptRoleId);
 		return myScriptRoleId;
 	},
+	editScriptRole: function(myRole) {
+		var user = Meteor.user();
+		//ensure user is logged in
+		if (!user)
+			throw new Meteor.Error(401, "You need to login to add a new script role");
+
+		ScriptRoles.update({_id: myRole.roleID},{
+			$set: {
+				character: myRole.character,
+				description: myRole.description,
+				ageMin: myRole.ageMin,
+				ageMax: myRole.ageMax,
+				gender: myRole.gender,
+				ethnicity: myRole.ethnicity
+			}
+		});
+        console.log("update successful - myRole.roleID = " + myRole.roleID);
+		return true;
+	},
 	newCampaignRoles: function(objCampaign) {
 		var user = Meteor.user();
 		//ensure user is logged in
@@ -215,6 +234,16 @@ Meteor.methods({
 		ScriptRoles.update({_id: myScriptId, userId: Meteor.userId(), 'actors.actorID': actorID},{
 	    	$set: { 'actors.$.actorStatus': statusText.replace('\n', '') }
 	    			});
+	},
+	deleteRole: function (roleId) {
+		//first delete any actors associated with this script role
+		console.log('deleteRole: ' + roleId);
+		ActorRoles.remove({roleID: roleId, userID: Meteor.userId()})
+		console.log('actors deleted');
+		ScriptRoles.remove({_id: roleId, userID: Meteor.userId()});
+		console.log('script role deleted');
+
+		return true;
 	},
 	deleteActorFromRole: function(scriptActorRoleID){
 		var user = Meteor.user();
