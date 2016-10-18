@@ -72,3 +72,26 @@
 	border: none;
     background-color: transparent;
 }
+
+.share-campaign {
+	float: right;
+	font-size: 24px;
+	margin-top: 2px;
+	margin-left: 10px;
+	color: #c8c8c8;
+	font-weight: bold;
+	line-height: 1;
+	text-shadow: 0 1px 0 #fff;
+	border: none;
+    background-color: transparent;
+}
+
+.campaignDateCreated {
+	font-size: 14px;
+	color: grey;
+}
+
+.campaignDateCreatedSelect {
+	font-size: 10px;
+	color: grey;
+}

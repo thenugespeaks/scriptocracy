@@ -75,8 +75,6 @@ Template.inviteUsers.events = {
               MeteorisFlash.set('success', 'Your invitations have been sucessfully sent.');
             }
           });
-
-
         return true;
     },
     'click .deleteInvite': function(e) {

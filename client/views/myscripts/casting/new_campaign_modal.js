@@ -8,7 +8,6 @@ Template.newCampaignModal.helpers({
 Template.newCampaignModal.events({
 	'submit form': function(e) {
 		e.preventDefault();
-debugger;
 		var scriptId = this._id;
         var chkDuplicate = $('input:checkbox[name=chkDuplicateCampaign]:checked').map(function() { return this.value; }).get();
 

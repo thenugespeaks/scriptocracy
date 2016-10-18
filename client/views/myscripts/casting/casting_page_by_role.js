@@ -76,7 +76,7 @@ Template.myscriptCastingByRolesPage.helpers({
 		return strActors;
 	},
 	getCampaignList: function () {
-		return MyScripts.find({userId: Meteor.userId()}, {sort: {title: 1}});
+		return MyScripts.find({userId: Meteor.userId()}, {sort: {isCampaign: 1, title: 1}});
 	},
 	myScript: function(scriptID){
 		return MyScripts.findOne({userId: Meteor.userId(), _id: scriptID});
@@ -160,6 +160,11 @@ Template.myscriptCastingByRolesPage.events({
 	  });
 
   },
+  'click .share-campaign': function (e) {
+	 e.preventDefault();
+	  var roleID = $("[name='share-campaign']").attr('id');
+	  Session.set('shareCampaignRoleId', roleID);
+  },
   'change #sel-campaign-script': function (e) {
   	var selJumpToCampaign = $('#sel-campaign-script').val();
 	Router.go('myscriptCastingByRolesPage', {_id: selJumpToCampaign});
@@ -219,34 +224,61 @@ Template.myscriptCastingByRolesPage.events({
 		e.preventDefault();
 		Session.set('selectedRoleID', this._id);
 	},
-	'click .oppNotes': function(e) {
-		var noteIDs = e.currentTarget.id;
-		var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
-		$('input[name=hdnOppNoteIDs]').val(noteIDs);
+	'submit form': function (e) {
+		e.preventDefault();
 
-		//alert('noteIDs = ' + noteIDs);
-		//alert('oppNote = ' + oppNoteMsg);
+		var invitationProperties = {
+			scriptRoleID: this._id,
+	        Email: $(e.target).find('[name=txtInviteUsers]').val(),
+	        inviteForCollaboration: $('#inviteForCollaboration').is(':checked'),
+			copyMe: $('#copyMe').is(':checked'),
+	        invitationHost: Meteor.userId()
+	    }
 
-		$('#modal-oppNote-msg').val(oppNoteMsg);
+	        //function call to collections/usersettings.js
+	        Meteor.call('shareCampaign', invitationProperties,
+	        function(error, id) {
+	          if (error) {
+	            //display error to user
+	            MeteorisFlash.set('danger', error.message);
+	            throwError(error.reason);
+	            }
+	            else {
+	              MeteorisFlash.set('success', 'Your campaign has been shared.');
+	            }
+	          });
 
-		$('#modal-opp-note').modal("show");
-
-		return true;
+			  $('#modal-share-campaign').modal("hide");
+	          return true;
 	},
-	'click .oppNote-submit': function(e) {
-		//e.preventDefault();
-
-		var oppNote = $('#modal-oppNote-msg').val();
-		var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
-		//alert('noteIDs = ' + noteIDs);
-		//alert('oppNote = ' + oppNote);
-
-		var notesAttributes = noteIDs + "-" + oppNote;
-
-		Meteor.call('submissionNotes', notesAttributes);
-		$('#modal-opp-note').modal("hide");
-		return true;
-	},
+	// 'click .oppNotes': function(e) {
+	// 	var noteIDs = e.currentTarget.id;
+	// 	var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
+	// 	$('input[name=hdnOppNoteIDs]').val(noteIDs);
+	//
+	// 	//alert('noteIDs = ' + noteIDs);
+	// 	//alert('oppNote = ' + oppNoteMsg);
+	//
+	// 	$('#modal-oppNote-msg').val(oppNoteMsg);
+	//
+	// 	$('#modal-opp-note').modal("show");
+	//
+	// 	return true;
+	// },
+	// 'click .oppNote-submit': function(e) {
+	// 	//e.preventDefault();
+	//
+	// 	var oppNote = $('#modal-oppNote-msg').val();
+	// 	var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
+	// 	//alert('noteIDs = ' + noteIDs);
+	// 	//alert('oppNote = ' + oppNote);
+	//
+	// 	var notesAttributes = noteIDs + "-" + oppNote;
+	//
+	// 	Meteor.call('submissionNotes', notesAttributes);
+	// 	$('#modal-opp-note').modal("hide");
+	// 	return true;
+	// },
 	'click .statusID': function(e) {
 		e.preventDefault();
 		//console.log("statusID click val " + e.currentTarget.text);
@@ -254,39 +286,39 @@ Template.myscriptCastingByRolesPage.events({
 		return true;
 
 	},
-	'click .delete-opportunity-link': function(e) {
-		e.preventDefault();
-		//console.log("delete-opportunity-link click id = " + e.currentTarget.id);
-
-		$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
-
-		var params = e.currentTarget.id.split('-');
-		var oppID = params[0];
-		var myScriptId = params[1];
-
-		//console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
-
-		var opp = Opportunities.findOne({_id: oppID});
-		var myScript = MyScripts.findOne({_id: myScriptId});
-
-		//console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
-
-		$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
-		return true;
-
-	},
-	'click .deletebttn': function(e) {
-
-		e.preventDefault();
-
-		var hddnOppScript = $('input[id=hdnOppScriptID]').val();
-
-		Meteor.call('deleteOpportunityFromScript', hddnOppScript);
-		//now close the dialog box
-		$('#modal-delete-opportunity').modal("hide");
-
-		return true;
-	},
+	// 'click .delete-opportunity-link': function(e) {
+	// 	e.preventDefault();
+	// 	//console.log("delete-opportunity-link click id = " + e.currentTarget.id);
+	//
+	// 	$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
+	//
+	// 	var params = e.currentTarget.id.split('-');
+	// 	var oppID = params[0];
+	// 	var myScriptId = params[1];
+	//
+	// 	//console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
+	//
+	// 	var opp = Opportunities.findOne({_id: oppID});
+	// 	var myScript = MyScripts.findOne({_id: myScriptId});
+	//
+	// 	//console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
+	//
+	// 	$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
+	// 	return true;
+	//
+	// },
+	// 'click .deletebttn': function(e) {
+	//
+	// 	e.preventDefault();
+	//
+	// 	var hddnOppScript = $('input[id=hdnOppScriptID]').val();
+	//
+	// 	Meteor.call('deleteOpportunityFromScript', hddnOppScript);
+	// 	//now close the dialog box
+	// 	$('#modal-delete-opportunity').modal("hide");
+	//
+	// 	return true;
+	// },
 	'click .actor-edit-link-index-pg': function(e) {
 		$('#modal-actor-detail').modal("hide");
 	},

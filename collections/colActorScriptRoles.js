@@ -261,6 +261,148 @@ Meteor.methods({
 	  //db.opportunities.update({_id: "BbNdFjjaGhLpn7yrQ"}, {$inc: {"watches": -1}});
 	 //Opportunities.update({_id: oppID}, {$inc: {watches: -1}}, false, false);
 
+ },
+ shareCampaign: function(invitationAttributes) {
+	 var user = Meteor.user();
+	 var userName = Meteor.user().username;
+
+	 if (userName == undefined){
+		 userName = Meteor.user().profile.name;
+	 }
+	 var isAdmin = false;
+	 var userEmail = "";
+
+	 if (Meteor.user())
+	 {
+		 userEmail = user.emails[0].address;
+		 if (userEmail == 'admin@scriptocracy.com' || userEmail == 'admin@scriptocracy.net') {
+			 isAdmin = true;
+		 } else isAdmin = false;
+	 }
+
+
+
+	 var hostName = process.env.ROOT_URL; //this is for localhost and modulus testing
+
+	 //ensure the user is logged in
+	 //test comment nitrous
+	 if (!user)
+		 throw new Meteor.Error(401, "You need to login to share campaigns");
+
+	 //parse through comma seperated list of emails
+	 var arrEmails = invitationAttributes.Email.split(',');
+	 var thisEmail = "";
+
+console.log('userEmail = ' + userEmail);
+
+	 if (invitationAttributes.copyMe == "true" || invitationAttributes.copyMe == true){
+		 //arrEmails.push(userEmail);
+		 console.log('invitationAttributes.copyMe = ' + invitationAttributes.copyMe);
+		 thisEmail = invitationAttributes.Email + ', '+userEmail;
+	 } else {
+		 thisEmail =invitationAttributes.Email;
+	 }
+
+	 console.log('thisEmail: ' + thisEmail);
+
+	 var invitationId;
+	 //for (i=0; i< arrEmails.length; i++){
+		 //thisEmail = arrEmails[i];
+
+		//  invitationId = Invitations.insert({
+		// 	 email: thisEmail,
+		// 	 status: "sent",
+		// 	 invitationHost: invitationAttributes.invitationHost,
+		// 	 hasCasting: invitationAttributes.hasCasting,
+		// 	 hasWriting: invitationAttributes.hasWriting,
+		// 	 dateInvited: new Date()
+		//  });
+
+		 //add invitationId to email body
+		 var invitationBody = "";
+		 var txtInvitationHeader = "";
+		 var campaignName = MyScripts.findOne({_id: invitationAttributes.scriptRoleID}).title;
+
+		 if(invitationAttributes.inviteForCollaboration == "true"){
+			 txtInvitationHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;\
+			 font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>\
+			 You've been invited to collaborate on this casting session:</h4>\
+			 <h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-size:20px;line-height:15px;margin-left:15px'>"
+			 +campaignName+"</h4>";
+		 } else {
+			 txtInvitationHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;\
+			 font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>"
+			 +userName+" has shared the following casting campaign with you:</h4>\
+			 <h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-size:20px;line-height:15px;margin-left:15px'>"
+			 +campaignName+"</h4>";
+		 }
+
+		txtInvitationHeader = txtInvitationHeader + "<div><button style='margin-top: 10px; margin-bottom: 15px; height: 40px !important; \
+		width: 300px; line-height: 10px !important;font-size: 14px !important;border: 2px \
+		solid #0099cc;background-color: white;font-weight: 700;letter-spacing: 1px;text-transform: uppercase;'>\
+		<a href='"+ hostName + "myscripts/casting/roles/"+invitationAttributes.scriptRoleID + "' \
+		style='color: #0099cc;text-decoration:none;' target='_blank'>View in Scriptocracy</a></button></div>";
+
+
+		 ScriptRoles.find({scriptID: invitationAttributes.scriptRoleID}).forEach( function (roles){
+
+			invitationBody = invitationBody +  '<div style="display:inline-block; margin: 5px; font-family:Helvetica Neue,Arial,sans-serif;">\
+			<div style="font-size: 24px; text-transform: uppercase">'+roles.character+'</div>\
+			     <div> '+roles.gender+'&nbsp;'+roles.ageMin+' - '+roles.ageMax+'</div>';
+
+				 //console.log('actorRoles: ' + roles._id + '-' + roles.scriptID);
+
+				 ActorRoles.find({roleID: roles._id, scriptID: roles.scriptID}, {sort: { rank: 1}}).forEach(function (actorRoles){
+
+					 var actor = Actors.findOne({_id: actorRoles.actorID});
+					 var actorRolesHtml = "";
+
+					actorRolesHtml = actorRolesHtml + '<img id="profile-picture" style="-webkit-user-select: none; cursor: zoom-in;"\
+					         src="https://process.filestackapi.com/resize=width:75,height:75,fit:crop/'+actor.profile.image+'"\
+					         width="75" height="75"><br>\
+						<div style="margin-bottom: 10px;">'+actor.FirstName+'&nbsp; '+actor.LastName + '</div>';
+
+					 //console.log("actorRolesHtml = " + actorRolesHtml);
+
+					invitationBody = invitationBody + actorRolesHtml;
+				 });
+
+				 invitationBody = invitationBody + '</div>';
+
+		 });
+
+
+
+		 //console.log("invitationId = " + invitationBody);
+
+		 var htmlBody = '<div><a href="'+hostName+'" style="color:#428bca;font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:28px;line-height:28px;" target="_blank">Scriptocracy</a></div><br>';
+		 var txtEmailFooter = "<br><div style='padding:0px 15px 15px 15px;font-family:Helvetica Neue,Arial,sans-serif;text-align:left;color:#999999;font-size:12px;line-height:16px;text-decoration:none;border-bottom:1px #e0e7f0 solid;'>" +
+			 "You are receiving this e-mail because you are using or someone you know is using the Scriptocracy service.</div>";
+
+		 htmlBody = htmlBody + txtInvitationHeader + invitationBody + txtEmailFooter;
+
+		 //console.log("Invitation htmlBody sent to " + thisEmail + ": " + htmlBody);
+		 var strSubj = "";
+
+		 if (isAdmin){
+			 strSubj = "You've been invited to join Scriptocracy";
+		 } else{
+			 strSubj = userName + ' has shared a casting campaign with you via Scriptocracy';
+		 }
+
+		 Email.send({
+			   to: thisEmail,
+		   from: 'postmaster@scriptocracy.net',
+		   subject: strSubj,
+		   text: '',
+	 html: htmlBody
+		   });
+
+		   htmlBody = "";
+
+	 //}
+	 return true;
+
  }
 
 
