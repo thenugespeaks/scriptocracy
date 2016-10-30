@@ -14,6 +14,9 @@ Template.myscriptCastingByRolesPage.helpers({
 			$('[data-toggle="tooltip"]').tooltip();
 		});
 	},
+	getConfirmText: function () {
+		return Session.get('confirmText');
+	},
 	isEmpty: function (str) {
 		return (!str || 0 === str.length);
 	},
@@ -21,6 +24,9 @@ Template.myscriptCastingByRolesPage.helpers({
 		if (id == null){
 			return true;
 		} else return false;
+	},
+	FormatName: function (character) {
+	    return smartTrim(character, 11, '', ' ...');
 	},
 	getScriptTtile: function(scriptID){
 
@@ -164,6 +170,7 @@ Template.myscriptCastingByRolesPage.events({
 	 e.preventDefault();
 	  var roleID = $("[name='share-campaign']").attr('id');
 	  Session.set('shareCampaignRoleId', roleID);
+	  $('#modal-share-campaign').modal('show')
   },
   'change #sel-campaign-script': function (e) {
   	var selJumpToCampaign = $('#sel-campaign-script').val();
@@ -215,10 +222,45 @@ Template.myscriptCastingByRolesPage.events({
 
 	},
 	'click .btnCampaign': function (e) {
-		$('#modal-new-campaign').modal('show')
+		$('#modal-new-campaign').modal('show');
+	},
+	'click .btnDeleteCampaign': function (e) {
+		//$('#confirmText').value('Delete this campaign?');
+		Session.set('confirmText', 'Are you sure you want to delete this campaign?');
+		$('#modal-confirm').modal('show');
+	},
+	'click .confirmNo': function (e) {
+		Session.set('confirmText', '');
+	},
+	'click .confirmYes': function (e) {
+		e.preventDefault();
+		//delete campaign
+		Meteor.call('deleteCampaignChildren', this._id,
+		 function(error) {
+			if (error) {
+				//display the error to the user
+				MeteorisFlash.set('danger', error.message);
+				throw Error(error.reason);
+			} else {
+				//MeteorisFlash.set('success', 'Campaign deleted');
+			}
+		});
+		Meteor.call('deleteCampaign', this._id,
+		 function(error) {
+			if (error) {
+				//display the error to the user
+				MeteorisFlash.set('danger', error.message);
+				throw Error(error.reason);
+			} else {
+				MeteorisFlash.set('success', 'Campaign deleted');
+			}
+		});
+		Session.set('confirmText', '');
+		$('#modal-confirm').modal('hide');
+		$('.modal-backdrop').remove();
 	},
 	'click .btnAddRole': function (e) {
-		$('#modal-role-submit').modal('show')
+		$('#modal-role-submit').modal('show');
 	},
 	'click .modal-role-edit': function (e) {
 		e.preventDefault();
@@ -226,59 +268,33 @@ Template.myscriptCastingByRolesPage.events({
 	},
 	'submit form': function (e) {
 		e.preventDefault();
+		var form = $(e.target).find('frm').context;
 
-		var invitationProperties = {
-			scriptRoleID: this._id,
-	        Email: $(e.target).find('[name=txtInviteUsers]').val(),
-	        inviteForCollaboration: $('#inviteForCollaboration').is(':checked'),
-			copyMe: $('#copyMe').is(':checked'),
-	        invitationHost: Meteor.userId()
-	    }
-
-	        //function call to collections/usersettings.js
-	        Meteor.call('shareCampaign', invitationProperties,
-	        function(error, id) {
-	          if (error) {
-	            //display error to user
-	            MeteorisFlash.set('danger', error.message);
-	            throwError(error.reason);
-	            }
-	            else {
-	              MeteorisFlash.set('success', 'Your campaign has been shared.');
-	            }
-	          });
+	  	if(form.id == 'frm-share-campaign'){
+			var invitationProperties = {
+				scriptRoleID: this._id,
+		        Email: $(e.target).find('[name=txtInviteUsers]').val(),
+		        inviteForCollaboration: $('#inviteForCollaboration').is(':checked'),
+				copyMe: $('#copyMe').is(':checked'),
+		        invitationHost: Meteor.userId()
+		    }
+			//function call to collections/usersettings.js
+			Meteor.call('shareCampaign', invitationProperties,
+			function(error, id) {
+			  if (error) {
+				//display error to user
+				MeteorisFlash.set('danger', error.message);
+				throwError(error.reason);
+				}
+				else {
+				  MeteorisFlash.set('success', 'Your campaign has been shared.');
+				}
+			  });
 
 			  $('#modal-share-campaign').modal("hide");
-	          return true;
+			  return true;
+		};
 	},
-	// 'click .oppNotes': function(e) {
-	// 	var noteIDs = e.currentTarget.id;
-	// 	var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
-	// 	$('input[name=hdnOppNoteIDs]').val(noteIDs);
-	//
-	// 	//alert('noteIDs = ' + noteIDs);
-	// 	//alert('oppNote = ' + oppNoteMsg);
-	//
-	// 	$('#modal-oppNote-msg').val(oppNoteMsg);
-	//
-	// 	$('#modal-opp-note').modal("show");
-	//
-	// 	return true;
-	// },
-	// 'click .oppNote-submit': function(e) {
-	// 	//e.preventDefault();
-	//
-	// 	var oppNote = $('#modal-oppNote-msg').val();
-	// 	var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
-	// 	//alert('noteIDs = ' + noteIDs);
-	// 	//alert('oppNote = ' + oppNote);
-	//
-	// 	var notesAttributes = noteIDs + "-" + oppNote;
-	//
-	// 	Meteor.call('submissionNotes', notesAttributes);
-	// 	$('#modal-opp-note').modal("hide");
-	// 	return true;
-	// },
 	'click .statusID': function(e) {
 		e.preventDefault();
 		//console.log("statusID click val " + e.currentTarget.text);
@@ -286,39 +302,6 @@ Template.myscriptCastingByRolesPage.events({
 		return true;
 
 	},
-	// 'click .delete-opportunity-link': function(e) {
-	// 	e.preventDefault();
-	// 	//console.log("delete-opportunity-link click id = " + e.currentTarget.id);
-	//
-	// 	$('input[id=hdnOppScriptID]').val(e.currentTarget.id);
-	//
-	// 	var params = e.currentTarget.id.split('-');
-	// 	var oppID = params[0];
-	// 	var myScriptId = params[1];
-	//
-	// 	//console.log("oppID = " + oppID + " | scriptID = " + myScriptId);
-	//
-	// 	var opp = Opportunities.findOne({_id: oppID});
-	// 	var myScript = MyScripts.findOne({_id: myScriptId});
-	//
-	// 	//console.log('Delete ' + opp.title + ' from ' + myScript.title + '?');
-	//
-	// 	$('#modal-message').html('<b>' + opp.title + '</b> from <b>' + myScript.title + '?</b>');
-	// 	return true;
-	//
-	// },
-	// 'click .deletebttn': function(e) {
-	//
-	// 	e.preventDefault();
-	//
-	// 	var hddnOppScript = $('input[id=hdnOppScriptID]').val();
-	//
-	// 	Meteor.call('deleteOpportunityFromScript', hddnOppScript);
-	// 	//now close the dialog box
-	// 	$('#modal-delete-opportunity').modal("hide");
-	//
-	// 	return true;
-	// },
 	'click .actor-edit-link-index-pg': function(e) {
 		$('#modal-actor-detail').modal("hide");
 	},

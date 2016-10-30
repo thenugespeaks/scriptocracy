@@ -29,19 +29,46 @@
 	   			   <option value="10">Top 10</option>
 				   <option value="15">Top 15</option>
 	   		   </select>
-			   <button id="btnAddRole" style="margin-left: 10px;" class="btnAddRole search-hide-button btn-landing btn-primary-landing outline">
+			   <!-- <button id="btnAddRole" style="margin-left: 10px;" class="btnAddRole search-hide-button btn-landing btn-primary-landing outline">
    			 	<span class="glyphicon glyphicon-plus"></span> Add Role
    			 </button>
  			 <button id="btnCampaign" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
- 			  	New Campaign
+				<span class="glyphicon glyphicon-new-window"></span> New Campaign
  		     </button>
+			  -->
 			 <button id="btnAutoCast" style="margin-left: 10px;" class="btnAutoCast search-hide-button btn-landing btn-primary-landing outline">
  			  	<span class="glyphicon glyphicon-flash"></span> Auto Cast
  		     </button>
-			 <div class="pull-right share-campaign" data-toggle="tooltip" data-placement="right" title="Share this campaign">
-				 <a data-toggle="modal" href="#modal-share-campaign" class="#share-campaign" name="share-campaign" id="{{_id}}">
-					 <span class="glyphicon glyphicon-share"> </span></a>
-			 </div>
+
+			 <span class="dropdown">
+			  <button class="btn btn-default dropdown-toggle search-hide-button btn-landing btn-primary-landing outline" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+			    Actions...
+			    <span class="caret"></span>
+			  </button>
+			  <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+				  <li class="dd-action-item">
+  					<button id="btnAddRole" style="margin-left: 10px;" class="btnAddRole search-hide-button btn-landing btn-primary-landing outline">
+  	    			 	 Add Role
+  	    			 </button>
+  			    </li>
+				<li role="separator" class="divider"></li>
+			    <li class="dd-action-item">
+					<button id="btnCampaign" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
+   						New Campaign
+    		     	</button>
+			 	</li>
+				<li role="separator" class="divider"></li>
+			    <li class="dd-action-item">
+					<button id="btnDeleteCampaign" style="margin-left: 10px;" class="btnDeleteCampaign search-hide-button btn-landing btn-primary-landing outline">
+						Delete Campaign
+					</button>
+				</li>
+			  </ul>
+		  </span>
+
+			<button id="btnShareCampaign" class="pull-right share-campaign btn-landing btn-primary-landing outline">
+			   <span class="glyphicon glyphicon-share"></span> Share
+			</button>
 			  {{/if}}
 		 </div>
 
@@ -74,15 +101,21 @@
 				{{#if getScriptRolesExist}}
 					{{#each getScriptRoles}}
 						<div draggable="true" ondrop="drop(event)" ondragover="allowDrop(event)" class="grid-inline grid-1-6 well">
-							<div class="pull-left edit-role" data-toggle="tooltip" data-placement="right" title="Edit role">
-								<a data-toggle="modal" href="#modal-role-edit" class="modal-role-edit" id="{{_id}}">
-									<span class="glyphicon glyphicon-edit"> </span></a>
+
+							<div style="display: block;">
+								<div class="pull-left edit-role" data-toggle="tooltip" data-placement="right" title="Edit role">
+									<a data-toggle="modal" href="#modal-role-edit" class="modal-role-edit" id="{{_id}}">
+										<span class="glyphicon glyphicon-edit"> </span></a>
+								</div>
+								<div class="pull-right">
+									<button class="delete-role" aria-hidden="true" type="button" id="{{_id}}" data-toggle="tooltip" data-placement="right" title="Delete Role">
+										<span class="glyphicon glyphicon-remove"> </span></button>
+								</div>
 							</div>
-							<div class="pull-right">
-								<button class="delete-role" aria-hidden="true" type="button" id="{{_id}}" data-toggle="tooltip" data-placement="right" title="Delete Role">
-									<span class="glyphicon glyphicon-remove"> </span></button>
+							<div id="name">
+								<span style="font-size: 18px;">{{{FormatName character}}}</span>
 							</div>
-							<h3><span style="font-size: 100%">{{character}}</span></h3>
+
 							{{#if isEmpty ethnicity}}
 							{{else}}
 							<div style="white-space: normal; display: inline-block; word-break: break-all;">
@@ -227,7 +260,7 @@
 <div class="modal fade" id="modal-share-campaign" style="display:none">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
-		<form>
+		<form id="frm-share-campaign">
 	      <div class="modal-header">
 	        <button class="close closeRoleModalbttn" aria-hidden="true" type="button" id="closeRoleModalbttn" data-dismiss="modal">
 				<span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
@@ -272,6 +305,31 @@
 <!--modal for new campaign -->
 {{>newCampaignModal}}
 
+<!--modal for confirm -->
+<div class="modal fade" id="modal-confirm" style="display:none">
+  <div class="modal-dialog modal-sm">
+	<div class="modal-content">
+	  <div class="modal-header">
+		<button class="close closeModalbttn" aria-hidden="true" type="button" id="closeModalbttn" data-dismiss="modal">
+			<span class="glyphicon glyphicon-remove" style="float: right;"> </span></button>
+			 <h4>Confirm</h4>
+	  </div>
+	  <div class="modal-body">
+		<div id="confirmText">
+			<h4>{{getConfirmText}}</h4>
+		</div>
+	  </div>
+	  <div class="modal-footer">
+		  <div class="control-group">
+			<div class="controls">
+				<button class="btn btn-primary btn-lg confirmYes" type="button" id="confirmYes">Yes</button>
+				<button class="btn btn-primary btn-lg confirmNo" type="button" id="confirmNo" data-dismiss="modal">No</button>
+			</div>
+		</div>
+	  </div>
+	</div>
+   </div>
+</div>
 
 {{initToolTips}}
 

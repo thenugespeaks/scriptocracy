@@ -90,6 +90,11 @@ Meteor.methods({
 		console.log("new campaign created: " + myScriptId);
 		return myScriptId;
 	},
+	deleteCampaign: function (campaignScriptId) {
+		MyScripts.remove({_id: campaignScriptId, userId: Meteor.userId()});
+		console.log('script/campaign deleted');
+		return true;
+	},
 	myscripts: function(){
 		var scriptCount = MyScripts.find({userId: Meteor.userId()}).count();
 		console.log("inside collection/myscripts");

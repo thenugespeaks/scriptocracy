@@ -21,12 +21,13 @@ Template.scrippetViewModal.helpers({
 	// 	return Meteor.users.findOne({_id: userId}).profile.name;
 	// },
     getScrippetDescription: function (_id, url) {
-        if (url != null && url != undefined && url != ""){
-            return '<iframe src="'+url+'" width="100%" height="500px"></iframe>'
-        }
-        else {
-            return this.scrippetText;
-        }
+        // if (url != null && url != undefined && url != ""){
+        //     return '<iframe src="'+url+'" width="100%" height="500px"></iframe>'
+        // }
+        // else {
+        //     return this.scrippetText;
+        // }
+        return this.scrippetText;
     },
     makeTagLinks: function(tags) {
 		var strLink = "";

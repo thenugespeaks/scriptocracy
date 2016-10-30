@@ -1,4 +1,17 @@
 
+smartTrim = function (str, length, delim, appendix) {
+    if (str.length <= length) return str;
+
+    var trimmedStr = str.substr(0, length+delim.length);
+
+    var lastDelimIndex = trimmedStr.lastIndexOf(delim);
+    if (lastDelimIndex >= 0) trimmedStr = trimmedStr.substr(0, lastDelimIndex);
+
+    if (trimmedStr) trimmedStr += appendix;
+
+    return '<a href="#" data-toggle="tooltip" data-placement="right" title="'+str+'">'+trimmedStr+'</a>';
+};
+
 getPicSuggestions = function(q, className){
 
     var url = "https://dialog.filepicker.io/api/path/Imagesearch%2F"+q+"?_cachebust=1467080358&format=info&js_session=%7B%22apikey%22:%22l5uQ3k7FQ5GoYCHyTdZV%22,%22mimetypes%22:%5B%22image%2F*%22%5D,%22persist%22:false,%22version%22:%22v2%22,%22storeLocation%22:null,%22storePath%22:null,%22storeContainer%22:null,%22storeAccess%22:%22private%22,%22storeRegion%22:null%7D";

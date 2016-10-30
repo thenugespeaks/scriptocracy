@@ -245,6 +245,18 @@ Meteor.methods({
 
 		return true;
 	},
+	deleteCampaignChildren: function (campaignScriptId) {
+		//first for each role, get role id
+
+		//next delete any actors associated with this script role
+		ActorRoles.remove({scriptID: campaignScriptId, userID: Meteor.userId()})
+		console.log('actors deleted');
+		ScriptRoles.remove({scriptID: campaignScriptId, userID: Meteor.userId()});
+		console.log('script role deleted');
+		//MyScripts.remove({_id: campaignScriptId, userID: Meteor.userId()});
+		//console.log('script/campaign deleted');
+		return true;
+	},
 	deleteActorFromRole: function(scriptActorRoleID){
 		var user = Meteor.user();
 		var params = scriptActorRoleID.split('~');
@@ -279,8 +291,6 @@ Meteor.methods({
 			 isAdmin = true;
 		 } else isAdmin = false;
 	 }
-
-
 
 	 var hostName = process.env.ROOT_URL; //this is for localhost and modulus testing
 
@@ -323,7 +333,7 @@ console.log('userEmail = ' + userEmail);
 		 var txtInvitationHeader = "";
 		 var campaignName = MyScripts.findOne({_id: invitationAttributes.scriptRoleID}).title;
 
-		 if(invitationAttributes.inviteForCollaboration == "true"){
+		 if(invitationAttributes.inviteForCollaboration == "true" || invitationAttributes.inviteForCollaboration == true){
 			 txtInvitationHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;\
 			 font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>\
 			 You've been invited to collaborate on this casting session:</h4>\
@@ -346,13 +356,31 @@ console.log('userEmail = ' + userEmail);
 
 		 ScriptRoles.find({scriptID: invitationAttributes.scriptRoleID}).forEach( function (roles){
 
+			 //smart trim long character names
+			 var str = roles.character;
+			 var length = 11;
+			 var delim = '';
+			 var appendix = ' ...';
+			 var characterName = '';
+
+			 if (str.length >= length){
+				 var trimmedStr = str.substr(0, length+delim.length);
+			     var lastDelimIndex = trimmedStr.lastIndexOf(delim);
+			     if (lastDelimIndex >= 0) trimmedStr = trimmedStr.substr(0, lastDelimIndex);
+			     if (trimmedStr) trimmedStr += appendix;
+
+			     characterName = '<a href="#" data-toggle="tooltip" data-placement="right" title="'+str+'">'+trimmedStr+'</a>';
+			 } else {
+				 characterName = roles.character;
+			 }
+
 			invitationBody = invitationBody +  '<div style="display:inline-block; margin: 5px; font-family:Helvetica Neue,Arial,sans-serif;">\
-			<div style="font-size: 24px; text-transform: uppercase">'+roles.character+'</div>\
+			<div style="float: left; font-size: 24px; text-transform: uppercase">'+characterName+'</div>\
 			     <div> '+roles.gender+'&nbsp;'+roles.ageMin+' - '+roles.ageMax+'</div>';
 
 				 //console.log('actorRoles: ' + roles._id + '-' + roles.scriptID);
 
-				 ActorRoles.find({roleID: roles._id, scriptID: roles.scriptID}, {sort: { rank: 1}}).forEach(function (actorRoles){
+				 ActorRoles.find({roleID: roles._id, scriptID: roles.scriptID}, {sort: { rank: 1}, limit: 3}).forEach(function (actorRoles){
 
 					 var actor = Actors.findOne({_id: actorRoles.actorID});
 					 var actorRolesHtml = "";
@@ -403,6 +431,18 @@ console.log('userEmail = ' + userEmail);
 	 //}
 	 return true;
 
+ },
+ smartTrim: function (str, length, delim, appendix) {
+     if (str.length <= length) return str;
+
+     var trimmedStr = str.substr(0, length+delim.length);
+
+     var lastDelimIndex = trimmedStr.lastIndexOf(delim);
+     if (lastDelimIndex >= 0) trimmedStr = trimmedStr.substr(0, lastDelimIndex);
+
+     if (trimmedStr) trimmedStr += appendix;
+
+     return '<a href="#" data-toggle="tooltip" data-placement="right" title="'+str+'">'+trimmedStr+'</a>';
  }
 
 

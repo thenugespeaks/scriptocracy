@@ -299,8 +299,8 @@ Template.scrippetsIndex.events({
     },
     'shown.bs.modal #modal-assign-scrippet': function(e){
         var hddnScrippetId = $('input[id=hdnScrippetID]').val();
-        var hasScripts = MyScripts.find({userId: Meteor.userId()});
-        var scriptList = MyScripts.find({userId: Meteor.userId(), "scrippets.scrippetID": { $ne: hddnScrippetId} });
+        var hasScripts = MyScripts.find({userId: Meteor.userId(), isCampaign: false});
+        var scriptList = MyScripts.find({userId: Meteor.userId(), isCampaign: false, "scrippets.scrippetID": { $ne: hddnScrippetId} });
 
         var innerHtml = "";
 
