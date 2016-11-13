@@ -1,4 +1,5 @@
 	<template name="notifications">
+		{{#if isLoggedIn}}
 		<a href="#" class="drowdown-toggle" data-toggle="dropdown">
 			<span class="glyphicon glyphicon-globe"></span>
 			{{#if notificationCount}}
@@ -19,4 +20,5 @@
 				<li><span>No Notifications</span></li>
 			{{/if}}
 		</ul>
+		{{/if}}
 	</template>

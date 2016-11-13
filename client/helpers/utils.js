@@ -1,5 +1,6 @@
 
 smartTrim = function (str, length, delim, appendix) {
+
     if (str.length <= length) return str;
 
     var trimmedStr = str.substr(0, length+delim.length);
@@ -449,8 +450,8 @@ RewriteUrlsToFriendly = function(url) {
 }
 
 isLoggedIn = function(){
-    if (!(Meteor.loggingIn() || Meteor.user())) {
-
+    debugger;
+    if (!(Meteor.loggingIn() || Meteor.user() == null)) {
           return false;
         }
         else return true;

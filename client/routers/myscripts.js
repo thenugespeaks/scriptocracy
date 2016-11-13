@@ -57,13 +57,29 @@ Router.route('myScripts', {
   Router.route('myscriptCastingByRolesPage', {
     path: '/myscripts/casting/roles/:_id',
     waitOn: function() {
-
+        console.log("ROUTE /myscripts/casting/roles/:_id = " + this.params._id);
       return [
         Meteor.subscribe('actors'),
         Meteor.subscribe('comments', this.params._id),
         Meteor.subscribe('myscripts'),
         Meteor.subscribe('scriptRoles'),
         Meteor.subscribe('actorRoles')
+      ];
+    },
+    data: function() {
+      return MyScripts.findOne(this.params._id);
+    }
+  });
+
+  Router.route('castingPageShared', {
+    path: '/myscripts/casting/shared/:_id/:userId',
+    waitOn: function() {
+        console.log("ROUTE /myscripts/casting/shared/:_id = " + this.params._id + " userId = " + this.params.userId);
+      return [
+        Meteor.subscribe('actorsShared', this.params.userId),
+        Meteor.subscribe('myscriptsShared', this.params._id),
+        Meteor.subscribe('scriptRolesShared', this.params._id),
+        Meteor.subscribe('actorRolesShared', this.params._id)
       ];
     },
     data: function() {

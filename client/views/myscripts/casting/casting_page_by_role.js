@@ -28,9 +28,11 @@ Template.myscriptCastingByRolesPage.helpers({
 	FormatName: function (character) {
 	    return smartTrim(character, 11, '', ' ...');
 	},
+	FormatEthnicity: function (ethnicity) {
+		return smartTrim(ethnicity.toString(), 15, ',', ' ...');
+	},
 	getScriptTtile: function(scriptID){
-
-		var scriptTitle =  MyScripts.findOne({userId: Meteor.userId(), _id: scriptID});
+		var scriptTitle =  MyScripts.findOne({_id: scriptID});
 		return scriptTitle.title;
 
 	},

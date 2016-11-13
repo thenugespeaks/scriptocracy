@@ -13,12 +13,14 @@
 		  <div class="pull-left" style="margin-left: 15px; margin-bottom: 10px;">
 			  {{#if isNoCampaignSelected this._id}}
 			  {{else}}
+			  	{{#if isLoggedIn}}
 				  <select id="sel-campaign-script" name="sel-campaign-script" class="jump-button">
 					<option value="-1">Jump to campaign or script...</option>
 					  {{#each getCampaignList}}
 						  <option value="{{_id}}">{{title}}{{#if isCampaign}}&nbsp;(created {{formatDate dateCreated}}){{/if}}</option>
 					  {{/each}}
 				</select>
+				{{/if}}
 				<select id="sel-top-actors" name="sel-top-actors" class="display-select">
 	   			   <option value="-1">Show...</option>
 	   			   <option value="0">All</option>
@@ -36,39 +38,41 @@
 				<span class="glyphicon glyphicon-new-window"></span> New Campaign
  		     </button>
 			  -->
+			 {{#if isLoggedIn}}
 			 <button id="btnAutoCast" style="margin-left: 10px;" class="btnAutoCast search-hide-button btn-landing btn-primary-landing outline">
  			  	<span class="glyphicon glyphicon-flash"></span> Auto Cast
  		     </button>
 
 			 <span class="dropdown">
-			  <button class="btn btn-default dropdown-toggle search-hide-button btn-landing btn-primary-landing outline" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-			    Actions...
-			    <span class="caret"></span>
-			  </button>
-			  <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
-				  <li class="dd-action-item">
-  					<button id="btnAddRole" style="margin-left: 10px;" class="btnAddRole search-hide-button btn-landing btn-primary-landing outline">
-  	    			 	 Add Role
-  	    			 </button>
-  			    </li>
-				<li role="separator" class="divider"></li>
-			    <li class="dd-action-item">
-					<button id="btnCampaign" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
-   						New Campaign
-    		     	</button>
-			 	</li>
-				<li role="separator" class="divider"></li>
-			    <li class="dd-action-item">
-					<button id="btnDeleteCampaign" style="margin-left: 10px;" class="btnDeleteCampaign search-hide-button btn-landing btn-primary-landing outline">
-						Delete Campaign
-					</button>
-				</li>
-			  </ul>
-		  </span>
+				  <button class="btn btn-default dropdown-toggle search-hide-button btn-landing btn-primary-landing outline" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+				    Actions...
+				    <span class="caret"></span>
+				  </button>
+				  <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+					  <li class="dd-action-item">
+	  					<button id="btnAddRole" style="margin-left: 10px;" class="btnAddRole search-hide-button btn-landing btn-primary-landing outline">
+	  	    			 	 Add Role
+	  	    			 </button>
+	  			    </li>
+					<li role="separator" class="divider"></li>
+				    <li class="dd-action-item">
+						<button id="btnCampaign" style="margin-left: 10px;" class="btnCampaign search-hide-button btn-landing btn-primary-landing outline">
+	   						New Campaign
+	    		     	</button>
+				 	</li>
+					<li role="separator" class="divider"></li>
+				    <li class="dd-action-item">
+						<button id="btnDeleteCampaign" style="margin-left: 10px;" class="btnDeleteCampaign search-hide-button btn-landing btn-primary-landing outline">
+							Delete Campaign
+						</button>
+					</li>
+				  </ul>
+			  </span>
 
-			<button id="btnShareCampaign" class="pull-right share-campaign btn-landing btn-primary-landing outline">
-			   <span class="glyphicon glyphicon-share"></span> Share
-			</button>
+				<button id="btnShareCampaign" class="pull-right share-campaign btn-landing btn-primary-landing outline">
+				   <span class="glyphicon glyphicon-share"></span> Share
+				</button>
+				{{/if}}
 			  {{/if}}
 		 </div>
 
@@ -113,14 +117,16 @@
 								</div>
 							</div>
 							<div id="name">
-								<span style="font-size: 18px;">{{{FormatName character}}}</span>
+								<button id="button" style="background: transparent; border: none;">
+									<span style="font-size: 18px;">{{{FormatName character}}}</span>
+								</button>
 							</div>
 
 							{{#if isEmpty ethnicity}}
+								<span style="font-size: 10px;">Ethnicity: none</span>
 							{{else}}
 							<div style="white-space: normal; display: inline-block; word-break: break-all;">
-								<a href="#" style="white-space: normal; display: inline-block; word-break: break-all;"
-								data-toggle="tooltip" data-placement="right" title="{{ethnicity}}">Ethnicity</a>
+								<span style="font-size: 10px;">{{{FormatEthnicity ethnicity}}}</span>
 							</div>
 							{{/if}}
 							<h5> ({{gender}}) {{ageMin}} - {{ageMax}}</h5>
@@ -171,7 +177,7 @@
 			{{> reactiveTable collection=myCollection settings=settings rowsPerPage=25}}
 -->
         </div>
-
+	{{#if isLoggedIn}}
         <div name="watchlist-container" id="watchlist-container">
             <div class="col-md-3"><h3>Your Watchlist</h3>
 			{{#each myScriptsActorWatchList}}
@@ -179,6 +185,7 @@
             {{/each}}
           </div>
     	</div>
+	{{/if}}
     </div>
 
 {{>modalAssignScriptRoles}}

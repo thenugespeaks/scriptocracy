@@ -1,15 +1,18 @@
-Meteor.startup(function () {
-
-	console.log('dashboard startup');
-	/*
-	if (!(Meteor.loggingIn() || Meteor.user())) {
-		//Router.go('usersLogin');
-		//Router.go('landingPage');
-
-	}
-	*/
-
-});
+// Meteor.startup(function () {
+//
+// 	console.log('dashboard startup');
+//
+// 	if (!(Meteor.loggingIn() || Meteor.user())) {
+// 		//Router.go('usersLogin');
+// 		//Router.go('landingPage');
+// 		console.log('user logging in');
+//
+// 	} else {
+// 		console.log('user not logged in');
+// 	}
+//
+//
+// });
 
 Template.dashboard.helpers({
 

@@ -69,6 +69,22 @@ Meteor.publish('actorRoles', function() {
 	return ActorRoles.find({userID: this.userId});
 });
 
+Meteor.publish('myscriptsShared', function(id) {
+	return MyScripts.find({_id: id});
+});
+
+Meteor.publish('scriptRolesShared', function(id) {
+	return ScriptRoles.find({scriptID: id});
+});
+
+Meteor.publish('actorRolesShared', function(id) {
+	return ActorRoles.find({scriptID: id});
+});
+
+Meteor.publish('actorsShared', function(id) {
+	return Actors.find({ownerId: id});
+});
+
 Meteor.publish('writingquotes', function() {
 	return WritingQuotes.find({});
 });

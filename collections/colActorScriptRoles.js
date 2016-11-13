@@ -350,7 +350,7 @@ console.log('userEmail = ' + userEmail);
 		txtInvitationHeader = txtInvitationHeader + "<div><button style='margin-top: 10px; margin-bottom: 15px; height: 40px !important; \
 		width: 300px; line-height: 10px !important;font-size: 14px !important;border: 2px \
 		solid #0099cc;background-color: white;font-weight: 700;letter-spacing: 1px;text-transform: uppercase;'>\
-		<a href='"+ hostName + "myscripts/casting/roles/"+invitationAttributes.scriptRoleID + "' \
+		<a href='"+ hostName + "myscripts/casting/shared/"+invitationAttributes.scriptRoleID + "/" + invitationAttributes.invitationHost+ "' \
 		style='color: #0099cc;text-decoration:none;' target='_blank'>View in Scriptocracy</a></button></div>";
 
 
