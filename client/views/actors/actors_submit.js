@@ -56,6 +56,10 @@ Template.actorsSubmit.helpers({
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
+    getParentNane: function(){
+        var ownerId = Invitations.findOne({email: Meteor.user().emails[0].address}).invitationHost;
+        return Meteor.users.findOne({_id: ownerId}).username;
+    },
     makeRangeSliderSubmit: function(){
 
         Meteor.defer(function() {
@@ -115,11 +119,22 @@ Template.actorsSubmit.events({
 		e.preventDefault();
 
 		var actorId = this._id;
+        var ownerId = null;
+        var shareWithParent = $('#shareWithParent').is(':checked');
         var checkedSAGAFTRA = "";
         var checkedEquity = "";
 		var checkedTags = $('input:checkbox[name=tags]:checked').map(function() { return this.value; }).get();
         var ageMin =  $('#value-min').text();
         var ageMax =  $('#value-max').text();
+
+        debugger;
+
+            if (shareWithParent == "true" || shareWithParent == true){
+                var invite = Invitations.find({email: Meteor.user().emails[0].address}).fetch();
+                ownerId = invite[0].invitationHost;
+            } else {
+                ownerId = Meteor.userId();
+            }
 
         if($(e.target).find('[name=chkSAG-AFTRA]').prop('checked')){
             checkedSAGAFTRA = $(e.target).find('[name=chkSAG-AFTRA]').val()
@@ -149,6 +164,8 @@ Template.actorsSubmit.events({
             Session.set('filePickerBlobURL', null);
             Session.set('actorProfilePicUrl', null);
 
+            
+
     		var actorProperties = {
     			Gender: $('#gender-multiselect-submit').val(),
     			Website: $(e.target).find('[name=Website]').val(),
@@ -165,7 +182,7 @@ Template.actorsSubmit.events({
                 AgeRangeMin: ageMin,
                 AgeRangeMax: ageMax,
     			profileImage: profilePic,
-    			ownerId: Meteor.userId()
+    			ownerId: ownerId
 
     		}
 

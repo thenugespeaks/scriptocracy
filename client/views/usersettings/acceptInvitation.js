@@ -44,7 +44,6 @@ Template.acceptInvitation.events = {
       var hasCasting = $(e.target).find('[name=hdnHasCasting]').val();
       var weeklyOppsReport, dailyOppsReport, weeklyActorReport;
 
-      debugger;
       if (hasWriting == 'true'){
           hasWriting = true;
           weeklyOppsReport = true;

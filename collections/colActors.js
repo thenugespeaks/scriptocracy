@@ -19,7 +19,7 @@ Meteor.methods({
 		if (!actorAttributes.LastName)
 			throw new Meteor.Error(422, "Please enter a last name");
 
-		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','tags'), {
+		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','tags','ownerId'), {
 
       Gender: actorAttributes.Gender,
     	FirstName: actorAttributes.FirstName,
@@ -37,7 +37,7 @@ Meteor.methods({
 		tags: actorAttributes.tags,
 		dateCreated: new Date(),
 		dateUpdated: new Date(),
-			ownerId: Meteor.userId()
+		ownerId: actorAttributes.ownerId
 
 		});
 

@@ -10,14 +10,23 @@
 			</div>
 			<br>
 			<div class="control-group">
-				<label class="control-label" for="Gender">Gender</label>
+				<!--<label class="control-label" for="Gender">Gender</label>
 					<div class="controls">
 						<select name="role-gender-edit" id="role-gender-edit" class="label label-primary select-medium">
 							<option value="M">Male </option>
 							<option value="F">Female</option>
 							<option value="T">Transgender</option>
 						</select>
-					</div>
+					</div>-->
+				{{makeGenderRoleEdit}}
+                <script>
+                    $(document).ready(function() {
+                        $('#gender-role-edit').multiselect({
+        					nonSelectedText: 'Gender',
+                           buttonWidth: '130px'
+        				});
+                    });
+                </script>
 			</div>
 			{{preselectGender gender}}
 			<br>

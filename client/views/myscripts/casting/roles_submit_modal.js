@@ -33,6 +33,12 @@ Template.rolesSubmitModal.helpers({
 
 			});
 	},
+	makeGenderRoleMultiSelect: function(){
+		var strGenderMS = '<select id="gender-role-multiselect" class="gender-role-multiselect" multiple="multiple" placeholder="Select Gender">';
+			strGenderMS = strGenderMS + genderDDItems + '</select>';
+			return new Handlebars.SafeString(strGenderMS);
+
+	},
 	makeEthnicityRoleMultiSelect: function(){
 		var strEthnicityMS = '<select id="ethnicity-role-multiselect" class="ethnicity-role-multiselect" multiple="multiple" placeholder="Search Ethnicity">';
 			strEthnicityMS = strEthnicityMS + ethnicityDDItems + '</select>';
@@ -124,6 +130,10 @@ Template.rolesSubmitModal.events({
 		Session.set('selectedScriptId', scriptId);
 
 	},
+	'change #gender-role-multiselect': function (e) {
+		var selGender = $('#gender-role-multiselect').val();
+		Session.set('roleGenderParms', selGender);
+	},
 	'change #ethnicity-role-multiselect': function (e) {
 		var selEthnicity = $('#ethnicity-role-multiselect').val();
 		Session.set('roleEthnicityParms', selEthnicity);
@@ -183,7 +193,7 @@ Template.rolesSubmitModal.events({
 		var objRole = {
 			scriptID: scriptId,
 			character: $(e.target).find('[name=Character]').val(),
-			gender: $(e.target).find('[name=Gender]').val(),
+			gender: Session.get('roleGenderParms'),
 			ageRange: $(e.target).find('[name=AgeRange]').val(),
 			ageMin: Session.get('RoleAgeMin'),
 			ageMax: Session.get('RoleAgeMax'),

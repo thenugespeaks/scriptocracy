@@ -9,15 +9,16 @@
 				</div>
 			</div>
 			<br>
-			<div class="control-group">
-				<label class="control-label" for="Gender">Gender</label>
-					<div class="controls">
-						<select name="Gender" id="Gender" class="label label-primary select-medium">
-							<option value="M">Male </option>
-							<option value="F">Female</option>
-							<option value="T">Transgender</option>
-						</select>
-					</div>
+			<div class="control-group">				
+					{{makeGenderRoleMultiSelect}}
+					<script>
+						$(document).ready(function() {
+							$('#gender-role-multiselect').multiselect({
+								nonSelectedText: 'Gender',
+							buttonWidth: '130px'
+							});
+						});
+					</script>
 			</div>
 			<br>
 			<div class="control-group">

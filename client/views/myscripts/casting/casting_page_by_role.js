@@ -148,7 +148,7 @@ Template.myscriptCastingByRolesPage.events({
 		  //dynamically build criteria
 		  var qry = {};
 		  if (obj.gender != '' && obj.gender != null && obj.gender != 'undefined'){
-                  qry.Gender = obj.gender;
+                  qry.Gender = {$in: obj.gender};
           }
 		  if (obj.ethnicity != '' && obj.ethnicity != null && obj.ethnicity != 'undefined'){
                   qry.EthnicRegion = {$in: obj.ethnicity};
@@ -280,7 +280,7 @@ Template.myscriptCastingByRolesPage.events({
 				copyMe: $('#copyMe').is(':checked'),
 		        invitationHost: Meteor.userId()
 		    }
-			//function call to collections/usersettings.js
+			//function call to collections/colActorScriptRoles.js
 			Meteor.call('shareCampaign', invitationProperties,
 			function(error, id) {
 			  if (error) {

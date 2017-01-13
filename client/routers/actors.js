@@ -63,7 +63,8 @@ Router.route('actorsSubmit', {
   waitOn: function() {
     return [
       Meteor.subscribe('actortags'),
-      Meteor.subscribe('myscripts')
+      Meteor.subscribe('myscripts'),
+      Meteor.subscribe('invitations')
     ];
   },
   disableProgress: true

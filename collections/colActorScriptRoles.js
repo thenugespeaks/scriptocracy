@@ -338,20 +338,20 @@ console.log('userEmail = ' + userEmail);
 			 font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>\
 			 You've been invited to collaborate on this casting session:</h4>\
 			 <h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-size:20px;line-height:15px;margin-left:15px'>"
-			 +campaignName+"</h4>";
+			 +campaignName+" (Top 3 choices)</h4>";
 		 } else {
 			 txtInvitationHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;\
 			 font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>"
 			 +userName+" has shared the following casting campaign with you:</h4>\
 			 <h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-size:20px;line-height:15px;margin-left:15px'>"
-			 +campaignName+"</h4>";
+			 +campaignName+" (Top 3 choices)</h4>";
 		 }
 
-		txtInvitationHeader = txtInvitationHeader + "<div><button style='margin-top: 10px; margin-bottom: 15px; height: 40px !important; \
+		var btnViewMore = "<div><button style='margin-top: 10px; margin-bottom: 15px; height: 40px !important; \
 		width: 300px; line-height: 10px !important;font-size: 14px !important;border: 2px \
 		solid #0099cc;background-color: white;font-weight: 700;letter-spacing: 1px;text-transform: uppercase;'>\
 		<a href='"+ hostName + "myscripts/casting/shared/"+invitationAttributes.scriptRoleID + "/" + invitationAttributes.invitationHost+ "' \
-		style='color: #0099cc;text-decoration:none;' target='_blank'>View in Scriptocracy</a></button></div>";
+		style='color: #0099cc;text-decoration:none;' target='_blank'>View more in Scriptocracy...</a></button></div>";
 
 
 		 ScriptRoles.find({scriptID: invitationAttributes.scriptRoleID}).forEach( function (roles){
@@ -375,8 +375,8 @@ console.log('userEmail = ' + userEmail);
 			 }
 
 			invitationBody = invitationBody +  '<div style="display:inline-block; margin: 5px; font-family:Helvetica Neue,Arial,sans-serif;">\
-			<div style="float: left; font-size: 24px; text-transform: uppercase">'+characterName+'</div>\
-			     <div> '+roles.gender+'&nbsp;'+roles.ageMin+' - '+roles.ageMax+'</div>';
+			<div style="float: left; font-size: 14px; text-transform: uppercase">'+characterName+'</div>\
+			     <div><br> '+roles.gender+'&nbsp;'+roles.ageMin+' - '+roles.ageMax+'</div>';
 
 				 //console.log('actorRoles: ' + roles._id + '-' + roles.scriptID);
 
@@ -407,7 +407,7 @@ console.log('userEmail = ' + userEmail);
 		 var txtEmailFooter = "<br><div style='padding:0px 15px 15px 15px;font-family:Helvetica Neue,Arial,sans-serif;text-align:left;color:#999999;font-size:12px;line-height:16px;text-decoration:none;border-bottom:1px #e0e7f0 solid;'>" +
 			 "You are receiving this e-mail because you are using or someone you know is using the Scriptocracy service.</div>";
 
-		 htmlBody = htmlBody + txtInvitationHeader + invitationBody + txtEmailFooter;
+		 htmlBody = htmlBody + txtInvitationHeader + invitationBody + btnViewMore + txtEmailFooter;
 
 		 //console.log("Invitation htmlBody sent to " + thisEmail + ": " + htmlBody);
 		 var strSubj = "";

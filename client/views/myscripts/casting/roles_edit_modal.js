@@ -42,6 +42,12 @@ Template.rolesEditModal.helpers({
 			$("#role-gender-edit").val(gender);
 		});
 	},
+	makeGenderRoleEdit: function(){
+		var strGenderMS = '<select id="gender-role-edit" class="gender-role-edit" multiple="multiple" placeholder="Select Gender">';
+			strGenderMS = strGenderMS + genderDDItems + '</select>';
+			return new Handlebars.SafeString(strGenderMS);
+
+	},
 	preselectEthnicity: function(EthnicRegion){
         //preselect dropdowns
 		Meteor.defer(function() {
@@ -137,6 +143,10 @@ Template.rolesEditModal.events({
 		Session.set('selectedScriptId', scriptId);
 
 	},
+	'change #gender-role-multiselect': function (e) {
+		var selGender = $('#gender-role-multiselect').val();
+		Session.set('roleGenderParms', selGender);
+	},
 	'change #ethnicity-role-multiselect': function (e) {
 		var selEthnicity = $('#ethnicity-role-multiselect').val();
 		Session.set('roleEthnicityParms', selEthnicity);
@@ -155,7 +165,7 @@ Template.rolesEditModal.events({
 		var objRole = {
 			roleID: this._id,
 			character: $(e.target).find('[name=Character]').val(),
-			gender: $(e.target).find('[name=role-gender-edit]').val(),
+			gender: $('#gender-role-edit').val(),
 			ageMin: ageMin,
 			ageMax: ageMax,
 			ethnicity: $('#ethnicity-role-edit').val(),
