@@ -283,5 +283,52 @@ Template.myscriptPage.events({
 		$('#modal-delete-opportunity').modal("hide");
 
 		return true;
-	}
+	},
+    'hide.bs.modal #modal-assign-script': function(e){
+        $('#script-list-container').empty();
+    },
+    'shown.bs.modal #modal-assign-script': function(e){
+        var hddnOppId = $('input[id=hdnOppID]').val();
+        var hasScripts = MyScripts.find({userId: Meteor.userId()});
+        var scriptList = MyScripts.find({userId: Meteor.userId(), isCampaign: false, "opportunities.oppID": { $ne: hddnOppId} });
+
+        var innerHtml = "";
+
+        if (hasScripts.count() == 0){
+            innerHtml = "<p>You don't have any scripts to assign.";
+            innerHtml = innerHtml + "&nbsp;<a class='add-script-modal-link' href='/myscript/submit'>Add a new script now</a></p>";
+        }
+        else if (scriptList.count() == 0) {
+            innerHtml = "<p>All scripts have been assigned to this opportunity</p>";
+            innerHtml = innerHtml + "<p><a class='add-script-modal-link' href='/myscript/submit'>Add a new script</a></p>";
+        } else {
+            scriptList.forEach(function(obj){
+                innerHtml = innerHtml + '<input type="checkbox" style="margin: 8px;" name="chkSelScript" id="'+obj._id+'" value="'+obj._id+'"/>';
+                innerHtml = innerHtml + '<label for="'+obj._id+'">'+obj.title+' </label><br />';
+            });
+        }
+
+        $('#script-list-container').append(innerHtml);
+
+    },
+    'click .savebttn': function(e) {
+      e.preventDefault();
+      var selScriptId = $('input:checkbox[name=chkSelScript]:checked').map(function() { return this.value; }).get();
+
+      if (selScriptId.length == 0){
+          MeteorisFlash.set('danger', 'You must select at least one script to assign to an opportunity');
+          return false;
+      } else {
+          var oppID = $('input[id=hdnOppID]').attr('value');
+          Meteor.call('assignOpportunity', selScriptId, oppID);
+        //   //uncheck selections
+        //   $('input:checkbox[name=chkSelScript]').attr('checked', false);
+          $('#script-list-container').empty();
+          //now close the dialog box
+          $('#modal-assign-script').modal("hide");
+
+          return true;
+      }
+
+    }
 });
