@@ -538,23 +538,24 @@ StyleStatus = function(obj) {
   var myScriptID = obj.scriptID;
   var oppStatus = obj.oppStatus;
   var statusText = "";
-  var statusID = myScriptID + "-" + obj.oppID;
+  var statusID = myScriptID + "~" + obj.oppID;
+
   var btnGroupHTML = "<div class='btn-group'>" +
     "<button data-toggle='dropdown' class='btn btn-default dropdown-toggle' style='line-height: 8px;'>" +
     "<span class='caret'></span></button>";
 
   var btnOptionsHTML =  "<ul class='dropdown-menu'>" +
-    "<li><a href='#' id='"+statusID+"-Watching' class='statusID' name='statusID'>" +
+    "<li><a href='#' id='"+statusID+"~Watching' class='statusID' name='statusID'>" +
         "<span class='label label-default script-status-item'>Watching</span></a></li>" +
-    "<li><a href='#' id='"+statusID+"-Sent' class='statusID' name='statusID'>" +
+    "<li><a href='#' id='"+statusID+"~Sent' class='statusID' name='statusID'>" +
         "<span class='label label-info script-status-item'>Sent</span></a></li>" +
-    "<li><a href='#' id='"+statusID+"-SemiFinalist' class='statusID' name='statusID'>" +
+    "<li><a href='#' id='"+statusID+"~SemiFinalist' class='statusID' name='statusID'>" +
         "<span class='label status-semi-finalist script-status-item'>Semi-Finalist</a></span></li>" +
-    "<li><a href='#' id='"+statusID+"-Finalist' class='statusID' name='statusID'>" +
+    "<li><a href='#' id='"+statusID+"~Finalist' class='statusID' name='statusID'>" +
       "<span class='label label-warning script-status-item'>Finalist</a></span></li>" +
-      "<li><a href='#' id='"+statusID+"-Accepted' class='statusID' name='statusID'>" +
+      "<li><a href='#' id='"+statusID+"~Accepted' class='statusID' name='statusID'>" +
         "<span class='label label-success script-status-item'>Accepted</span></a></li>" +
-    "<li><a href='#' id='"+statusID+"-Rejected' class='statusID' name='statusID'>" +
+    "<li><a href='#' id='"+statusID+"~Rejected' class='statusID' name='statusID'>" +
         "<span class='label label-danger script-status-item'>Rejected</span></a></li>" +
 
       "</ul></div>";
@@ -632,11 +633,11 @@ StyleCastingStatus = function(obj) {
 
 GetNoteComponent = function(obj) {
 
-  var oppNote = '<a href="#" id="oppNotes-'+obj.oppID+'-'+obj.scriptID+'" data-type="textarea" \
+  var oppNote = '<a href="#" id="oppNotes~'+obj.oppID+'~'+obj.scriptID+'" data-type="textarea" \
   class="oppNotes" name="oppNotes" data-pk="1">'+obj.note+'</a>\
     <script>\
       $.fn.editable.defaults.mode = "inline";\
-        $("#oppNotes-'+obj.oppID+'-'+obj.scriptID+'").editable({\
+        $("#oppNotes~'+obj.oppID+'~'+obj.scriptID+'").editable({\
             url: "/post",\
             title: "Enter comments",\
             rows: 10\

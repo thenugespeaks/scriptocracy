@@ -42,7 +42,7 @@ Template.actorWatchList.helpers({
 	hasAssignedScripts: function() {
 
 		var numScripts = ActorRoles.find({userID: Meteor.userId(), actorID: this._id}).count();
-		console.log("hasAssigned numScripts = " + numScripts + "for actor " + this._id);
+		//console.log("hasAssigned numScripts = " + numScripts + "for actor " + this._id);
 
 		if (numScripts > 0)
 		{

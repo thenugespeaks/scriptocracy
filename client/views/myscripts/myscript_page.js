@@ -126,9 +126,9 @@ Template.myscriptPage.helpers({
 							} },
 							{ key: 'oppNote', label: 'Notes', cellClass: 'rt-notes', fn: function(oppID, obj) {
 								if (obj.oppNote.length > 0){
-									return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-toggle="tooltip" title="'+obj.oppNote+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+									return new Handlebars.SafeString('<a href="#" id="oppNotes~'+obj.oppID +'~'+obj.scriptID+'" data-toggle="tooltip" title="'+obj.oppNote+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-list-alt"></i></a><input type="hidden" name="oppNotes~'+obj.oppID +'~'+obj.scriptID+'~hdn" value="'+obj.oppNote+'"/>');
 								} else {
-									return new Handlebars.SafeString('<a href="#" id="oppNotes-'+obj.oppID +'-'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes-'+obj.oppID +'-'+obj.scriptID+'-hdn" value="'+obj.oppNote+'"/>');
+									return new Handlebars.SafeString('<a href="#" id="oppNotes~'+obj.oppID +'~'+obj.scriptID+'" data-type="textarea" class="oppNotes" name="oppNotes" data-pk="1"><i class="glyphicon glyphicon-plus"></i></a><input type="hidden" name="oppNotes~'+obj.oppID +'~'+obj.scriptID+'~hdn" value="'+obj.oppNote+'"/>');
 
 								}
 
@@ -218,7 +218,7 @@ Template.myscriptPage.events({
 	},
 	'click .oppNotes': function(e) {
 		var noteIDs = e.currentTarget.id;
-		var oppNoteMsg =  $('input[name='+noteIDs+'-hdn]').attr('value');
+		var oppNoteMsg =  $('input[name="'+noteIDs+'~hdn"]').attr('value');
 		$('input[name=hdnOppNoteIDs]').val(noteIDs);
 
 		//alert('noteIDs = ' + noteIDs);
@@ -237,8 +237,8 @@ Template.myscriptPage.events({
 		var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
 		//alert('noteIDs = ' + noteIDs);
 		//alert('oppNote = ' + oppNote);
-
-		var notesAttributes = noteIDs + "-" + oppNote;
+        debugger;
+		var notesAttributes = noteIDs + "~" + oppNote;
 
 		Meteor.call('submissionNotes', notesAttributes);
 		$('#modal-opp-note').modal("hide");

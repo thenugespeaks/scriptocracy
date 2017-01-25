@@ -13,7 +13,7 @@ Template.opportunityPageView.helpers({
 		return a.hostname;
 	},
 	getOppNameHeader: function(title){
-		
+
 		 //var oppName = Opportunities.findOne({_id: Session.get('oppDetailId')});
 		 var strOppHeader = '';
 
@@ -86,7 +86,7 @@ Template.opportunityPageView.helpers({
 	hasAssignedScripts: function() {
 
 		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
-		console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
+		//console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
 
 		if (numScripts > 0)
 		{

@@ -20,7 +20,7 @@ Template.UserDashboard.helpers({
 	hasAssignedScripts: function() {
 
 		var numScripts = MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": this._id}).count();
-		console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
+		//console.log("hasAssigned numScripts = " + numScripts + "for opp " + this._id);
 
 		if (numScripts > 0)
 		{

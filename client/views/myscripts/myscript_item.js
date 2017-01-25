@@ -56,7 +56,7 @@ Template.myScriptItem.helpers({
 
 		//console.log("styleStatus() oppStatus = " + oppStatus + " oppID=" + this.oppID + " scriptID = " + myScriptID);
 		var statusText = "";
-		var statusID = myScriptID + "-" + this.oppID;
+		var statusID = myScriptID + "~" + this.oppID;
 		var btnGroupHTML = "<div class='btn-group'>" +
 			"<button data-toggle='dropdown' class='btn btn-default dropdown-toggle' style='line-height: 8px;'>" +
 			"<span class='caret'></span></button>";

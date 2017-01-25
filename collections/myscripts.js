@@ -103,8 +103,8 @@ Meteor.methods({
 	},
 	changeStatus: function(scriptOppIDs, statusText){
 		var user = Meteor.user();
-
-		var params = scriptOppIDs.split('-');
+		debugger;
+		var params = scriptOppIDs.split('~');
 		var myScriptId = params[0];
 		var oppID = params[1];
 		var dateSent = "";
@@ -181,7 +181,7 @@ Meteor.methods({
 
 		console.log("inside submissionNotes");
 
-		var params = notesAttributes.split('-');
+		var params = notesAttributes.split('~');
 
 		//[0] = oppNote text
 		var oppID = params[1];
