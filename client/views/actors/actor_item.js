@@ -1,9 +1,14 @@
 Template.actorItem.helpers({
 	ownActor: function() {
+		debugger;
 		var ownActor
-		if (this.ownerId == Meteor.userId() || this.createdBy == Meteor.userId()){
+		var userEmail = Meteor.users.findOne({_id: Meteor.userId()});
+		var invitation = Invitations.findOne({invitationHost: this.ownerId, email: userEmail.emails[0].address});
+
+		if (this.ownerId == Meteor.userId() || this.createdBy == Meteor.userId() || this.ownerId == invitation.invitationHost){
 			ownActor = true;
-		} else {
+		}
+		else {
 			ownActor = false;
 		}
 		return ownActor;
