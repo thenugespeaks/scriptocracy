@@ -1,7 +1,12 @@
 Template.actorItem.helpers({
 	ownActor: function() {
-
-		return this.ownerId == Meteor.userId();
+		var ownActor
+		if (this.ownerId == Meteor.userId() || this.createdBy == Meteor.userId()){
+			ownActor = true;
+		} else {
+			ownActor = false;
+		}
+		return ownActor;
 	},
 	getSize: function() {
 
@@ -14,6 +19,32 @@ Template.actorItem.helpers({
 		} else {
 			return 'grid-inline grid-1-6 well';
 		}
+	},
+	getCreatedBy: function () {
+		var creatorId = null;
+
+		if (this.createdBy == null){
+			creatorId = this.ownerId;
+		} else {
+			creatorId = this.createdBy;
+		}
+		return Meteor.users.findOne({_id: creatorId}).profile.name;
+	},
+	getCreatedByPic: function(userId) {
+
+		var creatorId = null;
+
+		if (this.createdBy == null){
+			creatorId = this.ownerId;
+		} else {
+			creatorId = this.createdBy;
+		}
+
+		var pic = Meteor.users.findOne({_id: creatorId}).profile.image;
+		if (pic) {
+			return pic;
+		} else return '/images/noimage.png';
+
 	},
 	getUnionStatus: function() {
 		var arrUnionStatus = [];

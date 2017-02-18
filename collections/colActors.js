@@ -7,7 +7,6 @@ Meteor.methods({
 	},
 	actors: function(actorAttributes) {
 		var user = Meteor.user();
-
 		//ensure the user is logged in
 		//test comment nitrous
 		if (!user)
@@ -37,8 +36,8 @@ Meteor.methods({
 		tags: actorAttributes.tags,
 		dateCreated: new Date(),
 		dateUpdated: new Date(),
-		ownerId: actorAttributes.ownerId
-
+		ownerId: actorAttributes.ownerId,
+		createdBy: Meteor.userId()
 		});
 
 
@@ -81,9 +80,7 @@ Meteor.methods({
 		tags: actorAttributes.tags,
 		'profile.updatedAt': new Date(),
 		dateCreated: new Date(),
-		dateUpdated: new Date(),
-			ownerId: Meteor.userId()
-
+		dateUpdated: new Date()
 		});
 
 		var actorId = Actors.update(actorId, {$set: actorProperties});

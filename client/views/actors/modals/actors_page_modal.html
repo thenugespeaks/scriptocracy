@@ -48,6 +48,11 @@
 						</div>
 						<div class="col-md-5 well">
 							<br>
+							<div style="display: inline-block;">
+								<span>Created by: </span>
+							   <img id="profile-picture-header" class="circular-header cover-header" data-toggle="tooltip" title="posted by: {{getCreatedBy}}" src="{{getCreatedByPic}}">
+							   {{getCreatedBy}}
+							</div>
 								<h4>Special Skills/Atributes:</h4>
 								{{#if tags}}
 								<div class="tag-box">{{{makeTagLinks tags}}}</div>

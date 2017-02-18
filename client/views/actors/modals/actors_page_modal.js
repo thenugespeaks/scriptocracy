@@ -20,6 +20,32 @@ Template.actorsPageModal.helpers({
 	getWatcherName: function(userId){
 		return Meteor.users.findOne({_id: userId}).profile.name;
 	},
+	getCreatedBy: function () {
+		var creatorId = null;
+
+		if (this.createdBy == null){
+			creatorId = this.ownerId;
+		} else {
+			creatorId = this.createdBy;
+		}
+		return Meteor.users.findOne({_id: creatorId}).profile.name;
+	},
+	getCreatedByPic: function(userId) {
+
+		var creatorId = null;
+
+		if (this.createdBy == null){
+			creatorId = this.ownerId;
+		} else {
+			creatorId = this.createdBy;
+		}
+
+		var pic = Meteor.users.findOne({_id: creatorId}).profile.image;
+		if (pic) {
+			return pic;
+		} else return '/images/noimage.png';
+
+	},
 	getSimilarActors: function(){
 
 		var ageMin = this.AgeRangeMin.toString();

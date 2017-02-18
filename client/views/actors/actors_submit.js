@@ -127,8 +127,6 @@ Template.actorsSubmit.events({
         var ageMin =  $('#value-min').text();
         var ageMax =  $('#value-max').text();
 
-        debugger;
-
             if (shareWithParent == "true" || shareWithParent == true){
                 var invite = Invitations.find({email: Meteor.user().emails[0].address}).fetch();
                 ownerId = invite[0].invitationHost;
@@ -164,7 +162,7 @@ Template.actorsSubmit.events({
             Session.set('filePickerBlobURL', null);
             Session.set('actorProfilePicUrl', null);
 
-            
+
 
     		var actorProperties = {
     			Gender: $('#gender-multiselect-submit').val(),
