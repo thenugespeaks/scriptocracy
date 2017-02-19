@@ -3,14 +3,14 @@ Template.commentSubmit.events({
 	'submit form': function(e, template) {
 		e.preventDefault();
 
-		console.log("comment submit post id = " + template.data._id);
-
 		var $body = $(e.target).find('[name=body]');
-		
+		var commentPrivate = $('#commentPrivate').is(':checked');
+
 		var comment = {
 			body: $body.val(),
 			id: this.id,
-			commentType: this.commentType
+			commentType: this.commentType,
+			isPrivate: commentPrivate
 		};
 
 		Meteor.call('comment', comment,

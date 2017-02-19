@@ -3,7 +3,6 @@ Template.comment.helpers({
 		return new Date(this.submitted).toString();
 	},
 	getCommenter: function () {
-
 		return Meteor.users.findOne({_id: this.userId}).profile.name;
 		//return Meteor.user({_id: commenterId}).profile.name;
 	},

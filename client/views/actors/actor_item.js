@@ -1,6 +1,5 @@
 Template.actorItem.helpers({
 	ownActor: function() {
-		debugger;
 		var ownActor
 		var userEmail = Meteor.users.findOne({_id: Meteor.userId()});
 		var invitation = Invitations.findOne({invitationHost: this.ownerId, email: userEmail.emails[0].address});

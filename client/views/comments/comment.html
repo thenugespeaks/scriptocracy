@@ -7,8 +7,13 @@
 				</td>
 				<td style="width: 86%">
 					<span class="script-category-small"><b>{{getCommenter}}</b></span><br>
-					&ldquo;{{body}}&rdquo;<br>
-					<span class="comment-date">{{timeAgo submittedText}}</span>
+						{{#if isPrivate}}
+							<span class="glyphicon glyphicon-eye-close opp-content-large" data-toggle="tooltip" title="visible only to you" style="color: #B41111; padding: 2px;"></span>
+						{{else}}
+							<span class="glyphicon glyphicon-globe"></span>
+						{{/if}}
+						&ldquo;{{body}}&rdquo;<br>
+					<span class="comment-date">posted {{timeAgo submittedText}}</span>
 				</td>
 				<td>
 					{{#if isLoggedIn}}

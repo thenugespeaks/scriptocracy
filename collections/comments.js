@@ -8,12 +8,13 @@ Meteor.methods({
 
 		console.log("comments.js :: user._id=" + user._id);
 
-		comment = _.extend(_.pick(commentAttributes, 'postId', 'body'), {
+		comment = _.extend(_.pick(commentAttributes, 'postId', 'body','isPrivate'), {
 			id: commentAttributes.id,
 			userId: user._id,
 			author: user.profile.name,
 			submitted: new Date().getTime(),
-			commentType: commentType
+			commentType: commentType,
+			isPrivate: commentAttributes.isPrivate
 		});
 
 		if (commentType == 'actors') {

@@ -2,7 +2,44 @@
 Template.actorsPageModal.helpers({
 
 	comments: function() {
-		return Comments.find({id: this._id});
+		debugger;
+		var CommentsFiltered = new Mongo.Collection(null);
+
+		Comments.find({id: this._id}).forEach(function(obj){
+
+			//get all comments that match this user id
+			if(obj.userId == Meteor.userId()){
+				CommentsFiltered.insert(
+				{
+					_id: obj._id,
+					body: obj.body,
+					id: obj.id,
+					userId: obj.userId,
+					author: obj.author,
+					submitted: obj.submitted,
+					commentType: obj.commentType,
+					isPrivate: obj.isPrivate
+
+				});
+			} else {
+				//if userid does not match, only get comments wheree isPrivate != false
+				if (!obj.isPrivate){
+					CommentsFiltered.insert(
+					{
+						_id: obj._id,
+						body: obj.body,
+						id: obj.id,
+						userId: obj.userId,
+						author: obj.author,
+						submitted: obj.submitted,
+						commentType: obj.commentType,
+						isPrivate: obj.isPrivate
+					});
+				}
+			}
+		});
+
+		return CommentsFiltered.find({},{sort: ["submitted", "asc"]});
 	},
 	restyleModal: function() {
 		$('.modal-footer').css({'border-top':'0px'});
