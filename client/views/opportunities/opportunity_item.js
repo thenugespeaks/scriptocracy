@@ -37,8 +37,6 @@ Template.opportunityItem.helpers({
 
 		var strPath = Router.current().route.path();
 
-		console.log('strPath = ' + strPath);
-
 		if (strPath == '/opportunities/opportunity_page_view') {
 			return 'grid-inline well';
 		} else {
@@ -174,7 +172,7 @@ Template.opportunityItem.events({
 	'click .watchable': function(e) {
 		e.preventDefault();
 		var mode = $(e.target).attr("class");
-		console.log("watchable click: " + mode);
+
 		Meteor.call('watchOpp', this._id, mode);
 		return true;
 	},
@@ -182,13 +180,12 @@ Template.opportunityItem.events({
 		e.preventDefault();
 
 		var mode = $(e.target).attr("class");
-		console.log("blacklist click: " + mode);
+
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);
 		return true;
 	},
 	'click .assign-script-link': function(e) {
 		e.preventDefault();
-		console.log("assign-script-link click id" + this._id);
 
 		$('input[id=hdnOppID]').val(this._id);
 		return true;

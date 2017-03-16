@@ -53,7 +53,7 @@ Router.route('opportunityEdit', {
   path: '/opportunities/:_id/edit',
   waitOn: function() {
     return [
-    Meteor.subscribe('singleOpportunity', this.params._id),
+    //Meteor.subscribe('singleOpportunity', this.params._id),
     Meteor.subscribe('tags'),
     Meteor.subscribe('myscripts')
     ];
@@ -80,7 +80,7 @@ Router.route('opportunityPage', {
   path: '/opportunities/page/opportunity_page/:_id?',
   waitOn: function() {
     return [
-    Meteor.subscribe('opportunities'),
+    //Meteor.subscribe('opportunities'),
     //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
     Meteor.subscribe('comments', this.params._id),
     Meteor.subscribe('myscripts'),

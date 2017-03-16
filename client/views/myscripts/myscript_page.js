@@ -235,9 +235,6 @@ Template.myscriptPage.events({
 
 		var oppNote = $('#modal-oppNote-msg').val();
 		var noteIDs = $('input[name=hdnOppNoteIDs]').attr('value');
-		//alert('noteIDs = ' + noteIDs);
-		//alert('oppNote = ' + oppNote);
-        debugger;
 		var notesAttributes = noteIDs + "~" + oppNote;
 
 		Meteor.call('submissionNotes', notesAttributes);

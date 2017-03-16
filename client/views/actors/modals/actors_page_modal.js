@@ -2,7 +2,7 @@
 Template.actorsPageModal.helpers({
 
 	comments: function() {
-		debugger;
+
 		var CommentsFiltered = new Mongo.Collection(null);
 
 		Comments.find({id: this._id}).forEach(function(obj){
@@ -153,28 +153,23 @@ Template.actorsPageModal.helpers({
 
 	},
 	getScriptList: function(){
-    console.log("getScriptList for user " + Meteor.userId());
-    console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
+    // console.log("getScriptList for user " + Meteor.userId());
+    // console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
     return MyScripts.find({userId: Meteor.userId()});
   },
 	getSuggestedOpportunities: function(oppCategory) {
 
-		console.log("suggestedopps category = " + oppCategory);
 
 		if (Meteor.userId() == null){
 			//if no on is logged in, only show public opps
-			console.log("getSuggestedOpportunities no one logged in userid = " + Meteor.userId());
 			return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}, createdByAdmin: '1'}, {sort: ["deadline", "asc"], limit: 5});
 
 		} else {
 			//otherwise show user/public opps
-			console.log("getSuggestedOpportunities logged in userid = " + Meteor.userId() + "opp id should not display = " + this._id);
 			return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}}, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}, {sort: ["deadline", "asc"], limit: 5});
 		}
 
 		//return Opportunities.find({category: oppCategory, deadline: {$gte: new Date()}, _id: {$ne: this._id}}, {sort: ["deadline", "asc"], limit: 5});
-
-
 
 	},
 	getTrendingOpps: function() {
@@ -190,8 +185,6 @@ Template.actorsPageModal.helpers({
 	getSize: function() {
 
 		var strPath = Router.current().route.path();
-
-		console.log('strPath = ' + strPath);
 
 		if (strPath == '/actors/actors_page') {
 			return 'grid-inline well';
@@ -359,7 +352,6 @@ Template.actorsPageModal.events = {
 	},
 	'click .assign-script-link': function(e) {
 		e.preventDefault();
-		console.log("assign-script-link click id" + this._id);
 
 		$('input[id=hdnOppID]').val(this._id);
 		return true;
@@ -368,14 +360,14 @@ Template.actorsPageModal.events = {
 	'click .watchable': function(e) {
 		e.preventDefault();
 		var mode = $(e.target).attr("class");
-		console.log("watchable click: " + mode);
+
 		Meteor.call('watchActor', Session.get('actorDetailId'), mode);
 		return true;
 	},
 	'click .blacklist': function(e) {
 		e.preventDefault();
 		var mode = $(e.target).attr("class");
-		console.log("blacklist click: " + mode);
+
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);
 		return true;
 	},
@@ -383,7 +375,7 @@ Template.actorsPageModal.events = {
 		e.preventDefault();
 
 		var searchText = $(e.target).text();
-		console.log("search-tags click!" + searchText);
+
 		//Router.go('searchBarOpportunities', {_id: "Tags: " + searchText});
 		Router.current().searchTags(searchText);
 	},

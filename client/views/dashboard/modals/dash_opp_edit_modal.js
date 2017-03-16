@@ -108,7 +108,7 @@ Template.dashOppEditModal.helpers({
 Template.dashOppEditModal.events({
 	'submit form': function(e) {
 		e.preventDefault();
-		debugger;
+
 		var currentOppId = Session.get('oppEditId');
 
 		//format deadline date

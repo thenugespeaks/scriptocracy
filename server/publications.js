@@ -20,7 +20,7 @@ Meteor.publish('posts', function(sort, limit) {
 		}
 		else {
 			console.log("This is the PRODUCTION environment");
-			process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu';
+			process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu?autoReconnect=true&connectTimeoutMS=60000';
 
 		}
 
@@ -53,9 +53,9 @@ Meteor.publish('opportunities', function(options) {
 	}, options);
 });
 
-Meteor.publish('singleOpportunity', function(id) {
-	return id && Opportunities.find(id);
-});
+// Meteor.publish('singleOpportunity', function(id) {
+// 	return id && Opportunities.find(id);
+// });
 
 Meteor.publish('myscripts', function() {
 	return MyScripts.find({userId: this.userId});

@@ -197,7 +197,7 @@ oppTagsDDItems = function(){
     strOppTagsMS = strOppTagsMS + '<option value="Men">Men</option>';
     strOppTagsMS = strOppTagsMS + '<option value="MFA programs">MFA programs</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Musicals">Musicals</option>';
-    strOppTagsMS = strOppTagsMS + '<option value=">NNPN Member">NNPN Member</option>';
+    strOppTagsMS = strOppTagsMS + '<option value="NNPN Member">NNPN Member</option>';
     strOppTagsMS = strOppTagsMS + '<option value="Native Voices">Native Voices</option>';
     strOppTagsMS = strOppTagsMS + '<option value="No Fee">No Fee</option>';
     strOppTagsMS = strOppTagsMS + '<option value="One Act">One Act</option>';
@@ -450,7 +450,7 @@ RewriteUrlsToFriendly = function(url) {
 }
 
 isLoggedIn = function(){
-    debugger;
+    
     if (!(Meteor.loggingIn() || Meteor.user() == null)) {
           return false;
         }

@@ -29,7 +29,6 @@ Template.castingPageShared.helpers({
 	    return smartTrim(character, 11, '', ' ...');
 	},
 	getScriptTtile: function(scriptID){
-		debugger;
 		var scriptTitle =  MyScripts.findOne({_id: scriptID});
 		return scriptTitle.title;
 

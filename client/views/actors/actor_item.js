@@ -16,8 +16,6 @@ Template.actorItem.helpers({
 
 		var strPath = Router.current().route.path();
 
-		console.log('strPath = ' + strPath);
-
 		if (strPath == '/actors/actors_page') {
 			return 'grid-inline well';
 		} else {
@@ -251,7 +249,7 @@ Template.actorItem.events({
 	'click .watchable': function(e) {
 		e.preventDefault();
 		var mode = $(e.target).attr("class");
-		console.log("watchable click: " + mode);
+
 		Meteor.call('watchActor', this._id, mode);
 		return true;
 	},
@@ -259,7 +257,7 @@ Template.actorItem.events({
 		e.preventDefault();
 
 		var mode = $(e.target).attr("class");
-		console.log("blacklist click: " + mode);
+
 		Meteor.call('oppBlacklist', Meteor.userId(), this._id, this.title);
 		return true;
 	},
@@ -267,15 +265,11 @@ Template.actorItem.events({
 		e.preventDefault();
 
 		var searchText = $(e.target).text();
-
-		console.log("search-tags click!" + searchText);
-
 		//Router.go('searchBarOpportunities', {_id: "Tags: " + searchText});
 		Router.current().searchTags(searchText);
 	},
 	'click .assign-script-link': function(e) {
 		e.preventDefault();
-		console.log("assign-script-link click id" + this._id);
 
 		$('input[id=hdnActorID]').val(this._id);
 		return true;

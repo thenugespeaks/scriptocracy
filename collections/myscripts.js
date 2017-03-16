@@ -103,7 +103,6 @@ Meteor.methods({
 	},
 	changeStatus: function(scriptOppIDs, statusText){
 		var user = Meteor.user();
-		debugger;
 		var params = scriptOppIDs.split('~');
 		var myScriptId = params[0];
 		var oppID = params[1];

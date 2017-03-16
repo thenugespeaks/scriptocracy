@@ -50,10 +50,10 @@ Template.oppsIndex.helpers({
 
   },
   getScriptList: function(){
-    console.log("getScriptList for user " + Meteor.userId());
-    console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
+    // console.log("getScriptList for user " + Meteor.userId());
+    // console.log("getScriptList count " + MyScripts.find({userId: Meteor.userId()}).count());
     var hddnOppId = $('input[id=hdnOppID]').val(this._id);
-    debugger;
+
     return MyScripts.find({userId: Meteor.userId(), "opportunities.oppID": { $ne: hddnOppId} });
   },
   getTrendingOpps: function() {
@@ -108,7 +108,7 @@ Template.oppsIndex.events = {
         $('.modal-backdrop').remove();
     },
     'change #chkOnlyDeadlines':function (e) {
-        debugger;
+
         var isDeadlineOnly = $('#chkOnlyDeadlines').is(':checked');
         Session.set('searchOppDeadlineOnlyParms', isDeadlineOnly);
 		Router.current().searchMega(isDeadlineOnly);
@@ -170,7 +170,6 @@ Template.oppsIndex.events = {
 
     },
     'click .toggleOppWatchlist': function(e) {
-  	  console.log("toggling Watchlist display");
 
   	  var currTabElem = document.getElementById('opp-results');
   	  var btnWatchlistText = $('#toggleOppWatchlist').text();
@@ -216,7 +215,6 @@ Template.oppsIndex.events = {
   	  return true;
     },
     'click .toggleOppTrending': function(e) {
-  	  console.log("toggling trending display");
 
   	  var currTabElem = document.getElementById('opp-results');
   	  var btnWatchlistText = $('#toggleOppWatchlist').text();

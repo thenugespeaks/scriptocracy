@@ -79,7 +79,6 @@ Meteor.methods({
     	Notes: actorAttributes.Notes,
 		tags: actorAttributes.tags,
 		'profile.updatedAt': new Date(),
-		dateCreated: new Date(),
 		dateUpdated: new Date()
 		});
 
