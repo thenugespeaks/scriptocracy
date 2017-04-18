@@ -7,6 +7,13 @@ Meteor.publish('posts', function(sort, limit) {
 	//for production - modulus
 	if (process.env.ROOT_URL == 'http://localhost:3000/') {
 	//islocal
+	console.log("this is LOCAL")
+		process.env.MONGO_URL = 'mongodb://scriptocracy-staging:XW9SVflBmze3TIMU@cluster0-shard-00-00-tzsmr.mongodb.net:27017,cluster0-shard-00-01-tzsmr.mongodb.net:27017,cluster0-shard-00-02-tzsmr.mongodb.net:27017/admin?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin';
+		//process.env.MONGO_OPLOG_URL = 'mongodb://admin:5PxfA3cYjhq7reW8@cluster0-shard-00-00-tzsmr.mongodb.net:27017,cluster0-shard-00-01-tzsmr.mongodb.net:27017,cluster0-shard-00-02-tzsmr.mongodb.net:27017/local?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin';
+
+		console.log("process.env.MONGO_URL = " + process.env.MONGO_URL);
+		console.log("process.env.MONGO_OPLOG_URL = " + process.env.MONGO_OPLOG_URL);
+
 	}
 	else
 	{
@@ -15,12 +22,16 @@ Meteor.publish('posts', function(sort, limit) {
 
 			console.log("This is the STAGING environment");
 
-			process.env.MONGO_URL = 'mongodb://root:yqaq2Oxito@novus.modulusmongo.net:27017/jodyq6An?autoReconnect=true&connectTimeoutMS=60000';
+			//process.env.MONGO_URL = 'mongodb://root:yqaq2Oxito@novus.modulusmongo.net:27017/jodyq6An?autoReconnect=true&connectTimeoutMS=60000';
+			//process.env.MONGO_URL = 'mongodb://admin:XW9SVflBmze3TIMU@cluster0-shard-00-00-tzsmr.mongodb.net:27017,cluster0-shard-00-01-tzsmr.mongodb.net:27017,cluster0-shard-00-02-tzsmr.mongodb.net:27017/Scriptocracy-Staging?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin';
+			//process.env.MONGO_OPLOG_URL = 'mongodb://admin:5PxfA3cYjhq7reW8@cluster0-shard-00-00-tzsmr.mongodb.net:27017,cluster0-shard-00-01-tzsmr.mongodb.net:27017,cluster0-shard-00-02-tzsmr.mongodb.net:27017/local?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin';
 
+			console.log("process.env.MONGO_URL = " + process.env.MONGO_URL);
+			console.log("process.env.MONGO_OPLOG_URL = " + process.env.MONGO_OPLOG_URL);
 		}
 		else {
 			console.log("This is the PRODUCTION environment");
-			process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu?autoReconnect=true&connectTimeoutMS=60000';
+			//process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen@novus.modulusmongo.net:27017/at2aVawu?autoReconnect=true&connectTimeoutMS=60000';
 
 		}
 

@@ -1,0 +1,7 @@
+{
+  "galaxy.meteor.com": {
+     "env": {
+       "MONGO_URL": "mongodb://thenugespeaks:dnguyen1972@ds163360.mlab.com:63360/scriptocracy"
+     }
+   }
+}
