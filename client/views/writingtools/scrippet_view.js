@@ -6,12 +6,13 @@ Template.scrippetsPageView.helpers({
 		return Tags.find({},{sort: ["tagName", "asc"]});
 	},
     getAuthorPic: function(userId) {
-
 		if (Meteor.user()){
-			var pic = Meteor.users.findOne({_id: userId}).profile.image;
-			if (pic) {
-				return pic;
-			} else return '/images/noimage.png';
+            var pic = Meteor.users.findOne({_id: userId});
+			if (pic != undefined){
+				return pic.profile.image;
+			} else {
+				return '/images/noimage.png';
+			}
 		}
 	},
     getOwnerName: function(userId){

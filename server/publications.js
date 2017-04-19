@@ -8,7 +8,7 @@ Meteor.publish('posts', function(sort, limit) {
 	if (process.env.ROOT_URL == 'http://localhost:3000/') {
 	//islocal
 	console.log("this is LOCAL")
-		process.env.MONGO_URL = 'mongodb://scriptocracy-staging:XW9SVflBmze3TIMU@cluster0-shard-00-00-tzsmr.mongodb.net:27017,cluster0-shard-00-01-tzsmr.mongodb.net:27017,cluster0-shard-00-02-tzsmr.mongodb.net:27017/admin?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin';
+		//process.env.MONGO_URL = 'mongodb://thenugespeaks:dnguyen1972@ds163010.mlab.com:63010/scriptocracy-stg';
 		//process.env.MONGO_OPLOG_URL = 'mongodb://admin:5PxfA3cYjhq7reW8@cluster0-shard-00-00-tzsmr.mongodb.net:27017,cluster0-shard-00-01-tzsmr.mongodb.net:27017,cluster0-shard-00-02-tzsmr.mongodb.net:27017/local?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin';
 
 		console.log("process.env.MONGO_URL = " + process.env.MONGO_URL);

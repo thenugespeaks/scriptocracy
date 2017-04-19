@@ -28,14 +28,24 @@ Template.opportunityPageModal.helpers({
 	getAuthorPic: function(userId) {
 
 		if (Meteor.user()){
-			var pic = Meteor.users.findOne({_id: userId}).profile.image;
-			if (pic) {
-				return pic;
-			} else return '/images/noimage.png';
+			//var pic = Meteor.users.findOne({_id: userId}).profile.image;
+			var pic = Meteor.users.findOne({_id: userId});
+			if (pic != undefined){
+				return pic.profile.image;
+			} else {
+				return '/images/noimage.png';
+			}
 		}
 	},
 	getWatcherName: function(userId){
-		return Meteor.users.findOne({_id: userId}).profile.name;
+		var watcherName = Meteor.users.findOne({_id: userId});
+
+		if (watcherName != undefined){
+			return watcherName.profile.name;;
+		} else {
+			return "";
+		}
+	
 	},
 	getOppNameHeader: function(title){
 

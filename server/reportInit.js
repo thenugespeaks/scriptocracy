@@ -1,4 +1,6 @@
 //init ssr templates
+//import { SSR, Template } from 'meteor/meteorhacks:ssr';
+
 SSR.compileTemplate('itemHeader', Assets.getText('reportTemplates/itemHeader.html'));
 SSR.compileTemplate('emailFooter', Assets.getText('reportTemplates/emailFooter.html'));
 SSR.compileTemplate('calenderLink', Assets.getText('reportTemplates/calenderLink.html'));

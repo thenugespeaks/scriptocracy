@@ -55,7 +55,13 @@ Template.actorsPageModal.helpers({
 		}
 	},
 	getWatcherName: function(userId){
-		return Meteor.users.findOne({_id: userId}).profile.name;
+		var watcherName = Meteor.users.findOne({_id: userId});
+
+		if (watcherName != undefined){
+			return watcherName.profile.name;;
+		} else {
+			return "";
+		}
 	},
 	getCreatedBy: function () {
 		var creatorId = null;
