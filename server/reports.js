@@ -4,7 +4,7 @@ var isLocal = false;
 var hasOpps = false;
 var users = Meteor.users.find({});
 
-//import { SSR, Template } from 'meteor/meteorhacks:ssr';
+import { SSR } from 'meteor/meteorhacks:ssr';
 
 /*
 pseudo code:
@@ -190,6 +190,8 @@ Meteor.methods({
 	          });
       	}
 
+        console.log("Meteor.isServer = " + Meteor.isServer);
+
         var txtEmailFooter = SSR.render("emailFooter", {
           hostName: hostName
         });
@@ -347,6 +349,7 @@ Meteor.methods({
             var txtActorHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>Newest Actors for "+users.profile.name+"</h4>";
             var txtActorWatchHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>Most Watched Actors...</h4>";
 
+            console.log("Meteor.isServer = " + Meteor.isServer);
             var txtActorFooter = SSR.render("emailFooter", {
               hostName: hostName
             });

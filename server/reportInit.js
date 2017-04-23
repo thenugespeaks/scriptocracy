@@ -1,5 +1,7 @@
 //init ssr templates
-//import { SSR, Template } from 'meteor/meteorhacks:ssr';
+import { SSR } from 'meteor/meteorhacks:ssr';
+
+console.log("ReportIniti: Meteor.isServer = " + Meteor.isServer);
 
 SSR.compileTemplate('itemHeader', Assets.getText('reportTemplates/itemHeader.html'));
 SSR.compileTemplate('emailFooter', Assets.getText('reportTemplates/emailFooter.html'));

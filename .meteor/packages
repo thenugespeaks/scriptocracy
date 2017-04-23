@@ -28,7 +28,7 @@ ecmascript@0.6.3
 percolate:synced-cron
 natestrauser:filepicker-plus
 ian:accounts-ui-bootstrap-3
-meteorhacks:ssr
 tsega:bootstrap3-datetimepicker
 mizzao:jquery-ui
 shell-server
+meteorhacks:ssr
