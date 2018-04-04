@@ -2,7 +2,11 @@ Meteor.startup(function () {
         // my code here
         //process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:0t4gok0o04d8@smtp.mailgun.org:587';
         process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
-
+        Accounts.emailTemplates.from = 'Verification Link';
+        Accounts.urls.resetPassword = function(token) {
+            //return Meteor.absoluteUrl('users/recover/#/' + token);
+            return Meteor.absoluteUrl('users/recoverChangePwd/' + token);
+        }
         SyncedCron.start();
         //Meteor.call('weeklyOppsReport', null);
         //Meteor.call('oppsReport', null, 'daily opps');

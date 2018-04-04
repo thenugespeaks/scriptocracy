@@ -14,6 +14,10 @@
 //
 // });
 
+Meteor.startup(function () {
+	Session.set('resetPassword', false);
+});
+
 Template.dashboard.helpers({
 
 	comments: function() {

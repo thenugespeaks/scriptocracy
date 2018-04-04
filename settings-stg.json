@@ -3,7 +3,7 @@
      "env": {
        "MONGO_URL": "mongodb://thenugespeaks:dnguyen1972@ds163010.mlab.com:63010/scriptocracy-stg",
        "NODE_ENV": "stage",
-       "ROOT_URL": "http://scriptocracy-stg.meteorapp.com",
+       "ROOT_URL": "http://scriptocracy-stg.meteorapp.com/",
        "SEND_EMAIL": "true",
        "MAIL_URL" : "smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587"
      }

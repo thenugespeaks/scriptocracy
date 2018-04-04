@@ -1,0 +1,28 @@
+<template name="recoverChangePwd">
+
+  <!--style="background-image: url('/images/background.png');"" -->
+    <div class="row landingPage">
+        <div class="row">
+            <div  class="col-md-4 col-md-offset-4">
+                <h2 style="align: center; margin-top: 150px; margin-bottom: 30px;">Welcome to Scriptocracy</h2>
+                {{#if resetPassword}}
+                <form role="form" id="new-password">
+                    <div class="divider-or"></div>
+                    <div class="form-group">
+                        <label class="sr-only" for="email">New Password</label>
+                        <input type="text" class="form-control input-lg" id="new-password-password" name="new-password-password" placeholder="new password" autofocus>
+                    </div>
+                    <div class="form-group" align=center>
+                        <button id="btnNewPassword" class="btn-landing btn-primary-landing btn-lg-landing outline" type="submit" value="Change Password">Change Password</button>
+                    </div>
+                </form>
+                {{/if}}
+                <br/>
+
+                <p class="text-center"><a href="{{pathFor 'register'}}">Don't have an account yet? Register here!</a></p>
+                <div class="divider-or"></div>
+
+            </div>
+        </div>
+    </div>
+</template>
