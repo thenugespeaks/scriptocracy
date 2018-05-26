@@ -23,6 +23,12 @@ Meteor.methods({
             _id: userId
           },
           {$set: {'profile.dailyOppsReport': mode}});
+  },
+  toggleDailyWritingEmail: function(userId, mode){
+        Meteor.users.update({
+            _id: userId
+          },
+          {$set: {'profile.dailyWritingEmail': mode}});
   }
 
 });

@@ -156,7 +156,8 @@ Template.actorsSubmit.events({
             //$('#profile-picture').attr("src", Blob.url);
             //Session.set('filePickerBlobURL', Blob.url);
             console.log('filepicker image url: '+Blob.url);
-            profilePic = Blob.url;
+            var objProfilePic = { id: guid(), url: Blob.url};
+            var profilePic = [objProfilePic];
 
             //flush the following sessions
             Session.set('filePickerBlobURL', null);

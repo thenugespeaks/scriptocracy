@@ -12,14 +12,13 @@
 									</h4>
 								-->
 
-									<img id="profile-picture" class="cover-lg" src="{{getProfilePicture}}"/>
+									<img id="profile-picture-modal" class="cover-lg" src="{{getProfilePicture}}"/>
+									<div id="image-headshots" name="image-headshots">
+			 							{{getAdditionalHeadshots}}
+			 						</div>
 									<div id="image-suggestions" name="image-suggestions">
 										<h4>Similar actors:</h4>
-										{{#each getSimilarActors}}
-										<a href="#" id="{{_id}}" class="image-related">
-											<img height="75px" class="cover-xs" src='{{profile.image}}'>
-										</a>
-										{{/each}}
+										{{getSimilarActors}}					
 									</div>
 										<!-- <h4>Special Skills/Atributes:</h4>
 										{{#if tags}}

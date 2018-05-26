@@ -83,7 +83,12 @@ Template.actorItem.helpers({
         $(".container img").css("margin-top", -gap);
     }
 		if (pic[0].profile.image != null){
-			return pic[0].profile.image;
+			if (Array.isArray(pic[0].profile.image)){
+				return pic[0].profile.image[0].url;
+			} else {
+				return pic[0].profile.image;
+			}
+
 		} else {
 			return '/images/noimage.png';
 		}

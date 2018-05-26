@@ -37,9 +37,33 @@ Template.actorsEditModal.helpers({
             var gap = (imgHeight - conHeight)/2;
             $(".container img").css("margin-top", -gap);
         }
-          return pic[0].profile.image;
+        if (Array.isArray(pic[0].profile.image)){
+  				return pic[0].profile.image[0].url;
+  			} else {
+  				return pic[0].profile.image;
+  			}
+          //return pic[0].profile.image;
         } else return '/images/noimage.png';
   },
+  getAdditionalHeadshots: function(){
+
+    var actorId = Session.get('actorDetailId')
+    var colActors = Actors.find({_id: actorId});
+    var actor = colActors.fetch();
+    var pic = null;
+		//return pic[0].profile.image;
+    var counter = 0;
+    var strHeadshotsHTML = '';
+
+    var images = actor[0].profile.image;
+
+    for (var i = 0; i < images.length; i++) {
+      strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+images[i].url+'" class="image-additional-headshots">';
+      strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs" src="'+images[i].url+'"></a>';
+    }
+
+    return new Handlebars.SafeString(strHeadshotsHTML);
+	},
   makeEthnicityMultiSelect: function(){
        var strEthnicityMS = '<select id="ethnicity-multiselect-edit" class="ethnicity-multiselect-edit" multiple="multiple" placeholder="Search Ethnicity">';
             //call util function to get option items
@@ -275,10 +299,22 @@ Template.actorsEditModal.events({
 
   		});
 	},
+  'click .image-additional-headshots': function(e) {
+		e.preventDefault();
+		var headshotUrl = $(e.target).context.parentNode.id;
+
+    //update profile picture
+    $('#profile-picture-edit').attr("src", headshotUrl);
+
+
+	},
 	'click #upload-edit': function (e) {
         e.preventDefault();
         console.log('uploading image');
         Session.set('uploadProfilePicInitiated', true);
+
+        $('#modal-actor-edit').css('z-index', 101);
+        $('.modal-backdrop').css('z-index', 100);
 
         filepicker.pick(
         {
@@ -290,12 +326,82 @@ Template.actorsEditModal.events({
           //var image = Images.findOne({userId:Meteor.userId()});
 
     			var actorId = Session.get('actorDetailId')
-          Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
 
-          console.log('InkBlob.url=' + InkBlob.url);
+          //grab profile IMAGE_SEARCH
+          var colActors = Actors.find({_id: actorId});
+          var pic = colActors.fetch();
+
+          var objProfilePic = { id: guid(), url: InkBlob.url};
+          var profilePic = null;
+
+          if (pic) {
+            //test if array or flat record
+            if (Array.isArray(pic[0].profile.image)){
+              //replace first element in image array
+      				pic[0].profile.image.unshift(objProfilePic);
+              profilePic = pic[0].profile.image;
+      			} else {
+              //create new array, add first element and then new getElement
+              var objFirstProfilePic = { id: guid(), url: pic[0].profile.image};
+              profilePic = [objProfilePic];
+      			}
+
+            Actors.update( { _id: actorId }, { $set: { 'profile.image': profilePic, 'profile.updatedAt': new Date() }} );
+
+          }
+
+          //Actors.update( { _id: actorId }, { $set: { 'profile.image': InkBlob.url, 'profile.updatedAt': new Date() }} );
 
           //update profile picture
-          $('#profile-picture').attr("src", InkBlob.url);
+          $('#profile-picture-edit').attr("src", InkBlob.url);
+
+        },
+        function(FPError){
+          if(FPError && FPError.code !== 101)
+            alert(FPError.toString());
+          }
+        );
+  },
+  'click #upload-edit-new-headshot': function (e) {
+        e.preventDefault();
+        console.log('uploading image');
+        Session.set('uploadProfilePicInitiated', true);
+
+        $('#modal-actor-edit').css('z-index', 101);
+        $('.modal-backdrop').css('z-index', 100);
+
+        filepicker.pick(
+        {
+          mimetypes: ['image/gif','image/jpeg','image/png'],
+          services: ['COMPUTER','DROPBOX','FACEBOOK','IMAGE_SEARCH','URL'],
+          multiple: false
+        },
+        function(InkBlob){
+          //var image = Images.findOne({userId:Meteor.userId()});
+
+    			var actorId = Session.get('actorDetailId')
+          var colActors = Actors.find({_id: actorId});
+          var pic = colActors.fetch();
+
+          var objProfilePic = { id: guid(), url: InkBlob.url};
+          var profilePic = null;
+
+          if (pic) {
+            if (Array.isArray(pic[0].profile.image)){
+      				pic[0].profile.image.push(objProfilePic);
+              profilePic = pic[0].profile.image;
+      			} else {
+              //create new array, add first element and then new getElement
+              var objFirstProfilePic = { id: guid(), url: pic[0].profile.image};
+              profilePic = [objFirstProfilePic, objProfilePic];
+      			}
+
+            Actors.update( { _id: actorId }, { $set: { 'profile.image': profilePic, 'profile.updatedAt': new Date() }} );
+
+          }
+
+          //update profile picture
+          $('#profile-picture-edit').attr("src", InkBlob.url);
 
         },
         function(FPError){

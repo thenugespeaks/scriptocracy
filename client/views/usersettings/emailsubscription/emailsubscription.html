@@ -57,6 +57,19 @@
                         </label>
                       </div>
                 {{/if}}
+
+                {{#if hasWritingTools}}
+                    <br>
+                    <h4>Send me daily writing emails:</h4>
+                    {{isChecked}}
+                      <div class="onoffswitch">
+                          <input type="checkbox" name="onoff-daily-writing-email" class="onoffswitch-checkbox onoff-daily-writing-email" id="onoff-daily-writing-email">
+                        <label class="onoffswitch-label" for="onoff-daily-writing-email">
+                            <span class="onoffswitch-inner"></span>
+                            <span class="onoffswitch-switch"></span>
+                        </label>
+                      </div>
+                {{/if}}
             </div>
 
           {{else}}

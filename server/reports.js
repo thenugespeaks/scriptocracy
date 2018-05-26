@@ -53,6 +53,123 @@ Meteor.methods({
        });
        return txtWritingQuote;
    },
+    dailyWritingEmail: function(userIdFromAdmin, reportType) {
+      console.log("Processing " + reportType + " dailyWritingEmail for " + new Date());
+      Meteor.call('initLocalEnv');
+      hostName = process.env.ROOT_URL; //this is for localhost and modulus testing
+
+      //get random quote
+      var txtWritingQuote = Meteor.call('getWritingQuote');
+      var notifyUsers = null;
+      var d = new Date();
+      var d2 = new Date();
+      d.setDate(d.getDate());
+      if(reportType == "daily"){
+          d2.setDate(d.getDate()+1.5);
+      }
+
+
+      //if user id is present, this is a manual push from the admin console
+      if (userIdFromAdmin == null){
+          console.log('report from Cron job');
+          notifyUsers = Meteor.users.find({'profile.dailyWritingEmail': true});
+
+      } else {
+          console.log('manual push from admin');
+          //get list of all users with this report option on
+          notifyUsers = Meteor.users.find({_id: userIdFromAdmin, 'profile.dailyWritingEmail': true});
+      }
+
+      notifyUsers.forEach(function (users) {
+
+        console.log('daily writing email notification for ' + users.username);
+
+        //create email
+        var html = '';
+        var htmlWriting = '';
+
+        //recently added story ideas (top 3)
+        var recentStoryIdeas = Scrippets.find({tags: 'story-ideas'}, {sort: ["dateCreated", "desc"], limit: 3});
+
+        if (recentStoryIdeas.count() > 0)
+      	{
+          hasRecentStoryIdeas = true;
+          console.log("hasRecentStoryIdeas = " + hasRecentStoryIdeas);
+
+          var htmlStoryIdeasHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;margin-left:5px'>Recent Story Ideas</h4>";
+          var htmlRecentStoryIdeas = "";
+
+          recentStoryIdeas.forEach(function (storyIdea) {
+
+            console.log('adding this story idea to the email: ' + storyIdea.title);
+            htmlRecentStoryIdeas = htmlRecentStoryIdeas + SSR.render("recentStoryIdea", {
+                hostName: hostName,
+              title: storyIdea.title,
+              dateCreated: moment(storyIdea.dateCreated).format('MM-DD-YYYY'),
+              scrippetText: storyIdea.scrippetText,
+              scrippetId: storyIdea._id
+            });
+
+          })
+        }
+
+        //random story ideas
+
+        //recent (3) scrippets (non story ideas)
+
+        var txtEmailFooter = SSR.render("emailFooter", {
+          hostName: hostName
+        });
+
+        var htmlBody = '<div><a href="'+hostName+'" style="color:#428bca;font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:28px;line-height:28px;" target="_blank">Scriptocracy</a></div><br>' +
+        txtWritingQuote + htmlStoryIdeasHeader + htmlRecentStoryIdeas + txtEmailFooter;
+
+        //send the report for this user
+        if (sendEmailOn == "true" || sendEmailOn == true)
+        {
+            console.log("Email hasOpps: " + hasOpps);
+          if (hasRecentStoryIdeas == true)
+          {
+              var strSubj = 'Daily writing email for '+ moment(new Date()).format('MM-DD-YYYY');
+
+            Email.send({
+                      to: users.emails[0].address,
+                  from: 'postmaster@scriptocracy.net',
+                  subject: strSubj,
+                  text: '',
+            html: htmlBody
+                  });
+                  console.log("   ---- email sent for user " + users.emails[0].address + " (" + users._id + ")" + " had " + reportType + " report");
+
+          }
+          //reset hasRecentStoryIdeas flag
+          hasRecentStoryIdeas = false;
+
+            var reportsLogAttributes = users._id + "-" + users.emails[0].address + "-" + htmlBody;
+
+            var reportsLogAttributes = {
+                dateSent: new Date(),
+                userId: users._id,
+                userEmail: users.emails[0].address,
+                type: reportType,
+                htmlBody: htmlBody
+
+            };
+
+            Meteor.call('reportsLog', reportsLogAttributes,
+                function(error, id) {
+                    if (error) {
+                        //display error to user
+                        console.log(error.reason);
+                    }
+                });
+            }
+
+      });
+
+      return true;
+
+    },
    oppsReport: function(userIdFromAdmin, reportType) {
       console.log("Processing " + reportType + " oppsReport for " + new Date());
       Meteor.call('initLocalEnv');

@@ -81,6 +81,7 @@ SyncedCron.add({
       console.log('********* WAKING UP AND CALLING DAILY REPORTS ' + d + ' ****************');
       process.env.MAIL_URL = 'smtp://postmaster@scriptocracy.net:m&9kDnORiJL0@smtp.mailgun.org:587';
       Meteor.call('oppsReport',  null, 'daily opps');
+      Meteor.call('dailyWritingEmail',  null, 'daily');
 
     var reportsLogAttributes = {
           dateSent: d,

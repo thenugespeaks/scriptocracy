@@ -6,9 +6,13 @@
 			<div class="col-md-4">
 				<div class="well">
 					<div class="well">
-				        <div><img id="profile-picture" class="cover grid-1-1" src="{{getProfilePicture}}"/> </div>
-				        <button id="upload-edit" style="margin-left: auto; margin-right: auto; display: block;">Upload New Profile Image</button>
+				        <div><img id="profile-picture-edit" class="cover grid-1-1" src="{{getProfilePicture}}"/> </div>
+				        <button id="upload-edit" style="margin-left: auto; margin-right: auto; display: inline-block; margin-right: 5px; margin-top: 5px; padding: 10px;">Replace Profile Image</button>
+								<button id="upload-edit-new-headshot" style="margin-left: auto; margin-right: auto; display: inline-block; margin-right: 5px; margin-top: 5px; padding: 10px;"><span class="glyphicon glyphicon-plus"></span>&nbsp;Add headshot</button>
 				     </div>
+						 <div id="image-suggestions" name="image-suggestions">
+ 							{{getAdditionalHeadshots}}
+ 						</div>
 				</div>
 				<!-- <div id="image-suggestions" name="image-suggestions">
 					Suggestions:

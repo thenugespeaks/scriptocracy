@@ -143,6 +143,10 @@ Template.userDetailModal.events = {
 		  Meteor.call('oppsReport', Session.get('userDetailId'), '3 day opps');
           return true;
 	  },
+		'click #push-report-daily-writing-email': function (e) {
+		  Meteor.call('dailyWritingEmail', Session.get('userDetailId'), 'daily');
+          return true;
+	  },
 	  'click #push-report-weekly-opp': function (e) {
 		  Meteor.call('weeklyOppsReport', Session.get('userDetailId'));
           return true;

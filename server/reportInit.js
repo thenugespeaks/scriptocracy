@@ -11,6 +11,7 @@ SSR.compileTemplate('oppItem', Assets.getText('reportTemplates/oppItem.html'));
 SSR.compileTemplate('oppsInQ', Assets.getText('reportTemplates/oppsInQ.html'));
 SSR.compileTemplate('oppAssignedItem', Assets.getText('reportTemplates/oppAssignedItem.html'));
 SSR.compileTemplate('createdOpp', Assets.getText('reportTemplates/createdOpp.html'));
+SSR.compileTemplate('recentStoryIdea', Assets.getText('reportTemplates/recentStoryIdea.html'));
 SSR.compileTemplate('createdScrippet', Assets.getText('reportTemplates/createdScrippet.html'));
 SSR.compileTemplate('shareCampaign', Assets.getText('reportTemplates/shareCampaign.html'));
 

@@ -1,4 +1,17 @@
 
+guid = function(){
+
+  return s4() + s4() + '-' + s4() + '-' + s4() + '-' +
+    s4() + '-' + s4() + s4() + s4();
+};
+
+//guid function depends on this function
+ s4 = function() {
+  return Math.floor((1 + Math.random()) * 0x10000)
+    .toString(16)
+    .substring(1);
+};
+
 smartTrim = function (str, length, delim, appendix) {
 
     if (str.length <= length) return str;
@@ -259,6 +272,7 @@ ethnicityDDItems = function(){
         strEthnicityMS = strEthnicityMS + '<option value="African Descent">African Descent</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Caucasian">Caucasian</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Hispanic">Hispanic</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Latino">Latino</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Native American">Native American</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Middle Eastern">Middle Eastern</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Ethnically Ambiguous / Mixed Race">Ethnically Ambiguous / Mixed Race</option>';
@@ -450,7 +464,7 @@ RewriteUrlsToFriendly = function(url) {
 }
 
 isLoggedIn = function(){
-    
+
     if (!(Meteor.loggingIn() || Meteor.user() == null)) {
           return false;
         }

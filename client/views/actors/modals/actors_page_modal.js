@@ -89,8 +89,26 @@ Template.actorsPageModal.helpers({
 		} else return '/images/noimage.png';
 
 	},
+	getAdditionalHeadshots: function(){
+
+    var actorId = Session.get('actorDetailId')
+		var strHeadshotsHTML = '';
+
+    var colActors = Actors.find({_id: actorId});
+    var actor = colActors.fetch();
+
+    var images = actor[0].profile.image;
+
+    for (var i = 0; i < images.length; i++) {
+      strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+images[i].url+'" class="image-additional-headshots">';
+      strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs" src="'+images[i].url+'"></a>';
+    }
+
+    return new Handlebars.SafeString(strHeadshotsHTML);
+	},
 	getSimilarActors: function(){
 
+		var strHeadshotsHTML = '';
 		var ageMin = this.AgeRangeMin.toString();
 		var ageMax = this.AgeRangeMax.toString();
 
@@ -116,9 +134,35 @@ Template.actorsPageModal.helpers({
 		},
 		{
 			limit: 5
+		}).forEach(function(obj){
+				var images = obj.profile.image;
+				if(Array.isArray(images)){
+					 console.log('first image is: ' + images[0].url);
+					 strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+obj._id+'" class="image-related">';
+			     strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs" src="'+images[0].url+'"></a>';
+
+				} else {
+					console.log('image is: ' + profile.image);
+					strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+obj._id+'" class="image-related">';
+					strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs" src="'+profile.image+'"></a>';
+				}
+
 		});
 
-		return colActors;
+		//need to check each actor image is Array
+		//if array, process differently
+		//var actor = colActors.fetch();
+
+
+
+    // for (var i = 0; i < images.length; i++) {
+    //   strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+images[i].url+'" class="image-additional-headshots">';
+    //   strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs" src="'+images[i].url+'"></a>';
+    // }
+
+    return new Handlebars.SafeString(strHeadshotsHTML);
+
+		//return colActors;
 	},
 	ownActor: function() {
 		return this.userId == Meteor.userId();
@@ -208,8 +252,8 @@ Template.actorsPageModal.helpers({
     if (pic) {
 
 			//center the image
-    var imgH = $("#profile-picture").height();
-    var imgW = $("#profile-picture").width();
+    var imgH = $("#profile-picture-modal").height();
+    var imgW = $("#profile-picture-modal").width();
     if(imgW > imgH) {
         $(".container img").css("height", "100%");
         var conWidth = $(".container").width();
@@ -223,8 +267,13 @@ Template.actorsPageModal.helpers({
         var gap = (imgHeight - conHeight)/2;
         $(".container img").css("margin-top", -gap);
     }
+		if (Array.isArray(pic[0].profile.image)){
+			return pic[0].profile.image[0].url;
+		} else {
+			return pic[0].profile.image;
+		}
 
-      return pic[0].profile.image;
+      //return pic[0].profile.image;
     } else return '/images/noimage.png';
   },
 	domain: function() {
@@ -391,7 +440,14 @@ Template.actorsPageModal.events = {
 		Session.set('actorDetailId', actorId);
 
 
-	}
+	},
+	'click .image-additional-headshots': function(e) {
+		e.preventDefault();
+		var headshotUrl = $(e.target).context.parentNode.id;
+
+    //update profile picture
+    $('#profile-picture-modal').attr("src", headshotUrl);
+	},
 
 
 };
