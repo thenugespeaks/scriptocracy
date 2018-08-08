@@ -17,6 +17,124 @@ Meteor.methods({
    reportBroker: function(reportMode) {
 
    },
+   getActorRecsForEmail: function(found, sender){
+
+     console.debug("inside getActorRecsForEmail");
+
+     if(found.length > 0){
+
+       hostName = process.env.ROOT_URL; //this is for localhost and modulus testing
+
+       //is this account an org or a individual?
+        console.log("sender: " + sender);
+       var user = Meteor.users.findOne({"emails.0.address": sender});
+       var isOrg = user.profile.isOrg;
+       console.log("user is org: " + isOrg);
+       console.log("user.username: " + user.username);
+
+       var txtActorItem = "";
+       var txtActorHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>Actors matching your casting request:</h4>";
+       var txtEmailFooter = SSR.render("emailFooter", {
+         hostName: hostName
+       });
+
+       //var htmlBody = '';
+
+       for (i=0; i < found.length; i++){
+         var arrName = found[i].split(' ');
+         if (arrName.length > 2){
+           var firstName = arrName[0] + ' ' + arrName[1];
+           var lastName = arrName[2];
+         } else {
+           var firstName = arrName[0];
+           var lastName = arrName[1];
+         }
+
+         console.log('looking up actor ' + firstName + ' ' + lastName);
+         //find actor in db
+         var colActor = Actors.findOne({ FirstName: firstName, LastName: lastName });
+
+         // if(isOrg != undefined){
+         //   if (isOrg == 'true' || isOrg == true){
+         //     ownerId = users._id;
+         //     //just return actors for this org
+         //     console.log('is org, just return actors for this org ' + ownerId);
+         //     colActors = Actors.find({FirstName: firstName, LastName: lastName, ownerId: ownerId});
+         //   }
+         // } else {
+         //   //use accounts invitationHostID
+         //   if (accountEmail != ""){
+         //     //console.log('lookup invitation');
+         //     if (Invitations.findOne({email: accountEmail}) != undefined){
+         //       ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
+         //       console.log("getting actors for org and invidual: " + ownerId + ", " + users._id);
+         //       colActors = Actors.find({ownerId: { $in: [ownerId, users._id]}});
+         //
+         //       {FirstName: "Jeff", LastName: "Daniels", ownerId: { $in: ["ownerId", "RtYRjYYQmLjcgPj8q"]}}
+         //     } else {
+         //       //invite doesn't exist.  Set ownerId = userId
+         //         console.log('invitation not exist. set ownerId = userId: ' + users._id);
+         //       ownerId = users._id;
+         //       //just return actors for this user
+         //       colActors = Actors.find({ownerId: ownerId});
+         //     }
+         //   }
+         // }
+         if(colActor != undefined){
+           console.log('actor found: ' + colActor.FirstName + ' ' + colActor.LastName);
+
+           txtActorItem = txtActorItem + SSR.render("actorItem", {
+             hostName: hostName,
+             id: colActor._id,
+             dateCreated: moment(colActor.dateCreated).format('MM-DD-YYYY'),
+             FirstName: colActor.FirstName,
+             LastName: colActor.LastName,
+             profileImage: colActor.profile.image,
+             Gender: colActor.Gender,
+             Location: colActor.Location,
+             Ethnicity: colActor.EthnicRegion,
+             isSAG: colActor.isSAGAFTRA,
+             isAEA: colActor.isEquity,
+             AgeRangeMin: colActor.AgeRangeMin,
+             AgeRangeMax: colActor.AgeRangeMax
+           });
+
+           //console.log('build casting html: ' + htmlBody);
+         } else {
+           console.log('no actor found');
+         }
+
+       } //end found actors loop
+
+       var htmlBody = '<div><a href="'+hostName+'" style="color:#428bca;font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:28px;line-height:28px;" target="_blank">Scriptocracy</a></div><br>' +
+       txtActorHeader + txtActorItem + "<hr style='margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA'><br>" + txtEmailFooter;
+
+       console.log('sending casting suggestions email');
+
+       console.log('sending casting html: ' + htmlBody);
+
+       Email.send({
+           to: sender,
+           from: 'postmaster@scriptocracy.net',
+           subject: 'We found these actors for you',
+           text: '',
+           html: htmlBody
+           });
+
+     } else {
+       htmlBody = 'We couldn\'t find any actors that match you list.  Would you like to add them now?';
+       Email.send({
+           to: sender,
+           from: 'postmaster@scriptocracy.net',
+           subject: 'We couldn\'t find any actors for you',
+           text: '',
+           html: htmlBody + txtEmailFooter
+           });
+     }
+
+
+
+   },
    printEnvVariables: function(){
        console.log("***************** ENV VARIABLES ****************");
        console.log("sendEmailOn = " + sendEmailOn);

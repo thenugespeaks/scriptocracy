@@ -96,6 +96,38 @@ Template.scrippetSubmitModal.events({
 		}
 
 	},
+  // 'click .find-names': function(e){
+  //
+  //   var str = $('#message-submit').html()
+  //   var re = /[A-Z]([a-z]+|\.)(?:\s+[A-Z]([a-z]+|\.))*(?:\s+[a-z][a-z\-]+){0,2}\s+[A-Z]([a-z]+|\.)/g;
+  //   var found = str.match(re);
+  //
+  //   console.log('found names: ' + found);
+  //
+  //   var htmlBody = '';
+  //
+  //   if(found.length > 0){
+  //
+  //     for (i=0; i < found.length; i++){
+  //       var arrName = found[i].split(' ');
+  //       if (arrName.length > 2){
+  //         var firstName = arrName[0] + ' ' + arrName[1];
+  //         var lastName = arrName[2];
+  //       } else {
+  //         var firstName = arrName[0];
+  //         var lastName = arrName[1];
+  //       }
+  //
+  //       //find actor in db
+  //       var colActor = Actors.find({FirstName: firstName, LastName: lastName });
+  //       htmlBody = htmlBody + '<div>'+firstName + ' ' + lastName + '<img src="'+colActor.profile.image[0].url+'"></img>'+'</div>'
+  //
+  //     }
+  //
+  //     console.log('htmlBody = ' + htmlBody);
+  //   }
+  //
+	// },
     'change #scrippets-tags-multiselect': function (e) {
 		var selOppTags = $('#scrippets-tags-multiselect').val();
 		Session.set('submitScrippetsTagParms', selOppTags);

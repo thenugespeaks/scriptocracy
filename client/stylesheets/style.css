@@ -1,5 +1,5 @@
-@import url(http://fonts.googleapis.com/css?family=Lato);
-@import url(http://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css);
+@import url(https://fonts.googleapis.com/css?family=Lato);
+@import url(https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css);
 
 .grid-block, .main, .post,
 .comments li, .comment-form {
@@ -293,6 +293,12 @@ input[type=text], input[type=password], input[type=email] {
   width: 100vw;
   height: 100vh;
 }
+
+.modal-header-styled {
+	background-color: #0099cc;
+    color: white;	
+}
+
 .cover-header {
   object-fit: cover;
   width: 20px;
@@ -308,6 +314,11 @@ input[type=text], input[type=password], input[type=email] {
   object-fit: cover;
   width: 200px;
   height: 200px;
+}
+
+.headshot-thumbbnail {
+	padding-right: 5px;
+	padding-bottom: 5px;
 }
 
 .cover-md {
@@ -1164,6 +1175,11 @@ vertical-align: middle;
   opacity: .5;
 }
 
+.page-modal-data-field {
+	font-size: small;
+	padding-bottom: 10px;
+}
+
 /* For modals */
 .full-screen {
     width: 100%;
@@ -1290,6 +1306,10 @@ vertical-align: middle;
 
 .select-medium {
 	font-size: 105%;
+}
+
+.required-field {
+	color: red;
 }
 
 /* ------ slider css ------- */

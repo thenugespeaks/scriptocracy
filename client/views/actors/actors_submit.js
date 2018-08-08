@@ -56,9 +56,45 @@ Template.actorsSubmit.helpers({
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
-    getParentNane: function(){
+
+  getFormattedTags: function(){
+    var strTags = '<div class="grid-1-1 well">';
+
+    var languageTags = ActorTags.find({"tagName": /.*LANGUAGES.*/},{sort: ["tagName", "asc"]}).fetch();
+    var strLangTag = getTagHtml('Languages', languageTags);
+
+    var instrumentsTag = ActorTags.find({"tagName": /.*INSTRUMENTS.*/},{sort: ["tagName", "asc"]}).fetch();
+    var strInstrumentsTag = getTagHtml('Instruments', instrumentsTag);
+
+    var vocalTag = ActorTags.find({"tagName": /.*VOCAL RANGE.*/},{sort: ["tagName", "asc"]}).fetch();
+    var strVocalTag = getTagHtml('Vocal Range', vocalTag);
+
+    var physicalTag = ActorTags.find({"tagName": /.*PHYSICAL.*/},{sort: ["tagName", "asc"]}).fetch();
+    var strPhysicalTag = getTagHtml('Physical', physicalTag);
+
+    var dialectsTag = ActorTags.find({"tagName": /.*DIALECTS.*/},{sort: ["tagName", "asc"]}).fetch();
+    var strDialectsTag = getTagHtml('Dialects', dialectsTag);
+
+    var trainingTag = ActorTags.find({"tagName": /.*TRAINING.*/},{sort: ["tagName", "asc"]}).fetch();
+    var trainingTagStr = getTagHtml('Training', trainingTag);
+
+    strTags = strLangTag + strInstrumentsTag + strVocalTag + strPhysicalTag + strDialectsTag + trainingTagStr + '</div>';
+    return strTags;
+
+	},
+
+    getParentName: function(){
         var ownerId = Invitations.findOne({email: Meteor.user().emails[0].address}).invitationHost;
         return Meteor.users.findOne({_id: ownerId}).username;
+    },
+    hasParent: function(){
+        var ownerId = Invitations.findOne({email: Meteor.user().emails[0].address}).invitationHost;
+        if (ownerId != null){
+          return true;
+        } else {
+          return false;
+        }
+        //return Meteor.users.findOne({_id: ownerId}).username;
     },
     makeRangeSliderSubmit: function(){
 
@@ -70,10 +106,10 @@ Template.actorsSubmit.helpers({
             noUiSlider.create(connectSlider, {
                 start: [20, 80],
                 connect: true,
-                step: 5,
+                step: 1,
                 range: {
-                    'min': 0,
-                    'max': 100
+                    'min': 1,
+                    'max': 99
                 }
             });
 
@@ -145,65 +181,111 @@ Template.actorsSubmit.events({
 
         var imgFileName = $(e.target).find('[name=FirstName]').val() + '-' + $(e.target).find('[name=LastName]').val()
 
-        //upload selected image to filePicker
-        filepicker.setKey("Aa9kl5bRmRhu4n9uTysMsz");
-        console.log('storing image: actor-headshot-' + imgFileName);
-        filepicker.storeUrl(
-          $('#profile-picture').attr("src"),
-          {filename: 'actor-headshot-' + imgFileName},
-          function(Blob){
-            console.log(JSON.stringify(Blob));
-            //$('#profile-picture').attr("src", Blob.url);
-            //Session.set('filePickerBlobURL', Blob.url);
-            console.log('filepicker image url: '+Blob.url);
-            var objProfilePic = { id: guid(), url: Blob.url};
-            var profilePic = [objProfilePic];
+        //validate form
+        var isValidForm = true;
 
-            //flush the following sessions
-            Session.set('filePickerBlobURL', null);
-            Session.set('actorProfilePicUrl', null);
+        if ($('#profile-picture').attr("src") == ""){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "Please upload a headshot");
+        }
+        else if ($(e.target).find('[name=FirstName]').val() == ""){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "First name required");
+        }
+        else if ($(e.target).find('[name=LastName]').val() == ""){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "Last name required");
+        }
+        else if ($('#location-multiselect-submit').val() == null){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "At least one location is required");
+        }
+        else if ($('#gender-multiselect-submit').val() == null){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "At least one gender is required");
+        }
+        else if ($('#ethnicity-multiselect-submit').val() == null){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "At least one ethnicity is required");
+        }
+        else if (ageMin == "" || ageMax == ""){
+          isValidForm = false;
+          MeteorisFlash.set('danger', "Please set an age range");
+        } else {
+          isValidForm = true;
+        }
+
+        //end form validation
+
+
+        if (isValidForm){
+          //upload selected image to filePicker
+          filepicker.setKey("Aa9kl5bRmRhu4n9uTysMsz");
+          console.log('storing image: actor-headshot-' + imgFileName);
+
+          filepicker.storeUrl(
+            $('#profile-picture').attr("src"),
+            {filename: 'actor-headshot-' + imgFileName},
+            function(Blob){
+              console.log(JSON.stringify(Blob));
+              //$('#profile-picture').attr("src", Blob.url);
+              //Session.set('filePickerBlobURL', Blob.url);
+              console.log('filepicker image url: '+Blob.url);
+              var objProfilePic = { id: guid(), url: Blob.url};
+              var profilePic = [objProfilePic];
+
+              //flush the following sessions
+              Session.set('filePickerBlobURL', null);
+              Session.set('actorProfilePicUrl', null);
 
 
 
-    		var actorProperties = {
-    			Gender: $('#gender-multiselect-submit').val(),
-    			Website: $(e.target).find('[name=Website]').val(),
-    			FirstName: $(e.target).find('[name=FirstName]').val(),
-    			LastName: $(e.target).find('[name=LastName]').val(),
-    			Email: $(e.target).find('[name=Email]').val(),
-    			Phone: $(e.target).find('[name=Phone]').val(),
-    			Location: $('#location-multiselect-submit').val(),
-                EthnicRegion: $('#ethnicity-multiselect-submit').val(),
-    			Notes: $(e.target).find('[name=actor-submit]').html(),
-    			tags: checkedTags,
-                isSAGAFTRA: checkedSAGAFTRA,
-                isEquity: checkedEquity,
-                AgeRangeMin: ageMin,
-                AgeRangeMax: ageMax,
-    			profileImage: profilePic,
-    			ownerId: ownerId
+          var actorProperties = {
+            Gender: $('#gender-multiselect-submit').val(),
+            FirstName: $(e.target).find('[name=FirstName]').val(),
+            LastName: $(e.target).find('[name=LastName]').val(),
+            Email: $(e.target).find('[name=Email]').val(),
+            Phone: $(e.target).find('[name=Phone]').val(),
+            Website: $(e.target).find('[name=Website]').val(),
+            Twitter: $(e.target).find('[name=Twitter]').val().replace('@',''),
+            Instagram: $(e.target).find('[name=Instagram]').val().replace('@',''),
+            Location: $('#location-multiselect-submit').val(),
+            EthnicRegion: $('#ethnicity-multiselect-submit').val(),
+            Notes: $('#actor-submit').html(),
+            VideoReel1: $(e.target).find('[name=video-reel-1]').val(),
+            VideoReel2: $(e.target).find('[name=video-reel-2]').val(),
+            VideoReel3: $(e.target).find('[name=video-reel-3]').val(),
+            tags: checkedTags,
+                  isSAGAFTRA: checkedSAGAFTRA,
+                  isEquity: checkedEquity,
+                  AgeRangeMin: ageMin,
+                  AgeRangeMax: ageMax,
+            profileImage: profilePic,
+            ownerId: ownerId
 
-    		}
-
-    		//function call to collections/actors.js
-    		Meteor.call('actors', actorProperties,
-    			function(error, id) {
-    				if (error) {
-    					//display error to user
-                        MeteorisFlash.set('danger', error.message);
-    					throwError(error.reason);
-
-    					if (error.error === 302)
-    						Router.go('actorsPage', {_id: error.details})
-    				}
-    				else {
-    					Session.set("actorProfilePicUrl", null);
-                        MeteorisFlash.set('success', 'Actor added');
-    					Router.go('actorsPage', {_id: id});
-    				}
-    			});
           }
-        );
+
+          //function call to collections/actors.js
+          Meteor.call('actors', actorProperties,
+            function(error, id) {
+              if (error) {
+                //display error to user
+                          MeteorisFlash.set('danger', error.message);
+                throwError(error.reason);
+
+                if (error.error === 302)
+                  Router.go('actorsPage', {_id: error.details})
+              }
+              else {
+                Session.set("actorProfilePicUrl", null);
+                          MeteorisFlash.set('success', 'Actor added');
+                Router.go('actorsPage', {_id: id});
+              }
+            });
+            }
+          );
+        }
+
 	},
 	'click .message': function(e) {
 		//var noteIDs = e.currentTarget.id;
@@ -235,14 +317,56 @@ Template.actorsSubmit.events({
 
   		});
 	},
-    'change #LastName': function(e) {
+  'change #LastName': function(e) {
 
-        //get actor pic suggestions
-        var suggestionString = $('#FirstName').val() + '%20' + $('#LastName').val() + '%20actor%20headshots';
-        Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
+      //get actor pic suggestions
+      var suggestionString = $('#FirstName').val() + '%20' + $('#LastName').val() + '%20actor%20headshots';
+      Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
 
-    },
-    'click .image-suggestion': function(e) {
+  },
+  'change #video-reel-1': function(e) {
+
+    var videoSrc = $('#video-reel-1').val();
+    var strEmbedCode = null;
+
+      if (videoSrc != undefined){
+  			strEmbedCode = getVideoEmbedHtml(videoSrc);
+
+  		} else {
+  			return '';
+  		}
+
+      $('#video-preview-1').html(strEmbedCode);
+  },
+  'change #video-reel-2': function(e) {
+
+    var videoSrc = $('#video-reel-2').val();
+    var strEmbedCode = null;
+
+      if (videoSrc != undefined){
+  			strEmbedCode = getVideoEmbedHtml(videoSrc);
+
+  		} else {
+  			return '';
+  		}
+
+      $('#video-preview-2').html(strEmbedCode);
+  },
+  'change #video-reel-3': function(e) {
+
+    var videoSrc = $('#video-reel-3').val();
+    var strEmbedCode = null;
+
+      if (videoSrc != undefined){
+  			strEmbedCode = getVideoEmbedHtml(videoSrc);
+
+  		} else {
+  			return '';
+  		}
+
+      $('#video-preview-3').html(strEmbedCode);
+  },
+  'click .image-suggestion': function(e) {
         e.preventDefault();
 
         var imgSrc = $(e.target).context.src;
@@ -276,6 +400,45 @@ Template.actorsSubmit.events({
         alert(FPError.toString());
       }
     );
+  },
+  'click .cancel-submission': function(e) {
+		e.preventDefault();
+    Router.go('actorsIndex');
+	},
+  'click #actor-tabs a': function (e) {
+    e.preventDefault();
+    $("#actor-tabs > .active").next("li").find("a").tab("show");
+    var selTab = e.target.parentNode.id;
+
+    if (selTab == 'tab-main-info'){
+      //$('#main-info').attr("class", "active");
+      $('#main-info').show();
+      $('#div-video-reel').hide();
+      $('#div-notes').hide();
+      $('#div-special-skills').hide();
+    } else if (selTab == 'tab-video-reel'){
+      //$('#special-skills-info').attr("class", "active");
+      $('#main-info').hide();
+      $('#div-video-reel').show();
+      $('#div-notes').hide();
+      $('#div-special-skills').hide();
+
+    } else if (selTab == 'tab-notes'){
+      //$('#ethnicity-info').attr("class", "active");
+      $('#main-info').hide();
+      $('#div-video-reel').hide();
+      $('#div-special-skills').hide();
+      $('#div-notes').show();
+    } else if (selTab == 'tab-special-skills'){
+      $('#main-info').hide();
+      $('#div-video-reel').hide();
+      $('#div-special-skills').show();
+      $('#div-notes').hide();
+    }
+     else {
+      return true;
+    }
+
   }
 
 

@@ -30,6 +30,10 @@ Meteor.startup(function () {
               console.log(error.reason);
             }
           });
+
+          //test - comment this out when deploying to prod
+          //var found = ["Don Nguyen", "Jeff Daniels"];
+          //Meteor.call('getActorRecsForEmail', found, 'thenugespeaks@gmail.com');
     });
 
 

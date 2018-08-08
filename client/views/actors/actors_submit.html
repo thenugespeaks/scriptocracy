@@ -2,181 +2,263 @@
 
 	<form>
 		<div class="row-fluid">
+			<ul id="actor-tabs" class="nav nav-tabs">
+		    <li class="active" id="tab-main-info" data-toggle="tab"><a href="#">Main Info</a></li>
+				<li id="tab-special-skills" data-toggle="tab"><a href="#">Special Skills</a></li>
+				<li id="tab-video-reel" data-toggle="tab"><a href="#">Video Reel</a></li>
+		    <li id="tab-notes" data-toggle="tab"><a href="#">Notes</a></li>
+				<li style="margin-left: 20px; margin-bottom: 10px;"><input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" /></li>
+				<li style="margin-left: 20px; margin-bottom: 10px;"><button class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline cancel-submission" href="#">Cancel</button></li>
+		  </ul>
+
+
+
+			<div id="main-info" class="col-md-12" style="display:block">
+				<div class="col-md-4">
+					<div class="well">
+						<div class="well">
+									<div><img id="profile-picture" class="cover grid-1-1" src=""/> </div>
+									<button id="upload" type="button" style="margin-left: auto; margin-right: auto; display: inline-block; padding: 10px;">Upload New Profile Image</button><span class="required-field"> *</span>
+							 </div>
+					</div>
+					<div id="image-suggestions" name="image-suggestions">
+						Suggestions:
+					</div>
+					<!--special skills holder -->
+
+
+
+				</div>
 
 			<div class="col-md-4">
-				<div class="well">
-					<div class="well">
-				        <div><img id="profile-picture" class="cover grid-1-1" src=""/> </div>
-				        <button id="upload" type="button" style="margin-left: auto; margin-right: auto; display: inline-block; padding: 10px;">Upload New Profile Image</button>
-				     </div>
+	{{#if hasParent}}
+				<br>
+				<div class="control-group">
+					<input id="shareWithParent" type="checkbox" class="checkbox-medium" name="shareWithParent" value="true" checked>
+					<label class="control-label" for="shareWithParent">Share with {{getParentName}}</label>
 				</div>
-				<div id="image-suggestions" name="image-suggestions">
-					Suggestions:
+				<br>
+	{{/if}}
+				<div class="control-group">
+					<label class="control-label" for="FirstName">First Name</label><span class="required-field"> *</span>
+					<div class="controls">
+						<input name="FirstName" id="FirstName" type="text" value="" class="form-control input-sm" placeholder="First Name" />
+					</div>
 				</div>
+				<br>
 
 				<div class="control-group">
-	  			  <label class="control-label" for="tags">Special Skills (select below)</label>
-	  			  {{#if isUserAdmin}}
-	  			  <span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
-	  				  <a class="btn btn-default add-tag" href="#">Add</a>
-	  			  </span>
-	  			  {{/if}}
-
-	  			  <div class="controls">
-	  				  <fieldset>
-	  					  {{#each getTags}}
-	  					  {{>actorTags}}
-	  					  {{/each}}
-
-	  				  </fieldset>
-	  			  </div>
-	  		  </div>
-
-			</div>
-
-		<div class="col-md-4">
-
-		<div class="control-group">
-			<input id="shareWithParent" type="checkbox" class="checkbox-medium" name="shareWithParent" value="true">
-			<label class="control-label" for="shareWithParent">Share with {{getParentNane}}</label>
-		</div>
-		<br>
-		<div class="control-group">
-			<label class="control-label" for="FirstName">First Name</label>
-			<div class="controls">
-				<input name="FirstName" id="FirstName" type="text" value="" class="form-control input-sm" placeholder="First Name" />
-			</div>
-		</div>
-		<br>
-
-		<div class="control-group">
-			<label class="control-label" for="LastName">Last Name</label>
-			<div class="controls">
-				<input name="LastName" id="LastName" type="text" value="" class="form-control input-sm" placeholder="Last Name" />
-			</div>
-		</div>
-		<br>
-		<div class="control-group">
-			<label class="control-label" for="url">Website</label>
-			<div class="controls">
-				<input name="Website" id="Website" type="text" value="" class="form-control input-sm" placeholder="Website" />
-			</div>
-		</div>
-		<br>
-		<div class="control-group">
-			<label class="control-label" for="Email">Email</label>
-			<div class="controls">
-				<input name="Email" id="Email" type="text" value="" class="form-control input-sm" placeholder="Email" />
-			</div>
-		</div>
-		<br>
-		<div class="control-group">
-			<label class="control-label" for="Phone">Phone</label>
-			<div class="controls">
-				<input name="Phone" id="Phone" type="text" value="" class="form-control input-sm" placeholder="Phone" />
-			</div>
-		</div>
-		<br>
-
-
-		<div class="control-group">
-			<div class="controls">
-				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
-			</div>
-		</div>
-		<hr/>
-		<!-- <div class="control-group">
-			<div class="controls">
-				<button class="btn btn-danger btn-block btn-md delete btn-landing btn-primary-landing outline" href="#">Delete Actor</button>
-			</div>
-		</div> -->
-
-	</div>
-
-
-		<div class="col-md-4">
-			<br><br><br>
-			<div class="control-group">
-				<label class="control-label" for="Location">Location(s)</label><br>
-					<span>
-					 {{makeLocationMultiSelect}}
-					 <script>
-		                 $(document).ready(function() {
-		                     $('#location-multiselect-submit').multiselect({
-		     					nonSelectedText: 'Location',
-		                        buttonWidth: '130px'
-		     				});
-		                 });
-						 </script>
-				   </span>
-			</div>
-			<br>
-
-			<div class="control-group">
-				<label class="control-label" for="Gender">Gender(s)</label><br>
-					<span>
-					 {{makeGenderMultiSelect}}
-					 <script>
-		                 $(document).ready(function() {
-		                     $('#gender-multiselect-submit').multiselect({
-		     					nonSelectedText: 'Gender',
-		                        buttonWidth: '130px'
-		     				});
-		                 });
-						 </script>
-				   </span>
-			</div>
-			<br>
-
-			<div class="control-group">
-				<label class="control-label" for="Ethnicity">Ethnicities</label><br>
-					<span>
-					 {{makeEthnicityMultiSelect}}
-					 <script>
-		                 $(document).ready(function() {
-		                     $('#ethnicity-multiselect-submit').multiselect({
-		     					nonSelectedText: 'Ethnicity',
-		                        buttonWidth: '130px'
-		     				});
-		                 });
-						 </script>
-				   </span>
-			</div>
-			<div class="control-group">
-				<label class="control-label" for="Location">Union Status</label>
+					<label class="control-label" for="LastName">Last Name</label><span class="required-field"> *</span>
 					<div class="controls">
-						<div id="ck-button">
-						   <label>
-							   <input type="checkbox" name="chkSAG-AFTRA" class="chkSAG-AFTRA" value="SAG-AFTRA" hidden><span>SAG-AFTRA</span>
-						   </label>
+						<input name="LastName" id="LastName" type="text" value="" class="form-control input-sm" placeholder="Last Name" />
+					</div>
+				</div>
+				<br>
+				<div class="control-group">
+					<label class="control-label" for="Email">Email</label>
+					<div class="controls">
+						<input name="Email" id="Email" type="text" value="" class="form-control input-sm" placeholder="Email" />
+					</div>
+				</div>
+				<br>
+				<div class="control-group">
+					<label class="control-label" for="Phone">Phone</label>
+					<div class="controls">
+						<input name="Phone" id="Phone" type="text" value="" class="form-control input-sm" placeholder="Phone" />
+					</div>
+				</div>
+				<br>
+				<div class="control-group">
+					<label class="control-label" for="url">Website</label>
+					<div class="controls">
+						<input name="Website" id="Website" type="text" value="" class="form-control input-sm" placeholder="Website" />
+					</div>
+				</div>
+				<br>
+				<div class="control-group">
+					<label class="control-label" for="url">Twitter (@)</label>
+					<div class="controls">
+						<input name="Twitter" id="Twitter" type="text" value="" class="form-control input-sm" placeholder="Twitter Handle" />
+					</div>
+				</div>
+				<br>
+				<div class="control-group">
+					<label class="control-label" for="url">Instagram (@)</label>
+					<div class="controls">
+						<input name="Instagram" id="Instagram" type="text" value="" class="form-control input-sm" placeholder="Instagram" />
+					</div>
+				</div>
+				<br>
+
+
+				<!-- <div class="control-group">
+					<div class="controls">
+						<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
+					</div>
+				</div> -->
+				<hr/>
+				<!-- <div class="control-group">
+					<div class="controls">
+						<button class="btn btn-danger btn-block btn-md delete btn-landing btn-primary-landing outline" href="#">Delete Actor</button>
+					</div>
+				</div> -->
+
+			</div>
+			<div class="col-md-4">
+				<br><br><br>
+				<div class="control-group">
+					<label class="control-label" for="Location">Location(s)</label><span class="required-field"> *</span><br>
+						<span>
+						 {{makeLocationMultiSelect}}
+						 <script>
+											 $(document).ready(function() {
+													 $('#location-multiselect-submit').multiselect({
+										nonSelectedText: 'Location',
+															buttonWidth: '130px'
+									});
+											 });
+							 </script>
+						 </span>
+				</div>
+				<br>
+
+				<div class="control-group">
+					<label class="control-label" for="Gender">Gender(s)</label><span class="required-field"> *</span><br>
+						<span>
+						 {{makeGenderMultiSelect}}
+						 <script>
+											 $(document).ready(function() {
+													 $('#gender-multiselect-submit').multiselect({
+										nonSelectedText: 'Gender',
+															buttonWidth: '130px'
+									});
+											 });
+							 </script>
+						 </span>
+				</div>
+				<br>
+
+				<div class="control-group">
+					<label class="control-label" for="Ethnicity">Ethnicities</label><span class="required-field"> *</span><br>
+						<span>
+						 {{makeEthnicityMultiSelect}}
+						 <script>
+											 $(document).ready(function() {
+													 $('#ethnicity-multiselect-submit').multiselect({
+										nonSelectedText: 'Ethnicity',
+															buttonWidth: '130px'
+									});
+											 });
+							 </script>
+						 </span>
+				</div>
+				<div class="control-group"><br>
+					<label class="control-label" for="Location">Union Status</label>
+						<div class="controls">
+							<div id="ck-button">
+								 <label>
+									 <input type="checkbox" name="chkSAG-AFTRA" class="chkSAG-AFTRA" value="SAG-AFTRA" hidden><span>SAG-AFTRA</span>
+								 </label>
+							</div>
+							<div id="ck-button">
+								 <label>
+									 <input type="checkbox" name="chkEquity" class="chkEquity" value="Equity" hidden><span>Equity</span>
+								 </label>
+							</div>
 						</div>
-						<div id="ck-button">
-						   <label>
-							   <input type="checkbox" name="chkEquity" class="chkEquity" value="Equity" hidden><span>Equity</span>
-						   </label>
+				</div>
+				<br><br>
+				<div class="well" style="margin-top: 10px; height: 85px">
+					<label class="control-label" for="Age Range">Age Range: </label><span class="required-field"> (*)</span>
+					<label id="value-min" class="control-label">20</label>
+					<span> to </span>
+					<label class="control-label" id="value-max">80</label>
+
+					<div id="connect" class="noUi-target noUi-ltr noUi-horizontal noUi-background"></div>
+					{{makeRangeSliderSubmit}}
+				</div>
+
+				<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
+			</div>
+
+			</div>
+			<!--end main info tab -->
+
+			<!-- start video reeel tab -->
+			<div id="div-video-reel" class="col-md-12" style="display:none">
+				<div class="control-group">
+					<div style="margin-top: 10px;">
+						<div class="col-md-4">
+							<div class="control-group">
+								<label class="control-label" for="video-reel-1"><h4>Video 1</h4></label>
+								<div class="controls">
+									<input name="video-reel-1" id="video-reel-1" type="text" value="" class="form-control input-sm" placeholder="Video URL" />
+								</div>
+								<div class="control-group" id="video-preview-1">
+								</div>
+							</div>
+
+							<div class="control-group">
+								<label class="control-label" for="video-reel-1"><h4>Video 2</h4></label>
+								<div class="controls">
+									<input name="video-reel-2" id="video-reel-2" type="text" value="" class="form-control input-sm" placeholder="Video URL" />
+								</div>
+								<div class="control-group" id="video-preview-2">
+								</div>
+							</div>
+
+							<div class="control-group">
+								<label class="control-label" for="video-reel-3"><h4>Video 3</h4></label>
+								<div class="controls">
+									<input name="video-reel-3" id="video-reel-3" type="text" value="" class="form-control input-sm" placeholder="Video URL" />
+								</div>
+								<div class="control-group" id="video-preview-3">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- start special skills tab -->
+			<div id="div-special-skills" class="col-md-12" style="display:none">
+				<div class="control-group">
+						<label class="control-label" for="tags"><h4>Special Skills (select below)</h4></label>
+						{{#if isUserAdmin}}
+						<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+							<a class="btn btn-default add-tag" href="#">Add</a>
+						</span>
+						{{/if}}
+
+						<div class="controls">
+							<fieldset>
+								<!-- {{#each getFormattedTags}}
+								{{>actorTags}}
+								{{/each}} -->
+								{{{getFormattedTags}}}
+
+							</fieldset>
 						</div>
 					</div>
 			</div>
-			<br><br>
-			<div class="well" style="margin-top: 10px; height: 85px">
-				<label class="control-label" for="Age Range">Age Range: </label>
-				<label id="value-min" class="control-label">20</label>
-				<span> to </span>
-				<label class="control-label" id="value-max">80</label>
 
-				<div id="connect" class="noUi-target noUi-ltr noUi-horizontal noUi-background"></div>
-				{{makeRangeSliderSubmit}}
+			<!-- end special skills tab -->
+
+			<!-- start notes tab -->
+			<div id="div-notes" class="col-md-12" style="display:none">
+				<div class="col-md-4">
+					<div class="control-group">
+						<label class="control-label" for="message"><h4>Notes</h4></label>
+							<div class="editable actor-submit" name="actor-submit" contenteditable="true" id="actor-submit">{{{Notes}}}</div>
+					</div>
+				</div>
 			</div>
-
-			<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
-
-			<div class="control-group">
-				<label class="control-label" for="message">Notes</label>
-			    <div class="editable actor-submit" name="actor-submit" contenteditable="true" id="actor-submit">{{{Notes}}}</div>
-			</div>
+			<!-- end notes tab -->
 
 
-		</div>
+
+
+
 	</div>
 
 	</form>

@@ -14,7 +14,7 @@ Template.actorsFilterBar.helpers({
 	},
 	makeUnionStatusMS: function(){
 		var strUnionMS = '<select id="union-status-multiselect" class="union-status-multiselect" multiple="multiple" placeholder="Search Union Status">';
-			strUnionMS = strUnionMS + '<option value="Nonunion">Nonunion</option>';
+			// strUnionMS = strUnionMS + '<option value="Nonunion">Nonunion</option>';
 			strUnionMS = strUnionMS + '<option value="SAG-AFTRA">SAG-AFTRA</option>';
 			strUnionMS = strUnionMS + '<option value="Equity">Equity</option>';
 			strUnionMS = strUnionMS + '</select>';

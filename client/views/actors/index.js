@@ -11,7 +11,7 @@ Template.actorsIndex.helpers({
      var actor = Actors.findOne({_id: Session.get('actorDetailId')});
 
      if(actor) {
-         var strActor = actor.FirstName + ' ' + actor.LastName;
+         var strActor = actor.FirstName + ' ' + actor.LastName + ' (' + actor.Gender + ' ' + actor.AgeRangeMin + ' - ' + actor.AgeRangeMax + ') ' + actor.Location;
           return strActor;
      }
 
@@ -79,10 +79,10 @@ Template.actorsIndex.helpers({
           var ageMax = Session.get('searchAgeMax');
 
           if (ageMin == null || ageMin == '') {
-              ageMin = 15;
+              ageMin = 1;
           }
           if (ageMax == null || ageMax == ''){
-              ageMax = 55;
+              ageMax = 99;
           }
 
           console.log('init ageMin/ageMax: ' + ageMin + '-' + ageMax);
@@ -90,10 +90,10 @@ Template.actorsIndex.helpers({
           noUiSlider.create(connectSlider, {
               start: [ageMin, ageMax],
               connect: true,
-              step: 5,
+              step: 1,
               range: {
-                  'min': 0,
-                  'max': 100
+                  'min': 1,
+                  'max': 99
               }
           });
 
@@ -144,7 +144,7 @@ Template.actorsIndex.helpers({
         var setButton = document.getElementById('chkClear');
 
         setButton.addEventListener('click', function(){
-        	connectSlider.noUiSlider.set([5,95]);
+        	connectSlider.noUiSlider.set([1,99]);
         });
 
       });

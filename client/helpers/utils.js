@@ -26,6 +26,19 @@ smartTrim = function (str, length, delim, appendix) {
     return '<a href="#" data-toggle="tooltip" data-placement="right" title="'+str+'">'+trimmedStr+'</a>';
 };
 
+getTagHtml = function(tagName, colTags){
+  var strTag = '<div class="col-md-2"><h5>'+tagName+'</h5>';
+
+  for (var i in colTags) {
+    var arrTagName = colTags[i].tagName.toString().split(":");
+    var strTag = strTag + '<div class="item"><input id="'+colTags[i]._id+'" type="checkbox" name="tags" class="vis-hidden new-post-tags" value="'+arrTagName[1]+'" />';
+    var strTag = strTag + '<label class="label-tags" name="label-tags" for="'+colTags[i]._id+'">'+colTags[i].tagName+'</label></div>';
+  }
+  return strTag = strTag + '</div>'
+
+
+}
+
 getPicSuggestions = function(q, className){
 
     var url = "https://dialog.filepicker.io/api/path/Imagesearch%2F"+q+"?_cachebust=1467080358&format=info&js_session=%7B%22apikey%22:%22l5uQ3k7FQ5GoYCHyTdZV%22,%22mimetypes%22:%5B%22image%2F*%22%5D,%22persist%22:false,%22version%22:%22v2%22,%22storeLocation%22:null,%22storePath%22:null,%22storeContainer%22:null,%22storeAccess%22:%22private%22,%22storeRegion%22:null%7D";
@@ -86,6 +99,31 @@ getTwitterContent = function(url){
         }
 
     });
+
+}
+
+getVideoEmbedHtml = function (videoSrc) {
+  var videoUrl = null;
+  var videoId = null;
+  var strEmbedCode = null;
+
+  videoId = videoSrc.match(/\/([^\/]+)\/?$/)[1];
+
+    if(videoSrc.includes("youtube") || videoSrc.includes("youtu.be")){
+
+      videoUrl = "https://www.youtube.com/embed/" + videoId + "?rel=0";
+      strEmbedCode = '<div style="padding:0 0 0 17%;position:relative;"><iframe id="video-preview-1" width="250" src="'+videoUrl+'" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>';
+
+    } else if (videoSrc.includes("vimeo")) {
+
+      videoUrl = "https://player.vimeo.com/video/" + videoId;
+      //strEmbedCode = '<div style="padding:38% 0 0 0;position:relative;"><iframe src="'+videoUrl+'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>';
+      //strEmbedCode = '<div style="display: inline-block;"><br>' + videoSrc + '</div>';
+      strEmbedCode = '<div style="padding:0 0 0 17%;position:relative;"><iframe id="video-preview-1" width="250" src="'+videoUrl+'" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>';
+
+    }
+
+    return strEmbedCode;
 
 }
 
@@ -271,8 +309,7 @@ ethnicityDDItems = function(){
         strEthnicityMS = strEthnicityMS + '<option value="African American">African American</option>';
         strEthnicityMS = strEthnicityMS + '<option value="African Descent">African Descent</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Caucasian">Caucasian</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Hispanic">Hispanic</option>';
-        strEthnicityMS = strEthnicityMS + '<option value="Latino">Latino</option>';
+        strEthnicityMS = strEthnicityMS + '<option value="Hispanic">Latino/Hispanic</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Native American">Native American</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Middle Eastern">Middle Eastern</option>';
         strEthnicityMS = strEthnicityMS + '<option value="Ethnically Ambiguous / Mixed Race">Ethnically Ambiguous / Mixed Race</option>';

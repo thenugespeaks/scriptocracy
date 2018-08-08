@@ -1,23 +1,41 @@
 <template name="actorsEditModal">
 	{{restyleModal}}
 	<form>
+	<ul id="actor-edit-tabs" class="nav nav-tabs">
+		<li class="active" id="tab-edit-main-info" data-toggle="tab"><a href="#">Main Info</a></li>
+		<li id="tab-edit-special-skills" data-toggle="tab"><a href="#">Special Skills</a></li>
+		<li id="tab-edit-video-reels" data-toggle="tab"><a href="#">Video Reels</a></li>
+		<li id="tab-edit-notes" data-toggle="tab"><a href="#">Notes</a></li>
+		<li style="margin-left: 20px; margin-bottom: 10px;"><input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" /></li>
+		<li style="margin-left: 20px; margin-bottom: 10px;"><button class="btn btn-danger btn-block btn-md delete btn-landing btn-primary-landing outline" href="#">Delete Actor</button></li>
+		<!-- <div class="control-group">
+			<div class="controls">
+				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
+			</div>
+		</div> -->
+	</ul>
+
+
+
 		{{#each ActorToEdit}}
+		<div id="main-edit-info" class="col-md-12" style="display:block">
 		<div class="row-fluid">
 			<div class="col-md-4">
 				<div class="well">
 					<div class="well">
+								<div id="image-suggestions" name="image-suggestions">
+								 {{getAdditionalHeadshots}}
+							 </div>
 				        <div><img id="profile-picture-edit" class="cover grid-1-1" src="{{getProfilePicture}}"/> </div>
 				        <button id="upload-edit" style="margin-left: auto; margin-right: auto; display: inline-block; margin-right: 5px; margin-top: 5px; padding: 10px;">Replace Profile Image</button>
 								<button id="upload-edit-new-headshot" style="margin-left: auto; margin-right: auto; display: inline-block; margin-right: 5px; margin-top: 5px; padding: 10px;"><span class="glyphicon glyphicon-plus"></span>&nbsp;Add headshot</button>
 				     </div>
-						 <div id="image-suggestions" name="image-suggestions">
- 							{{getAdditionalHeadshots}}
- 						</div>
+
 				</div>
 				<!-- <div id="image-suggestions" name="image-suggestions">
 					Suggestions:
 				</div> -->
-				<div class="control-group">
+				<!-- <div class="control-group">
 					<label class="control-label" for="tags">Special Skills (select below)</label>
 					{{#if isUserAdmin}}
 					<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
@@ -34,7 +52,7 @@
 							{{preCheckTags tags}}
 						</fieldset>
 					</div>
-				</div>
+				</div> -->
 			</div>
 
 			<div class="col-md-4">
@@ -58,13 +76,7 @@
 			</div>
 		</div>
 		<br>
-		<div class="control-group">
-			<label class="control-label" for="url">Website</label>
-			<div class="controls">
-				<input name="Website" id="Website" type="text" value="{{Website}}" class="form-control input-sm" placeholder="Website" />
-			</div>
-		</div>
-		<br>
+
 		<div class="control-group">
 			<label class="control-label" for="Email">Email</label>
 			<div class="controls">
@@ -79,19 +91,36 @@
 			</div>
 		</div>
 		<br>
-
-		<br><br>
 		<div class="control-group">
+			<label class="control-label" for="url">Website</label>
 			<div class="controls">
-				<input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" />
+				<input name="Website-Edit" id="Website-Edit" type="text" value="{{Website}}" class="form-control input-sm" placeholder="Website" />
 			</div>
 		</div>
-		<hr/>
+		<br>
 		<div class="control-group">
+			<label class="control-label" for="url">Twitter (@)</label>
+			<div class="controls">
+				<input name="Twitter-Edit" id="Twitter-Edit" type="text" value="{{Twitter}}" class="form-control input-sm" placeholder="Twitter Handle" />
+			</div>
+		</div>
+		<br>
+		<div class="control-group">
+			<label class="control-label" for="url">Instagram (@)</label>
+			<div class="controls">
+				<input name="Instagram-Edit" id="Instagram-Edit" type="text" value="{{Instagram}}" class="form-control input-sm" placeholder="Instagram" />
+			</div>
+		</div>
+		<br>
+
+		<br><br>
+
+		<hr/>
+		<!-- <div class="control-group">
 			<div class="controls">
 				<button class="btn btn-danger btn-block btn-md delete btn-landing btn-primary-landing outline" href="#">Delete Actor</button>
 			</div>
-		</div>
+		</div> -->
 
 	</div>
 
@@ -182,16 +211,108 @@
 
 					<hr style="margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA">
 
-			<div class="control-group">
+			<!-- <div class="control-group">
 				<label class="control-label" for="message">Notes</label>
 			    <div class="editable actor-editable" name="actor-editable" contenteditable="true" id="actor-editable">{{{Notes}}}</div>
-			</div>
+			</div> -->
 
 
 		</div>
 	</div>
+
+</div>
+<!--end main info tab -->
+
+
+	<!-- start video reeel tab -->
+	<div id="div-edit-video-reel" class="col-md-12" style="display:none">
+		<div class="control-group">
+			<div style="margin-top: 10px;">
+				<div class="col-md-4">
+					<div class="control-group">
+						<label class="control-label" for="video-edit-reel-1"><h4>Video 1</h4></label>
+						<div class="controls">
+							<input name="video-edit-reel-1" id="video-edit-reel-1" type="text" value="{{VideoReel1}}" class="form-control input-sm" placeholder="Video URL" />
+						</div>
+						<div class="control-group" id="video-edit-preview-1">
+							{{getVideoReels 1}}
+						</div>
+					</div>
+
+					<div class="control-group">
+						<label class="control-label" for="video-edit-reel-1"><h4>Video 2</h4></label>
+						<div class="controls">
+							<input name="video-edit-reel-2" id="video-edit-reel-2" type="text" value="{{VideoReel2}}" class="form-control input-sm" placeholder="Video URL" />
+						</div>
+						<div class="control-group" id="video-edit-preview-2">
+							{{getVideoReels 2}}
+						</div>
+					</div>
+
+					<div class="control-group">
+						<label class="control-label" for="video-edit-reel-3"><h4>Video 3</h4></label>
+						<div class="controls">
+							<input name="video-edit-reel-3" id="video-edit-reel-3" type="text" value="{{VideoReel3}}" class="form-control input-sm" placeholder="Video URL" />
+						</div>
+						<div class="control-group" id="video-edit-preview-3">
+							{{getVideoReels 3}}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- start special skills tab -->
+	<div id="div-edit-special-skills" class="col-md-12" style="display:none">
+		<div class="control-group">
+				<label class="control-label" for="tags"><h4>Special Skills (select below)</h4></label>
+				{{#if isUserAdmin}}
+				<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+					<a class="btn btn-default add-tag" href="#">Add</a>
+				</span>
+				{{/if}}
+
+				<!-- <div class="controls">
+					<fieldset>
+						{{{getFormattedTags}}}
+					</fieldset>
+				</div> -->
+
+				<label class="control-label" for="tags">Special Skills (select below)</label>
+				{{#if isUserAdmin}}
+				<span>Quick add: <input name="add-tag" type="text" value="" placeholder="Add tag" />
+					<a class="btn btn-default add-tag" href="#">Add</a>
+				</span>
+				{{/if}}
+
+				<div class="controls">
+					<fieldset>
+
+						{{preCheckTags}}
+						{{{getFormattedTags}}}
+						{{preCheckTags tags}}
+					</fieldset>
+				</div>
+			</div>
+
+	</div>
+<!-- end special skills tab -->
+
+<!-- start notes tab -->
+<div id="div-edit-notes" class="col-md-12" style="display:none">
+	<div class="col-md-4">
+		<div class="control-group">
+			<!-- <button class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline find-names" href="#">Find names</button> -->
+			<label class="control-label" for="message"><h4>Notes</h4></label>
+				<div class="editable actor-submit" name="actor-submit" contenteditable="true" id="actor-editable">{{{Notes}}}</div>
+		</div>
+	</div>
+</div>
+<!-- end notes tab -->
+
 	{{/each}}
+
 	</form>
-
-
 </template>

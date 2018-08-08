@@ -13,12 +13,13 @@ Meteor.methods({
 			throw new Meteor.Error(401, "You need to login to submit an actor");
 
 		//validate form
-		if (!actorAttributes.FirstName)
-			throw new Meteor.Error(422, "Please enter a first name");
-		if (!actorAttributes.LastName)
-			throw new Meteor.Error(422, "Please enter a last name");
+		// if (!actorAttributes.FirstName)
+		// console.debug("throwing error");
+		// 	throw new Meteor.Error(422, "Please enter a first name");
+		// if (!actorAttributes.LastName)
+		// 	throw new Meteor.Error(422, "Please enter a last name");
 
-		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','tags','ownerId'), {
+		actors = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','Instagram','Twitter','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','VideoReel1','VideoReel2','VideoReel3','tags','ownerId'), {
 
       Gender: actorAttributes.Gender,
     	FirstName: actorAttributes.FirstName,
@@ -26,6 +27,8 @@ Meteor.methods({
     	Email: actorAttributes.Email,
     	Phone: actorAttributes.Phone,
     	Website: actorAttributes.Website,
+			Twitter: actorAttributes.Twitter,
+			Instagram: actorAttributes.Instagram,
     	EthnicRegion: actorAttributes.EthnicRegion,
 		isSAGAFTRA: actorAttributes.isSAGAFTRA,
 		isEquity: actorAttributes.isEquity,
@@ -33,6 +36,9 @@ Meteor.methods({
 		AgeRangeMax: actorAttributes.AgeRangeMax,
     	Location: actorAttributes.Location,
     	Notes: actorAttributes.Notes,
+			VideoReel1: actorAttributes.VideoReel1,
+			VideoReel2: actorAttributes.VideoReel2,
+			VideoReel3: actorAttributes.VideoReel3,
 		tags: actorAttributes.tags,
 		dateCreated: new Date(),
 		dateUpdated: new Date(),
@@ -62,7 +68,7 @@ Meteor.methods({
 		if (!actorAttributes.LastName)
 			throw new Meteor.Error(422, "Please enter a last name");
 
-		actorProperties = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes','tags'), {
+		actorProperties = _.extend(_.pick(actorAttributes, 'id', 'Gender', 'FirstName','LastName','Email','Phone','Website','Instagram','Twitter','EthnicRegion','isSAGAFTRA', 'isEquity','AgeRangeMin','AgeRangeMax','Location','Notes', 'VideoReel1','tags'), {
 
       Gender: actorAttributes.Gender,
     	FirstName: actorAttributes.FirstName,
@@ -70,6 +76,8 @@ Meteor.methods({
     	Email: actorAttributes.Email,
     	Phone: actorAttributes.Phone,
     	Website: actorAttributes.Website,
+			Twitter: actorAttributes.Twitter,
+			Instagram: actorAttributes.Instagram,
     	EthnicRegion: actorAttributes.EthnicRegion,
 		isSAGAFTRA: actorAttributes.isSAGAFTRA,
 		isEquity: actorAttributes.isEquity,
@@ -77,6 +85,9 @@ Meteor.methods({
 		AgeRangeMax: actorAttributes.AgeRangeMax,
     	Location: actorAttributes.Location,
     	Notes: actorAttributes.Notes,
+			VideoReel1: actorAttributes.VideoReel1,
+			VideoReel2: actorAttributes.VideoReel2,
+			VideoReel3: actorAttributes.VideoReel3,
 		tags: actorAttributes.tags,
 		'profile.updatedAt': new Date(),
 		dateUpdated: new Date()

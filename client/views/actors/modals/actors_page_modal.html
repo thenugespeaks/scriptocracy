@@ -2,8 +2,17 @@
 	{{restyleModal}}
 	{{#each getActorCollection}}
 
-					<div class="row-fluid">
+	<div class="row-fluid">
+		<ul id="actor-page-tabs" class="nav nav-tabs">
+			<li class="active" id="tab-main-info" data-toggle="tab"><a href="#">Main Info</a></li>
+			<li id="tab-video-reel" data-toggle="tab"><a href="#">Video Reel</a></li>
+			<li id="tab-notes" data-toggle="tab"><a href="#">Comments/Notes</a></li>
+			<!-- <li><input type="submit" value="Submit" class="btn btn-primary btn-block btn-md btn-landing btn-primary-landing outline" /></li> -->
+		</ul>
+	</div>
 
+		<div id="main-page-info" class="col-md-12" style="display:block">
+					<div class="row-fluid">
 						<div class="col-md-7">
 							<div class="grid-1-1 well">
 								<!--
@@ -11,14 +20,15 @@
 									{{#if ownActor}}<a href="#actor-edit-link" class="actor-edit-link"> | Edit</a>{{/if}}
 									</h4>
 								-->
+								<div id="image-headshots" name="image-headshots">
+									{{getAdditionalHeadshots}}
+								</div>
 
 									<img id="profile-picture-modal" class="cover-lg" src="{{getProfilePicture}}"/>
-									<div id="image-headshots" name="image-headshots">
-			 							{{getAdditionalHeadshots}}
-			 						</div>
+
 									<div id="image-suggestions" name="image-suggestions">
 										<h4>Similar actors:</h4>
-										{{getSimilarActors}}					
+										{{getSimilarActors}}
 									</div>
 										<!-- <h4>Special Skills/Atributes:</h4>
 										{{#if tags}}
@@ -52,67 +62,99 @@
 							   <img id="profile-picture-header" class="circular-header cover-header" data-toggle="tooltip" title="posted by: {{getCreatedBy}}" src="{{getCreatedByPic}}">
 							   {{getCreatedBy}}
 							</div>
+
+
 								<h4>Special Skills/Atributes:</h4>
 								{{#if tags}}
 								<div class="tag-box">{{{makeTagLinks tags}}}</div>
 								<div><br></div>
 								{{/if}}
 
-								<div>
+								<!-- <div>
 									<label class="control-label" for="tags">Gender</label>&nbsp;
 										<span>{{Gender}}</span>
 								</div>
 								<div>
 									<label class="control-label" for="tags">Location</label>&nbsp;
 										<span>{{Location}}</span>
-								</div>
+								</div> -->
 								<div>
-									<label class="control-label" for="tags">Ethnicity</label>&nbsp;
+									<label class="control-label" for="tags"><h4>Ethnicity:</h4></label>&nbsp;
 										<span>{{EthnicRegion}}</span>
 								</div>
 								<div>
-									<label class="control-label" for="tags">Union Status</label>&nbsp;
+									<label class="control-label" for="tags"><h4>Union Status:</h4></label>&nbsp;
 										<span>{{getUnionStatus}}</span>
 								</div>
-								<div>
+								<!-- <div>
 									<label class="control-label" for="tags">Age Range</label>&nbsp;
 										<span>{{AgeRangeMin}} - {{AgeRangeMax}}</span>
-								</div>
-								<div>
-									<label class="control-label" for="tags">Website</label>&nbsp;
-										<span><a href="{{Website}}" target="_blank">{{Website}}</a></span>
-								</div>
-								<div>
-									<label class="control-label" for="tags">Email</label>&nbsp;
-										<span><a href="mailto:{{Email}}" target="_blank">{{Email}}</a></span>
-								</div>
-								<div>
-									<label class="control-label" for="tags">Phone</label>&nbsp;
-										<span>{{Phone}}</span>
-								</div>
-								<div>
-									<label class="control-label" for="tags">Notes</label>&nbsp;
-										<span>{{{ Notes }}}</span>
-								</div>
+								</div> -->
 
-								<br>
-								<div class="col-md-12">
-										 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
-										{{#each comments}}
-											{{> comment this}}
-											<hr style="margin-top: 1px; margin-bottom: 1px; border: 1; border-top: 1px solid #BEC3CA">
-										{{/each}}
+								<div class="page-modal-data-field">
+										<span class="glyphicon glyphicon-envelope"></span>
+										&nbsp;<span><a href="mailto:{{Email}}" target="_blank">{{Email}}</a></span>
 								</div>
-
-								{{#if currentUser}}
-									{{> commentSubmit commentType="actors" id=_id}}
-								{{else}}
-									<p>Please log in to leave a comment.</p>
-								{{/if}}
-
+								<div class="page-modal-data-field">
+										<span class="glyphicon glyphicon-phone"></span>
+										&nbsp;<span>{{Phone}}</span>
+								</div>
+								<div class="page-modal-data-field">
+										<span class="glyphicon glyphicon-globe"></span>
+										&nbsp;<span><a href="{{Website}}" target="_blank">{{Website}}</a></span>
+								</div>
+								<div class="page-modal-data-field">
+										<i class="fa fa-twitter" style="padding: 0px;"></i>
+										&nbsp;<span><a href="https://twitter.com/{{Twitter}}" target="_blank">{{Twitter}}</a></span>
+								</div>
+								<div class="page-modal-data-field">
+										<i class="fa fa-instagram"></i>
+										&nbsp;<span><a href="https://instagram.com/{{Instagram}}" target="_blank">{{Instagram}}</a></span>
+								</div>
 						</div>
 
+			</div>
+			</div>
+			<!-- end main page tab -->
+
+			<!-- start video reeel tab -->
+			<div id="div-page-video-reel" class="col-md-12" style="display:none">
+				<div class="control-group">
+					<div style="margin-top: 10px;">
+						<div class="col-md-12">
+							{{{getVideoReels}}}
+						</div>
 					</div>
+				</div>
+			</div>
+
+			<!-- start notes tab -->
+			<div id="div-page-notes" class="col-md-12" style="display:none">
+				<div class="row-fluid">
+					<div class="col-md-7">
+						<div class="control-group">
+							<label class="control-label" for="message"><h4>Notes</h4></label>
+								<div>{{{Notes}}}</div>
+						</div>
+					</div>
+					<div class="col-md-5">
+							 <h4><span class="glyphicon glyphicon-comment"></span> Comments</h4>
+							{{#each comments}}
+								{{> comment this}}
+								<hr style="margin-top: 1px; margin-bottom: 1px; border: 1; border-top: 1px solid #BEC3CA">
+							{{/each}}
+							{{#if currentUser}}
+								{{> commentSubmit commentType="actors" id=_id}}
+							{{else}}
+								<p>Please log in to leave a comment.</p>
+							{{/if}}
+					</div>
+
+
+			</div>
+			</div>
+
+			<!-- end notes tab -->
 
 
 {{/each}}
