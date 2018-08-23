@@ -1,4 +1,5 @@
 
+
 Router.route('actors/index/:limit?/', {
   name: 'actorsIndex',
   waitOn: function() {
@@ -59,8 +60,9 @@ Router.route('actorsEdit', {
 });
 
 Router.route('actorsSubmit', {
-  path: '/actors/submit',
+  path: '/actors/submit/:actorName?',
   waitOn: function() {
+    console.log("ROUTE actorsSubmit/this.actorName = " + this.params.actorName);
     return [
       Meteor.subscribe('actortags'),
       Meteor.subscribe('myscripts'),
@@ -69,5 +71,19 @@ Router.route('actorsSubmit', {
   },
   disableProgress: true
 });
+
+// Router.route('actorsSubmit', {
+//   path: '/actors/submit/:actorName?',
+//   waitOn: function() {
+//     console.log("ROUTE actorsSubmitExternal/this.actorName = " + this.params.actorName);
+//
+//     return [
+//      Meteor.subscribe('users'),
+//      Meteor.subscribe('userData'),
+//      //Meteor.subscribe('acceptiInvitations', this.params._id)
+//    ];
+//
+//   }
+// });
 
 /* EOF ACTORS */

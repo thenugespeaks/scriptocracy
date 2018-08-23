@@ -3,38 +3,32 @@ Template.actorsSubmit.created = function(){
   loadFilePicker('Aa9kl5bRmRhu4n9uTysMsz');
   //can leave out key if its in settings
 
+  console.log("this.actorName = " + this.actorName);
+
 };
 
+Template.actorsSubmit.rendered = function(){
+
+  var params = Router.current().params.actorName;
+
+  if(params != '' && params != undefined){
+
+    //populate first and last name fields
+      arrActorName = params.split('|');
+      $('#FirstName').val(arrActorName[0]);
+      $('#LastName').val(arrActorName[1]);
+
+      //get actor pic suggestions
+      var suggestionString = arrActorName[0] + '%20' + arrActorName[1] + '%20actor%20headshots';
+      Meteor.wrapAsync(getPicSuggestions(suggestionString, '#image-suggestions'));
+  }
+};
+
+
+
+
 Template.actorsSubmit.helpers({
-	/*
-	getProfilePicture: function() {
 
-		Session.set('actorId', this._id);
-		var colActors = Actors.find({_id: this._id});
-
-    var pic = colActors.fetch();
-
-    if (pic) {
-
-			//center the image
-    var imgH = $("#profile-picture").height();
-    var imgW = $("#profile-picture").width();
-    if(imgW > imgH) {
-        $(".container img").css("height", "100%");
-        var conWidth = $(".container").width();
-        var imgWidth = $(".container img").width();
-        var gap = (imgWidth - conWidth)/2;
-        $(".container img").css("margin-left", -gap);
-    } else {
-        $(".container img").css("width", "100%");
-        var conHeight = $(".container").height();
-        var imgHeight = $(".container img").height();
-        var gap = (imgHeight - conHeight)/2;
-        $(".container img").css("margin-top", -gap);
-    }
-      return pic[0].profile.image;
-    } else return '/images/noimage.png';
-  },*/
   makeEthnicityMultiSelect: function(){
        var strEthnicityMS = '<select id="ethnicity-multiselect-submit" class="ethnicity-multiselect-submit" multiple="multiple" placeholder="Search Ethnicity">';
             //call util function to get option items
@@ -56,7 +50,25 @@ Template.actorsSubmit.helpers({
 	getTags: function(){
 		return ActorTags.find({},{sort: ["tagName", "asc"]});
 	},
+  alreadyUploaded: function() {
+    var uploaded = Session.get("actorProfilePicUrl");
+     if (uploaded != '' && uploaded != undefined && uploaded != null){
+       return true;
+     } else {
+       return false;
+     }
+  },
+  getAdditionalHeadshots: function(){
 
+    var arrHeadshots =   Session.get('actorProfilePicUrl').split(',');
+    var arrProfilePic;
+
+    for (i=0; i< arrHeadshots.length; i++){
+      strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+arrHeadshots[i]+'" class="image-additional-headshots">';
+      strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs headshot-thumbbnail" src="'+arrHeadshots[i]+'"></a>';
+    }
+    return strHeadshotsHTML;
+		},
   getFormattedTags: function(){
     var strTags = '<div class="grid-1-1 well">';
 
@@ -223,68 +235,86 @@ Template.actorsSubmit.events({
           filepicker.setKey("Aa9kl5bRmRhu4n9uTysMsz");
           console.log('storing image: actor-headshot-' + imgFileName);
 
-          filepicker.storeUrl(
-            $('#profile-picture').attr("src"),
-            {filename: 'actor-headshot-' + imgFileName},
-            function(Blob){
-              console.log(JSON.stringify(Blob));
-              //$('#profile-picture').attr("src", Blob.url);
-              //Session.set('filePickerBlobURL', Blob.url);
-              console.log('filepicker image url: '+Blob.url);
-              var objProfilePic = { id: guid(), url: Blob.url};
-              var profilePic = [objProfilePic];
+          //prep headshots
+          var arrHeadshots =   Session.get('actorProfilePicUrl').split(',');
+          var arrProfilePic;
 
-              //flush the following sessions
-              Session.set('filePickerBlobURL', null);
-              Session.set('actorProfilePicUrl', null);
-
-
-
-          var actorProperties = {
-            Gender: $('#gender-multiselect-submit').val(),
-            FirstName: $(e.target).find('[name=FirstName]').val(),
-            LastName: $(e.target).find('[name=LastName]').val(),
-            Email: $(e.target).find('[name=Email]').val(),
-            Phone: $(e.target).find('[name=Phone]').val(),
-            Website: $(e.target).find('[name=Website]').val(),
-            Twitter: $(e.target).find('[name=Twitter]').val().replace('@',''),
-            Instagram: $(e.target).find('[name=Instagram]').val().replace('@',''),
-            Location: $('#location-multiselect-submit').val(),
-            EthnicRegion: $('#ethnicity-multiselect-submit').val(),
-            Notes: $('#actor-submit').html(),
-            VideoReel1: $(e.target).find('[name=video-reel-1]').val(),
-            VideoReel2: $(e.target).find('[name=video-reel-2]').val(),
-            VideoReel3: $(e.target).find('[name=video-reel-3]').val(),
-            tags: checkedTags,
-                  isSAGAFTRA: checkedSAGAFTRA,
-                  isEquity: checkedEquity,
-                  AgeRangeMin: ageMin,
-                  AgeRangeMax: ageMax,
-            profileImage: profilePic,
-            ownerId: ownerId
+          for (i=0; i< arrHeadshots.length; i++){
+            var objProfilePic = { id: guid(), url: arrHeadshots[i]};
+            if(i==0){
+              arrProfilePic = [objProfilePic];
+            } else {
+              arrProfilePic.push(objProfilePic);
+            }
 
           }
 
-          //function call to collections/actors.js
-          Meteor.call('actors', actorProperties,
-            function(error, id) {
-              if (error) {
-                //display error to user
-                          MeteorisFlash.set('danger', error.message);
-                throwError(error.reason);
+          //flush the following sessions
+          Session.set('filePickerBlobURL', null);
+          Session.set('actorProfilePicUrl', null);
 
-                if (error.error === 302)
-                  Router.go('actorsPage', {_id: error.details})
-              }
-              else {
-                Session.set("actorProfilePicUrl", null);
-                          MeteorisFlash.set('success', 'Actor added');
-                Router.go('actorsPage', {_id: id});
-              }
-            });
-            }
-          );
-        }
+
+
+      var actorProperties = {
+        Gender: $('#gender-multiselect-submit').val(),
+        FirstName: $(e.target).find('[name=FirstName]').val(),
+        LastName: $(e.target).find('[name=LastName]').val(),
+        Email: $(e.target).find('[name=Email]').val(),
+        Phone: $(e.target).find('[name=Phone]').val(),
+        Website: $(e.target).find('[name=Website]').val(),
+        Twitter: $(e.target).find('[name=Twitter]').val().replace('@',''),
+        Instagram: $(e.target).find('[name=Instagram]').val().replace('@',''),
+        Location: $('#location-multiselect-submit').val(),
+        EthnicRegion: $('#ethnicity-multiselect-submit').val(),
+        Notes: $('#actor-submit').html(),
+        VideoReel1: $(e.target).find('[name=video-reel-1]').val(),
+        VideoReel2: $(e.target).find('[name=video-reel-2]').val(),
+        VideoReel3: $(e.target).find('[name=video-reel-3]').val(),
+        tags: checkedTags,
+              isSAGAFTRA: checkedSAGAFTRA,
+              isEquity: checkedEquity,
+              AgeRangeMin: ageMin,
+              AgeRangeMax: ageMax,
+        profileImage: arrProfilePic,
+        ownerId: ownerId
+
+      } //end actorProperties
+
+      //function call to collections/actors.js
+      Meteor.call('actors', actorProperties,
+        function(error, id) {
+          if (error) {
+            //display error to user
+                      MeteorisFlash.set('danger', error.message);
+            throwError(error.reason);
+
+            if (error.error === 302)
+              Router.go('actorsPage', {_id: error.details})
+          }
+          else {
+            Session.set("actorProfilePicUrl", null);
+                      MeteorisFlash.set('success', 'Actor added');
+            Router.go('actorsPage', {_id: id});
+          }
+        });//end Meteor.call
+
+        //   filepicker.storeUrl(
+        //     $('#profile-picture').attr("src"),
+        //     {filename: 'actor-headshot-' + imgFileName},
+        //     function(Blob){
+        //       console.log(JSON.stringify(Blob));
+        //       //$('#profile-picture').attr("src", Blob.url);
+        //       //Session.set('filePickerBlobURL', Blob.url);
+        //       console.log('filepicker image url: '+Blob.url);
+        //       var objProfilePic = { id: guid(), url: Blob.url};
+        //       var profilePic = [objProfilePic];
+        //
+        //
+        //
+        //   } //end filepicker blob function
+        // );//end filepicker.storeUrl
+
+      } //end validForm
 
 	},
 	'click .message': function(e) {
@@ -401,8 +431,41 @@ Template.actorsSubmit.events({
       }
     );
   },
+  'click #upload-additional-headshot': function (e) {
+        e.preventDefault();
+        console.log('uploading image');
+        Session.set('uploadProfilePicInitiated', true);
+
+        //assume session already has first headshot pic
+        var actorHeadshots = Session.get("actorProfilePicUrl");
+        var strHeadshotsHTML = '';
+
+        filepicker.pick(
+        {
+          mimetypes: ['image/gif','image/jpeg','image/png'],
+          services: ['COMPUTER','DROPBOX','FACEBOOK','IMAGE_SEARCH','URL'],
+          multiple: false
+        },
+        function(InkBlob){
+          Session.set("actorProfilePicUrl", actorHeadshots + ',' + InkBlob.url);
+          var arrHeadshots =   Session.get('actorProfilePicUrl').split(',');
+
+          for (i=0; i< arrHeadshots.length; i++){
+            strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+arrHeadshots[i]+'" class="image-additional-headshots">';
+            strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs headshot-thumbbnail" src="'+arrHeadshots[i]+'"></a>';
+          }
+          $('#additional-headshots').html(strHeadshotsHTML);
+
+        },
+        function(FPError){
+          if(FPError && FPError.code !== 101)
+            alert(FPError.toString());
+          }
+        );
+  },
   'click .cancel-submission': function(e) {
 		e.preventDefault();
+    Session.set("actorProfilePicUrl", null);
     Router.go('actorsIndex');
 	},
   'click #actor-tabs a': function (e) {

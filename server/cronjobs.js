@@ -32,7 +32,7 @@ Meteor.startup(function () {
           });
 
           //test - comment this out when deploying to prod
-          //var found = ["Don Nguyen", "Jeff Daniels"];
+          //var found = ["Don Nguyen", "Jeff Daniels", "Emma Stone", "Tom Cruise", "Daniel Craig", "Idris Elba"];
           //Meteor.call('getActorRecsForEmail', found, 'thenugespeaks@gmail.com');
     });
 

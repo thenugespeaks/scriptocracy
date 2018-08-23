@@ -17,7 +17,7 @@ Meteor.methods({
    reportBroker: function(reportMode) {
 
    },
-   getActorRecsForEmail: function(found, sender){
+   getActorRecsForEmail: function(found, sender, ccRecipient){
 
      console.debug("inside getActorRecsForEmail");
 
@@ -27,8 +27,11 @@ Meteor.methods({
 
        //is this account an org or a individual?
         console.log("sender: " + sender);
+        console.log("ccRecipient: " + ccRecipient);
        var user = Meteor.users.findOne({"emails.0.address": sender});
        var isOrg = user.profile.isOrg;
+       var strUnfound = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>The following actors were not found in the database: </h4>";
+       var isUnfound = false;
        console.log("user is org: " + isOrg);
        console.log("user.username: " + user.username);
 
@@ -91,6 +94,7 @@ Meteor.methods({
              LastName: colActor.LastName,
              profileImage: colActor.profile.image,
              Gender: colActor.Gender,
+             Watches: colActor.watches,
              Location: colActor.Location,
              Ethnicity: colActor.EthnicRegion,
              isSAG: colActor.isSAGAFTRA,
@@ -102,20 +106,45 @@ Meteor.methods({
            //console.log('build casting html: ' + htmlBody);
          } else {
            console.log('no actor found');
+           isUnfound = true;
+           //build list of not found actors
+           strUnfound = strUnfound + SSR.render("actorItemUnFound", {
+             hostName: hostName,
+             FirstName: firstName,
+             LastName: lastName,
+           });
+
+           //'<div style="padding: 5px; text-transform: uppercase">'+firstName+'&nbsp;'+lastName+'&nbsp;<a href="{{hostName}}actors/submit/'+firstName+'/'+lastName+'">Add +</a></div>';
+
          }
 
        } //end found actors loop
 
        var htmlBody = '<div><a href="'+hostName+'" style="color:#428bca;font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:28px;line-height:28px;" target="_blank">Scriptocracy</a></div><br>' +
-       txtActorHeader + txtActorItem + "<hr style='margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA'><br>" + txtEmailFooter;
+       txtActorHeader + txtActorItem + "<hr style='margin-top: 10px; margin-bottom: 10px; border: 1; border-top: 1px solid #BEC3CA'><br>"
+
+       if(isUnfound){
+         htmlBody = htmlBody + strUnfound;
+       }
+
+       htmlBody = htmlBody + txtEmailFooter;
 
        console.log('sending casting suggestions email');
 
        console.log('sending casting html: ' + htmlBody);
 
+       if (ccRecipient == undefined){
+         ccRecipient = '';
+       } else {
+         ccRecipient = ccRecipient.replace(', casting@scriptocracy.net','');
+         ccRecipient = ccRecipient.replace('casting@scriptocracy.net,','');
+         ccRecipient = ccRecipient.replace('casting@scriptocracy.net','');
+       }
+
        Email.send({
            to: sender,
            from: 'postmaster@scriptocracy.net',
+           cc: ccRecipient,
            subject: 'We found these actors for you',
            text: '',
            html: htmlBody

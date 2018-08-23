@@ -33,6 +33,123 @@ Template.actorsPage.helpers({
 		else return false;
 
 	},
+	getCreatedBy: function () {
+		var creatorId = null;
+
+		if (this.createdBy == null){
+			creatorId = this.ownerId;
+		} else {
+			creatorId = this.createdBy;
+		}
+		return Meteor.users.findOne({_id: creatorId}).profile.name;
+	},
+	getCreatedByPic: function(userId) {
+
+		var creatorId = null;
+
+		if (this.createdBy == null){
+			creatorId = this.ownerId;
+		} else {
+			creatorId = this.createdBy;
+		}
+
+		var pic = Meteor.users.findOne({_id: creatorId}).profile.image;
+		if (pic) {
+			return pic;
+		} else return '/images/noimage.png';
+
+	},
+	getProfilePicture: function() {
+
+	//	Session.set('actorId', this._id);
+		var colActors = Actors.find({_id: this._id});
+
+    var pic = colActors.fetch();
+
+    if (pic) {
+
+			//center the image
+    var imgH = $("#profile-picture-modal").height();
+    var imgW = $("#profile-picture-modal").width();
+    if(imgW > imgH) {
+        $(".container img").css("height", "100%");
+        var conWidth = $(".container").width();
+        var imgWidth = $(".container img").width();
+        var gap = (imgWidth - conWidth)/2;
+        $(".container img").css("margin-left", -gap);
+    } else {
+        $(".container img").css("width", "100%");
+        var conHeight = $(".container").height();
+        var imgHeight = $(".container img").height();
+        var gap = (imgHeight - conHeight)/2;
+        $(".container img").css("margin-top", -gap);
+    }
+		if (Array.isArray(pic[0].profile.image)){
+			return pic[0].profile.image[0].url;
+		} else {
+			return pic[0].profile.image;
+		}
+
+      //return pic[0].profile.image;
+    } else return '/images/noimage.png';
+  },
+	getAdditionalHeadshots: function(){
+
+    var actorId = this._id;
+		var strHeadshotsHTML = '';
+
+    var colActors = Actors.find({_id: actorId});
+    var actor = colActors.fetch();
+
+    var images = actor[0].profile.image;
+
+		if(Array.isArray(images)){
+			if(images.length > 1){
+				for (var i = 0; i < images.length; i++) {
+		      strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+images[i].url+'" class="image-additional-headshots">';
+		      strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs headshot-thumbbnail" src="'+images[i].url+'"></a>';
+		    }
+			}
+		}
+
+
+    return new Handlebars.SafeString(strHeadshotsHTML);
+	},
+	getVideoReels: function () {
+
+		var actorId = this._id;
+		var strHeadshotsHTML = '';
+
+    var colActors = Actors.find({_id: actorId});
+		var actor = colActors.fetch();
+
+		var videoReel1 = actor[0].VideoReel1;
+		var videoReel2 = actor[0].VideoReel2;
+		var videoReel3 = actor[0].VideoReel3;
+		var strVideo1 = "";
+		var strVideo2 = ""
+		var strVideo3 = "";
+
+
+  	if (videoReel1 != undefined && videoReel1 != ""){
+			strVideo1 = getVideoEmbedHtml(videoReel1);
+		} else {
+			return 'No videos submitted';
+		}
+
+		if (videoReel2 != undefined && videoReel2 != ""){
+			strVideo2 = getVideoEmbedHtml(videoReel2);
+		}
+
+		if (videoReel3 != undefined && videoReel3 != ""){
+			strVideo3 = getVideoEmbedHtml(videoReel3);
+		}
+
+		var strHtml = '<div style="display: inline-block;"><br>' + strVideo1 + strVideo2 + strVideo3 + '</div>';
+
+		return new Handlebars.SafeString(strHtml);
+
+	},
 	makeTagLinks: function(tags) {
 
 		var strLink = "";
@@ -158,7 +275,40 @@ Template.actorsPage.events = {
 		$('input[id=hdnOppID]').val(this._id);
 		return true;
 
-	}
+	},
+	'click .image-additional-headshots': function(e) {
+		e.preventDefault();
+		var headshotUrl = $(e.target).context.parentNode.id;
+
+    //update profile picture
+    $('#profile-picture-modal').attr("src", headshotUrl);
+	},
+	'click #actor-page-nonmodal-tabs a': function (e) {
+    e.preventDefault();
+    $("#actor-page-nonmodal-tabs > .active").next("li").find("a").tab("show");
+    var selTab = e.target.parentNode.id;
+
+    if (selTab == 'tab-main-nonmodal-info'){
+      //$('#main-info').attr("class", "active");
+      $('#main-actors-page-info').show();
+      $('#div-actors-page-video-reel').hide();
+      $('#div-actors-page-notes').hide();
+    } else if (selTab == 'tab-video-reel'){
+      //$('#special-skills-info').attr("class", "active");
+      $('#main-actors-page-info').hide();
+      $('#div-actors-page-video-reel').show();
+      $('#div-actors-page-notes').hide();
+    } else if (selTab == 'tab-notes'){
+      //$('#ethnicity-info').attr("class", "active");
+      $('#main-actors-page-info').hide();
+      $('#div-actors-page-video-reel').hide();
+      $('#div-actors-page-notes').show();
+    }
+     else {
+      return true;
+    }
+
+  }
 
 
 };

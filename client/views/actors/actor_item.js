@@ -48,6 +48,26 @@ Template.actorItem.helpers({
 		} else return '/images/noimage.png';
 
 	},
+	getAdditionalHeadshots: function(){
+
+    var actorId = this._id;
+		var strHeadshotsHTML = '';
+
+    var colActors = Actors.find({_id: actorId});
+    var actor = colActors.fetch();
+
+    var images = actor[0].profile.image;
+
+		if(Array.isArray(images)){
+			if(images.length > 1){
+				for (var i = 0; i < images.length; i++) {
+		      strHeadshotsHTML = strHeadshotsHTML + '<a href="#" id="'+images[i].url+'" class="image-additional-headshots">';
+		      strHeadshotsHTML = strHeadshotsHTML + '<img height="75px" class="cover-xs headshot-thumbbnail" src="'+images[i].url+'"></a>';
+		    }
+			}
+		}
+		return new Handlebars.SafeString(strHeadshotsHTML);
+	},
 	getUnionStatus: function() {
 		var arrUnionStatus = [];
 		if(this.isSAGAFTRA == 'SAG-AFTRA'){
