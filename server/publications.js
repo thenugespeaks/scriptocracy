@@ -171,7 +171,8 @@ Meteor.publish('actortags', function() {
 });
 
 Meteor.publish('singleActor', function(id) {
-	return id && Actors.find(id);
+	return id && Actors.findOne(id);
+
 });
 
 Meteor.publish("userData", function () {

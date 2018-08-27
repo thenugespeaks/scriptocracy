@@ -1,5 +1,3 @@
-
-
 Router.route('actors/index/:limit?/', {
   name: 'actorsIndex',
   waitOn: function() {
@@ -27,8 +25,10 @@ Router.route('actors/view/:_id?', {
 Router.route('actorsPage', {
   path: '/actors/actors_page/:_id?',
   waitOn: function() {
+console.log("this.params._id = " + this.params._id);
     return [
     Meteor.subscribe('singleActor', this.params._id),
+    //Meteor.subscribe('actors'),
     //Meteor.subscribe('opportunities', this.params._id, { $or: [{userId: Meteor.userId()}, {createdByAdmin: '1'}]}),
     //Meteor.subscribe('comments', this.params._id),
     Meteor.subscribe('comments'),

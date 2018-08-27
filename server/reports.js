@@ -17,7 +17,7 @@ Meteor.methods({
    reportBroker: function(reportMode) {
 
    },
-   getActorRecsForEmail: function(found, sender, ccRecipient){
+   getActorRecsForEmail: function(found, sender, emailTo, ccRecipient){
 
      console.debug("inside getActorRecsForEmail");
 
@@ -32,8 +32,10 @@ Meteor.methods({
        var isOrg = user.profile.isOrg;
        var strUnfound = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>The following actors were not found in the database: </h4>";
        var isUnfound = false;
+       var colActor = undefined;
        console.log("user is org: " + isOrg);
        console.log("user.username: " + user.username);
+       console.log("user._id: " + user._id);
 
        var txtActorItem = "";
        var txtActorHeader = "<h4 style='font-family:Helvetica Neue,Arial,sans-serif;font-weight:normal;text-decoration:none;font-size:22px;line-height:15px;margin-left:5px'>Actors matching your casting request:</h4>";
@@ -41,7 +43,6 @@ Meteor.methods({
          hostName: hostName
        });
 
-       //var htmlBody = '';
 
        for (i=0; i < found.length; i++){
          var arrName = found[i].split(' ');
@@ -55,34 +56,24 @@ Meteor.methods({
 
          console.log('looking up actor ' + firstName + ' ' + lastName);
          //find actor in db
-         var colActor = Actors.findOne({ FirstName: firstName, LastName: lastName });
+         //get Actor collection based on userid and owner id in Invitations
+         if (Invitations.findOne({email: sender}) != undefined){
+           ownerId = Invitations.findOne({email: sender}).invitationHost;
+           console.log("getting actors for org and invidual: " + firstName + " " + lastName + " - " + ownerId + ", " + user._id);
+            colActor = Actors.findOne({FirstName: firstName, LastName: lastName, ownerId: { $in: [ownerId, users._id]}});
 
-         // if(isOrg != undefined){
-         //   if (isOrg == 'true' || isOrg == true){
-         //     ownerId = users._id;
-         //     //just return actors for this org
-         //     console.log('is org, just return actors for this org ' + ownerId);
-         //     colActors = Actors.find({FirstName: firstName, LastName: lastName, ownerId: ownerId});
-         //   }
-         // } else {
-         //   //use accounts invitationHostID
-         //   if (accountEmail != ""){
-         //     //console.log('lookup invitation');
-         //     if (Invitations.findOne({email: accountEmail}) != undefined){
-         //       ownerId = Invitations.findOne({email: accountEmail}).invitationHost;
-         //       console.log("getting actors for org and invidual: " + ownerId + ", " + users._id);
-         //       colActors = Actors.find({ownerId: { $in: [ownerId, users._id]}});
-         //
-         //       {FirstName: "Jeff", LastName: "Daniels", ownerId: { $in: ["ownerId", "RtYRjYYQmLjcgPj8q"]}}
-         //     } else {
-         //       //invite doesn't exist.  Set ownerId = userId
-         //         console.log('invitation not exist. set ownerId = userId: ' + users._id);
-         //       ownerId = users._id;
-         //       //just return actors for this user
-         //       colActors = Actors.find({ownerId: ownerId});
-         //     }
-         //   }
-         // }
+         } else {
+           //invite doesn't exist.  Set ownerId = userId
+             console.log('invitation not exist. set ownerId = userId: ' + user._id);
+           ownerId = user._id;
+           //just return actors for this user
+            colActor = Actors.findOne({FirstName: firstName, LastName: lastName, ownerId: ownerId});
+         }
+
+
+         //var colActor = Actors.findOne({ FirstName: firstName, LastName: lastName });
+
+
          if(colActor != undefined){
            console.log('actor found: ' + colActor.FirstName + ' ' + colActor.LastName);
 
@@ -136,15 +127,27 @@ Meteor.methods({
        if (ccRecipient == undefined){
          ccRecipient = '';
        } else {
+         //remove casting email address
          ccRecipient = ccRecipient.replace(', casting@scriptocracy.net','');
          ccRecipient = ccRecipient.replace('casting@scriptocracy.net,','');
          ccRecipient = ccRecipient.replace('casting@scriptocracy.net','');
        }
 
+       if (emailTo == undefined){
+         emailTo = '';
+       } else {
+         //remove casting email address
+         emailTo = emailTo.replace(', casting@scriptocracy.net','');
+         emailTo = emailTo.replace('casting@scriptocracy.net,','');
+         emailTo = emailTo.replace('casting@scriptocracy.net','');
+       }
+
+       console.log("ccRecipient = " + ccRecipient + ',' + emailTo);
+
        Email.send({
            to: sender,
-           from: 'postmaster@scriptocracy.net',
-           cc: ccRecipient,
+           from: 'casting@scriptocracy.net',
+           cc: ccRecipient + ',' + emailTo,
            subject: 'We found these actors for you',
            text: '',
            html: htmlBody
